@@ -1,13 +1,13 @@
-# A-Frame Dream — Website Starter
+# A-Frame Dream — Website
 
-Responsive React + Vite website starter for A-Frame Dream, focused on timber construction, swimming pools and garden/landscape services for rural communities in Morocco.
+A multilingual React + Vite website for A-Frame Dream, presenting construction and outdoor services in Morocco alongside a dedicated A-Frame tourism investment concept.
 
 ## Stack
 - React 18 + Vite
 - React Router
 - Lucide icons
 - Responsive CSS design system
-- Browser localStorage for prototype enquiries and admin demo
+- Four interface languages: French, English, Arabic (RTL), Spanish
 
 ## Run locally
 1. Install Node.js 20 or newer.
@@ -17,15 +17,23 @@ Responsive React + Vite website starter for A-Frame Dream, focused on timber con
 5. Open the local URL shown by Vite.
 
 ## Routes
-- `/` — public home page
-- `/services` — services overview
-- `/projects` — project portfolio
-- `/invest` — investment enquiry
-- `/contact` — contact form
-- `/admin` — admin prototype
+- `/` — home
+- `/services` — seven service categories
+- `/projects` — portfolio placeholder
+- `/invest` — tourism investment concept, Morocco tourism indicators, investor guide download and enquiry form
+- `/about` — company introduction
+- `/contact` — project enquiry form
 
-## Important
-The `/admin` area is a front-end prototype only. It is not secure authentication and must not be exposed as a production admin panel. The next milestone is a Laravel API, MySQL database, secure authentication, roles and server-side validation. Do not enter real customer data into this prototype.
+## Deployment
+For Vercel, import this repository and set the project Root Directory to `frontend`. Framework: Vite. Build command: `npm run build`. Output directory: `dist`.
 
-## Brand assets
-Add the approved master logo and Madani Arabic font files under `frontend/public/brand/` when supplied. The current visual direction uses warm ivory, charcoal, architectural taupe and muted sage.
+## Important prototype limitations
+- Contact and investor forms currently open a prefilled email using the visitor's email application. They do not store enquiries in a database or send them directly.
+- Investor guides are downloadable HTML documents which can be printed or saved as PDF from the browser. They are introductory documents, not financial offers.
+- The `/admin` route and any dashboard features are not included in this public website build. A production admin requires a Laravel API, database, authentication, authorization, validation and secure file storage.
+- Tourism indicators are national market context and do not guarantee occupancy, revenue or returns for a specific cabin project.
+- Images currently use remote Unsplash URLs as visual placeholders. Replace them with approved A-Frame Dream photography and brand assets before final production.
+- Add the approved master logo and Madani Arabic font files under `frontend/public/brand/` when supplied.
+
+## Tourism data source
+Morocco Ministry of Tourism — [Key figures](https://mtaess.gov.ma/fr/chiffres-cles/). The investor page references 2025 national arrivals, classified accommodation overnight stays and travel receipts.
