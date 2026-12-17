@@ -57,7 +57,7 @@ class Invoice extends Model
             $this->status = 'partially_paid';
             $this->paid_at = null;
         } else {
-            $this->status = $this->due_date && $this->due_date->isPast() ? 'overdue' : 'issued';
+            $this->status = $this->due_date && $this->due_date->lt(today()) ? 'overdue' : 'issued';
             $this->paid_at = null;
         }
 

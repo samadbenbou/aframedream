@@ -1,7 +1,17 @@
 <?php
 
+use App\Http\Controllers\Web\SitemapController;
+use App\Http\Controllers\Web\SpaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+| Web routes: sitemap, robots and the SPA catch-all (server-rendered SEO <head> for every public URL).
+| API (/api), Sanctum (/sanctum), broadcasting auth, storage and health check are excluded.
+*/
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+
+Route::get('/{any?}', SpaController::class)
+    ->where('any', '^(?!api/|api$|sanctum/|broadcasting/|storage/|up$|build/|assets/|brand/|fonts/|images/).*$')
+    ->name('spa');

@@ -1,0 +1,71 @@
+# Deployment
+
+Target: one Ubuntu 24.04 server (or VPS) serving everything from a single origin (`https://aframedream.ma`).
+
+```
+nginx ─┬─ /assets, /brand, /fonts …  → frontend/dist (static, long cache)
+       ├─ /app (WebSocket)           → Laravel Reverb :8080
+       └─ everything else            → PHP-FPM → Laravel (backend/public)
+                                         ├─ /api/v1/*        REST API
+                                         ├─ /sanctum, /broadcasting
+                                         ├─ /sitemap.xml, /robots.txt
+                                         └─ /{any}           SPA index.html + localized SEO tags
+MySQL 8 · queue worker (supervisor) · Reverb (supervisor) · scheduler (cron)
+```
+
+## 1. Server packages
+
+```bash
+sudo apt install nginx mysql-server php8.3-fpm php8.3-{mysql,mbstring,xml,intl,gd,zip,curl,bcmath} unzip supervisor
+```
+Install Composer 2 and Node.js 20+.
+
+## 2. Database
+
+```sql
+CREATE DATABASE aframedream CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'aframedream'@'localhost' IDENTIFIED BY '<strong password>';
+GRANT ALL ON aframedream.* TO 'aframedream'@'localhost';
+```
+
+## 3. Application
+
+```bash
+git clone https://github.com/samadbenbou/aframedream /var/www/aframedream
+cd /var/www/aframedream/backend
+cp .env.example .env          # then edit: APP_URL, DB_*, MAIL_*, REVERB_*, SANCTUM_STATEFUL_DOMAINS, ADMIN_*
+composer install --no-dev --optimize-autoloader
+php artisan key:generate
+php artisan reverb:install    # or set REVERB_APP_ID / KEY / SECRET yourself (random strings)
+php artisan migrate --seed    # settings + 4-language content + first admin (ADMIN_EMAIL / ADMIN_PASSWORD)
+php artisan guides:generate --if-missing   # builds the investment-guide PDFs (fr, ar, en, es) from CMS content
+php artisan storage:link
+cd ../frontend && npm ci && npm run build
+```
+`frontend/.env` (build time): `VITE_REVERB_APP_KEY`, `VITE_REVERB_HOST=aframedream.ma`, `VITE_REVERB_PORT=443`,
+`VITE_REVERB_SCHEME=https` (the API also publishes these values at runtime).
+
+Permissions: `chown -R www-data:www-data backend/storage backend/bootstrap/cache`.
+
+## 4. Web server & processes
+
+* nginx site: `deploy/nginx.conf` (TLS with certbot: `sudo certbot --nginx -d aframedream.ma -d www.aframedream.ma`)
+* supervisor: `deploy/supervisor.conf` (queue worker + Reverb)
+* cron: `deploy/crontab.txt` (Laravel scheduler)
+
+## 5. Updates
+
+`./deploy/deploy.sh` — pulls, installs, migrates, caches, builds the frontend and restarts workers.
+
+## 6. Production checklist
+
+- [ ] `APP_ENV=production`, `APP_DEBUG=false`, HTTPS only, `SESSION_SECURE_COOKIE=true`
+- [ ] SMTP credentials set (`MAIL_*`) and a test e-mail received; SPF/DKIM for aframedream.ma
+- [ ] `LEADS_NOTIFY_EMAILS` set
+- [ ] Official logo SVGs + Madani Arabic font files installed (docs/BRAND.md)
+- [ ] Company legal identifiers (ICE, RC, IF, Patente, CNSS, bank/RIB) filled in Admin → Settings — they print on quotations and invoices
+- [ ] Privacy policy reviewed by a legal advisor (Moroccan Law 09-08 / CNDP declaration) and `privacy.version` updated
+- [ ] Investment guide PDFs reviewed (or replaced with designed versions) in Admin → Investment guides
+- [ ] Tourism figures checked against the latest official releases in Admin → Content → Collections
+- [ ] YouTube and Facebook URLs added in Admin → Settings when the pages exist
+- [ ] Database backups (e.g. daily `mysqldump` + off-site copy of `backend/storage/app`)

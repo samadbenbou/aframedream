@@ -56,6 +56,8 @@ export interface PageData {
   sections: Record<string, Section>;
   order: string[];
   collections: Record<string, CollectionItem[]>;
+  /** Page-specific extras: home → featured_services, featured_projects, latest_posts, faqs, gallery; investment → faqs, gallery, project; services/contact/quote → services */
+  data: Record<string, any>;
   seo: Seo;
 }
 

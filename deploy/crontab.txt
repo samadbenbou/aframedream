@@ -1,0 +1,2 @@
+# Laravel scheduler (marks overdue invoices, prunes expired guide links, etc.)
+* * * * * cd /var/www/aframedream/backend && php artisan schedule:run >> /dev/null 2>&1

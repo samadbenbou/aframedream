@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\GuideDownload;
+use App\Models\Lead;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+
+class GuideLinkMail extends Mailable implements ShouldQueue
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(public Lead $lead, public GuideDownload $download, public string $url)
+    {
+        $this->locale($download->locale ?: $lead->locale ?: 'fr');
+    }
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: __('afd.mail.guide_subject', [], $this->locale));
+    }
+
+    public function content(): Content
+    {
+        return new Content(view: 'mail.guide-link', with: [
+            'l' => $this->locale,
+            'rtl' => $this->locale === 'ar',
+            'name' => $this->lead->full_name,
+            'url' => $this->url,
+            'expires' => $this->download->expires_at,
+        ]);
+    }
+}

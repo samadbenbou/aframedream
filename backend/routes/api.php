@@ -160,6 +160,7 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::delete('investment-guides/{investmentGuide}', [Admin\InvestmentGuideController::class, 'destroy']);
             Route::get('investment-guides/{investmentGuide}/file', [Admin\InvestmentGuideController::class, 'file']);
             Route::get('investment-guides-stats', [Admin\InvestmentGuideController::class, 'stats']);
+            Route::post('investment-guides/generate', [Admin\InvestmentGuideController::class, 'generate']);
         });
 
         // Live chat

@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers\Api\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
+use App\Models\Client;
+use App\Models\Invoice;
+use App\Models\Lead;
+use App\Models\Quotation;
+use App\Models\Service;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/** Global dashboard search; each group is only searched when the user holds the matching ability. */
+class SearchController extends Controller
+{
+    public function search(Request $request): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+        $user = $request->user();
+        $l = $user->locale ?: 'fr';
+        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'services' => [], 'posts' => []];
+        if (mb_strlen($q) < 2) {
+            return response()->json(['data' => $empty]);
+        }
+        $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
+        $out = $empty;
+
+        if ($user->hasAbility('crm.view')) {
+            $out['leads'] = Lead::query()->where(fn ($w) => $w->where('full_name', 'like', $like)->orWhere('email', 'like', $like)
+                ->orWhere('phone', 'like', $like)->orWhere('reference', 'like', $like))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'lead', 'title' => $x->full_name, 'subtitle' => $x->reference.' · '.$x->email, 'url' => '/admin/leads/'.$x->id])->all();
+            $out['clients'] = Client::query()->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('company_name', 'like', $like)
+                ->orWhere('email', 'like', $like)->orWhere('reference', 'like', $like)->orWhere('phone', 'like', $like))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'client', 'title' => $x->display_name, 'subtitle' => $x->reference.($x->email ? ' · '.$x->email : ''), 'url' => '/admin/clients/'.$x->id])->all();
+        }
+        if ($user->hasAbility('quotes.view')) {
+            $out['quotations'] = Quotation::query()->with('client')->where(fn ($w) => $w->where('number', 'like', $like)->orWhere('subject', 'like', $like)
+                ->orWhereHas('client', fn ($c) => $c->where('name', 'like', $like)->orWhere('company_name', 'like', $like)))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'quotation', 'title' => $x->number, 'subtitle' => $x->client?->display_name.' · '.$x->total.' '.$x->currency, 'url' => '/admin/quotations/'.$x->id])->all();
+        }
+        if ($user->hasAbility('invoices.view')) {
+            $out['invoices'] = Invoice::query()->with('client')->where(fn ($w) => $w->where('number', 'like', $like)->orWhere('subject', 'like', $like)
+                ->orWhereHas('client', fn ($c) => $c->where('name', 'like', $like)->orWhere('company_name', 'like', $like)))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'invoice', 'title' => $x->number ?? ('#'.$x->id), 'subtitle' => $x->client?->display_name.' · '.$x->total.' '.$x->currency, 'url' => '/admin/invoices/'.$x->id])->all();
+        }
+        if ($user->hasAbility('cms.manage')) {
+            $out['services'] = Service::query()->where('title', 'like', $like)->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'service', 'title' => $x->tr('title', $l, true), 'subtitle' => $x->status, 'url' => '/admin/cms/services/'.$x->id])->all();
+            $out['posts'] = BlogPost::query()->where('title', 'like', $like)->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'post', 'title' => $x->tr('title', $l, true), 'subtitle' => $x->status, 'url' => '/admin/cms/blog/'.$x->id])->all();
+        }
+
+        return response()->json(['data' => $out]);
+    }
+}

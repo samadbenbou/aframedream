@@ -1,0 +1,227 @@
+<?php
+
+/*
+ * Investment landing page. No financial projections are published here: returns, revenue and timelines are only
+ * shared in the investment study, on request. Market figures live in the market_indicators / market_series collections.
+ */
+return [
+    'hero' => [
+        'data' => ['image' => null, 'cta_primary_link' => 'guide', 'cta_secondary_link' => 'contact', 'cta_tertiary_link' => 'meeting'],
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Invest with A-FRAME DREAM',
+                'title' => 'Your Smart Investment Starts Here.',
+                'subtitle' => 'Discover a new way to invest in nature-inspired tourism accommodation in Morocco through modern A-Frame wooden houses.',
+                'cta_primary' => 'Download Investment Guide',
+                'cta_secondary' => 'Discuss Your Investment',
+                'cta_tertiary' => 'Book a Meeting',
+                'seo_title' => 'Invest in A-Frame Nature Retreats in Morocco',
+                'seo_description' => 'Modern A-frame wooden houses for nature-inspired tourism accommodation between Marrakech and Essaouira (RN8). Discover the concept, the market context and request the investment guide.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Investir avec A-FRAME DREAM',
+                'title' => 'Votre investissement réfléchi commence ici.',
+                'subtitle' => 'Découvrez une nouvelle façon d’investir dans l’hébergement touristique nature au Maroc, à travers des maisons en bois A-Frame modernes.',
+                'cta_primary' => 'Télécharger le guide investisseur',
+                'cta_secondary' => 'Parler de votre investissement',
+                'cta_tertiary' => 'Prendre rendez-vous',
+                'seo_title' => 'Investir dans des refuges A-Frame au Maroc',
+                'seo_description' => 'Des maisons en bois A-Frame modernes pour l’hébergement touristique nature entre Marrakech et Essaouira (RN8). Découvrez le concept, le contexte du marché et demandez le guide investisseur.',
+            ],
+            'ar' => [
+                'eyebrow' => 'استثمر مع A-FRAME DREAM',
+                'title' => 'استثمارك الذكي يبدأ من هنا.',
+                'subtitle' => 'اكتشف طريقة جديدة للاستثمار في الإيواء السياحي المستوحى من الطبيعة في المغرب، من خلال منازل خشبية حديثة بتصميم A-Frame.',
+                'cta_primary' => 'حمّل دليل الاستثمار',
+                'cta_secondary' => 'ناقش استثمارك معنا',
+                'cta_tertiary' => 'احجز موعدًا',
+                'seo_title' => 'الاستثمار في ملاذات A-Frame في المغرب',
+                'seo_description' => 'منازل خشبية حديثة بتصميم A-Frame للإيواء السياحي في الطبيعة بين مراكش والصويرة (RN8). اكتشف المفهوم وسياق السوق واطلب دليل الاستثمار.',
+            ],
+            'es' => [
+                'eyebrow' => 'Invierta con A-FRAME DREAM',
+                'title' => 'Su inversión inteligente empieza aquí.',
+                'subtitle' => 'Descubra una nueva forma de invertir en alojamiento turístico inspirado en la naturaleza en Marruecos, a través de casas de madera A-Frame modernas.',
+                'cta_primary' => 'Descargar la guía de inversión',
+                'cta_secondary' => 'Hablar de su inversión',
+                'cta_tertiary' => 'Reservar una reunión',
+                'seo_title' => 'Invertir en refugios A-Frame en Marruecos',
+                'seo_description' => 'Casas de madera A-Frame modernas para alojamiento turístico en la naturaleza entre Marrakech y Esauira (RN8). Descubra el concepto, el contexto del mercado y solicite la guía de inversión.',
+            ],
+        ],
+    ],
+
+    'who' => [
+        'data' => ['image' => null],
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Who we are',
+                'title' => 'A passionate team dedicated to sustainable and innovative architecture.',
+                'body' => "Our mission is to build modern A-frame houses that combine elegant design, comfort, respect for nature and genuine tourism opportunities.\n\nA-FRAME DREAM brings together architecture, timber construction and landscaping expertise in Marrakech. We design every unit as a place people will want to stay in — light-filled, warm and quietly integrated into the Moroccan landscape.",
+            ],
+            'fr' => [
+                'eyebrow' => 'Qui sommes-nous',
+                'title' => 'Une équipe passionnée, engagée pour une architecture durable et innovante.',
+                'body' => "Notre mission : construire des maisons A-Frame modernes qui allient design élégant, confort, respect de la nature et véritables opportunités touristiques.\n\nA-FRAME DREAM réunit à Marrakech des compétences en architecture, en construction bois et en aménagement paysager. Nous concevons chaque unité comme un lieu où l’on a envie de séjourner : lumineux, chaleureux et discrètement intégré au paysage marocain.",
+            ],
+            'ar' => [
+                'eyebrow' => 'من نحن',
+                'title' => 'فريق شغوف ملتزم بعمارة مستدامة ومبتكرة.',
+                'body' => "مهمّتنا: بناء منازل A-Frame حديثة تجمع بين التصميم الأنيق والراحة واحترام الطبيعة وفرص سياحية حقيقية.\n\nتجمع A-FRAME DREAM في مراكش خبرات في العمارة والبناء بالخشب وتنسيق الحدائق. نصمّم كل وحدة كمكان يرغب المرء في الإقامة فيه: مضيء ودافئ ومندمج بهدوء في المشهد الطبيعي المغربي.",
+            ],
+            'es' => [
+                'eyebrow' => 'Quiénes somos',
+                'title' => 'Un equipo apasionado y comprometido con una arquitectura sostenible e innovadora.',
+                'body' => "Nuestra misión: construir casas A-Frame modernas que combinen diseño elegante, confort, respeto por la naturaleza y verdaderas oportunidades turísticas.\n\nA-FRAME DREAM reúne en Marrakech experiencia en arquitectura, construcción en madera y paisajismo. Diseñamos cada unidad como un lugar en el que apetece quedarse: luminoso, cálido y discretamente integrado en el paisaje marroquí.",
+            ],
+        ],
+    ],
+
+    'overview' => [
+        'data' => ['image' => null],
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Project overview',
+                'title' => 'The A-frame, reimagined for Moroccan hospitality.',
+                'body' => "The A-frame is one of architecture's most recognisable forms: two steep roof planes meeting at the ridge, creating a generous, vertical interior and a silhouette that reads instantly in the landscape.\n\nWe build it with insulated wooden construction and prefabricated components prepared in the workshop, so on-site installation is faster, cleaner and less disruptive to the land. High-performance envelopes, natural ventilation, shading and solar energy integration keep the houses comfortable while limiting their energy needs.\n\nThe result is a modern tourist accommodation unit — private, warm and designed to sit in harmony with the Moroccan landscape.",
+            ],
+            'fr' => [
+                'eyebrow' => 'Présentation du projet',
+                'title' => 'Le A-Frame, réinventé pour l’hospitalité marocaine.',
+                'body' => "Le A-Frame est l’une des formes les plus reconnaissables de l’architecture : deux pans de toiture très inclinés qui se rejoignent au faîtage, offrant un intérieur généreux et vertical, et une silhouette immédiatement lisible dans le paysage.\n\nNous le construisons en bois isolé, à partir de composants préfabriqués en atelier : l’installation sur site est plus rapide, plus propre et moins intrusive pour le terrain. Une enveloppe performante, la ventilation naturelle, les protections solaires et l’intégration de l’énergie solaire assurent le confort tout en limitant les besoins énergétiques.\n\nLe résultat : une unité d’hébergement touristique moderne, intime et chaleureuse, pensée pour s’accorder au paysage marocain.",
+            ],
+            'ar' => [
+                'eyebrow' => 'تقديم المشروع',
+                'title' => 'شكل A-Frame بروح جديدة في خدمة الضيافة المغربية.',
+                'body' => "يُعدّ شكل A-Frame من أكثر الأشكال المعمارية تميّزًا: سطحان شديدا الميل يلتقيان في القمة، فيمنحان فضاءً داخليًا رحبًا وعموديًا وصورةً تُقرأ فورًا في المشهد الطبيعي.\n\nنبنيه بالخشب المعزول وبمكوّنات مُصنّعة مسبقًا في الورشة، ما يجعل التركيب في الموقع أسرع وأنظف وأقلّ تأثيرًا على الأرض. ويضمن الغلاف عالي الأداء والتهوية الطبيعية والحماية من الشمس ودمج الطاقة الشمسية راحة المنازل مع الحدّ من حاجتها إلى الطاقة.\n\nوالنتيجة وحدة إيواء سياحي حديثة، خاصة ودافئة، مصمّمة لتنسجم مع المشهد الطبيعي المغربي.",
+            ],
+            'es' => [
+                'eyebrow' => 'Presentación del proyecto',
+                'title' => 'El A-Frame, reinventado para la hospitalidad marroquí.',
+                'body' => "El A-Frame es una de las formas más reconocibles de la arquitectura: dos faldones muy inclinados que se encuentran en la cumbrera, creando un interior amplio y vertical y una silueta que se lee al instante en el paisaje.\n\nLo construimos en madera aislada, con componentes prefabricados en taller, de modo que el montaje en obra es más rápido, más limpio y menos invasivo para el terreno. Una envolvente de alto rendimiento, la ventilación natural, las protecciones solares y la integración de energía solar mantienen el confort limitando las necesidades energéticas.\n\nEl resultado es una unidad de alojamiento turístico moderna, íntima y cálida, pensada para integrarse en armonía con el paisaje marroquí.",
+            ],
+        ],
+    ],
+
+    'location' => [
+        'data' => ['image' => null, 'map_query' => 'RN8 Marrakech Essaouira, Morocco'],
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Location',
+                'title' => 'Between Marrakech and Essaouira, along the RN8.',
+                'body' => "The project will start in Morocco, on the RN8 corridor linking Marrakech to Essaouira — the route that connects the country's leading tourist city to the Atlantic coast.\n\nThe landscape along the way shifts from the Haouz plains to rolling countryside and the argan woodland that surrounds Essaouira. It is a setting of wide horizons, clear skies and quiet, where travellers already pass between two internationally known destinations.\n\nThe exact plots and phasing are presented in the investment study.",
+                'map_label' => 'Marrakech — RN8 — Essaouira',
+            ],
+            'fr' => [
+                'eyebrow' => 'Localisation',
+                'title' => 'Entre Marrakech et Essaouira, le long de la RN8.',
+                'body' => "Le projet démarrera au Maroc, sur l’axe de la RN8 qui relie Marrakech à Essaouira : la route qui unit la première ville touristique du pays à la côte atlantique.\n\nLe long du trajet, le paysage passe des plaines du Haouz à une campagne vallonnée, puis à l’arganeraie qui entoure Essaouira. Un cadre d’horizons ouverts, de ciels dégagés et de calme, sur un itinéraire déjà emprunté par les voyageurs entre deux destinations de renommée internationale.\n\nLes terrains retenus et le phasage précis sont présentés dans l’étude d’investissement.",
+                'map_label' => 'Marrakech — RN8 — Essaouira',
+            ],
+            'ar' => [
+                'eyebrow' => 'الموقع',
+                'title' => 'بين مراكش والصويرة، على طول الطريق الوطنية RN8.',
+                'body' => "سينطلق المشروع في المغرب على محور الطريق الوطنية RN8 الرابط بين مراكش والصويرة: الطريق الذي يصل أولى المدن السياحية في البلاد بالساحل الأطلسي.\n\nعلى امتداد الطريق، يتحوّل المشهد من سهول الحوز إلى أرياف متموّجة ثم إلى غابة الأركان المحيطة بالصويرة. إطار من الآفاق المفتوحة والسماء الصافية والهدوء، على مسار يسلكه المسافرون أصلًا بين وجهتين ذائعتي الصيت عالميًا.\n\nتُعرض الأراضي المختارة ومراحل الإنجاز بالتفصيل في دراسة الاستثمار.",
+                'map_label' => 'مراكش — RN8 — الصويرة',
+            ],
+            'es' => [
+                'eyebrow' => 'Ubicación',
+                'title' => 'Entre Marrakech y Esauira, a lo largo de la RN8.',
+                'body' => "El proyecto comenzará en Marruecos, en el eje de la RN8 que une Marrakech con Esauira: la ruta que conecta la principal ciudad turística del país con la costa atlántica.\n\nA lo largo del trayecto, el paisaje pasa de las llanuras del Haouz a una campiña ondulada y al bosque de argán que rodea Esauira. Un entorno de horizontes abiertos, cielos despejados y calma, en un itinerario que los viajeros ya recorren entre dos destinos de fama internacional.\n\nLos terrenos seleccionados y las fases concretas se presentan en el estudio de inversión.",
+                'map_label' => 'Marrakech — RN8 — Esauira',
+            ],
+        ],
+    ],
+
+    'market' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Tourism in Morocco',
+                'title' => 'A destination with strong momentum.',
+                'body' => 'Morocco welcomed a record number of visitors in 2025, and Marrakech remains the country’s leading destination for overnight stays. Essaouira, at the other end of the RN8, continues to grow. These official figures describe the market context in which the project is being developed.',
+                'note' => 'Sources: Moroccan Ministry of Tourism, Tourism Observatory, Office des Changes. National and regional figures are market context only; they do not predict the performance of a specific project.',
+                'chart_arrivals' => 'International arrivals (millions)',
+                'chart_receipts' => 'Travel receipts (billion MAD)',
+            ],
+            'fr' => [
+                'eyebrow' => 'Le tourisme au Maroc',
+                'title' => 'Une destination en pleine dynamique.',
+                'body' => 'Le Maroc a accueilli un nombre record de visiteurs en 2025, et Marrakech reste la première destination du pays en nuitées. Essaouira, à l’autre extrémité de la RN8, poursuit sa progression. Ces chiffres officiels décrivent le contexte de marché dans lequel le projet se développe.',
+                'note' => 'Sources : ministère du Tourisme, Observatoire du Tourisme, Office des Changes. Les données nationales et régionales constituent un contexte de marché ; elles ne préjugent pas des performances d’un projet particulier.',
+                'chart_arrivals' => 'Arrivées touristiques (millions)',
+                'chart_receipts' => 'Recettes voyages (milliards de MAD)',
+            ],
+            'ar' => [
+                'eyebrow' => 'السياحة في المغرب',
+                'title' => 'وجهة في أوج ديناميتها.',
+                'body' => 'استقبل المغرب عددًا قياسيًا من الزوار سنة 2025، وتظلّ مراكش الوجهة الأولى في البلاد من حيث ليالي المبيت. أمّا الصويرة، في الطرف الآخر من الطريق RN8، فتواصل نموّها. تصف هذه الأرقام الرسمية سياق السوق الذي يتطوّر فيه المشروع.',
+                'note' => 'المصادر: وزارة السياحة، مرصد السياحة، مكتب الصرف. الأرقام الوطنية والجهوية سياق للسوق فقط، ولا تُنبئ بأداء مشروع بعينه.',
+                'chart_arrivals' => 'الوافدون السياحيون (بالملايين)',
+                'chart_receipts' => 'مداخيل الأسفار (بمليارات الدراهم)',
+            ],
+            'es' => [
+                'eyebrow' => 'El turismo en Marruecos',
+                'title' => 'Un destino en pleno impulso.',
+                'body' => 'Marruecos recibió un número récord de visitantes en 2025 y Marrakech sigue siendo el primer destino del país en pernoctaciones. Esauira, en el otro extremo de la RN8, continúa creciendo. Estas cifras oficiales describen el contexto de mercado en el que se desarrolla el proyecto.',
+                'note' => 'Fuentes: Ministerio de Turismo, Observatorio del Turismo, Office des Changes. Las cifras nacionales y regionales son solo contexto de mercado; no anticipan el rendimiento de un proyecto concreto.',
+                'chart_arrivals' => 'Llegadas internacionales (millones)',
+                'chart_receipts' => 'Ingresos por viajes (miles de millones de MAD)',
+            ],
+        ],
+    ],
+
+    'features' => [
+        'content' => [
+            'en' => ['eyebrow' => 'Why this project', 'title' => 'Six reasons to look closer.', 'subtitle' => 'Each topic is detailed — with figures — in the investment study shared on request.'],
+            'fr' => ['eyebrow' => 'Pourquoi ce projet', 'title' => 'Six raisons de s’y intéresser.', 'subtitle' => 'Chaque thème est détaillé, chiffres à l’appui, dans l’étude d’investissement transmise sur demande.'],
+            'ar' => ['eyebrow' => 'لماذا هذا المشروع', 'title' => 'ستة أسباب تستحق الاهتمام.', 'subtitle' => 'كل محور مفصّل، بالأرقام، في دراسة الاستثمار التي نرسلها عند الطلب.'],
+            'es' => ['eyebrow' => 'Por qué este proyecto', 'title' => 'Seis razones para mirarlo de cerca.', 'subtitle' => 'Cada tema se detalla, con cifras, en el estudio de inversión que se facilita bajo petición.'],
+        ],
+    ],
+
+    'gallery' => [
+        'content' => [
+            'en' => ['eyebrow' => 'Project gallery', 'title' => 'Renders, materials and settings.', 'subtitle' => 'Exterior and interior renders, wooden structures, landscapes, pools and the construction process.'],
+            'fr' => ['eyebrow' => 'Galerie du projet', 'title' => 'Rendus, matériaux et paysages.', 'subtitle' => 'Rendus extérieurs et intérieurs, structures bois, paysages, piscines et étapes de construction.'],
+            'ar' => ['eyebrow' => 'معرض المشروع', 'title' => 'تصاميم ومواد ومشاهد طبيعية.', 'subtitle' => 'تصاميم خارجية وداخلية، هياكل خشبية، مناظر طبيعية، مسابح ومراحل البناء.'],
+            'es' => ['eyebrow' => 'Galería del proyecto', 'title' => 'Renders, materiales y paisajes.', 'subtitle' => 'Renders exteriores e interiores, estructuras de madera, paisajes, piscinas y proceso de construcción.'],
+        ],
+    ],
+
+    'process' => [
+        'content' => [
+            'en' => ['eyebrow' => 'Investment process', 'title' => 'Six clear steps.', 'subtitle' => 'A transparent path from first discovery to formal agreements.'],
+            'fr' => ['eyebrow' => 'Processus d’investissement', 'title' => 'Six étapes claires.', 'subtitle' => 'Un parcours transparent, de la découverte du projet jusqu’aux accords formels.'],
+            'ar' => ['eyebrow' => 'مسار الاستثمار', 'title' => 'ست مراحل واضحة.', 'subtitle' => 'مسار شفاف من اكتشاف المشروع إلى الاتفاقيات الرسمية.'],
+            'es' => ['eyebrow' => 'Proceso de inversión', 'title' => 'Seis pasos claros.', 'subtitle' => 'Un recorrido transparente, desde el descubrimiento del proyecto hasta los acuerdos formales.'],
+        ],
+    ],
+
+    'faq' => [
+        'content' => [
+            'en' => ['eyebrow' => 'Investment FAQ', 'title' => 'Your questions, answered.'],
+            'fr' => ['eyebrow' => 'FAQ investissement', 'title' => 'Vos questions, nos réponses.'],
+            'ar' => ['eyebrow' => 'أسئلة الاستثمار', 'title' => 'أجوبة عن أسئلتكم.'],
+            'es' => ['eyebrow' => 'FAQ de inversión', 'title' => 'Respuestas a sus preguntas.'],
+        ],
+    ],
+
+    'cta' => [
+        'data' => ['cta_primary_link' => 'contact', 'cta_secondary_link' => 'whatsapp', 'cta_tertiary_link' => 'guide'],
+        'content' => [
+            'en' => ['title' => 'Are You Ready for a New Investment Experience?', 'body' => 'Our investment team will answer your questions, share the investment study and walk you through the participation options.', 'cta_primary' => 'Talk to Our Investment Team', 'cta_secondary' => 'WhatsApp Us', 'cta_tertiary' => 'Download Investment Guide'],
+            'fr' => ['title' => 'Prêt pour une nouvelle expérience d’investissement ?', 'body' => 'Notre équipe investissement répond à vos questions, vous transmet l’étude d’investissement et vous présente les modalités de participation.', 'cta_primary' => 'Parler à notre équipe investissement', 'cta_secondary' => 'Nous écrire sur WhatsApp', 'cta_tertiary' => 'Télécharger le guide investisseur'],
+            'ar' => ['title' => 'هل أنت مستعد لتجربة استثمارية جديدة؟', 'body' => 'يجيب فريق الاستثمار عن أسئلتك، ويرسل إليك دراسة الاستثمار، ويعرض عليك صيغ المشاركة.', 'cta_primary' => 'تحدّث مع فريق الاستثمار', 'cta_secondary' => 'راسلنا عبر واتساب', 'cta_tertiary' => 'حمّل دليل الاستثمار'],
+            'es' => ['title' => '¿Preparado para una nueva experiencia de inversión?', 'body' => 'Nuestro equipo de inversión responderá a sus preguntas, le enviará el estudio de inversión y le presentará las opciones de participación.', 'cta_primary' => 'Hablar con nuestro equipo de inversión', 'cta_secondary' => 'Escríbanos por WhatsApp', 'cta_tertiary' => 'Descargar la guía de inversión'],
+        ],
+    ],
+
+    'disclaimer' => [
+        'content' => [
+            'en' => ['body' => 'Information on this page is provided for general information only and does not constitute an offer, a solicitation or financial advice. No return, income or occupancy level is promised. Tourism figures are official national and regional statistics given as market context. Any participation is subject to the investment study, due diligence and formal agreements.'],
+            'fr' => ['body' => 'Les informations de cette page sont fournies à titre indicatif et ne constituent ni une offre, ni une sollicitation, ni un conseil financier. Aucun rendement, revenu ou taux d’occupation n’est promis. Les chiffres du tourisme sont des statistiques officielles nationales et régionales, présentées comme contexte de marché. Toute participation est soumise à l’étude d’investissement, à des vérifications préalables et à des accords formels.'],
+            'ar' => ['body' => 'تُقدَّم معلومات هذه الصفحة على سبيل الإعلام العام فقط، ولا تشكّل عرضًا أو التماسًا أو استشارة مالية. لا يُوعد بأي عائد أو دخل أو نسبة إشغال. أرقام السياحة إحصاءات رسمية وطنية وجهوية تُعرض كسياق للسوق. تخضع كل مشاركة لدراسة الاستثمار والتحقّقات اللازمة والاتفاقيات الرسمية.'],
+            'es' => ['body' => 'La información de esta página se ofrece con carácter general y no constituye una oferta, una solicitud ni un asesoramiento financiero. No se promete ninguna rentabilidad, ingreso ni nivel de ocupación. Las cifras turísticas son estadísticas oficiales nacionales y regionales presentadas como contexto de mercado. Cualquier participación está sujeta al estudio de inversión, a una revisión previa y a acuerdos formales.'],
+        ],
+    ],
+];

@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Api\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Erp\DocumentRequest;
+use App\Models\ClientProject;
+use App\Models\Faq;
+use App\Models\GalleryItem;
+use App\Models\Invoice;
+use App\Models\Lead;
+use App\Models\Payment;
+use App\Models\Quotation;
+use App\Models\Service;
+use App\Models\Setting;
+use App\Models\User;
+use App\Services\Countries;
+use App\Services\OptionLabels;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/** Enumerations and option lists for dashboard forms. */
+class MetaController extends Controller
+{
+    public function show(Request $request): JsonResponse
+    {
+        $l = $request->user()->locale ?: 'fr';
+
+        return response()->json(['data' => [
+            'roles' => User::ROLES,
+            'abilities' => config('permissions.abilities'),
+            'role_abilities' => config('permissions.roles'),
+            'lead' => ['types' => Lead::TYPES, 'sources' => Lead::SOURCES, 'statuses' => Lead::STATUSES],
+            'client_project_statuses' => ClientProject::STATUSES,
+            'quotation_statuses' => Quotation::STATUSES,
+            'invoice_statuses' => Invoice::STATUSES,
+            'payment_methods' => Payment::METHODS,
+            'units' => DocumentRequest::UNITS,
+            'tax_rates' => [0, 7, 10, 14, 20],
+            'currencies' => DocumentRequest::CURRENCIES,
+            'faq_contexts' => Faq::CONTEXTS,
+            'gallery_categories' => GalleryItem::CATEGORIES,
+            'collections' => config('cms.collections'),
+            'pages' => config('cms.pages'),
+            'locales' => config('site.locales'),
+            'countries' => Countries::list($l),
+            'services' => Service::query()->orderBy('sort_order')->get()->map(fn (Service $s) => ['id' => $s->id, 'title' => $s->tr('title', $l, true)])->values(),
+            'users' => User::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'role']),
+            'budget_options' => OptionLabels::options('budget_options', $l),
+            'contact_budget_options' => OptionLabels::options('contact_budget_options', $l),
+            'investment_interests' => OptionLabels::options('investment_interests', $l),
+            'defaults' => [
+                'currency' => (string) Setting::get('documents.currency', 'MAD'),
+                'tax_rate' => (float) Setting::get('documents.tax_rate', 20),
+                'quote_validity_days' => (int) Setting::get('documents.quote_validity_days', 30),
+                'payment_terms_days' => (int) Setting::get('documents.payment_terms_days', 30),
+            ],
+            'labels' => [
+                'sources' => __('afd.sources', [], $l),
+                'lead_statuses' => __('afd.lead_statuses', [], $l),
+                'lead_types' => __('afd.lead_types', [], $l),
+                'quotation_statuses' => __('afd.quotation_statuses', [], $l),
+                'invoice_statuses' => __('afd.invoice_statuses', [], $l),
+                'payment_methods' => __('afd.payment_methods', [], $l),
+                'units' => __('afd.units', [], $l),
+            ],
+        ]]);
+    }
+}
