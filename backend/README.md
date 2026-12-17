@@ -1,59 +1,34 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# A-FRAME DREAM — backend (Laravel 12)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API (`/api/v1`), Sanctum SPA authentication, CMS, CRM, ERP, PDF documents, investment-guide delivery,
+Reverb live chat and the SEO server for the React SPA. See `../docs/API.md` for the full contract and
+`../docs/ARCHITECTURE.md` for an overview.
 
-## About Laravel
+## Useful commands
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Command | Purpose |
+|---|---|
+| `php artisan migrate --seed` | Schema + settings + four-language content + first admin (`ADMIN_EMAIL`/`ADMIN_PASSWORD`) |
+| `php artisan db:seed --class=ContentSeeder` | Re-seed content safely (existing admin edits are kept) |
+| `php artisan guides:generate [--locale=fr] [--if-missing]` | Build the investment-guide PDFs from CMS content |
+| `php artisan invoices:mark-overdue` | Flag unpaid invoices past their due date (scheduled daily) |
+| `php artisan guides:prune-links` | Remove old unused guide download links (scheduled weekly) |
+| `php artisan reverb:start` | WebSocket server for live chat and notifications |
+| `php artisan queue:work` | Sends queued e-mails (lead notifications, guide links, documents) |
+| `php artisan test` | Test suite (MySQL `aframedream_test`, see `phpunit.xml`) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Layout
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Http/Controllers/Api/Public   localized public endpoints (content, leads, guide, chat)
+app/Http/Controllers/Api/Admin    dashboard endpoints (CRM, ERP, CMS, guides, chat, users)
+app/Http/Controllers/Web          SPA shell with SEO tags, sitemap.xml, robots.txt
+app/Models                        Eloquent models (Concerns: HasTranslations, HasReference, HasLineItems)
+app/Services                      lead intake, guide links, dashboard, CSV export, PDF (mPDF) services
+config/permissions.php            roles → abilities
+config/site.php                   locales, localized routes, guide link policy, PDF fonts
+config/cms.php                    page sections and editorial collections
+database/seeders/content          seeded copy (fr, ar, en, es)
+resources/views/pdf, print, mail  A4 documents, print views, e-mails (RTL for Arabic)
+lang/{fr,ar,en,es}                backend strings
+```

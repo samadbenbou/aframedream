@@ -1,39 +1,79 @@
-# A-Frame Dream — Website
+# A-FRAME DREAM — Website, CRM, CMS & ERP
 
-A multilingual React + Vite website for A-Frame Dream, presenting construction and outdoor services in Morocco alongside a dedicated A-Frame tourism investment concept.
+Premium multilingual platform for **A-FRAME DREAM** (Gueliz, Marrakech): architecture, wooden construction and
+outdoor living, with a dedicated investment landing page for the A-frame nature-tourism project between
+**Marrakech and Essaouira along the RN8**.
 
-## Stack
-- React 18 + Vite
-- React Router
-- Lucide icons
-- Responsive CSS design system
-- Four interface languages: French, English, Arabic (RTL), Spanish
+| | |
+|---|---|
+| Public website | FR · AR (RTL) · EN · ES — scroll-driven 3D A-frame construction hero, services, projects, investment page with official tourism data, blog, contact / quote / meeting forms, investment-guide download, live chat |
+| Admin (`/admin`) | CRM (leads, clients, client projects), ERP (quotations, invoices, payments, A4 PDFs), CMS (pages, services, projects, blog, FAQ, gallery, collections, media), investment guides & statistics, live chat inbox, settings, users — light/dark mode, 4 languages |
+| Stack | Laravel 12 · PHP 8.3 · MySQL 8 · Sanctum · Reverb · mPDF — React 19 · TypeScript · Vite · Tailwind v4 · TanStack Query · React Hook Form + Zod · Framer Motion · GSAP ScrollTrigger · Three.js / React Three Fiber |
 
-## Run locally
-1. Install Node.js 20 or newer.
-2. Open a terminal in `frontend`.
-3. Run `npm install`.
-4. Run `npm run dev`.
-5. Open the local URL shown by Vite.
+```
+backend/    Laravel API, auth, CMS, CRM, ERP, PDFs, chat, SEO server        → backend/README.md
+frontend/   React SPA: public site (src/site) + dashboard (src/admin)
+deploy/     nginx, supervisor, cron, deploy.sh
+docs/       API.md (contract) · ARCHITECTURE.md · BRAND.md · DEPLOYMENT.md
+```
 
-## Routes
-- `/` — home
-- `/services` — seven service categories
-- `/projects` — portfolio placeholder
-- `/invest` — tourism investment concept, Morocco tourism indicators, investor guide download and enquiry form
-- `/about` — company introduction
-- `/contact` — project enquiry form
+## Local development
 
-## Deployment
-For Vercel, import this repository and set the project Root Directory to `frontend`. Framework: Vite. Build command: `npm run build`. Output directory: `dist`.
+Requirements: PHP 8.3 (ext: mbstring, intl, gd, pdo_mysql, zip), Composer 2, MySQL 8, Node 20+.
 
-## Important prototype limitations
-- Contact and investor forms currently open a prefilled email using the visitor's email application. They do not store enquiries in a database or send them directly.
-- Investor guides are downloadable HTML documents which can be printed or saved as PDF from the browser. They are introductory documents, not financial offers.
-- The `/admin` route and any dashboard features are not included in this public website build. A production admin requires a Laravel API, database, authentication, authorization, validation and secure file storage.
-- Tourism indicators are national market context and do not guarantee occupancy, revenue or returns for a specific cabin project.
-- Images currently use remote Unsplash URLs as visual placeholders. Replace them with approved A-Frame Dream photography and brand assets before final production.
-- Add the approved master logo and Madani Arabic font files under `frontend/public/brand/` when supplied.
+```bash
+# 1. Backend
+cd backend
+cp .env.example .env            # set APP_ENV=local, APP_DEBUG=true, APP_URL=http://localhost:8000,
+                                # FRONTEND_URL=http://localhost:5173, DB_*, ADMIN_EMAIL / ADMIN_PASSWORD,
+                                # SANCTUM_STATEFUL_DOMAINS=localhost:5173, REVERB_* (any random strings locally)
+composer install
+php artisan key:generate
+php artisan migrate --seed      # settings, 4-language content, first admin
+php artisan guides:generate     # investment-guide PDFs (fr, ar, en, es) from CMS content
+php artisan storage:link
+php artisan serve               # http://localhost:8000
+php artisan reverb:start        # WebSockets on :8080 (live chat, notifications) — separate terminal
 
-## Tourism data source
-Morocco Ministry of Tourism — [Key figures](https://mtaess.gov.ma/fr/chiffres-cles/). The investor page references 2025 national arrivals, classified accommodation overnight stays and travel receipts.
+# 2. Frontend
+cd ../frontend
+cp .env.example .env            # VITE_REVERB_* must match the backend REVERB_* values
+npm install
+npm run dev                     # http://localhost:5173 (proxies /api, /sanctum, /broadcasting to :8000)
+```
+
+* Website: `http://localhost:5173/fr` (or `/ar`, `/en`, `/es`) — `/investment` redirects to the visitor's language
+* Dashboard: `http://localhost:5173/admin` — sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+
+## Tests & builds
+
+```bash
+cd backend && php artisan test   # 89 feature/unit tests (MySQL database from phpunit.xml: aframedream_test)
+cd frontend && npm run build     # TypeScript check + production build
+```
+CI runs both on every push (`.github/workflows/ci.yml`).
+
+## Roles
+
+| Role | Access |
+|---|---|
+| admin | everything, including users |
+| manager | everything except users |
+| sales | CRM, quotations, invoices (read), live chat, guides |
+| accountant | CRM (read), quotations, invoices & payments |
+| editor | website content, media, investment guides |
+
+Defined in `backend/config/permissions.php`.
+
+## Owner actions before launch
+
+1. **Official logo** — add the SVG masters (docs/BRAND.md). The current symbol is a provisional placeholder.
+2. **Madani Arabic** — add the licensed font files (web: `.woff2`, PDFs: `.ttf`).
+3. **Photography** — upload approved photos/renders in Admin → Media library (no stock images are used).
+4. **Legal identifiers** — ICE, RC, IF, Patente, CNSS, bank / RIB in Admin → Settings (printed on quotations and invoices).
+5. **Privacy policy** — have the seeded draft reviewed (Law 09-08 / CNDP) and update the policy version.
+6. **Social links** — YouTube and Facebook URLs in Admin → Settings once the pages exist.
+7. **SMTP** — configure `MAIL_*` so lead notifications, guide links and documents are e-mailed.
+8. **Tourism figures** — reviewed against official releases each year in Admin → Collections → Market indicators.
+
+See `docs/DEPLOYMENT.md` for the production setup.

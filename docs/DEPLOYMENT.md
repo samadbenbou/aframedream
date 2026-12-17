@@ -47,6 +47,13 @@ cd ../frontend && npm ci && npm run build
 
 Permissions: `chown -R www-data:www-data backend/storage backend/bootstrap/cache`.
 
+PHP upload limits (`/etc/php/8.3/fpm/conf.d/99-aframedream.ini`) — media uploads accept videos up to 100 MB:
+```ini
+upload_max_filesize = 105M
+post_max_size = 110M
+memory_limit = 512M
+```
+
 ## 4. Web server & processes
 
 * nginx site: `deploy/nginx.conf` (TLS with certbot: `sudo certbot --nginx -d aframedream.ma -d www.aframedream.ma`)
