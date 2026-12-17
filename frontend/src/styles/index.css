@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Montserrat (official Latin typeface) — self-hosted via @fontsource */
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+
+/*
+ * Madani Arabic (official Arabic typeface) — licensed font.
+ * Place the licensed files in /public/fonts/madani-arabic/ with these exact names.
+ * Until they are installed, the browser falls back to the platform's Arabic system font
+ * (see docs/BRAND.md). Do not replace with another web font.
+ */
+@font-face {
+  font-family: "Madani Arabic";
+  src: url("/fonts/madani-arabic/MadaniArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Madani Arabic";
+  src: url("/fonts/madani-arabic/MadaniArabic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Madani Arabic";
+  src: url("/fonts/madani-arabic/MadaniArabic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Official A-FRAME DREAM palette */
+  --color-taupe: #716b63;        /* Architectural Taupe — primary */
+  --color-sage: #b0ae8f;         /* Muted Sage — secondary accent */
+  --color-ivory: #f7f5f0;        /* Warm Ivory — main background */
+  --color-charcoal: #302e2a;     /* Charcoal — text & contrast */
+  --color-sand: #d8cdba;         /* Natural Sand — secondary backgrounds */
+
+  /* Derived tints (same hues, for borders / hover states) */
+  --color-taupe-dark: #5c5750;
+  --color-taupe-light: #8f8980;
+  --color-sage-light: #cfcdb6;
+  --color-sand-light: #e9e2d6;
+  --color-line: #e4ded3;
+  --color-charcoal-soft: #4a4741;
+  --color-night: #1f1e1b;        /* Dark mode base (charcoal family) */
+  --color-night-2: #282622;
+  --color-night-3: #34322d;
+
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Madani Arabic", "Geeza Pro", "Segoe UI", "Arabic Typesetting", Tahoma, sans-serif;
+
+  --tracking-brand: 0.18em;
+  --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans;
+  }
+  html[lang="ar"] body,
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+    letter-spacing: 0 !important;
+  }
+  /* Arabic must never be letter-spaced or uppercased (breaks shaping) */
+  html[lang="ar"] .tracking-brand,
+  html[lang="ar"] [class*="tracking-"] {
+    letter-spacing: 0 !important;
+  }
+  html[lang="ar"] .uppercase {
+    text-transform: none;
+  }
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-taupe);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Reusable brand utilities (Tailwind v4 @utility so they can be composed and used with variants) */
+@utility container-arch {
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+}
+@utility eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.22em] text-taupe;
+}
+@utility rule {
+  @apply h-px w-full bg-line;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[13px] font-medium tracking-[0.06em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-taupe text-ivory hover:bg-charcoal;
+}
+@utility btn-dark {
+  @apply btn bg-charcoal text-ivory hover:bg-taupe;
+}
+@utility btn-outline {
+  @apply btn border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory;
+}
+@utility btn-light {
+  @apply btn border border-ivory/40 text-ivory hover:bg-ivory hover:text-charcoal;
+}
+@utility field {
+  @apply block w-full border-0 border-b border-charcoal/20 bg-transparent px-0 py-3 text-[15px] text-charcoal placeholder:text-taupe-light focus:border-taupe focus:ring-0 focus:outline-none;
+}
+@utility field-label {
+  @apply mb-1 block text-[11px] font-medium uppercase tracking-[0.16em] text-taupe;
+}
+
+/* Logical-direction helper for icons that point "forward" (mirror in RTL) */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}

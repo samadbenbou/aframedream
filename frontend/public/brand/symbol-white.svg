@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="A-FRAME DREAM">
+  <!-- PROVISIONAL SYMBOL — replace with the official A-FRAME DREAM vector master (see docs/BRAND.md) -->
+  <g fill="none" stroke-linejoin="miter" stroke-width="3">
+    <path d="M48 10 L88 90 L8 90 Z" stroke="#FFFFFF"/>
+    <path d="M72 10 L112 90 L32 90 Z" stroke="#FFFFFF"/>
+    <path d="M60 52 L79 90 L41 90 Z" stroke="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,205 @@
+/* Shared API types — mirror of docs/API.md. */
+import type { Locale } from './locales';
+
+export type Translations<T = string> = Partial<Record<Locale, T>>;
+export type Alternates = Partial<Record<Locale, string>>;
+
+export interface Option { value: string; label: string }
+export interface Image { url: string; alt?: string | null }
+export interface Seo { title?: string | null; description?: string | null; image?: string | null }
+
+export interface Paginated<T> {
+  data: T[];
+  meta: { current_page: number; last_page: number; per_page: number; total: number; from: number | null; to: number | null };
+  links?: Record<string, string | null>;
+}
+export interface Wrapped<T> { data: T }
+
+/* ---------- Public ---------- */
+export interface SiteData {
+  locale: Locale;
+  locales: Locale[];
+  dir: 'ltr' | 'rtl';
+  company: { name: string; tagline: string | null; description: string | null };
+  contact: {
+    email: string; phone: string; phone_display: string; whatsapp: string; whatsapp_url: string;
+    address: string; map_url: string | null; opening_hours: string | null;
+  };
+  social: { handle: string; instagram: string | null; youtube: string | null; facebook: string | null; tiktok: string | null };
+  navigation: { services: ServiceSummary[] };
+  forms: { budget_options: Option[]; contact_budget_options: Option[]; investment_interests: Option[]; privacy_version: string };
+  seo: { default_title: string; default_description: string; og_image: string | null };
+  realtime: { enabled: boolean; key: string | null; host: string | null; port: number | null; scheme: string | null };
+  routes: Record<string, Record<Locale, string>>;
+}
+
+export interface SectionContent {
+  eyebrow?: string; title?: string; subtitle?: string; body?: string;
+  cta_primary?: string; cta_secondary?: string; cta_tertiary?: string;
+  items?: Array<Record<string, string>>;
+  [key: string]: unknown;
+}
+export interface Section { key: string; content: SectionContent; data: Record<string, any> }
+
+export interface CollectionItem<D = Record<string, any>> { id: number; group: string; title: string | null; body: string | null; data: D }
+
+export interface MarketIndicatorData {
+  value: number | string; unit?: string; year?: number; change?: string;
+  scope?: 'national' | 'marrakech' | 'essaouira' | string; source?: string; source_url?: string;
+}
+export interface MarketSeriesData {
+  unit?: string; chart?: 'bar' | 'line'; points: Array<{ label: string; value: number }>; source?: string; source_url?: string;
+}
+
+export interface PageData {
+  page: string;
+  sections: Record<string, Section>;
+  order: string[];
+  collections: Record<string, CollectionItem[]>;
+  seo: Seo;
+}
+
+export interface ServiceSummary {
+  id: number; slug: string; title: string; subtitle: string | null; excerpt: string | null; icon: string | null;
+  hero_image: string | null; alternates: Alternates;
+}
+export interface ServiceDetail extends ServiceSummary {
+  body: string | null; benefits: string[]; features: Array<{ title: string; text: string }>; gallery: Image[];
+  faqs: Faq[]; related_projects: ProjectSummary[]; related_services: ServiceSummary[]; seo: Seo;
+}
+
+export interface ProjectSummary {
+  id: number; slug: string; title: string; summary: string | null; location: string | null; year: number | null;
+  cover_image: string | null; service: { id: number; slug: string; title: string } | null; alternates: Alternates;
+}
+export interface ProjectDetail extends ProjectSummary {
+  body: string | null; gallery: Image[]; facts: Array<{ label: string; value: string }>; related: ProjectSummary[]; seo: Seo;
+}
+
+export interface PostSummary {
+  id: number; slug: string; title: string; excerpt: string | null; cover_image: string | null; published_at: string | null;
+  reading_minutes: number; category: { slug: string; name: string } | null; author: string | null; alternates: Alternates;
+}
+export interface PostDetail extends PostSummary { body: string | null; related: PostSummary[]; seo: Seo }
+export interface BlogCategory { id: number; slug: string; name: string; count?: number }
+
+export interface Faq { id: number; question: string; answer: string }
+export interface GalleryItem {
+  id: number; type: 'image' | 'video'; url: string | null; video_url: string | null; caption: string | null; alt: string | null; category: string | null;
+}
+
+export type LeadSource = 'contact_form' | 'quote_request' | 'meeting_request' | 'investment_contact';
+export interface LeadPayload {
+  source: LeadSource; full_name: string; email: string; phone?: string; country?: string; city?: string;
+  service_id?: number | null; project_location?: string; budget_range?: string; investment_interest?: string;
+  message?: string; preferred_meeting_at?: string; locale: Locale; consent: boolean; privacy_version: string;
+  page_url?: string; utm?: Record<string, string>; website?: string;
+}
+export interface GuideRequestPayload {
+  full_name: string; email: string; phone: string; country: string; locale: Locale; budget_range?: string;
+  investment_interest?: string; message?: string; consent: boolean; privacy_version: string; send_email?: boolean;
+  page_url?: string; utm?: Record<string, string>; website?: string;
+}
+export interface GuideRequestResult {
+  reference: string; download_url: string | null; expires_at: string | null; max_downloads: number;
+  guide: { title: string; locale: Locale; size: number; version: string } | null; emailed: boolean; message: string;
+}
+
+export interface ChatMessage { id: number; sender_type: 'visitor' | 'staff' | 'system'; body: string; author: string | null; created_at: string }
+export interface ChatConversation { id: number; status: 'open' | 'closed'; visitor_name: string | null; locale: Locale; created_at: string; last_message_at: string | null }
+
+/* ---------- Auth / admin ---------- */
+export type Role = 'admin' | 'manager' | 'sales' | 'accountant' | 'editor';
+export interface AuthUser {
+  id: number; name: string; email: string; role: Role; phone: string | null; job_title: string | null; locale: Locale;
+  theme: 'light' | 'dark' | 'system'; avatar_url: string | null; notify_new_leads: boolean; abilities: string[]; last_login_at: string | null;
+}
+export interface Ref { id: number; name?: string; title?: string; display_name?: string; number?: string | null }
+
+export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'proposal' | 'negotiation' | 'won' | 'lost';
+export interface Lead {
+  id: number; reference: string; type: 'client' | 'investor'; source: string; status: LeadStatus;
+  full_name: string; email: string; phone: string | null; country: string | null; city: string | null; locale: Locale;
+  service: { id: number; title: string } | null; project_location: string | null; budget_range: string | null; budget_label: string | null;
+  investment_interest: string | null; message: string | null; preferred_meeting_at: string | null;
+  assigned_to: { id: number; name: string } | null; client_id: number | null; consent_at: string | null; privacy_version: string | null;
+  page_url: string | null; utm: Record<string, string> | null; meta: Record<string, unknown> | null; last_contacted_at: string | null;
+  created_at: string; updated_at: string;
+  activities?: LeadActivity[]; guide_downloads?: GuideDownloadRow[]; quotations?: QuotationSummary[]; conversations?: AdminConversation[];
+}
+export interface LeadActivity { id: number; type: string; body: string | null; data: Record<string, unknown> | null; occurred_at: string; user: { id: number; name: string } | null }
+export interface GuideDownloadRow { id: number; locale: Locale; expires_at: string; download_count: number; first_downloaded_at: string | null; emailed: boolean; created_at: string; guide: { id: number; title: string; version: string } | null }
+
+export interface Client {
+  id: number; reference: string; type: 'individual' | 'company'; name: string; company_name: string | null; display_name: string;
+  email: string | null; phone: string | null; country: string | null; city: string | null; address: string | null; ice: string | null;
+  tax_id: string | null; locale: Locale; notes: string | null; created_at: string;
+  projects?: ClientProject[]; quotations?: QuotationSummary[]; invoices?: InvoiceSummary[]; leads?: Lead[];
+  stats?: { quoted: string; invoiced: string; paid: string; balance: string };
+}
+export type ClientProjectStatus = 'planning' | 'in_progress' | 'on_hold' | 'completed' | 'cancelled';
+export interface ClientProject {
+  id: number; reference: string; name: string; client: { id: number; display_name: string } | null; service: { id: number; title: string } | null;
+  manager: { id: number; name: string } | null; location: string | null; status: ClientProjectStatus; start_date: string | null; end_date: string | null;
+  budget: string | null; currency: string; progress: number; description: string | null;
+}
+
+export interface LineItem {
+  id?: number; description: string; details?: string | null; quantity: number | string; unit: string; unit_price: number | string;
+  discount_percent: number | string; tax_rate: number | string; line_total?: string;
+}
+export type QuotationStatus = 'draft' | 'sent' | 'accepted' | 'rejected' | 'expired' | 'converted';
+export type InvoiceStatus = 'draft' | 'issued' | 'partially_paid' | 'paid' | 'overdue' | 'cancelled';
+interface DocBase {
+  id: number; number: string | null; locale: Locale; currency: string; client: Client; client_project: { id: number; name: string } | null;
+  issue_date: string; subject: string | null; notes: string | null; terms: string | null; items: LineItem[];
+  subtotal: string; discount_total: string; tax_total: string; total: string; tax_breakdown: Array<{ rate: number; base: number; tax: number }>;
+  created_by: { id: number; name: string } | null; created_at: string;
+}
+export interface Quotation extends DocBase { status: QuotationStatus; lead_id: number | null; valid_until: string | null; sent_at: string | null; accepted_at: string | null; invoice_id: number | null }
+export interface Invoice extends DocBase {
+  status: InvoiceStatus; due_date: string | null; amount_paid: string; balance_due: string; payments: Payment[];
+  quotation: { id: number; number: string } | null; issued_at: string | null; paid_at: string | null;
+}
+export type QuotationSummary = Pick<Quotation, 'id' | 'number' | 'status' | 'issue_date' | 'total' | 'currency'> & { client?: { id: number; display_name: string } };
+export type InvoiceSummary = Pick<Invoice, 'id' | 'number' | 'status' | 'issue_date' | 'total' | 'amount_paid' | 'balance_due' | 'currency'> & { client?: { id: number; display_name: string } };
+export interface Payment { id: number; amount: string; method: string; paid_at: string; reference: string | null; notes: string | null; recorded_by: { id: number; name: string } | null }
+
+export interface AdminConversation {
+  id: number; visitor_name: string | null; visitor_email: string | null; visitor_phone?: string | null; locale: Locale; status: 'open' | 'closed';
+  unread_for_staff: number; last_message_at: string | null; latest_message: ChatMessage | null;
+  assigned_to: { id: number; name: string } | null; lead_id: number | null; page_url?: string | null; messages?: ChatMessage[];
+}
+
+export interface DashboardData {
+  kpis: Record<
+    | 'total_leads' | 'new_leads' | 'new_leads_7d' | 'active_clients' | 'investment_inquiries' | 'guide_downloads_30d' | 'guide_downloads_total'
+    | 'pending_quotations' | 'accepted_quotations' | 'invoices_total' | 'paid_invoices' | 'active_projects' | 'unread_conversations',
+    number
+  > & { outstanding_amount: string; revenue_paid_year: string };
+  currency: string;
+  charts: {
+    leads_over_time: Array<{ month: string; total: number; investor: number; client: number }>;
+    lead_sources: Array<{ source: string; total: number }>;
+    quotations_monthly: Array<{ month: string; count: number; amount: string; accepted: number }>;
+    invoice_revenue: Array<{ month: string; invoiced: string; paid: string }>;
+    service_demand: Array<{ service_id: number | null; service: string; total: number }>;
+    investment_inquiries: Array<{ month: string; guide: number; contact: number }>;
+  };
+  recent_leads: Lead[];
+  recent_conversations: AdminConversation[];
+}
+
+export interface AppNotification { id: string; type: string; data: { title: string; body?: string; url?: string; kind?: string }; read_at: string | null; created_at: string }
+
+export interface AdminMeta {
+  roles: Role[]; abilities: Record<string, string>;
+  lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
+  client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
+  payment_methods: string[]; units: string[]; tax_rates: number[]; currencies: string[];
+  faq_contexts: string[]; gallery_categories: string[];
+  collections: Record<string, { label: string; data: string[] }>; pages: Record<string, string[]>;
+  countries: Array<{ code: string; name: string }>; services: Array<{ id: number; title: string }>; users: Array<{ id: number; name: string; role: Role }>;
+  budget_options: Option[]; contact_budget_options: Option[]; investment_interests: Option[];
+  defaults: { currency: string; tax_rate: number; quote_validity_days: number; payment_terms_days: number };
+}

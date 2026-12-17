@@ -1,0 +1,178 @@
+<?php
+
+use App\Http\Controllers\Api\Admin;
+use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\Public;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| A-FRAME DREAM API — v1
+|--------------------------------------------------------------------------
+| Contract documented in docs/API.md. Public endpoints resolve the locale from ?locale= (fr|ar|en|es),
+| the X-Locale header or Accept-Language. Admin endpoints use Sanctum SPA cookie authentication.
+*/
+
+Route::prefix('v1')->middleware('locale')->group(function () {
+
+    /* ---------------- Public website ---------------- */
+    Route::get('site', [Public\SiteController::class, 'show']);
+    Route::get('pages/{page}', [Public\PageController::class, 'show'])->where('page', '[a-z_]+');
+    Route::get('services', [Public\ServiceController::class, 'index']);
+    Route::get('services/{slug}', [Public\ServiceController::class, 'show']);
+    Route::get('projects', [Public\ProjectController::class, 'index']);
+    Route::get('projects/{slug}', [Public\ProjectController::class, 'show']);
+    Route::get('blog', [Public\BlogController::class, 'index']);
+    Route::get('blog/categories', [Public\BlogController::class, 'categories']);
+    Route::get('blog/{slug}', [Public\BlogController::class, 'show']);
+    Route::get('faqs', [Public\FaqController::class, 'index']);
+    Route::get('gallery', [Public\GalleryController::class, 'index']);
+    Route::get('collections/{group}', [Public\CollectionController::class, 'show'])->where('group', '[a-z_]+');
+
+    // Lead capture (rate-limited)
+    Route::middleware('throttle:public-forms')->group(function () {
+        Route::post('leads', [Public\LeadController::class, 'store']);
+        Route::post('investment-guide/request', [Public\InvestmentGuideController::class, 'request']);
+    });
+    Route::get('investment-guide/availability', [Public\InvestmentGuideController::class, 'availability']);
+    Route::get('investment-guide/download/{token}', [Public\InvestmentGuideController::class, 'download'])
+        ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');
+
+    // Visitor live chat
+    Route::middleware('throttle:chat')->group(function () {
+        Route::post('chat/conversations', [Public\ChatController::class, 'start']);
+        Route::get('chat/conversations/{token}', [Public\ChatController::class, 'show']);
+        Route::post('chat/conversations/{token}/messages', [Public\ChatController::class, 'send']);
+        Route::post('chat/conversations/{token}/read', [Public\ChatController::class, 'markRead']);
+    });
+
+    /* ---------------- Authentication (Sanctum SPA) ---------------- */
+    Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::get('auth/me', [AuthController::class, 'me']);
+        Route::put('auth/me', [AuthController::class, 'update']);
+        Route::put('auth/password', [AuthController::class, 'password']);
+    });
+
+    /* ---------------- Admin dashboard ---------------- */
+    Route::prefix('admin')->middleware(['auth:sanctum', 'active'])->group(function () {
+        Route::get('meta', [Admin\MetaController::class, 'show']);   // enums, roles, options for forms
+        Route::get('dashboard', [Admin\DashboardController::class, 'show'])->middleware('ability:dashboard.view');
+        Route::get('search', [Admin\SearchController::class, 'search']);
+
+        Route::get('notifications', [Admin\NotificationController::class, 'index']);
+        Route::post('notifications/read-all', [Admin\NotificationController::class, 'readAll']);
+        Route::post('notifications/{id}/read', [Admin\NotificationController::class, 'read']);
+
+        // CRM
+        Route::middleware('ability:crm.view')->group(function () {
+            Route::get('leads/export', [Admin\LeadController::class, 'export'])->middleware('ability:crm.export');
+            Route::get('leads', [Admin\LeadController::class, 'index']);
+            Route::get('leads/{lead}', [Admin\LeadController::class, 'show']);
+            Route::get('clients', [Admin\ClientController::class, 'index']);
+            Route::get('clients/{client}', [Admin\ClientController::class, 'show']);
+            Route::get('client-projects', [Admin\ClientProjectController::class, 'index']);
+            Route::get('client-projects/{clientProject}', [Admin\ClientProjectController::class, 'show']);
+        });
+        Route::middleware('ability:crm.manage')->group(function () {
+            Route::post('leads', [Admin\LeadController::class, 'store']);
+            Route::put('leads/{lead}', [Admin\LeadController::class, 'update']);
+            Route::delete('leads/{lead}', [Admin\LeadController::class, 'destroy']);
+            Route::post('leads/{lead}/activities', [Admin\LeadController::class, 'addActivity']);
+            Route::post('leads/{lead}/convert', [Admin\LeadController::class, 'convert']);
+            Route::post('clients', [Admin\ClientController::class, 'store']);
+            Route::put('clients/{client}', [Admin\ClientController::class, 'update']);
+            Route::delete('clients/{client}', [Admin\ClientController::class, 'destroy']);
+            Route::post('client-projects', [Admin\ClientProjectController::class, 'store']);
+            Route::put('client-projects/{clientProject}', [Admin\ClientProjectController::class, 'update']);
+            Route::delete('client-projects/{clientProject}', [Admin\ClientProjectController::class, 'destroy']);
+        });
+
+        // ERP — quotations
+        Route::middleware('ability:quotes.view')->group(function () {
+            Route::get('quotations', [Admin\QuotationController::class, 'index']);
+            Route::get('quotations/{quotation}', [Admin\QuotationController::class, 'show']);
+            Route::get('quotations/{quotation}/pdf', [Admin\QuotationController::class, 'pdf']);
+            Route::get('quotations/{quotation}/print', [Admin\QuotationController::class, 'print']);
+        });
+        Route::middleware('ability:quotes.manage')->group(function () {
+            Route::post('quotations', [Admin\QuotationController::class, 'store']);
+            Route::put('quotations/{quotation}', [Admin\QuotationController::class, 'update']);
+            Route::delete('quotations/{quotation}', [Admin\QuotationController::class, 'destroy']);
+            Route::post('quotations/{quotation}/status', [Admin\QuotationController::class, 'status']);
+            Route::post('quotations/{quotation}/duplicate', [Admin\QuotationController::class, 'duplicate']);
+            Route::post('quotations/{quotation}/send', [Admin\QuotationController::class, 'send']);
+            Route::post('quotations/{quotation}/convert', [Admin\QuotationController::class, 'convert'])->middleware('ability:invoices.manage');
+        });
+
+        // ERP — invoices & payments
+        Route::middleware('ability:invoices.view')->group(function () {
+            Route::get('invoices', [Admin\InvoiceController::class, 'index']);
+            Route::get('invoices/{invoice}', [Admin\InvoiceController::class, 'show']);
+            Route::get('invoices/{invoice}/pdf', [Admin\InvoiceController::class, 'pdf']);
+            Route::get('invoices/{invoice}/print', [Admin\InvoiceController::class, 'print']);
+        });
+        Route::middleware('ability:invoices.manage')->group(function () {
+            Route::post('invoices', [Admin\InvoiceController::class, 'store']);
+            Route::put('invoices/{invoice}', [Admin\InvoiceController::class, 'update']);
+            Route::delete('invoices/{invoice}', [Admin\InvoiceController::class, 'destroy']);
+            Route::post('invoices/{invoice}/issue', [Admin\InvoiceController::class, 'issue']);
+            Route::post('invoices/{invoice}/cancel', [Admin\InvoiceController::class, 'cancel']);
+            Route::post('invoices/{invoice}/send', [Admin\InvoiceController::class, 'send']);
+            Route::post('invoices/{invoice}/payments', [Admin\PaymentController::class, 'store']);
+            Route::delete('payments/{payment}', [Admin\PaymentController::class, 'destroy']);
+        });
+
+        // CMS
+        Route::middleware('ability:cms.manage')->group(function () {
+            Route::apiResource('services', Admin\ServiceController::class);
+            Route::apiResource('projects', Admin\ProjectController::class);
+            Route::apiResource('blog-posts', Admin\BlogPostController::class);
+            Route::apiResource('blog-categories', Admin\BlogCategoryController::class)->except('show');
+            Route::apiResource('faqs', Admin\FaqController::class)->except('show');
+            Route::apiResource('gallery-items', Admin\GalleryItemController::class)->except('show');
+            Route::get('collections', [Admin\CollectionItemController::class, 'groups']);
+            Route::get('collections/{group}', [Admin\CollectionItemController::class, 'index']);
+            Route::post('collections/{group}', [Admin\CollectionItemController::class, 'store']);
+            Route::put('collection-items/{collectionItem}', [Admin\CollectionItemController::class, 'update']);
+            Route::delete('collection-items/{collectionItem}', [Admin\CollectionItemController::class, 'destroy']);
+            Route::post('reorder', [Admin\ReorderController::class, 'reorder']);
+            Route::get('pages', [Admin\PageSectionController::class, 'pages']);
+            Route::get('pages/{page}', [Admin\PageSectionController::class, 'index']);
+            Route::put('page-sections/{pageSection}', [Admin\PageSectionController::class, 'update']);
+            Route::get('media', [Admin\MediaController::class, 'index']);
+            Route::post('media', [Admin\MediaController::class, 'store']);
+            Route::put('media/{media}', [Admin\MediaController::class, 'update']);
+            Route::delete('media/{media}', [Admin\MediaController::class, 'destroy']);
+        });
+
+        // Settings
+        Route::get('settings', [Admin\SettingController::class, 'index'])->middleware('ability:settings.manage');
+        Route::put('settings', [Admin\SettingController::class, 'update'])->middleware('ability:settings.manage');
+
+        // Investment guides
+        Route::middleware('ability:guides.manage')->group(function () {
+            Route::get('investment-guides', [Admin\InvestmentGuideController::class, 'index']);
+            Route::post('investment-guides', [Admin\InvestmentGuideController::class, 'store']);
+            Route::put('investment-guides/{investmentGuide}', [Admin\InvestmentGuideController::class, 'update']);
+            Route::post('investment-guides/{investmentGuide}/replace', [Admin\InvestmentGuideController::class, 'replace']);
+            Route::delete('investment-guides/{investmentGuide}', [Admin\InvestmentGuideController::class, 'destroy']);
+            Route::get('investment-guides/{investmentGuide}/file', [Admin\InvestmentGuideController::class, 'file']);
+            Route::get('investment-guides-stats', [Admin\InvestmentGuideController::class, 'stats']);
+        });
+
+        // Live chat
+        Route::middleware('ability:chat.use')->group(function () {
+            Route::get('conversations', [Admin\ConversationController::class, 'index']);
+            Route::get('conversations/{conversation}', [Admin\ConversationController::class, 'show']);
+            Route::put('conversations/{conversation}', [Admin\ConversationController::class, 'update']);
+            Route::post('conversations/{conversation}/messages', [Admin\ConversationController::class, 'send']);
+            Route::post('conversations/{conversation}/read', [Admin\ConversationController::class, 'markRead']);
+            Route::post('conversations/{conversation}/lead', [Admin\ConversationController::class, 'createLead'])->middleware('ability:crm.manage');
+        });
+
+        // Users
+        Route::apiResource('users', Admin\UserController::class)->except('show')->middleware('ability:users.manage');
+    });
+});

@@ -1,0 +1,215 @@
+# A-FRAME DREAM — API contract (v1)
+
+Base path: `/api/v1`. JSON only. Dates are ISO 8601 strings; dates without time are `YYYY-MM-DD`.
+Money amounts are decimal **strings** (`"12500.00"`). Locale codes: `fr`, `ar`, `en`, `es`.
+
+* **Locale resolution (public)** — `?locale=xx` → `X-Locale` header → `Accept-Language` → `fr`.
+* **Auth (admin)** — Sanctum SPA cookie auth. The SPA calls `GET /sanctum/csrf-cookie`, then sends `X-XSRF-TOKEN`
+  (from the `XSRF-TOKEN` cookie) with `credentials: 'include'`. 401 = not logged in, 403 = missing ability.
+* **Errors** — `422 {message, errors: {field: [messages]}}`; other errors `{message}`.
+* **Pagination** — `?page=&per_page=` (max 100). Paginated responses:
+  `{data: [...], meta: {current_page, last_page, per_page, total, from, to}, links: {...}}` (Laravel resource collection).
+* **Single resources** — `{data: {...}}`.
+
+## 1. Public endpoints (localized output)
+
+Public endpoints return content **already resolved for the requested locale**. Only entries that are
+`status = published` **and** list the locale in `published_locales` are returned (404 otherwise).
+Authenticated staff with `cms.manage` may pass `?preview=1` to bypass the published filters (fallback chain applied).
+
+### `GET /site`
+```jsonc
+{ "data": {
+  "locale": "fr", "locales": ["fr","ar","en","es"], "dir": "ltr",
+  "company": { "name": "A-FRAME DREAM", "tagline": "…", "description": "…" },
+  "contact": { "email": "contact@aframedream.ma", "phone": "+212604537295", "phone_display": "+212 604-537295",
+               "whatsapp": "212604537295", "whatsapp_url": "https://wa.me/212604537295", "address": "Gueliz, Marrakech 40000, Morocco",
+               "map_url": "https://maps.google.com/?q=…", "opening_hours": "…" },
+  "social": { "handle": "@aframedreamma", "instagram": "https://…", "youtube": null, "facebook": null, "tiktok": "https://…" },
+  "navigation": { "services": [ServiceSummary] },
+  "forms": { "budget_options": [Option], "contact_budget_options": [Option], "investment_interests": [Option],
+             "privacy_version": "2026-12-01" },
+  "seo": { "default_title": "…", "default_description": "…", "og_image": "https://…|null" },
+  "realtime": { "enabled": true, "key": "…", "host": "…", "port": 443, "scheme": "https" },
+  "routes": { "about": {"fr":"a-propos",…}, … }   // localized URL segments (same as frontend PAGE_SEGMENTS)
+}}
+```
+`Option = { value: string, label: string }`
+
+### `GET /pages/{page}` — page ∈ `home, about, services, projects, investment, blog, contact, quote, guide, privacy, footer`
+```jsonc
+{ "data": {
+  "page": "home",
+  "sections": { "hero": Section, "intro": Section, … },   // only active sections published in locale
+  "order": ["hero", "intro", …],
+  "collections": { "why_choose": [CollectionItem], … },   // collections used by the page (see below)
+  "seo": { "title": "…", "description": "…", "image": "url|null" }
+}}
+```
+`Section = { key, content: {eyebrow?, title?, subtitle?, body?, cta_primary?, cta_secondary?, cta_tertiary?, items?: [...] , …}, data: {image?, images?, video?, link?, …} }`
+`content.body` is Markdown (headings `##`, paragraphs, `-` lists, `**bold**`, `[link](url)`); no raw HTML.
+
+Collections embedded per page:
+* `home` → `why_choose`, `approach_steps`, `stats`, `testimonials` (+ featured services, projects, latest posts, general FAQs in `data.featured_services`, `data.featured_projects`, `data.latest_posts`, `data.faqs`)
+* `about` → `team_members`, `why_choose`, `stats`
+* `investment` → `project_highlights`, `location_highlights`, `market_indicators`, `market_series`, `investment_features`, `investment_steps`, `team_members` (+ `data.faqs` investment FAQs, `data.gallery` investment gallery)
+
+`CollectionItem = { id, group, title: string|null, body: string|null, data: object }`
+* `market_indicators.data = { value: number|string, unit: "M"|"%"|"Md MAD"|…, year: 2025, change?: "+14%", scope: "national"|"marrakech"|"essaouira", source: "…", source_url: "…" }`
+* `market_series.data = { unit, chart: "bar"|"line", points: [{label: "2019", value: 12.9}], source, source_url }`
+
+### `GET /services` → `{data: [ServiceSummary]}`
+`ServiceSummary = { id, slug, title, subtitle, excerpt, icon, hero_image: url|null, alternates: {fr: slug, ar: slug, en: slug, es: slug} }`
+
+### `GET /services/{slug}` → `{data: ServiceDetail}`
+`ServiceDetail = ServiceSummary + { body, benefits: string[], features: [{title, text}], gallery: [Image], faqs: [Faq], related_projects: [ProjectSummary], related_services: [ServiceSummary], seo: Seo }`
+
+### `GET /projects?service=&featured=1` → `{data: [ProjectSummary]}`; `GET /projects/{slug}` → `{data: ProjectDetail}`
+`ProjectSummary = { id, slug, title, summary, location, year, cover_image, service: {id, slug, title}|null, alternates }`
+`ProjectDetail = ProjectSummary + { body, gallery: [Image], facts: [{label, value}], related: [ProjectSummary], seo }`
+
+### `GET /blog?category=slug&page=` → paginated `[PostSummary]`; `GET /blog/categories`; `GET /blog/{slug}`
+`PostSummary = { id, slug, title, excerpt, cover_image, published_at, reading_minutes, category: {slug, name}|null, author: string|null, alternates }`
+`PostDetail = PostSummary + { body, related: [PostSummary], seo }`
+
+### `GET /faqs?context=general|investment|service&service_id=` → `{data: [Faq]}` — `Faq = { id, question, answer }`
+### `GET /gallery?collection=home|investment&category=` → `{data: [GalleryItem]}`
+`GalleryItem = { id, type: "image"|"video", url, video_url, caption, alt, category }` — `Image = { url, alt }`
+### `GET /collections/{group}` → `{data: [CollectionItem]}`
+
+### `POST /leads` (contact form, quote request, meeting request, investment contact)
+Request:
+```jsonc
+{ "source": "contact_form" | "quote_request" | "meeting_request" | "investment_contact",
+  "full_name": "…", "email": "…", "phone": "…",          // phone required except contact_form
+  "country": "MA", "city": "…", "service_id": 3, "project_location": "…", "budget_range": "option value",
+  "investment_interest": "option value", "message": "…", "preferred_meeting_at": "2027-01-10T10:00",
+  "locale": "fr", "consent": true, "privacy_version": "2026-12-01", "page_url": "…", "utm": {…},
+  "website": "" }   // honeypot — must be empty
+```
+Response `201 { data: { reference: "LD-2026-00012", message: "localized thank-you text" } }`.
+Investor sources (`investment_contact`, `investment_guide`) create leads with `type = investor`.
+A repeat identical submission (same email + source within 10 min) updates the existing lead instead of duplicating it.
+
+### `POST /investment-guide/request`
+Request: `{ full_name, email, phone, country, locale, budget_range?, investment_interest?, message?, consent: true, privacy_version, send_email?: bool, page_url?, utm?, website: "" }`
+Response `201`:
+```jsonc
+{ "data": { "reference": "LD-2026-00013",
+  "download_url": "https://…/api/v1/investment-guide/download/{token}" | null,   // null if no guide uploaded yet
+  "expires_at": "…", "max_downloads": 5,
+  "guide": { "title": "…", "locale": "fr", "size": 2483921, "version": "1.0" } | null,
+  "emailed": true, "message": "…" } }
+```
+### `GET /investment-guide/availability` → `{data: {available: bool, locales: ["fr","en"]}}`
+### `GET /investment-guide/download/{token}` → streams the PDF (`Content-Disposition: attachment`). 410 if expired or exhausted, 404 if unknown.
+
+### Live chat (visitor)
+* `POST /chat/conversations` `{ name?, email?, phone?, locale, message, page_url?, website: "" }` → `201 {data: {token, conversation: ChatConversation, messages: [ChatMessage]}}`
+* `GET /chat/conversations/{token}` → `{data: {conversation, messages}}`
+* `POST /chat/conversations/{token}/messages` `{body}` → `201 {data: ChatMessage}`
+* `POST /chat/conversations/{token}/read`
+* Realtime: public channel **`chat.{token}`**, event **`message.sent`** payload `{message: ChatMessage}` (token is a 48-char secret; never listed).
+
+`ChatMessage = { id, sender_type: "visitor"|"staff"|"system", body, author: string|null, created_at }`
+`ChatConversation = { id, status, visitor_name, locale, created_at, last_message_at }`
+
+## 2. Authentication
+* `POST /auth/login` `{email, password, remember?}` → `{data: AuthUser}` (session cookie)
+* `POST /auth/logout`, `GET /auth/me` → `{data: AuthUser}`, `PUT /auth/me` `{name, phone, locale, theme, notify_new_leads}`, `PUT /auth/password` `{current_password, password, password_confirmation}`
+
+`AuthUser = { id, name, email, role, phone, job_title, locale, theme, avatar_url, notify_new_leads, abilities: string[], last_login_at }`
+
+## 3. Admin endpoints (`/admin/*`, auth + ability)
+
+### Meta & dashboard
+* `GET /admin/meta` → `{data: { roles, abilities, lead: {types, sources, statuses}, client_project_statuses, quotation_statuses, invoice_statuses, payment_methods, units, tax_rates, currencies, faq_contexts, gallery_categories, collections: {group: {label, data}}, pages: {page: [sectionKeys]}, countries: [{code, name}], services: [{id, title}], users: [{id, name, role}], defaults: {currency, tax_rate, quote_validity_days, payment_terms_days} }}`
+* `GET /admin/dashboard?months=12` → all numbers computed from database records:
+```jsonc
+{ "data": {
+  "kpis": { "total_leads", "new_leads", "new_leads_7d", "active_clients", "investment_inquiries", "guide_downloads_30d",
+            "guide_downloads_total", "pending_quotations", "accepted_quotations", "invoices_total", "paid_invoices",
+            "outstanding_amount": "…", "revenue_paid_year": "…", "active_projects", "unread_conversations" },
+  "currency": "MAD",
+  "charts": {
+    "leads_over_time": [{ "month": "2026-01", "total": 0, "investor": 0, "client": 0 }],
+    "lead_sources": [{ "source": "contact_form", "total": 0 }],
+    "quotations_monthly": [{ "month": "2026-01", "count": 0, "amount": "0.00", "accepted": 0 }],
+    "invoice_revenue": [{ "month": "2026-01", "invoiced": "0.00", "paid": "0.00" }],
+    "service_demand": [{ "service_id": 1, "service": "Wooden Construction", "total": 0 }],
+    "investment_inquiries": [{ "month": "2026-01", "guide": 0, "contact": 0 }]
+  },
+  "recent_leads": [LeadSummary], "recent_conversations": [ConversationSummary] } }
+```
+* `GET /admin/search?q=` → `{data: {leads: [...], clients: [...], quotations: [...], invoices: [...], services: [...], posts: [...]}}` (max 5 each, `{id, title, subtitle, url}` where url is the admin route)
+* `GET /admin/notifications` → `{data: [{id, type, data: {title, body, url, kind}, read_at, created_at}], meta: {unread}}`; `POST /admin/notifications/{id}/read`; `POST /admin/notifications/read-all`
+
+### CRM
+* `GET /admin/leads?search=&status=&type=&source=&country=&locale=&budget_range=&service_id=&assigned_to=&date_from=&date_to=&sort=-created_at&page=&per_page=` → paginated `Lead`
+* `GET /admin/leads/export?…same filters` → `text/csv` (UTF-8 BOM, `;`-separated for Excel FR)
+* `GET /admin/leads/{id}` → `Lead` with `activities`, `guide_downloads`, `quotations`, `conversations`
+* `POST /admin/leads`, `PUT /admin/leads/{id}` (status change and assignment create activities automatically), `DELETE`
+* `POST /admin/leads/{id}/activities` `{type, body, occurred_at?}`
+* `POST /admin/leads/{id}/convert` `{type?, company_name?, address?, ice?}` → creates or links `Client`, returns `{data: Client}`
+
+`Lead = { id, reference, type, source, status, full_name, email, phone, country, city, locale, service: {id,title}|null, project_location, budget_range, budget_label, investment_interest, message, preferred_meeting_at, assigned_to: {id,name}|null, client_id, consent_at, privacy_version, page_url, utm, meta, last_contacted_at, created_at, updated_at }`
+
+* Clients: `GET/POST /admin/clients`, `GET/PUT/DELETE /admin/clients/{id}` (`?search=&type=&country=`). Show includes `projects`, `quotations`, `invoices`, `leads`, `stats {quoted, invoiced, paid, balance}`.
+`Client = { id, reference, type, name, company_name, display_name, email, phone, country, city, address, ice, tax_id, locale, notes, created_at }`
+* Client projects: `GET/POST /admin/client-projects`, `GET/PUT/DELETE /admin/client-projects/{id}` (`?status=&client_id=`)
+`ClientProject = { id, reference, name, client: {id, display_name}, service: {id,title}|null, manager: {id,name}|null, location, status, start_date, end_date, budget, currency, progress, description }`
+
+### ERP — quotations & invoices
+* `GET /admin/quotations?search=&status=&client_id=&date_from=&date_to=` → paginated
+* `POST /admin/quotations` / `PUT /admin/quotations/{id}`:
+```jsonc
+{ "client_id": 1, "lead_id": null, "client_project_id": null, "locale": "fr", "currency": "MAD",
+  "issue_date": "2026-12-17", "valid_until": "2027-01-16", "subject": "…", "notes": "…", "terms": "…",
+  "items": [{ "description": "…", "details": "…", "quantity": 1, "unit": "m2", "unit_price": 1500, "discount_percent": 0, "tax_rate": 20 }] }
+```
+  Totals are always computed server-side. Only `draft` and `sent` quotations can be edited.
+* `POST /admin/quotations/{id}/status` `{status: sent|accepted|rejected|expired}`; `POST …/duplicate`; `POST …/send` `{email?, message?}` (emails the PDF)
+* `POST /admin/quotations/{id}/convert` → creates a draft `Invoice` from the quotation, marks quotation `converted`, returns `{data: Invoice}`
+* `GET /admin/quotations/{id}/pdf?download=1` → `application/pdf` (A4, mPDF, RTL for `ar`); `GET …/print` → A4 HTML page that auto-opens the print dialog
+* Invoices: same pattern. Drafts have `number = null`; `POST /admin/invoices/{id}/issue` assigns `FAC-YYYY-NNNN` (gap-free) and locks the content. `POST …/cancel`. `POST …/send`.
+* `POST /admin/invoices/{id}/payments` `{amount, method, paid_at, reference?, notes?}`; `DELETE /admin/payments/{id}` → status recalculated (`issued → partially_paid → paid`, `overdue` when past due).
+
+`Quotation = { id, number, status, locale, currency, client: Client, lead_id, client_project: {id,name}|null, issue_date, valid_until, subject, notes, terms, items: [LineItem], subtotal, discount_total, tax_total, total, tax_breakdown: [{rate, base, tax}], sent_at, accepted_at, invoice_id, created_by: {id,name}, created_at }`
+`Invoice = { …same…, due_date, amount_paid, balance_due, payments: [Payment], quotation: {id, number}|null, issued_at, paid_at }`
+`LineItem = { id, description, details, quantity, unit, unit_price, discount_percent, tax_rate, line_total }`
+`Payment = { id, amount, method, paid_at, reference, notes, recorded_by: {id,name}|null }`
+
+### CMS (admin) — raw translations
+Admin CMS endpoints return translatable fields as objects `{fr, ar, en, es}` plus `published_locales: string[]`, `status`,
+and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title present).
+* `services`, `projects`, `blog-posts`, `blog-categories`, `faqs`, `gallery-items` — standard REST (`GET` list paginated with `?search=&status=`, `POST`, `GET {id}`, `PUT {id}`, `DELETE {id}`)
+* `GET /admin/collections` → groups with labels & counts; `GET /admin/collections/{group}`; `POST /admin/collections/{group}`; `PUT|DELETE /admin/collection-items/{id}`
+* `POST /admin/reorder` `{type: services|projects|faqs|gallery-items|collection-items|page-sections|blog-categories, ids: [3,1,2]}`
+* `GET /admin/pages` → `{data: [{page, sections: [keys], count}]}`; `GET /admin/pages/{page}` → `{data: [PageSectionAdmin]}`; `PUT /admin/page-sections/{id}` `{content: {fr: {...}}, data, is_active, published_locales}`
+* `GET /admin/media?folder=&search=`; `POST /admin/media` (multipart `file`, `folder`) → `{data: {id, url, path, mime, size, width, height}}`; `DELETE /admin/media/{id}`
+* Image fields in CMS store either a media path relative to the public disk (`media/2026/12/x.jpg`) or an absolute URL. Public API always returns absolute URLs.
+
+### Settings
+* `GET /admin/settings` → `{data: {key: {value, group, is_translatable}}}`; `PUT /admin/settings` `{settings: {key: value}}`
+Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, seo.default_title (tr), seo.default_description (tr), seo.og_image`
+
+### Investment guides
+* `GET /admin/investment-guides` → `{data: [{id, locale, title, version, original_name, size, is_active, download_count, links_issued, uploaded_by, created_at}]}`
+* `POST /admin/investment-guides` multipart `{file (PDF ≤ 50 MB), locale, title, version, is_active}`; `PUT …/{id}` `{title, version, is_active, locale}`; `POST …/{id}/replace` multipart `{file, version?}`; `DELETE …/{id}`; `GET …/{id}/file` (admin preview)
+* `GET /admin/investment-guides-stats?date_from=&date_to=&country=&locale=&budget_range=` →
+  `{data: {totals: {requests, leads, links_issued, downloads, unique_downloaders, conversion_rate, emailed}, by_month: [{month, requests, downloads}], by_country: [{country, total}], by_locale: [{locale, total}], by_budget: [{budget_range, label, total}], converted_to_client: n}}`
+
+### Live chat (staff)
+* `GET /admin/conversations?status=open|closed&search=` → `[{id, visitor_name, visitor_email, locale, status, unread_for_staff, last_message_at, latest_message, assigned_to, lead_id}]`
+* `GET /admin/conversations/{id}` → conversation + messages; `PUT` `{status, assigned_to}`; `POST …/messages` `{body}`; `POST …/read`; `POST …/lead` creates a CRM lead (`source = chat`)
+* Realtime: private channel **`admin.chat`** (ability `chat.use`), events `message.sent {conversation_id, message}` and `conversation.updated {conversation}`;
+  private channel **`App.Models.User.{id}`** for notifications (`Illuminate\Notifications\Events\BroadcastNotificationCreated`).
+
+### Users (`users.manage`)
+`GET/POST /admin/users`, `PUT/DELETE /admin/users/{id}` — `{name, email, role, phone, job_title, locale, is_active, password?}`
+
+## 4. Web routes (non-API)
+* `GET /sitemap.xml` — localized URLs with `xhtml:link rel="alternate" hreflang` for every published page/service/project/post.
+* `GET /robots.txt`
+* `GET /{any}` — serves the built SPA `index.html` with server-rendered `<title>`, meta description, canonical,
+  hreflang alternates, Open Graph tags and `<html lang dir>` for the requested localized URL.
