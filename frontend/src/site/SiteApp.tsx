@@ -1,4 +1,111 @@
-// Placeholder — implemented by the public-site workstream.
-export default function SiteApp() {
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { Route, Routes, useLocation, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { applyDocumentLocale, isLocale, PAGE_SEGMENTS, persistLocale, type Locale } from '@/lib/locales';
+import { setLanguage } from '@/lib/i18n';
+import type { Alternates } from '@/lib/types';
+import { PageLoader } from '@/components/ui/PageLoader';
+import { SiteProvider, type SiteContextValue } from './context';
+import { fallbackSite } from './fallback';
+import { useSiteQuery } from './api';
+import { Header } from './layout/Header';
+import { Footer } from './layout/Footer';
+import { FloatingActions } from './layout/FloatingActions';
+import { ChatWidget } from './chat/ChatWidget';
+import { GuideModal } from './investment/GuideModal';
+
+const HomePage = lazy(() => import('./pages/HomePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectPage = lazy(() => import('./pages/ProjectPage'));
+const InvestmentPage = lazy(() => import('./pages/InvestmentPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const PostPage = lazy(() => import('./pages/PostPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const QuotePage = lazy(() => import('./pages/QuotePage'));
+const GuidePage = lazy(() => import('./pages/GuidePage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) { el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
+}
+
+export default function SiteApp() {
+  const params = useParams();
+  const locale = (isLocale(params.locale) ? params.locale : 'fr') as Locale;
+  const { i18n } = useTranslation('site');
+  const [ready, setReady] = useState(false);
+  const [alternates, setAlternates] = useState<Alternates | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+
+  useLayoutEffect(() => {
+    applyDocumentLocale(locale);
+    persistLocale(locale);
+  }, [locale]);
+
+  useEffect(() => {
+    let alive = true;
+    setLanguage('site', locale).then(() => alive && setReady(true));
+    return () => { alive = false; };
+  }, [locale]);
+
+  const siteQ = useSiteQuery(locale);
+  const site = siteQ.data ?? fallbackSite(locale);
+
+  const openGuide = useCallback(() => setGuideOpen(true), []);
+  const openChat = useCallback(() => setChatOpen(true), []);
+  const ctx: SiteContextValue = useMemo(
+    () => ({ locale, site, siteReady: !!siteQ.data, alternates, setAlternates, openGuide, openChat }),
+    [locale, site, siteQ.data, alternates, openGuide, openChat],
+  );
+
+  if (!ready && !i18n.hasResourceBundle(locale, 'site')) return <PageLoader />;
+
+  const seg = (k: keyof typeof PAGE_SEGMENTS) => PAGE_SEGMENTS[k][locale];
+
+  return (
+    <SiteProvider value={ctx}>
+      <ScrollToTop />
+      <div className="flex min-h-svh flex-col bg-ivory text-charcoal">
+        <Header />
+        <main id="main" className="flex-1" tabIndex={-1}>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route index element={<HomePage />} />
+              <Route path={seg('about')} element={<AboutPage />} />
+              <Route path={seg('services')} element={<ServicesPage />} />
+              <Route path={`${seg('services')}/:slug`} element={<ServicePage />} />
+              <Route path={seg('projects')} element={<ProjectsPage />} />
+              <Route path={`${seg('projects')}/:slug`} element={<ProjectPage />} />
+              <Route path={seg('investment')} element={<InvestmentPage />} />
+              <Route path={seg('blog')} element={<BlogPage />} />
+              <Route path={`${seg('blog')}/:slug`} element={<PostPage />} />
+              <Route path={seg('contact')} element={<ContactPage />} />
+              <Route path={seg('quote')} element={<QuotePage />} />
+              <Route path={seg('guide')} element={<GuidePage />} />
+              <Route path={seg('privacy')} element={<PrivacyPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+      <FloatingActions chatOpen={chatOpen} unread={unread} />
+      <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} onUnread={setUnread} />
+      <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+    </SiteProvider>
+  );
 }

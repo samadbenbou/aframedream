@@ -31,7 +31,11 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
 
 export function Markdown({ source, className }: { source?: string | null; className?: string }) {
   if (!source) return null;
-  const blocks = source.replace(/\r\n/g, '\n').split(/\n{2,}/);
+  // Headings always form their own block, even when the next line follows without a blank line.
+  const blocks = source
+    .replace(/\r\n/g, '\n')
+    .replace(/^(#{2,3}\s.*)$/gm, '\n$1\n')
+    .split(/\n{2,}/);
   return (
     <div className={className}>
       {blocks.map((block, bi) => {

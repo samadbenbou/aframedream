@@ -1,1 +1,593 @@
-{}
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "investment": "Inversión",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "allServices": "Todos los servicios",
+    "language": "Idioma",
+    "skip": "Saltar al contenido",
+    "main": "Navegación principal"
+  },
+  "cta": {
+    "requestQuote": "Solicitar presupuesto",
+    "investWithUs": "Invierta con nosotros",
+    "callUs": "Llámenos",
+    "whatsappUs": "WhatsApp",
+    "emailUs": "Escríbanos",
+    "contactTeam": "Contactar con el equipo",
+    "downloadGuide": "Descargar la guía de inversión",
+    "discoverInvestment": "Descubrir la oportunidad",
+    "exploreServices": "Ver nuestros servicios",
+    "learnMore": "Saber más",
+    "viewAllProjects": "Ver todos los proyectos",
+    "allArticles": "Todos los artículos",
+    "aboutUs": "Quiénes somos"
+  },
+  "hero": {
+    "stageLabel": "Construcción",
+    "srDescription": "Animación: una casa A-Frame de madera se construye paso a paso al desplazarse — terreno, cimientos, estructura, cubierta, paneles, aberturas, acabados y paisajismo.",
+    "ctaServices": "Descubra nuestros servicios",
+    "ctaInvestment": "Oportunidades de inversión",
+    "ctaContact": "Contacte con nuestro equipo",
+    "scroll": "Desplácese para construir",
+    "title": "Diseña tu refugio.",
+    "subtitle": "Espacios de madera diseñados con cuidado, inspirados en la naturaleza y construidos para ser vividos.",
+    "eyebrow": "Arquitectura · Construcción en madera · Vida al aire libre",
+    "stages": {
+      "ground": {
+        "title": "El terreno",
+        "text": "Leer el lugar, la luz y el paisaje."
+      },
+      "foundation": {
+        "title": "Cimentación",
+        "text": "Una base precisa y ligera, anclada al suelo."
+      },
+      "frame": {
+        "title": "Estructura de madera",
+        "text": "La estructura se eleva, pieza a pieza."
+      },
+      "roof": {
+        "title": "El A-Frame",
+        "text": "Los pares triangulares dibujan la silueta."
+      },
+      "panels": {
+        "title": "Muros y aislamiento",
+        "text": "Paneles de madera aislados cierran la envolvente."
+      },
+      "openings": {
+        "title": "Aberturas",
+        "text": "Ventanales y puertas enmarcan el paisaje."
+      },
+      "finish": {
+        "title": "Acabados",
+        "text": "Materiales naturales, texturas cálidas, detalles duraderos."
+      },
+      "landscape": {
+        "title": "Paisaje",
+        "text": "Jardines, terrazas y agua integran la casa en su entorno."
+      },
+      "complete": {
+        "title": "Tu refugio",
+        "text": "Un lugar pensado para vivir, inspirado en la naturaleza."
+      }
+    }
+  },
+  "projects": {
+    "title": "Proyectos arraigados en su paisaje.",
+    "subtitle": "Nuestro portafolio crece con cada proyecto. Contáctenos para hablar del suyo.",
+    "emptyTitle": "Nuestros primeros proyectos están en camino.",
+    "emptyBody": "El portafolio se publicará a medida que avancen las obras. Hablemos ya de su proyecto.",
+    "galleryTitle": "Imágenes del proyecto",
+    "location": "Ubicación",
+    "year": "Año",
+    "service": "Servicio"
+  },
+  "about": {
+    "title": "Construir con la naturaleza, al ritmo del territorio.",
+    "subtitle": "Un equipo de Marrakech que reúne arquitectura, construcción en madera y paisajismo para crear lugares cálidos, duraderos y en armonía con su entorno.",
+    "team": "El equipo",
+    "teamTitle": "Las personas detrás de A-FRAME DREAM."
+  },
+  "services": {
+    "title": "Arquitectura de madera y vida al aire libre, del diseño a la obra terminada.",
+    "subtitle": "Construcción en madera, casas y cabañas A-Frame, piscinas, jardines y espacios exteriores, diseñados y realizados por un único equipo coordinado.",
+    "benefits": "Ventajas",
+    "details": "En detalle",
+    "detailsTitle": "Qué incluye «{{service}}».",
+    "galleryTitle": "Materiales, detalles y ambientes.",
+    "faqTitle": "Preguntas frecuentes",
+    "formTitle": "Su proyecto de «{{service}}»",
+    "formSubtitle": "Describa su proyecto y le responderemos rápidamente con los siguientes pasos y, si es necesario, una visita al terreno."
+  },
+  "gallery": {
+    "title": "Galería",
+    "filter": "Filtrar galería",
+    "open": "Ampliar imagen",
+    "comingSoon": "Las imágenes del proyecto se publicarán pronto.",
+    "categories": {
+      "all": "Todo",
+      "exterior": "Exteriores",
+      "interior": "Interiores",
+      "structure": "Estructuras de madera",
+      "nature": "Naturaleza",
+      "pools": "Piscinas",
+      "landscaping": "Paisajismo",
+      "construction": "Construcción"
+    }
+  },
+  "common": {
+    "error": "No se ha podido cargar este contenido.",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "breadcrumb": "Ruta de navegación",
+    "pagination": "Paginación",
+    "minutesRead": "{{count}} min de lectura",
+    "all": "Todo",
+    "faq": "Preguntas frecuentes",
+    "gallery": "Galería",
+    "relatedProjects": "Proyectos relacionados",
+    "relatedServices": "Otros servicios"
+  },
+  "forms": {
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "country": "País",
+    "service": "Servicio",
+    "selectService": "Elija un servicio",
+    "otherService": "Otro / aún no lo sé",
+    "projectLocation": "Ubicación del proyecto",
+    "projectLocationPlaceholder": "Ciudad, región…",
+    "budget": "Presupuesto estimado",
+    "investmentBudget": "Presupuesto de inversión previsto",
+    "selectBudget": "Elija un rango",
+    "investmentInterest": "Su interés",
+    "selectInterest": "Elija una opción",
+    "preferredDate": "Fecha preferida",
+    "preferredTime": "Hora preferida",
+    "preferredLanguage": "Idioma de la guía",
+    "message": "Mensaje",
+    "optional": "opcional",
+    "selectCountry": "Elija un país",
+    "consentPrefix": "Acepto que mis datos se utilicen para tramitar mi solicitud, de acuerdo con la",
+    "privacyPolicy": "política de privacidad",
+    "consentSuffix": ".",
+    "sending": "Enviando…",
+    "reference": "Referencia",
+    "messagePlaceholder": {
+      "contact": "Cuéntenos su proyecto o su pregunta…",
+      "quote": "Superficie, terreno, plazos, deseos… cuanto más preciso sea, más preciso será el presupuesto.",
+      "meeting": "Temas que desea tratar (opcional)…",
+      "investment": "Sus preguntas, su horizonte, la forma de participación que contempla…"
+    },
+    "submit": {
+      "contact": "Enviar mensaje",
+      "quote": "Solicitar mi presupuesto",
+      "meeting": "Solicitar una reunión",
+      "investment": "Enviar al equipo de inversión"
+    },
+    "success": {
+      "contact": "Gracias, hemos recibido su mensaje.",
+      "quote": "Gracias, su solicitud de presupuesto ha quedado registrada.",
+      "meeting": "Gracias, su solicitud de reunión ha quedado registrada.",
+      "investment": "Gracias, nuestro equipo de inversión se pondrá en contacto con usted.",
+      "body": "Solemos responder en un plazo de 24 a 48 horas laborables."
+    },
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Correo electrónico no válido.",
+      "phone": "Número de teléfono no válido.",
+      "messageShort": "Añada un poco más de detalle (mínimo 10 caracteres).",
+      "consent": "Acepte la política de privacidad.",
+      "tooMany": "Demasiados intentos. Vuelva a intentarlo en unos minutos.",
+      "generic": "Se ha producido un error. Inténtelo de nuevo o contáctenos por WhatsApp."
+    }
+  },
+  "guide": {
+    "eyebrow": "Guía de inversión",
+    "modalTitle": "Recibir la guía de inversión",
+    "intro": "Complete el formulario para descargar la guía de inmediato. Es informativa y no constituye una oferta.",
+    "asideTitle": "En la guía",
+    "contents": {
+      "concept": "El concepto A-Frame y nuestro enfoque constructivo",
+      "location": "El emplazamiento: el corredor RN8 entre Marrakech y Esauira",
+      "market": "El contexto turístico en Marruecos, cifras oficiales",
+      "process": "Etapas y modalidades de participación"
+    },
+    "submit": "Recibir la guía",
+    "emailMeLink": "Enviarme también el enlace por correo",
+    "note": "La guía es un documento informativo. No constituye una oferta ni un asesoramiento financiero; no se garantiza ninguna rentabilidad.",
+    "successTitle": "Gracias — su guía está lista.",
+    "successBody": "Su enlace de descarga es personal y temporal.",
+    "noGuideYet": "La guía se está actualizando. Su solicitud ha quedado registrada y nuestro equipo se la enviará en cuanto esté disponible.",
+    "downloadNow": "Descargar la guía (PDF)",
+    "expires": "Enlace válido hasta el {{date}} · máximo {{count}} descargas",
+    "emailed": "También le hemos enviado el enlace por correo electrónico."
+  },
+  "whatsapp": {
+    "defaultMessage": "Hola A-FRAME DREAM, me gustaría información sobre un proyecto.",
+    "investmentMessage": "Hola A-FRAME DREAM, me gustaría información sobre el proyecto de inversión A-Frame (RN8).",
+    "serviceMessage": "Hola A-FRAME DREAM, me gustaría información sobre: {{service}}."
+  },
+  "chat": {
+    "title": "Hable con nosotros",
+    "subtitle": "Nuestro equipo responde en directo en horario de apertura.",
+    "welcome": "Hola 👋 ¿En qué podemos ayudarle? Deje su mensaje y le responderemos aquí.",
+    "you": "Usted",
+    "team": "Equipo A-FRAME DREAM",
+    "closed": "Esta conversación se ha cerrado.",
+    "newConversation": "Nueva conversación",
+    "namePlaceholder": "Su nombre (opcional)",
+    "emailPlaceholder": "Su correo (opcional)",
+    "messagePlaceholder": "Escriba su mensaje…",
+    "send": "Enviar",
+    "minimize": "Minimizar chat",
+    "error": "Mensaje no enviado. Inténtelo de nuevo.",
+    "privacy": "Al escribir, acepta que sus mensajes se conserven para poder responderle.",
+    "open": "Abrir chat",
+    "launcher": "Chat",
+    "unread": "{{count}} sin leer"
+  },
+  "footer": {
+    "follow": "Síganos",
+    "services": "Servicios",
+    "company": "A-FRAME DREAM",
+    "contact": "Contacto",
+    "rights": "Todos los derechos reservados.",
+    "privacy": "Política de privacidad",
+    "links": {
+      "about": "Sobre nosotros",
+      "projects": "Proyectos",
+      "investment": "Invierta con nosotros",
+      "blog": "Blog",
+      "contact": "Contacto",
+      "quote": "Solicitar presupuesto",
+      "guide": "Guía de inversión"
+    },
+    "description": "Espacios de madera diseñados con cuidado, inspirados en la naturaleza y construidos para ser vividos.",
+    "legalNote": "Los datos de mercado que se muestran en este sitio son estadísticas oficiales nacionales y no prejuzgan los resultados de ninguna inversión concreta."
+  },
+  "blog": {
+    "categories": "Categorías",
+    "emptyTitle": "Aún no hay artículos.",
+    "emptyBody": "Estamos preparando nuevos artículos.",
+    "by": "Por {{author}}",
+    "related": "Lecturas relacionadas",
+    "title": "Ideas sobre madera, agua y vida al aire libre.",
+    "subtitle": "Guías y reflexiones sobre arquitectura de madera, casas A-Frame, piscinas, jardines y turismo en Marruecos."
+  },
+  "contact": {
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "address": "Dirección",
+    "hours": "Horario",
+    "formTitle": "Escríbanos",
+    "formSubtitle": "Solemos responder en 24 a 48 horas laborables.",
+    "tabMessage": "Mensaje",
+    "tabMeeting": "Reservar una cita",
+    "meetingSubtitle": "Elija fecha y hora; confirmaremos la cita por correo o por teléfono.",
+    "title": "Hablemos de su próximo proyecto.",
+    "subtitle": "Cuéntenos qué desea construir o desarrollar. Le responderemos para organizar una primera conversación."
+  },
+  "quote": {
+    "howTitle": "Cómo funciona",
+    "steps": [
+      "Usted describe su proyecto y sus condicionantes.",
+      "Le llamamos para concretar la necesidad y visitamos el terreno si es necesario.",
+      "Recibe un presupuesto detallado y un calendario claro."
+    ],
+    "free": "Estudio y presupuesto sin compromiso.",
+    "preferTalk": "¿Prefiere hablarlo directamente?",
+    "title": "Describa su proyecto, nosotros preparamos su presupuesto.",
+    "subtitle": "Cuantos más detalles comparta —ubicación, superficie, presupuesto, plazos—, más precisa será nuestra primera propuesta."
+  },
+  "notFound": {
+    "title": "Esta página no existe.",
+    "body": "Puede que el enlace sea incorrecto o que la página se haya movido. Aquí tiene algunas opciones.",
+    "home": "Volver al inicio"
+  },
+  "privacy": {
+    "unavailable": "La política de privacidad no está disponible temporalmente. Contáctenos para recibirla."
+  },
+  "investment": {
+    "seoTitle": "Invertir en refugios A-Frame en Marruecos",
+    "seoDescription": "Casas A-Frame de madera para alojamiento turístico en la naturaleza entre Marrakech y Esauira (RN8).",
+    "hero": {
+      "discuss": "Hablar de su inversión",
+      "meeting": "Reservar una reunión",
+      "location": "Marrakech — RN8 — Esauira · Marruecos",
+      "eyebrow": "Invierta con A-FRAME DREAM",
+      "title": "Su inversión inteligente empieza aquí.",
+      "subtitle": "Descubra una nueva forma de invertir en alojamiento turístico inspirado en la naturaleza en Marruecos, a través de casas de madera A-Frame modernas."
+    },
+    "map": {
+      "title": "Marrakech — RN8 — Esauira",
+      "description": "Mapa esquemático: la RN8 une Marrakech, al este, con Esauira en la costa atlántica; la zona del proyecto se sitúa a lo largo de este corredor.",
+      "marrakech": "Marrakech",
+      "essaouira": "Esauira",
+      "ocean": "Océano Atlántico",
+      "atlas": "Alto Atlas",
+      "zone": "Zona del proyecto · corredor RN8",
+      "schematic": "Mapa esquemático, aproximado",
+      "openMaps": "Abrir en Google Maps"
+    },
+    "market": {
+      "source": "Fuente",
+      "viewTable": "Ver los datos",
+      "year": "Año",
+      "value": "Valor",
+      "vs": "vs {{year}}",
+      "scopes": {
+        "national": "Marruecos",
+        "marrakech": "Marrakech",
+        "essaouira": "Esauira",
+        "other": "Otros indicadores"
+      },
+      "eyebrow": "El turismo en Marruecos",
+      "title": "Un destino en pleno impulso.",
+      "body": "Marruecos recibió un número récord de visitantes en 2025 y Marrakech sigue siendo el primer destino del país en pernoctaciones. Esauira, en el otro extremo de la RN8, continúa creciendo. Estas cifras oficiales describen el contexto de mercado en el que se desarrolla el proyecto.",
+      "note": "Fuentes: Ministerio de Turismo, Observatorio del Turismo, Office des Changes. Las cifras nacionales y regionales son solo contexto de mercado; no anticipan el rendimiento de un proyecto concreto.",
+      "indicators": {
+        "arrivals": "Llegadas turísticas a Marruecos",
+        "overnights": "Pernoctaciones en alojamiento clasificado",
+        "receipts": "Ingresos por viajes",
+        "marrakechOvernights": "Pernoctaciones en Marrakech",
+        "marrakechOccupancy": "Tasa de ocupación en Marrakech",
+        "essaouiraOvernights": "Pernoctaciones en Esauira"
+      },
+      "series": {
+        "arrivals": "Llegadas turísticas a Marruecos (millones)",
+        "receipts": "Ingresos por viajes (miles de millones de MAD)"
+      }
+    },
+    "units": {
+      "million": "M",
+      "billionMad": "mil M MAD",
+      "percent": "%"
+    },
+    "modals": {
+      "discussTitle": "Hablar de su inversión",
+      "discussIntro": "Comparta sus preguntas: nuestro equipo de inversión le responderá y puede enviarle el estudio de inversión.",
+      "meetingTitle": "Reservar una reunión",
+      "meetingIntro": "Proponga fecha y hora. Nos reunimos en Marrakech o por videollamada; confirmamos por correo."
+    },
+    "disclaimerTitle": "Aviso",
+    "process": {
+      "step": "Paso {{n}}",
+      "eyebrow": "Proceso de inversión",
+      "title": "Seis pasos claros.",
+      "subtitle": "Un recorrido transparente, desde el descubrimiento del proyecto hasta los acuerdos formales."
+    },
+    "cta": {
+      "primary": "Hablar con nuestro equipo de inversión",
+      "or": "O vaya directamente a la",
+      "guidePage": "página de la guía de inversión",
+      "title": "¿Preparado para una nueva experiencia de inversión?",
+      "body": "Nuestro equipo de inversión responderá a sus preguntas, le enviará el estudio de inversión y le presentará las opciones de participación."
+    },
+    "who": {
+      "eyebrow": "Quiénes somos",
+      "title": "Un equipo apasionado y comprometido con una arquitectura sostenible e innovadora.",
+      "body": "Nuestra misión: construir casas A-Frame modernas que combinen diseño elegante, confort, respeto por la naturaleza y verdaderas oportunidades turísticas.\n\nA-FRAME DREAM reúne en Marrakech experiencia en arquitectura, construcción en madera y paisajismo. Diseñamos cada unidad como un lugar en el que apetece quedarse: luminoso, cálido y discretamente integrado en el paisaje marroquí."
+    },
+    "overview": {
+      "eyebrow": "Presentación del proyecto",
+      "title": "El A-Frame, reinventado para la hospitalidad marroquí.",
+      "body": "El A-Frame es una de las formas más reconocibles de la arquitectura: dos faldones muy inclinados que se encuentran en la cumbrera, creando un interior amplio y vertical y una silueta que se lee al instante en el paisaje.\n\nLo construimos en madera aislada, con componentes prefabricados en taller, de modo que el montaje en obra es más rápido, más limpio y menos invasivo para el terreno. Una envolvente de alto rendimiento, la ventilación natural, las protecciones solares y la integración de energía solar mantienen el confort limitando las necesidades energéticas.\n\nEl resultado es una unidad de alojamiento turístico moderna, íntima y cálida, pensada para integrarse en armonía con el paisaje marroquí."
+    },
+    "location": {
+      "eyebrow": "Ubicación",
+      "title": "Entre Marrakech y Esauira, a lo largo de la RN8.",
+      "body": "El proyecto comenzará en Marruecos, en el eje de la RN8 que une Marrakech con Esauira: la ruta que conecta la principal ciudad turística del país con la costa atlántica.\n\nA lo largo del trayecto, el paisaje pasa de las llanuras del Haouz a una campiña ondulada y al bosque de argán que rodea Esauira. Un entorno de horizontes abiertos, cielos despejados y calma, en un itinerario que los viajeros ya recorren entre dos destinos de fama internacional.\n\nLos terrenos seleccionados y las fases concretas se presentan en el estudio de inversión."
+    },
+    "features": {
+      "eyebrow": "Por qué este proyecto",
+      "title": "Seis razones para mirarlo de cerca.",
+      "subtitle": "Cada tema se detalla, con cifras, en el estudio de inversión que se facilita bajo petición."
+    },
+    "gallery": {
+      "eyebrow": "Galería del proyecto",
+      "title": "Renders, materiales y paisajes.",
+      "subtitle": "Renders exteriores e interiores, estructuras de madera, paisajes, piscinas y proceso de construcción."
+    },
+    "faq": {
+      "eyebrow": "FAQ de inversión",
+      "title": "Respuestas a sus preguntas."
+    },
+    "disclaimer": "La información de esta página se ofrece con carácter general y no constituye una oferta, una solicitud ni un asesoramiento financiero. No se promete ninguna rentabilidad, ingreso ni nivel de ocupación. Las cifras turísticas son estadísticas oficiales nacionales y regionales presentadas como contexto de mercado. Cualquier participación está sujeta al estudio de inversión, a una revisión previa y a acuerdos formales.",
+    "fallback": {
+      "highlights": [
+        {
+          "title": "El concepto A-Frame",
+          "text": "Una silueta icónica con interiores altos y luminosos.",
+          "icon": "triangle"
+        },
+        {
+          "title": "Construcción de madera aislada",
+          "text": "Una envolvente eficiente para el confort en verano e invierno.",
+          "icon": "layers"
+        },
+        {
+          "title": "Componentes prefabricados",
+          "text": "Elementos preparados con precisión en taller.",
+          "icon": "boxes"
+        },
+        {
+          "title": "Montaje eficiente",
+          "text": "Una obra más corta, limpia y respetuosa con el terreno.",
+          "icon": "timer"
+        },
+        {
+          "title": "Eficiencia energética",
+          "text": "Aislamiento, ventilación natural y protección solar.",
+          "icon": "leaf"
+        },
+        {
+          "title": "Energía solar",
+          "text": "Soluciones solares integradas para más autonomía.",
+          "icon": "sun"
+        },
+        {
+          "title": "Alojamiento turístico moderno",
+          "text": "Unidades confortables pensadas para recibir viajeros.",
+          "icon": "bed-double"
+        },
+        {
+          "title": "En armonía con el paisaje",
+          "text": "Una implantación discreta, a la escala del paisaje marroquí.",
+          "icon": "mountain"
+        }
+      ],
+      "location": [
+        {
+          "title": "El eje RN8",
+          "text": "La carretera que une Marrakech con Esauira y la costa atlántica.",
+          "icon": "route"
+        },
+        {
+          "title": "Lado Marrakech",
+          "text": "Primer destino turístico de Marruecos, con el aeropuerto internacional Marrakech-Menara.",
+          "icon": "plane"
+        },
+        {
+          "title": "Lado Esauira",
+          "text": "Una medina declarada Patrimonio Mundial por la UNESCO y la costa atlántica.",
+          "icon": "waves"
+        },
+        {
+          "title": "Un paisaje abierto",
+          "text": "Campiña, grandes horizontes y bosque de argán cerca de Esauira.",
+          "icon": "trees"
+        }
+      ],
+      "features": [
+        {
+          "title": "Ingresos y servicios",
+          "text": "Alojamiento turístico en la naturaleza complementado con servicios para los huéspedes. El modelo de explotación se detalla en el estudio de inversión.",
+          "icon": "concierge-bell"
+        },
+        {
+          "title": "El turismo en Marruecos",
+          "text": "Un destino que recibió un número récord de visitantes en 2025, con Marrakech a la cabeza en pernoctaciones.",
+          "icon": "globe"
+        },
+        {
+          "title": "Retorno de la inversión",
+          "text": "No publicamos proyecciones en línea. Las hipótesis y cifras se presentan en el estudio de inversión, disponible bajo petición.",
+          "icon": "chart-line"
+        },
+        {
+          "title": "Sostenibilidad ambiental",
+          "text": "Madera, prefabricación, sobriedad energética y energía solar: un impacto controlado en el terreno.",
+          "icon": "leaf"
+        },
+        {
+          "title": "Diseño arquitectónico",
+          "text": "Una arquitectura A-Frame reconocible, elegante y fotogénica.",
+          "icon": "triangle"
+        },
+        {
+          "title": "Flexibilidad y movilidad",
+          "text": "Unidades prefabricadas, modulares y adaptables a distintos terrenos.",
+          "icon": "move"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Descubrir el proyecto",
+          "text": "Conozca el concepto, la ubicación y el contexto de mercado.",
+          "icon": ""
+        },
+        {
+          "title": "Solicitar la guía de inversión",
+          "text": "Reciba al instante la guía de presentación.",
+          "icon": ""
+        },
+        {
+          "title": "Programar una conversación",
+          "text": "Reúnase con nuestro equipo en Marrakech o por videollamada.",
+          "icon": ""
+        },
+        {
+          "title": "Revisar el estudio de inversión",
+          "text": "Analice las hipótesis, los costes y el calendario.",
+          "icon": ""
+        },
+        {
+          "title": "Hablar de las modalidades",
+          "text": "Definan juntos la fórmula de participación adecuada.",
+          "icon": ""
+        },
+        {
+          "title": "Acuerdos formales",
+          "text": "En su caso, formalización mediante acuerdos escritos.",
+          "icon": ""
+        }
+      ]
+    }
+  },
+  "home": {
+    "seoDescription": "Construcción en madera, casas y cabañas A-Frame, piscinas, jardines y espacios exteriores en Marruecos, diseñados y construidos desde Marrakech.",
+    "intro": {
+      "eyebrow": "A-FRAME DREAM",
+      "title": "Una arquitectura que empieza por el paisaje."
+    },
+    "about": {
+      "eyebrow": "Sobre nosotros",
+      "title": "Un estudio de Marrakech dedicado a la madera, el agua y los jardines.",
+      "body": "A-FRAME DREAM reúne diseño, construcción y paisajismo en un mismo equipo. Desde Gueliz, en Marrakech, acompañamos a particulares, proyectos de hospitalidad y propietarios de terrenos desde el primer boceto hasta el espacio terminado.\n\nNuestra convicción es sencilla: una arquitectura de madera bien diseñada y cuidadosamente integrada en su paisaje crea lugares confortables en cualquier estación y que envejecen con elegancia."
+    },
+    "services": {
+      "eyebrow": "Nuestros servicios",
+      "title": "De la estructura de madera al jardín.",
+      "subtitle": "Cinco especialidades complementarias, coordinadas por un único equipo."
+    },
+    "projects": {
+      "eyebrow": "Proyectos",
+      "title": "Proyectos arraigados en su paisaje.",
+      "subtitle": "Nuestro portafolio crece con cada proyecto. Descubra el refugio A-Frame que desarrollamos entre Marrakech y Esauira."
+    },
+    "why": {
+      "eyebrow": "Por qué A-FRAME DREAM",
+      "title": "Un equipo, una visión, del diseño a la entrega.",
+      "subtitle": "Reunimos diseño arquitectónico, construcción en madera y paisajismo, para que cada elemento de su proyecto hable el mismo lenguaje."
+    },
+    "approach": {
+      "eyebrow": "Nuestro método",
+      "title": "De la idea al lugar para vivir.",
+      "subtitle": "Un proceso claro y colaborativo, para saber en cada etapa qué viene después."
+    },
+    "investment": {
+      "eyebrow": "Oportunidad de inversión",
+      "title": "Refugios A-Frame en plena naturaleza, entre Marrakech y Esauira.",
+      "subtitle": "Desarrollamos casas de madera A-Frame modernas para alojamiento turístico en la naturaleza, a lo largo de la RN8 entre Marrakech y Esauira. Descubra el concepto, el contexto del mercado y cómo participar.",
+      "location": "Marrakech — RN8 — Esauira · Marruecos"
+    },
+    "gallery": {
+      "eyebrow": "Galería",
+      "title": "Materiales, luz y paisaje.",
+      "subtitle": "Una selección de imágenes de nuestros proyectos y talleres."
+    },
+    "blog": {
+      "eyebrow": "Diario",
+      "title": "Ideas sobre madera, agua y vida al aire libre."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Preguntas frecuentes"
+    },
+    "contact": {
+      "eyebrow": "Hablemos",
+      "title": "Cuéntenos su proyecto.",
+      "subtitle": "Una casa, una cabaña, una piscina o un jardín: comparta su idea y le responderemos para organizar una primera conversación."
+    }
+  }
+}

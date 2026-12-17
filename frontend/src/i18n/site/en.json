@@ -1,1 +1,593 @@
-{}
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "investment": "Investment",
+    "blog": "Journal",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close menu",
+    "allServices": "All services",
+    "language": "Language",
+    "skip": "Skip to content",
+    "main": "Main navigation"
+  },
+  "cta": {
+    "requestQuote": "Request a Quote",
+    "investWithUs": "Invest With Us",
+    "callUs": "Call us",
+    "whatsappUs": "WhatsApp us",
+    "emailUs": "Email us",
+    "contactTeam": "Contact our team",
+    "downloadGuide": "Download Investment Guide",
+    "discoverInvestment": "Discover the opportunity",
+    "exploreServices": "Explore our services",
+    "learnMore": "Learn more",
+    "viewAllProjects": "View all projects",
+    "allArticles": "All articles",
+    "aboutUs": "About us"
+  },
+  "hero": {
+    "stageLabel": "Construction",
+    "srDescription": "Animation: a wooden A-frame house is built step by step as you scroll — site, foundations, frame, roof, panels, openings, finishes and landscaping.",
+    "ctaServices": "Explore Our Services",
+    "ctaInvestment": "Discover Investment Opportunities",
+    "ctaContact": "Contact Our Team",
+    "scroll": "Scroll to build",
+    "title": "Design Your Escape.",
+    "subtitle": "Thoughtfully designed wooden spaces, inspired by nature and built for living.",
+    "eyebrow": "Architecture · Wooden Construction · Outdoor Living",
+    "stages": {
+      "ground": {
+        "title": "The site",
+        "text": "Reading the land, the light and the landscape."
+      },
+      "foundation": {
+        "title": "Foundations",
+        "text": "A precise, lightweight base anchored to the ground."
+      },
+      "frame": {
+        "title": "Timber frame",
+        "text": "The structural frame rises, piece by piece."
+      },
+      "roof": {
+        "title": "The A-frame",
+        "text": "Triangular rafters draw the signature silhouette."
+      },
+      "panels": {
+        "title": "Walls & insulation",
+        "text": "Insulated wooden panels close the envelope."
+      },
+      "openings": {
+        "title": "Openings",
+        "text": "Glazing and doors frame the view."
+      },
+      "finish": {
+        "title": "Finishes",
+        "text": "Natural materials, warm textures, lasting details."
+      },
+      "landscape": {
+        "title": "Landscape",
+        "text": "Gardens, decks and water settle the house in its site."
+      },
+      "complete": {
+        "title": "Your escape",
+        "text": "A place designed for living, inspired by nature."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects rooted in their landscape.",
+    "subtitle": "Our portfolio grows with every project. Contact us to discuss yours.",
+    "emptyTitle": "Our first projects are on their way.",
+    "emptyBody": "The portfolio will be published as projects are completed. Let’s talk about yours now.",
+    "galleryTitle": "Project images",
+    "location": "Location",
+    "year": "Year",
+    "service": "Service"
+  },
+  "about": {
+    "title": "Building with nature, at the pace of the land.",
+    "subtitle": "A Marrakech team bringing together architecture, timber construction and landscaping to create places that are warm, durable and at ease in their surroundings.",
+    "team": "The team",
+    "teamTitle": "The people behind A-FRAME DREAM."
+  },
+  "services": {
+    "title": "Wooden architecture and outdoor living, from design to completion.",
+    "subtitle": "Wooden construction, A-frame houses and cabins, swimming pools, gardens and outdoor spaces — designed and delivered by one coordinated team.",
+    "benefits": "Key benefits",
+    "details": "In detail",
+    "detailsTitle": "What “{{service}}” includes.",
+    "galleryTitle": "Materials, details and atmospheres.",
+    "faqTitle": "Frequently asked questions",
+    "formTitle": "Your {{service}} project",
+    "formSubtitle": "Describe your project and we will come back to you quickly with next steps and, if needed, a site visit."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "filter": "Filter gallery",
+    "open": "Open image",
+    "comingSoon": "Project visuals will be published soon.",
+    "categories": {
+      "all": "All",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "structure": "Wooden structures",
+      "nature": "Nature",
+      "pools": "Pools",
+      "landscaping": "Landscaping",
+      "construction": "Construction"
+    }
+  },
+  "common": {
+    "error": "This content could not be loaded.",
+    "retry": "Try again",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pagination",
+    "minutesRead": "{{count}} min read",
+    "all": "All",
+    "faq": "FAQ",
+    "gallery": "Gallery",
+    "relatedProjects": "Related projects",
+    "relatedServices": "Other services"
+  },
+  "forms": {
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "service": "Service",
+    "selectService": "Choose a service",
+    "otherService": "Other / not sure yet",
+    "projectLocation": "Project location",
+    "projectLocationPlaceholder": "City, region…",
+    "budget": "Estimated budget",
+    "investmentBudget": "Intended investment budget",
+    "selectBudget": "Choose a range",
+    "investmentInterest": "Your interest",
+    "selectInterest": "Choose an option",
+    "preferredDate": "Preferred date",
+    "preferredTime": "Preferred time",
+    "preferredLanguage": "Guide language",
+    "message": "Message",
+    "optional": "optional",
+    "selectCountry": "Choose a country",
+    "consentPrefix": "I agree that my data will be used to handle my request, in line with the",
+    "privacyPolicy": "privacy policy",
+    "consentSuffix": ".",
+    "sending": "Sending…",
+    "reference": "Reference",
+    "messagePlaceholder": {
+      "contact": "Tell us about your project or question…",
+      "quote": "Surface, plot, timing, wishes… the more precise you are, the more precise the quote.",
+      "meeting": "Topics you would like to discuss (optional)…",
+      "investment": "Your questions, time horizon, the kind of participation you have in mind…"
+    },
+    "submit": {
+      "contact": "Send message",
+      "quote": "Request my quote",
+      "meeting": "Request a meeting",
+      "investment": "Send to the investment team"
+    },
+    "success": {
+      "contact": "Thank you — your message has been received.",
+      "quote": "Thank you — your quote request is registered.",
+      "meeting": "Thank you — your meeting request is registered.",
+      "investment": "Thank you — our investment team will be in touch.",
+      "body": "We usually reply within 24 to 48 business hours."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number.",
+      "messageShort": "Please add a little more detail (at least 10 characters).",
+      "consent": "Please accept the privacy policy.",
+      "tooMany": "Too many attempts. Please try again in a few minutes.",
+      "generic": "Something went wrong. Please try again or contact us on WhatsApp."
+    }
+  },
+  "guide": {
+    "eyebrow": "Investment guide",
+    "modalTitle": "Get the investment guide",
+    "intro": "Complete the form to download the guide immediately. It is informative and does not constitute an offer.",
+    "asideTitle": "Inside the guide",
+    "contents": {
+      "concept": "The A-frame concept and construction approach",
+      "location": "The site: the RN8 corridor between Marrakech and Essaouira",
+      "market": "Tourism context in Morocco, official figures",
+      "process": "Steps and participation options"
+    },
+    "submit": "Get the guide",
+    "emailMeLink": "Also email me the download link",
+    "note": "The guide is an information document. It is neither an offer nor financial advice; no return is guaranteed.",
+    "successTitle": "Thank you — your guide is ready.",
+    "successBody": "Your download link is personal and temporary.",
+    "noGuideYet": "The guide is being updated. Your request is registered and our team will send it to you as soon as it is available.",
+    "downloadNow": "Download the guide (PDF)",
+    "expires": "Link valid until {{date}} · up to {{count}} downloads",
+    "emailed": "We have also sent the link to your email."
+  },
+  "whatsapp": {
+    "defaultMessage": "Hello A-FRAME DREAM, I would like some information about a project.",
+    "investmentMessage": "Hello A-FRAME DREAM, I would like information about the A-frame investment project (RN8).",
+    "serviceMessage": "Hello A-FRAME DREAM, I would like information about: {{service}}."
+  },
+  "chat": {
+    "title": "Chat with us",
+    "subtitle": "Our team replies live during opening hours.",
+    "welcome": "Hello 👋 How can we help? Leave your message and we will reply here.",
+    "you": "You",
+    "team": "A-FRAME DREAM team",
+    "closed": "This conversation has been closed.",
+    "newConversation": "New conversation",
+    "namePlaceholder": "Your name (optional)",
+    "emailPlaceholder": "Your email (optional)",
+    "messagePlaceholder": "Write your message…",
+    "send": "Send",
+    "minimize": "Minimise chat",
+    "error": "Message not sent. Please try again.",
+    "privacy": "By writing, you agree that your messages are stored so we can reply.",
+    "open": "Open chat",
+    "launcher": "Chat",
+    "unread": "{{count}} unread"
+  },
+  "footer": {
+    "follow": "Follow us",
+    "services": "Services",
+    "company": "A-FRAME DREAM",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy policy",
+    "links": {
+      "about": "About us",
+      "projects": "Projects",
+      "investment": "Invest with us",
+      "blog": "Journal",
+      "contact": "Contact",
+      "quote": "Request a quote",
+      "guide": "Investment guide"
+    },
+    "description": "Thoughtfully designed wooden spaces, inspired by nature and built for living.",
+    "legalNote": "Market data shown on this website are official national statistics and do not prejudge the results of any particular investment."
+  },
+  "blog": {
+    "categories": "Categories",
+    "emptyTitle": "No articles yet.",
+    "emptyBody": "New articles are on their way.",
+    "by": "By {{author}}",
+    "related": "Further reading",
+    "title": "Ideas on wood, water and outdoor living.",
+    "subtitle": "Guides and insights on wooden architecture, A-frame houses, pools, gardens and tourism in Morocco."
+  },
+  "contact": {
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "formTitle": "Write to us",
+    "formSubtitle": "We usually reply within 24 to 48 business hours.",
+    "tabMessage": "Message",
+    "tabMeeting": "Book a meeting",
+    "meetingSubtitle": "Choose a date and time; we will confirm the appointment by email or phone.",
+    "title": "Let’s talk about your next project.",
+    "subtitle": "Tell us what you would like to build or develop. We will reply to arrange a first conversation."
+  },
+  "quote": {
+    "howTitle": "How it works",
+    "steps": [
+      "You describe your project and its constraints.",
+      "We call you back to clarify the brief and visit the site if needed.",
+      "You receive a detailed quotation and a clear schedule."
+    ],
+    "free": "Study and quotation with no obligation.",
+    "preferTalk": "Prefer to talk directly?",
+    "title": "Describe your project, we prepare your quote.",
+    "subtitle": "The more details you share — location, surface, budget, timing — the more precise our first proposal will be."
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "body": "The link may be wrong or the page may have moved. Here are a few ways to continue.",
+    "home": "Back to home"
+  },
+  "privacy": {
+    "unavailable": "The privacy policy is temporarily unavailable. Contact us to receive it."
+  },
+  "investment": {
+    "seoTitle": "Invest in A-Frame nature retreats in Morocco",
+    "seoDescription": "Wooden A-frame houses for nature-inspired tourist accommodation between Marrakech and Essaouira (RN8).",
+    "hero": {
+      "discuss": "Discuss Your Investment",
+      "meeting": "Book a Meeting",
+      "location": "Marrakech — RN8 — Essaouira · Morocco",
+      "eyebrow": "Invest with A-FRAME DREAM",
+      "title": "Your Smart Investment Starts Here.",
+      "subtitle": "Discover a new way to invest in nature-inspired tourism accommodation in Morocco through modern A-Frame wooden houses."
+    },
+    "map": {
+      "title": "Marrakech — RN8 — Essaouira",
+      "description": "Schematic map: the RN8 links Marrakech, to the east, with Essaouira on the Atlantic coast; the project area lies along this corridor.",
+      "marrakech": "Marrakech",
+      "essaouira": "Essaouira",
+      "ocean": "Atlantic Ocean",
+      "atlas": "High Atlas",
+      "zone": "Project area · RN8 corridor",
+      "schematic": "Schematic map, approximate",
+      "openMaps": "Open in Google Maps"
+    },
+    "market": {
+      "source": "Source",
+      "viewTable": "View data table",
+      "year": "Year",
+      "value": "Value",
+      "vs": "vs {{year}}",
+      "scopes": {
+        "national": "Morocco",
+        "marrakech": "Marrakech",
+        "essaouira": "Essaouira",
+        "other": "Other indicators"
+      },
+      "eyebrow": "Tourism in Morocco",
+      "title": "A destination with strong momentum.",
+      "body": "Morocco welcomed a record number of visitors in 2025, and Marrakech remains the country’s leading destination for overnight stays. Essaouira, at the other end of the RN8, continues to grow. These official figures describe the market context in which the project is being developed.",
+      "note": "Sources: Moroccan Ministry of Tourism, Tourism Observatory, Office des Changes. National and regional figures are market context only; they do not predict the performance of a specific project.",
+      "indicators": {
+        "arrivals": "Tourist arrivals in Morocco",
+        "overnights": "Overnight stays in classified accommodation",
+        "receipts": "Travel receipts",
+        "marrakechOvernights": "Overnight stays in Marrakech",
+        "marrakechOccupancy": "Occupancy rate in Marrakech",
+        "essaouiraOvernights": "Overnight stays in Essaouira"
+      },
+      "series": {
+        "arrivals": "Tourist arrivals in Morocco (millions)",
+        "receipts": "Travel receipts (billion MAD)"
+      }
+    },
+    "units": {
+      "million": "M",
+      "billionMad": "bn MAD",
+      "percent": "%"
+    },
+    "modals": {
+      "discussTitle": "Discuss your investment",
+      "discussIntro": "Share your questions: our investment team will reply and can send you the investment study.",
+      "meetingTitle": "Book a meeting",
+      "meetingIntro": "Suggest a date and time. We meet in Marrakech or by video call; we confirm by email."
+    },
+    "disclaimerTitle": "Disclaimer",
+    "process": {
+      "step": "Step {{n}}",
+      "eyebrow": "Investment process",
+      "title": "Six clear steps.",
+      "subtitle": "A transparent path from first discovery to formal agreements."
+    },
+    "cta": {
+      "primary": "Talk to Our Investment Team",
+      "or": "Or go straight to the",
+      "guidePage": "investment guide page",
+      "title": "Are You Ready for a New Investment Experience?",
+      "body": "Our investment team will answer your questions, share the investment study and walk you through the participation options."
+    },
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "A passionate team dedicated to sustainable and innovative architecture.",
+      "body": "Our mission is to build modern A-frame houses that combine elegant design, comfort, respect for nature and genuine tourism opportunities.\n\nA-FRAME DREAM brings together architecture, timber construction and landscaping expertise in Marrakech. We design every unit as a place people will want to stay in — light-filled, warm and quietly integrated into the Moroccan landscape."
+    },
+    "overview": {
+      "eyebrow": "Project overview",
+      "title": "The A-frame, reimagined for Moroccan hospitality.",
+      "body": "The A-frame is one of architecture's most recognisable forms: two steep roof planes meeting at the ridge, creating a generous, vertical interior and a silhouette that reads instantly in the landscape.\n\nWe build it with insulated wooden construction and prefabricated components prepared in the workshop, so on-site installation is faster, cleaner and less disruptive to the land. High-performance envelopes, natural ventilation, shading and solar energy integration keep the houses comfortable while limiting their energy needs.\n\nThe result is a modern tourist accommodation unit — private, warm and designed to sit in harmony with the Moroccan landscape."
+    },
+    "location": {
+      "eyebrow": "Location",
+      "title": "Between Marrakech and Essaouira, along the RN8.",
+      "body": "The project will start in Morocco, on the RN8 corridor linking Marrakech to Essaouira — the route that connects the country's leading tourist city to the Atlantic coast.\n\nThe landscape along the way shifts from the Haouz plains to rolling countryside and the argan woodland that surrounds Essaouira. It is a setting of wide horizons, clear skies and quiet, where travellers already pass between two internationally known destinations.\n\nThe exact plots and phasing are presented in the investment study."
+    },
+    "features": {
+      "eyebrow": "Why this project",
+      "title": "Six reasons to look closer.",
+      "subtitle": "Each topic is detailed — with figures — in the investment study shared on request."
+    },
+    "gallery": {
+      "eyebrow": "Project gallery",
+      "title": "Renders, materials and settings.",
+      "subtitle": "Exterior and interior renders, wooden structures, landscapes, pools and the construction process."
+    },
+    "faq": {
+      "eyebrow": "Investment FAQ",
+      "title": "Your questions, answered."
+    },
+    "disclaimer": "Information on this page is provided for general information only and does not constitute an offer, a solicitation or financial advice. No return, income or occupancy level is promised. Tourism figures are official national and regional statistics given as market context. Any participation is subject to the investment study, due diligence and formal agreements.",
+    "fallback": {
+      "highlights": [
+        {
+          "title": "The A-frame concept",
+          "text": "An iconic silhouette with tall, bright interiors.",
+          "icon": "triangle"
+        },
+        {
+          "title": "Insulated wooden construction",
+          "text": "A high-performance envelope for comfort in summer and winter.",
+          "icon": "layers"
+        },
+        {
+          "title": "Prefabricated components",
+          "text": "Elements prepared precisely in the workshop.",
+          "icon": "boxes"
+        },
+        {
+          "title": "Installation efficiency",
+          "text": "A shorter, cleaner build that respects the land.",
+          "icon": "timer"
+        },
+        {
+          "title": "Energy efficiency",
+          "text": "Insulation, natural ventilation and solar shading.",
+          "icon": "leaf"
+        },
+        {
+          "title": "Solar energy",
+          "text": "Integrated solar solutions for greater autonomy.",
+          "icon": "sun"
+        },
+        {
+          "title": "Modern tourist accommodation",
+          "text": "Comfortable units designed to welcome travellers.",
+          "icon": "bed-double"
+        },
+        {
+          "title": "In harmony with the landscape",
+          "text": "A discreet presence, at the scale of the Moroccan landscape.",
+          "icon": "mountain"
+        }
+      ],
+      "location": [
+        {
+          "title": "The RN8 corridor",
+          "text": "The road linking Marrakech to Essaouira and the Atlantic coast.",
+          "icon": "route"
+        },
+        {
+          "title": "The Marrakech side",
+          "text": "Morocco's leading tourist destination, served by Marrakech-Menara international airport.",
+          "icon": "plane"
+        },
+        {
+          "title": "The Essaouira side",
+          "text": "A UNESCO World Heritage medina and the Atlantic coastline.",
+          "icon": "waves"
+        },
+        {
+          "title": "An open landscape",
+          "text": "Countryside, wide horizons and argan woodland near Essaouira.",
+          "icon": "trees"
+        }
+      ],
+      "features": [
+        {
+          "title": "Revenue & Services",
+          "text": "Nature-inspired tourist accommodation complemented by guest services. The operating model is detailed in the investment study.",
+          "icon": "concierge-bell"
+        },
+        {
+          "title": "Tourism in Morocco",
+          "text": "A destination that welcomed a record number of visitors in 2025, with Marrakech leading overnight stays.",
+          "icon": "globe"
+        },
+        {
+          "title": "Return on Investment",
+          "text": "We do not publish projections online. Assumptions and figures are presented in the investment study, provided on request.",
+          "icon": "chart-line"
+        },
+        {
+          "title": "Environmental Sustainability",
+          "text": "Wood, prefabrication, energy sobriety and solar power: a controlled impact on the site.",
+          "icon": "leaf"
+        },
+        {
+          "title": "Architectural Design",
+          "text": "Distinctive, elegant and photogenic A-frame architecture.",
+          "icon": "triangle"
+        },
+        {
+          "title": "Flexibility & Mobility",
+          "text": "Prefabricated, modular units adaptable to different sites.",
+          "icon": "move"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Discover the project",
+          "text": "Explore the concept, the location and the market context.",
+          "icon": ""
+        },
+        {
+          "title": "Request the investment guide",
+          "text": "Receive the presentation guide immediately.",
+          "icon": ""
+        },
+        {
+          "title": "Schedule a discussion",
+          "text": "Meet our team in Marrakech or by video call.",
+          "icon": ""
+        },
+        {
+          "title": "Review the investment study",
+          "text": "Analyse the assumptions, costs and timeline.",
+          "icon": ""
+        },
+        {
+          "title": "Discuss participation options",
+          "text": "Define together the participation option that suits you.",
+          "icon": ""
+        },
+        {
+          "title": "Formal agreements",
+          "text": "Where applicable, proceed through written agreements.",
+          "icon": ""
+        }
+      ]
+    }
+  },
+  "home": {
+    "seoDescription": "Wooden construction, A-frame houses and cabins, swimming pools, gardens and outdoor living in Morocco, designed and built from Marrakech.",
+    "intro": {
+      "eyebrow": "A-FRAME DREAM",
+      "title": "Architecture that begins with the landscape."
+    },
+    "about": {
+      "eyebrow": "About us",
+      "title": "A Marrakech studio for wood, water and gardens.",
+      "body": "A-FRAME DREAM brings together design, construction and landscaping under one roof. Based in Gueliz, Marrakech, we accompany private clients, hospitality projects and landowners from the first sketch to the finished space.\n\nOur conviction is simple: well-designed wooden architecture, carefully placed in its landscape, creates places that are comfortable in every season and that age gracefully."
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "From the timber frame to the garden.",
+      "subtitle": "Five complementary areas of expertise, coordinated by a single team."
+    },
+    "projects": {
+      "eyebrow": "Projects",
+      "title": "Projects rooted in their landscape.",
+      "subtitle": "Our portfolio grows with each project. Discover the flagship A-frame retreat we are developing between Marrakech and Essaouira."
+    },
+    "why": {
+      "eyebrow": "Why A-FRAME DREAM",
+      "title": "One team, one vision, from design to delivery.",
+      "subtitle": "We combine architectural design, timber construction and landscaping, so every element of your project speaks the same language."
+    },
+    "approach": {
+      "eyebrow": "Our construction approach",
+      "title": "From an idea to a place to live.",
+      "subtitle": "A clear, collaborative process — so you always know what comes next."
+    },
+    "investment": {
+      "eyebrow": "Investment opportunity",
+      "title": "A-frame nature retreats between Marrakech and Essaouira.",
+      "subtitle": "We are developing modern A-frame wooden houses for nature-inspired tourism accommodation along the RN8, between Marrakech and Essaouira. Discover the concept, the market context and how to take part.",
+      "location": "Marrakech — RN8 — Essaouira · Morocco"
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "title": "Materials, light and landscape.",
+      "subtitle": "A selection of images from our projects and workshops."
+    },
+    "blog": {
+      "eyebrow": "Journal",
+      "title": "Ideas on wood, water and outdoor living."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions"
+    },
+    "contact": {
+      "eyebrow": "Let’s talk",
+      "title": "Tell us about your project.",
+      "subtitle": "A house, a cabin, a pool or a garden: share your idea and we will get back to you to arrange a first conversation."
+    }
+  }
+}

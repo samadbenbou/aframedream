@@ -21,15 +21,18 @@ export default defineConfig(({ mode }) => {
       target: 'es2022',
       sourcemap: false,
       chunkSizeWarningLimit: 900,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks(id: string) {
-            if (!id.includes('node_modules')) return undefined;
-            if (/[\\/](three|@react-three)[\\/]/.test(id)) return 'three';
-            if (/[\\/]gsap[\\/]/.test(id)) return 'gsap';
-            if (/[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/.test(id)) return 'charts';
-            if (/[\\/](laravel-echo|pusher-js)[\\/]/.test(id)) return 'realtime';
-            return undefined;
+          // Heavy libraries get their own chunks, without pulling shared deps (React scheduler etc.) into them,
+          // so the site shell never downloads three.js or recharts unless a page actually needs them.
+          codeSplitting: {
+            includeDependenciesRecursively: false,
+            groups: [
+              { name: 'three', test: /node_modules[\\/](three|@react-three)[\\/]/ },
+              { name: 'gsap', test: /node_modules[\\/]gsap[\\/]/ },
+              { name: 'charts', test: /node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
+              { name: 'realtime', test: /node_modules[\\/](laravel-echo|pusher-js)[\\/]/ },
+            ],
           },
         },
       },
