@@ -17,12 +17,8 @@ return [
         'es' => 'Gueliz, Marrakech 40000, Marruecos',
     ],
     'contact.map_url' => 'https://www.google.com/maps/search/?api=1&query=Gueliz%2C%20Marrakech%2040000%2C%20Morocco',
-    'contact.opening_hours' => [
-        'fr' => 'Du lundi au samedi, sur rendez-vous',
-        'ar' => 'من الاثنين إلى السبت، بموعد مسبق',
-        'en' => 'Monday to Saturday, by appointment',
-        'es' => 'De lunes a sábado, con cita previa',
-    ],
+    // Opening hours are not known yet — enter them in Admin → Settings → Contact (left empty so nothing is invented).
+    'contact.opening_hours' => ['fr' => null, 'ar' => null, 'en' => null, 'es' => null],
 
     // Social — YouTube and Facebook stay empty until the official pages exist
     'social.handle' => '@aframedreamma',

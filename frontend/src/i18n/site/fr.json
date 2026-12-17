@@ -5,7 +5,7 @@
     "services": "Services",
     "projects": "Réalisations",
     "investment": "Investissement",
-    "blog": "Journal",
+    "blog": "Blog",
     "contact": "Contact",
     "menu": "Menu",
     "close": "Fermer le menu",
@@ -247,7 +247,7 @@
       "about": "À propos",
       "projects": "Réalisations",
       "investment": "Investir avec nous",
-      "blog": "Journal",
+      "blog": "Blog",
       "contact": "Contact",
       "quote": "Demander un devis",
       "guide": "Guide investisseur"
@@ -577,7 +577,7 @@
       "subtitle": "Une sélection d’images de nos projets et de nos ateliers."
     },
     "blog": {
-      "eyebrow": "Journal",
+      "eyebrow": "Blog",
       "title": "Idées sur le bois, l’eau et la vie en extérieur."
     },
     "faq": {

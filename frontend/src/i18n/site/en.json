@@ -1,11 +1,11 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About",
+    "about": "About Us",
     "services": "Services",
     "projects": "Projects",
     "investment": "Investment",
-    "blog": "Journal",
+    "blog": "Blog",
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close menu",
@@ -247,7 +247,7 @@
       "about": "About us",
       "projects": "Projects",
       "investment": "Invest with us",
-      "blog": "Journal",
+      "blog": "Blog",
       "contact": "Contact",
       "quote": "Request a quote",
       "guide": "Investment guide"
@@ -577,7 +577,7 @@
       "subtitle": "A selection of images from our projects and workshops."
     },
     "blog": {
-      "eyebrow": "Journal",
+      "eyebrow": "Blog",
       "title": "Ideas on wood, water and outdoor living."
     },
     "faq": {
