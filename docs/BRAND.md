@@ -15,25 +15,29 @@ The official A-FRAME DREAM identity (logo + Brand Guidelines PDF) is the referen
 Derived tints (same hues) are defined in `frontend/src/styles/index.css` (`taupe-dark`, `sage-light`, `sand-light`, `line`, `night*` for the admin dark mode).
 PDF documents use the same palette (`backend/resources/views/pdf`).
 
-## Logo — ACTION REQUIRED
+## Logo
 
-The official logo files were **not in the repository** when the platform was built, and no vector master was supplied
-with the brief. The site therefore uses a **provisional** geometric symbol (three interlocking triangle outlines) with a
-text wordmark. This is a placeholder, not a redesign.
+The official logo is the owner's artwork, taken from the A-FRAME DREAM reference site
+(aframedream.framer.website) as two-colour PNGs (taupe `#6D6155`, sage `#AFA584`, transparent background). It is used
+as supplied — nothing was redrawn or re-typeset.
 
-To install the official logo:
+| File (`frontend/public/brand/`) | Origin | Use |
+|---|---|---|
+| `logo-primary.png` (846×232) | official horizontal logo, unchanged | header, admin, light backgrounds |
+| `logo-stacked.png` (560×649) | official stacked logo, unchanged | JSON-LD organisation logo, large placements |
+| `symbol.png` (486×422) | cropped from the stacked logo | collapsed sidebar, chat avatar, loader |
+| `*-white.png` | same artwork filled white — the treatment the owner uses on the Investment Guide cover | footer, login, dark mode, PDFs on charcoal |
+| `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | symbol on ivory; strokes slightly thickened so the hairline symbol stays legible at 16–32 px | browser tab, home screen |
 
-1. Export the official vector masters (SVG) — do not auto-trace the raster logo; if only a raster exists, have the
-   vector master redrawn faithfully by the designer.
-2. Copy them to `frontend/public/brand/` with these names: `logo-primary.svg`, `logo-white.svg`, `symbol.svg`,
-   `symbol-white.svg`, `favicon.svg`.
-3. Set `OFFICIAL_LOGO_INSTALLED = true` in `frontend/src/config/brand.ts` and rebuild.
-4. For PDFs, copy `logo-primary.svg` to `backend/storage/app/brand/logo-primary.svg` (used by quotation, invoice and
-   investment-guide templates when present).
+PDF templates use `backend/resources/brand/*.png` (same files) through `App\Services\Pdf\Brand`.
 
-Rules enforced in code: the `<Logo>` component never stretches (height-driven, `width: auto`), uses the white
-monochrome version on dark backgrounds, the symbol-only version for favicon/avatars, and keeps a minimum width of
-140 px for the full logo.
+**Recommended:** ask the designer for the vector masters (SVG). Then export them with the same base names, drop them
+in `frontend/public/brand/` and change the extensions in `LOGO_FILES` (`frontend/src/config/brand.ts`); for PDFs copy
+them to `backend/storage/app/brand/` (`logo-primary.svg`, `logo-primary-white.svg`, `symbol.svg`,
+`symbol-white.svg`) — they override the PNGs automatically. A designer-made favicon can replace the derived one.
+
+Rules enforced in code: `<Logo>` is height-driven (`width: auto`, never stretched), uses the white version on dark
+backgrounds and the symbol alone only where the full logo cannot fit.
 
 ## Typography
 
@@ -52,6 +56,9 @@ Arabic text is never letter-spaced or upper-cased (CSS guards in `index.css`), a
 
 ## Imagery
 
-No approved photography was available in the repository. Image fields in the CMS are empty and the website renders
-branded architectural line-art placeholders. Upload approved photography in **Admin → Content → Media library** and
-assign it to services, projects, page sections and the gallery.
+The seeded imagery comes from the owner's reference site (`backend/database/seeders/assets/media`, converted to
+WebP): A-frame renders, an interior, and the two founders' portraits. `MediaSeeder` copies them to the public disk,
+registers them in **Admin → Content → Media library** and fills image fields that are still empty (it never replaces
+an image chosen in the admin). The renders are concept visuals — they are captioned as such in the gallery and are not
+presented as completed projects. Pools and landscaping have no approved imagery yet and keep the branded
+line-art placeholders until photography is uploaded.

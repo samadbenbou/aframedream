@@ -156,8 +156,8 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <aside className={clsx('fixed inset-y-0 start-0 z-40 hidden flex-col border-e border-line bg-white transition-[width] duration-300 lg:flex dark:border-night-3 dark:bg-night-2', collapsed ? 'w-[72px]' : 'w-64')}>
         <div className={clsx('flex h-16 items-center border-b border-line dark:border-night-3', collapsed ? 'justify-center' : 'px-5')}>
           <Link to="/admin" aria-label="A-FRAME DREAM — Admin" className="flex items-center">
-            <span className="dark:hidden">{collapsed ? <Symbol className="h-7 w-auto" /> : <Logo />}</span>
-            <span className="hidden dark:block">{collapsed ? <Symbol white className="h-7 w-auto" /> : <Logo variant="white" />}</span>
+            <span className="dark:hidden">{collapsed ? <Symbol className="h-7 w-auto" /> : <Logo className="h-9" />}</span>
+            <span className="hidden dark:block">{collapsed ? <Symbol white className="h-7 w-auto" /> : <Logo variant="white" className="h-9" />}</span>
           </Link>
         </div>
         <Sidebar collapsed={collapsed} />
@@ -174,7 +174,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <div className="absolute inset-0 bg-charcoal/45" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-0 start-0 flex w-[82%] max-w-[300px] flex-col bg-white shadow-2xl dark:bg-night-2">
             <div className="flex h-16 items-center justify-between border-b border-line px-5 dark:border-night-3">
-              <span className="dark:hidden"><Logo /></span><span className="hidden dark:block"><Logo variant="white" /></span>
+              <span className="dark:hidden"><Logo className="h-9" /></span><span className="hidden dark:block"><Logo variant="white" className="h-9" /></span>
               <button type="button" onClick={() => setMobileOpen(false)} className="rounded p-1.5 text-taupe hover:bg-ivory dark:hover:bg-night-3" aria-label={t('common.close')}><X className="h-5 w-5" /></button>
             </div>
             <Sidebar collapsed={false} onNavigate={() => setMobileOpen(false)} />

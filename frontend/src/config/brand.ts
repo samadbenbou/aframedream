@@ -1,9 +1,14 @@
 /**
- * Brand configuration.
- * Set OFFICIAL_LOGO_INSTALLED to true once the official SVG masters have been copied to
- * /public/brand (logo-primary.svg, logo-white.svg, symbol.svg, symbol-white.svg, favicon.svg).
+ * Official logo files in /public/brand. They are the owner's artwork (exported from the A-FRAME DREAM reference
+ * site): the horizontal and stacked logos as supplied, the symbol cropped from the stacked logo, and white versions
+ * (same artwork, filled white) for dark backgrounds. When vector masters are available, export them with the same
+ * names as .svg and change the extensions here — nothing else needs to change.
  */
-export const OFFICIAL_LOGO_INSTALLED = false;
+export const LOGO_FILES = {
+  horizontal: { primary: '/brand/logo-primary.png', white: '/brand/logo-primary-white.png', width: 846, height: 232 },
+  stacked: { primary: '/brand/logo-stacked.png', white: '/brand/logo-stacked-white.png', width: 560, height: 649 },
+  symbol: { primary: '/brand/symbol.png', white: '/brand/symbol-white.png', width: 486, height: 422 },
+} as const;
 
 export const BRAND = {
   name: 'A-FRAME DREAM',

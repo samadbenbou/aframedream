@@ -74,7 +74,7 @@ class PublicContentApiTest extends TestCase
         $this->getJson('/api/v1/pages/investment?locale=es')->assertOk()
             ->assertJsonCount(6, 'data.collections.market_indicators')
             ->assertJsonCount(2, 'data.collections.market_series')
-            ->assertJsonCount(8, 'data.data.faqs')
+            ->assertJsonCount(11, 'data.data.faqs')
             ->assertJsonPath('data.data.project.alternates.en', 'a-frame-nature-retreat-marrakech-essaouira')
             ->assertJsonStructure(['data' => ['collections' => ['market_series' => [['data' => ['points' => [['label', 'value']], 'source_url']]]]]]);
     }
@@ -122,8 +122,8 @@ class PublicContentApiTest extends TestCase
             ->assertJsonPath('data.title', '¿Qué es una casa A-Frame?');
 
         $this->getJson('/api/v1/projects?locale=ar')->assertOk()->assertJsonCount(1, 'data');
-        $this->getJson('/api/v1/faqs?context=investment&locale=fr')->assertOk()->assertJsonCount(8, 'data');
-        $this->getJson('/api/v1/collections/team_members?locale=en')->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/faqs?context=investment&locale=fr')->assertOk()->assertJsonCount(11, 'data');
+        $this->getJson('/api/v1/collections/team_members?locale=en')->assertOk()->assertJsonCount(2, 'data');
         $this->getJson('/api/v1/collections/does_not_exist')->assertNotFound();
         $this->getJson('/api/v1/gallery')->assertOk()->assertJsonCount(0, 'data');
     }

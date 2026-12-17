@@ -275,7 +275,9 @@
     "tabMeeting": "Book a meeting",
     "meetingSubtitle": "Choose a date and time; we will confirm the appointment by email or phone.",
     "title": "Let’s talk about your next project.",
-    "subtitle": "Tell us what you would like to build or develop. We will reply to arrange a first conversation."
+    "subtitle": "Tell us what you would like to build or develop. We will reply to arrange a first conversation.",
+    "bookingPrefer": "Prefer to pick a time slot yourself?",
+    "bookingOpen": "Open the online calendar"
   },
   "quote": {
     "howTitle": "How it works",

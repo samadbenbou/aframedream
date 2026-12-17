@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SettingsSeeder::class,      // contact, social, company, documents, SEO settings
             ContentSeeder::class,       // pages, services, FAQs, collections (4 languages)
+            MediaSeeder::class,         // the owner's visuals → media library + empty image fields
             AdminUserSeeder::class,     // first administrator from ADMIN_EMAIL / ADMIN_PASSWORD
         ]);
     }

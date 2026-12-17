@@ -275,7 +275,9 @@
     "tabMeeting": "Reservar una cita",
     "meetingSubtitle": "Elija fecha y hora; confirmaremos la cita por correo o por teléfono.",
     "title": "Hablemos de su próximo proyecto.",
-    "subtitle": "Cuéntenos qué desea construir o desarrollar. Le responderemos para organizar una primera conversación."
+    "subtitle": "Cuéntenos qué desea construir o desarrollar. Le responderemos para organizar una primera conversación.",
+    "bookingPrefer": "¿Prefiere elegir usted mismo la franja horaria?",
+    "bookingOpen": "Abrir la agenda en línea"
   },
   "quote": {
     "howTitle": "Cómo funciona",

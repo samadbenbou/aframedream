@@ -181,10 +181,10 @@ return [
 
     'gallery' => [
         'content' => [
-            'en' => ['eyebrow' => 'Project gallery', 'title' => 'Renders, materials and settings.', 'subtitle' => 'Exterior and interior renders, wooden structures, landscapes, pools and the construction process.'],
-            'fr' => ['eyebrow' => 'Galerie du projet', 'title' => 'Rendus, matériaux et paysages.', 'subtitle' => 'Rendus extérieurs et intérieurs, structures bois, paysages, piscines et étapes de construction.'],
-            'ar' => ['eyebrow' => 'معرض المشروع', 'title' => 'تصاميم ومواد ومشاهد طبيعية.', 'subtitle' => 'تصاميم خارجية وداخلية، هياكل خشبية، مناظر طبيعية، مسابح ومراحل البناء.'],
-            'es' => ['eyebrow' => 'Galería del proyecto', 'title' => 'Renders, materiales y paisajes.', 'subtitle' => 'Renders exteriores e interiores, estructuras de madera, paisajes, piscinas y proceso de construcción.'],
+            'en' => ['eyebrow' => 'Project gallery', 'title' => 'Renders, materials and settings.', 'subtitle' => 'Concept visuals of the A-frame units, inside and out. Site photographs and the construction process will be added as the project progresses.'],
+            'fr' => ['eyebrow' => 'Galerie du projet', 'title' => 'Rendus, matériaux et paysages.', 'subtitle' => 'Visuels d’ambiance des unités A-Frame, en extérieur et en intérieur. Les photos du site et des étapes de construction seront ajoutées au fil du projet.'],
+            'ar' => ['eyebrow' => 'معرض المشروع', 'title' => 'تصاميم ومواد ومشاهد طبيعية.', 'subtitle' => 'صور توضيحية لوحدات A-Frame من الخارج والداخل. ستُضاف صور الموقع ومراحل البناء مع تقدّم المشروع.'],
+            'es' => ['eyebrow' => 'Galería del proyecto', 'title' => 'Renders, materiales y paisajes.', 'subtitle' => 'Imágenes conceptuales de las unidades A-Frame, por fuera y por dentro. Las fotos del terreno y del proceso de construcción se añadirán a medida que avance el proyecto.'],
         ],
     ],
 

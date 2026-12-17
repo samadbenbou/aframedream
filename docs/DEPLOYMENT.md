@@ -37,7 +37,7 @@ cp .env.example .env          # then edit: APP_URL, DB_*, MAIL_*, REVERB_*, SANC
 composer install --no-dev --optimize-autoloader
 php artisan key:generate
 php artisan reverb:install    # or set REVERB_APP_ID / KEY / SECRET yourself (random strings)
-php artisan migrate --seed    # settings + 4-language content + first admin (ADMIN_EMAIL / ADMIN_PASSWORD)
+php artisan migrate --seed    # settings, 4-language content, the owner's visuals (media library) + first admin (ADMIN_EMAIL / ADMIN_PASSWORD)
 php artisan guides:generate --if-missing   # builds the investment-guide PDFs (fr, ar, en, es) from CMS content
 php artisan storage:link
 cd ../frontend && npm ci && npm run build
@@ -69,7 +69,8 @@ memory_limit = 512M
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, HTTPS only, `SESSION_SECURE_COOKIE=true`
 - [ ] SMTP credentials set (`MAIL_*`) and a test e-mail received; SPF/DKIM for aframedream.ma
 - [ ] `LEADS_NOTIFY_EMAILS` set
-- [ ] Official logo SVGs + Madani Arabic font files installed (docs/BRAND.md)
+- [ ] Madani Arabic font files installed; optional logo SVG masters (docs/BRAND.md)
+- [ ] Contact details, company figures and booking link confirmed (README → Owner actions)
 - [ ] Company legal identifiers (ICE, RC, IF, Patente, CNSS, bank/RIB) filled in Admin → Settings — they print on quotations and invoices
 - [ ] Privacy policy reviewed by a legal advisor (Moroccan Law 09-08 / CNDP declaration) and `privacy.version` updated
 - [ ] Investment guide PDFs reviewed (or replaced with designed versions) in Admin → Investment guides

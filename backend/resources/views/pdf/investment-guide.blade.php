@@ -52,7 +52,7 @@
 <htmlpageheader name="guideHeader">
     <table width="100%" style="border-bottom: 0.3mm solid #D8CDBA; padding-bottom: 2mm;">
         <tr>
-            <td style="text-align: {{ $start }}; width: 50%;"><img src="{{ $logo['path'] }}" style="height: 6.5mm;" /> <span style="font-family: montserrat; font-size: 7.5pt; letter-spacing: 2pt; color: #716B63;">&nbsp;A-FRAME DREAM</span></td>
+            <td style="text-align: {{ $start }}; width: 50%;"><img src="{{ $logo['path'] }}" style="height: 7mm;" /></td>
             <td style="text-align: {{ $end }}; width: 50%;" class="eyebrow">{{ $t('kicker') }}</td>
         </tr>
     </table>
@@ -70,11 +70,7 @@
 <div style="position: fixed; left: 0; top: 0; width: 210mm; height: 297mm; background-color: #302E2A;"></div>
 <div style="position: fixed; {{ $start }}: 0; top: 0; width: 6mm; height: 297mm; background-color: #716B63;"></div>
 <div style="position: fixed; {{ $start }}: 22mm; top: 26mm; width: 166mm;">
-    <img src="{{ $logoWhite['path'] }}" style="height: 20mm;" />
-    @unless($logoWhite['official'])
-        <div style="text-align: {{ $start }}; font-family: montserrat; font-size: 13pt; letter-spacing: 4pt; color: #F7F5F0; margin-top: 3mm;" dir="ltr">A-FRAME</div>
-        <div style="text-align: {{ $start }}; font-family: montserrat; font-size: 8pt; letter-spacing: 8pt; color: #B0AE8F;" dir="ltr">DREAM</div>
-    @endunless
+    <img src="{{ $logoWhite['path'] }}" style="height: 15mm;" />
 </div>
 <div style="position: fixed; {{ $start }}: 22mm; top: 112mm; width: 160mm;">
     <div style="font-size: 9pt; letter-spacing: {{ $rtl ? '0' : '3pt' }}; text-transform: {{ $upper }}; color: #B0AE8F;">{{ $hero['eyebrow'] ?? $t('kicker') }}</div>

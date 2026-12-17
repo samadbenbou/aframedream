@@ -114,7 +114,6 @@ class DocumentPdfService
                 ? max(0, $doc->issue_date->diffInDays($doc->valid_until)) : (int) Setting::get('documents.quote_validity_days', 30),
             'paymentDays' => (int) Setting::get('documents.payment_terms_days', 30),
             'logo' => $forPdf ? Brand::logoForPdf() : Brand::logoDataUri(),
-            'symbolSvg' => Brand::symbolSvg(),
             'money' => fn ($v) => self::money($v, $doc->currency ?: 'MAD', $l),
             'amount' => fn ($v) => self::amount($v, $l),
             'currencyLabel' => self::currencyLabel($doc->currency ?: 'MAD', $l),

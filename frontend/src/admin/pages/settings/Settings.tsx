@@ -14,7 +14,7 @@ interface SettingRow { value: SettingValue; group: string; is_translatable: bool
 type Kind = 'text' | 'email' | 'url' | 'tel' | 'number' | 'textarea' | 'image' | 'currency';
 
 const GROUPS: Array<{ key: string; icon: typeof Phone; sections: Array<{ key: string; fields: Array<[string, Kind]> }> }> = [
-  { key: 'contact', icon: Phone, sections: [{ key: 'contact', fields: [['contact.email', 'email'], ['contact.phone', 'tel'], ['contact.phone_display', 'tel'], ['contact.whatsapp', 'tel'], ['contact.address', 'text'], ['contact.opening_hours', 'text'], ['contact.map_url', 'url']] }] },
+  { key: 'contact', icon: Phone, sections: [{ key: 'contact', fields: [['contact.email', 'email'], ['contact.phone', 'tel'], ['contact.phone_display', 'tel'], ['contact.whatsapp', 'tel'], ['contact.address', 'text'], ['contact.opening_hours', 'text'], ['contact.map_url', 'url'], ['contact.booking_url', 'url']] }] },
   { key: 'social', icon: Share2, sections: [{ key: 'social', fields: [['social.handle', 'text'], ['social.instagram', 'url'], ['social.tiktok', 'url'], ['social.youtube', 'url'], ['social.facebook', 'url']] }] },
   { key: 'company', icon: Building2, sections: [
     { key: 'brand', fields: [['company.name', 'text'], ['company.tagline', 'text'], ['company.description', 'textarea']] },

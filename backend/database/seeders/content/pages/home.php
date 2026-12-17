@@ -233,10 +233,10 @@ return [
 
     'gallery' => [
         'content' => [
-            'en' => ['eyebrow' => 'Gallery', 'title' => 'Materials, light and landscape.', 'subtitle' => 'A selection of images from our projects and workshops.'],
-            'fr' => ['eyebrow' => 'Galerie', 'title' => 'Matières, lumière et paysage.', 'subtitle' => 'Une sélection d’images de nos projets et de nos ateliers.'],
-            'ar' => ['eyebrow' => 'معرض الصور', 'title' => 'مواد وضوء ومشهد طبيعي.', 'subtitle' => 'مختارات من صور مشاريعنا وورشاتنا.'],
-            'es' => ['eyebrow' => 'Galería', 'title' => 'Materiales, luz y paisaje.', 'subtitle' => 'Una selección de imágenes de nuestros proyectos y talleres.'],
+            'en' => ['eyebrow' => 'Gallery', 'title' => 'Materials, light and landscape.', 'subtitle' => 'Concept visuals of the A-frame homes and outdoor spaces we design — photographs of our sites will join them as projects are completed.'],
+            'fr' => ['eyebrow' => 'Galerie', 'title' => 'Matières, lumière et paysage.', 'subtitle' => 'Des visuels d’ambiance des maisons A-Frame et des espaces extérieurs que nous concevons — les photos de nos chantiers les rejoindront au fil des réalisations.'],
+            'ar' => ['eyebrow' => 'معرض الصور', 'title' => 'مواد وضوء ومشهد طبيعي.', 'subtitle' => 'صور توضيحية لمنازل A-Frame والفضاءات الخارجية التي نصمّمها، وستنضاف إليها صور أوراشنا مع إنجاز المشاريع.'],
+            'es' => ['eyebrow' => 'Galería', 'title' => 'Materiales, luz y paisaje.', 'subtitle' => 'Imágenes conceptuales de las casas A-Frame y los espacios exteriores que diseñamos; las fotos de nuestras obras se sumarán a medida que se completen los proyectos.'],
         ],
     ],
 

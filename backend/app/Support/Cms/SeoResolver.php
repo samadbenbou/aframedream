@@ -170,7 +170,7 @@ final class SeoResolver
             'url' => $base.'/'.$locale,
             'email' => Setting::get('contact.email', 'contact@aframedream.ma'),
             'telephone' => Setting::get('contact.phone', '+212604537295'),
-            'logo' => $base.'/brand/symbol.svg',
+            'logo' => $base.'/brand/logo-stacked.png',
             'address' => [
                 '@type' => 'PostalAddress', 'streetAddress' => 'Gueliz', 'addressLocality' => 'Marrakech',
                 'postalCode' => '40000', 'addressCountry' => 'MA',

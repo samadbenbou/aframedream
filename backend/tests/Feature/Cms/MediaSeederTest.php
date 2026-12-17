@@ -1,0 +1,75 @@
+<?php
+
+namespace Tests\Feature\Cms;
+
+use App\Models\CollectionItem;
+use App\Models\GalleryItem;
+use App\Models\Media;
+use App\Models\PageSection;
+use App\Models\Setting;
+use Database\Seeders\ContentSeeder;
+use Database\Seeders\MediaSeeder;
+use Database\Seeders\SettingsSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class MediaSeederTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+        $this->seed([SettingsSeeder::class, ContentSeeder::class]);
+    }
+
+    public function test_it_installs_the_owner_visuals_and_fills_empty_image_fields(): void
+    {
+        $this->seed(MediaSeeder::class);
+
+        Storage::disk('public')->assertExists('media/site/aframe-cabins-waterside-dusk.webp');
+        Storage::disk('public')->assertExists('media/site/team-samad-benbou.webp');
+        $this->assertSame(9, Media::count());
+        $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', PageSection::where('page', 'home')->where('key', 'hero')->first()->data['image']);
+        $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', Setting::get('seo.og_image'));
+        $this->assertGreaterThan(0, GalleryItem::where('collection', 'investment')->count());
+
+        // gallery captions disclose that the renders are concept visuals
+        $this->assertStringStartsWith('Concept visual', GalleryItem::first()->tr('caption', 'en'));
+    }
+
+    public function test_it_never_replaces_an_image_chosen_in_the_admin_and_is_idempotent(): void
+    {
+        $section = PageSection::where('page', 'home')->where('key', 'about')->first();
+        $section->update(['data' => array_merge($section->data, ['image' => 'media/2026/12/chosen.jpg'])]);
+
+        $this->seed(MediaSeeder::class);
+        $this->seed(MediaSeeder::class);
+
+        $this->assertSame('media/2026/12/chosen.jpg', $section->fresh()->data['image']);
+        $this->assertSame(9, Media::count());
+        $this->assertSame(13, GalleryItem::count());
+    }
+
+    public function test_reference_figures_are_seeded_inactive_until_verified(): void
+    {
+        $stats = CollectionItem::where('group', 'stats')->get();
+
+        $this->assertCount(4, $stats);
+        $this->assertTrue($stats->every(fn ($s) => $s->is_active === false));
+
+        $this->getJson('/api/v1/pages/about?locale=en')
+            ->assertOk()
+            ->assertJsonCount(0, 'data.collections.stats')
+            ->assertJsonCount(2, 'data.collections.team_members');
+    }
+
+    public function test_booking_url_is_exposed_in_site_settings(): void
+    {
+        $this->getJson('/api/v1/site?locale=fr')
+            ->assertOk()
+            ->assertJsonPath('data.contact.booking_url', 'https://calendly.com/myaframedream/a-frame-investing');
+    }
+}

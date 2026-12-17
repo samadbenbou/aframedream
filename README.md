@@ -67,13 +67,22 @@ Defined in `backend/config/permissions.php`.
 
 ## Owner actions before launch
 
-1. **Official logo** — add the SVG masters (docs/BRAND.md). The current symbol is a provisional placeholder.
-2. **Madani Arabic** — add the licensed font files (web: `.woff2`, PDFs: `.ttf`).
-3. **Photography** — upload approved photos/renders in Admin → Media library (no stock images are used).
-4. **Legal identifiers** — ICE, RC, IF, Patente, CNSS, bank / RIB in Admin → Settings (printed on quotations and invoices).
-5. **Privacy policy** — have the seeded draft reviewed (Law 09-08 / CNDP) and update the policy version.
-6. **Social links** — YouTube and Facebook URLs in Admin → Settings once the pages exist.
-7. **SMTP** — configure `MAIL_*` so lead notifications, guide links and documents are e-mailed.
-8. **Tourism figures** — reviewed against official releases each year in Admin → Collections → Market indicators.
+1. **Contact details** — the brief's details are used (contact@aframedream.ma, +212 604-537295, Gueliz). The reference
+   site also shows +212 (0) 661-488052, Invest@aframedream.ma and an address on the N8 (Tafetacht, Kechoula 44102):
+   confirm which are current in Admin → Settings → Contact.
+2. **Company figures** — the reference site's figures (189K MAD invested, +4 investors, +2 years, +1 A-frame built) are
+   seeded **inactive**. Check each against company records, then switch it on in Admin → Content → Collections.
+3. **Booking link** — the reference site's Calendly page is linked next to the meeting forms; clear it in
+   Settings → Contact if it is no longer used.
+4. **Madani Arabic** — add the licensed font files (web: `.woff2`, PDFs: `.ttf`).
+5. **Photography** — the seeded visuals are the reference site's concept renders (captioned as such). Confirm the
+   rights to use them and add real site photos — pools and landscaping have none yet.
+6. **Logo masters (optional)** — the official logo is installed from the reference site's PNGs; SVG masters from the
+   designer can replace them without code changes (docs/BRAND.md).
+7. **Legal identifiers** — ICE, RC, IF, Patente, CNSS, bank / RIB in Admin → Settings (printed on quotations and invoices).
+8. **Privacy policy** — have the seeded draft reviewed (Law 09-08 / CNDP) and update the policy version.
+9. **Social links** — YouTube and Facebook URLs in Admin → Settings once the pages exist.
+10. **SMTP** — configure `MAIL_*` so lead notifications, guide links and documents are e-mailed.
+11. **Tourism figures** — reviewed against official releases each year in Admin → Collections → Market indicators.
 
 See `docs/DEPLOYMENT.md` for the production setup.

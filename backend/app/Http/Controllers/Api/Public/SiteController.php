@@ -55,6 +55,7 @@ class SiteController extends PublicController
                 'address' => $address,
                 'map_url' => $s('contact.map_url') ?: 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Gueliz, Marrakech 40000, Morocco'),
                 'opening_hours' => $tr('contact.opening_hours'),
+                'booking_url' => $s('contact.booking_url') ?: null,
             ],
             'social' => [
                 'handle' => $s('social.handle', '@aframedreamma'),

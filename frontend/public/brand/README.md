@@ -1,18 +1,6 @@
 # Brand assets
 
-The files in this folder are **provisional**. The official A-FRAME DREAM logo (vector master) was
-not present in the repository when the platform was built, so the symbol here is a geometric
-placeholder and the wordmark is rendered as text by `src/components/brand/Logo.tsx`.
+Official A-FRAME DREAM logo files (owner's artwork, from the reference site). See `docs/BRAND.md` for origin,
+variants and how to switch to vector masters. Paths are configured in `src/config/brand.ts` (`LOGO_FILES`).
 
-To install the official identity, add these files (same names) and set `OFFICIAL_LOGO_INSTALLED = true`
-in `src/config/brand.ts`:
-
-| File | Use |
-|---|---|
-| `logo-primary.svg` | Full logo, taupe + sage, for white / ivory backgrounds |
-| `logo-white.svg` | Full logo, white monochrome, for dark backgrounds |
-| `symbol.svg` | Symbol only (three interlocking triangles), taupe + sage |
-| `symbol-white.svg` | Symbol only, white |
-| `favicon.svg` | Symbol on ivory, square |
-
-Do not stretch, recolour, add effects, or re-typeset the wordmark. Minimum full-logo width: 140 px.
+Do not stretch, recolour (other than the white version), add effects, or re-typeset the wordmark.

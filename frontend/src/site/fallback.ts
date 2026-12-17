@@ -18,6 +18,7 @@ export function fallbackSite(locale: Locale): SiteData {
       address: BRAND.contact.address,
       map_url: 'https://maps.google.com/?q=Gueliz%2C%20Marrakech%2040000%2C%20Morocco',
       opening_hours: null,
+      booking_url: null,
     },
     social: { handle: BRAND.social.handle, instagram: BRAND.social.instagram, youtube: null, facebook: null, tiktok: BRAND.social.tiktok },
     navigation: { services: [] },

@@ -18,6 +18,7 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { Gallery } from '../components/Gallery';
 import { Modal } from '../components/Modal';
 import { LeadForm } from '../forms/LeadForm';
+import { BookingLink } from '../components/BookingLink';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { HeroPoster } from '../three/HeroPoster';
@@ -78,6 +79,7 @@ export default function InvestmentPage() {
             <p className="eyebrow">{t('nav.investment')}</p>
             <h2 className="mt-3 text-2xl font-semibold text-charcoal sm:text-3xl">{t(`investment.modals.${m}Title`)}</h2>
             <p className="mb-8 mt-3 max-w-xl text-[14px] leading-relaxed text-charcoal-soft">{t(`investment.modals.${m}Intro`)}</p>
+            {m === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
             <LeadForm variant={m === 'discuss' ? 'investment' : 'meeting'} compact />
           </div>
         </Modal>

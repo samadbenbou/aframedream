@@ -11,6 +11,7 @@ import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { SocialLinks } from '../layout/SocialLinks';
 import { LeadForm } from '../forms/LeadForm';
+import { BookingLink } from '../components/BookingLink';
 import { WhatsAppIcon } from '@/components/icons/Social';
 
 export default function ContactPage() {
@@ -75,6 +76,7 @@ export default function ContactPage() {
               </div>
               <h2 className="text-2xl font-semibold text-charcoal">{mode === 'contact' ? t('contact.formTitle') : text(details, 'meeting_title', t('contact.tabMeeting'))}</h2>
               <p className="mt-2 mb-8 text-[14px] text-charcoal-soft">{mode === 'contact' ? t('contact.formSubtitle') : text(details, 'meeting_body', t('contact.meetingSubtitle'))}</p>
+              {mode === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
               <LeadForm key={mode} variant={mode} />
             </div>
           </Reveal>

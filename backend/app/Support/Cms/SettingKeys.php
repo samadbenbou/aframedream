@@ -24,6 +24,7 @@ final class SettingKeys
             'contact.address' => ['contact', true, true, $str],
             'contact.map_url' => ['contact', false, true, $url],
             'contact.opening_hours' => ['contact', true, true, $str],
+            'contact.booking_url' => ['contact', false, true, $url], // online scheduling page (e.g. Calendly)
             // Social
             'social.handle' => ['social', false, true, 'nullable|string|max:60'],
             'social.instagram' => ['social', false, true, $url],

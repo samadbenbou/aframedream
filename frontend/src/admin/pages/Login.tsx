@@ -50,7 +50,7 @@ export default function Login() {
           </g>
         </svg>
         <div className="relative flex h-full flex-col justify-between p-14 text-ivory">
-          <Logo variant="white" />
+          <Logo variant="white" className="h-12 self-start" />
           <div>
             <p className="text-[11px] uppercase tracking-[0.24em] text-sage">{t('auth.side_eyebrow')}</p>
             <p className="mt-4 max-w-md text-[30px] font-semibold leading-tight">{t('auth.side_title')}</p>

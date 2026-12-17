@@ -23,7 +23,7 @@ export interface SiteData {
   company: { name: string; tagline: string | null; description: string | null };
   contact: {
     email: string; phone: string; phone_display: string; whatsapp: string; whatsapp_url: string;
-    address: string; map_url: string | null; opening_hours: string | null;
+    address: string; map_url: string | null; opening_hours: string | null; booking_url: string | null;
   };
   social: { handle: string; instagram: string | null; youtube: string | null; facebook: string | null; tiktok: string | null };
   navigation: { services: ServiceSummary[] };

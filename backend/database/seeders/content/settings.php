@@ -19,6 +19,8 @@ return [
     'contact.map_url' => 'https://www.google.com/maps/search/?api=1&query=Gueliz%2C%20Marrakech%2040000%2C%20Morocco',
     // Opening hours are not known yet — enter them in Admin → Settings → Contact (left empty so nothing is invented).
     'contact.opening_hours' => ['fr' => null, 'ar' => null, 'en' => null, 'es' => null],
+    // Online booking page linked from the owner's reference site (aframedream.framer.website). Clear it in Settings if unused.
+    'contact.booking_url' => 'https://calendly.com/myaframedream/a-frame-investing',
 
     // Social — YouTube and Facebook stay empty until the official pages exist
     'social.handle' => '@aframedreamma',

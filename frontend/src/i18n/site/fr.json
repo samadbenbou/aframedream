@@ -275,7 +275,9 @@
     "tabMeeting": "Prendre rendez-vous",
     "meetingSubtitle": "Choisissez une date et une heure ; nous confirmons le rendez-vous par e-mail ou par téléphone.",
     "title": "Parlons de votre prochain projet.",
-    "subtitle": "Dites-nous ce que vous souhaitez construire ou développer. Nous vous répondrons pour organiser un premier échange."
+    "subtitle": "Dites-nous ce que vous souhaitez construire ou développer. Nous vous répondrons pour organiser un premier échange.",
+    "bookingPrefer": "Vous préférez choisir un créneau vous-même ?",
+    "bookingOpen": "Ouvrir l’agenda en ligne"
   },
   "quote": {
     "howTitle": "Comment ça se passe",

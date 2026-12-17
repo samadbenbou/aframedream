@@ -7,6 +7,7 @@
 $i = fn (array $title, ?array $body = null, array $data = []) => ['title' => $title, 'body' => $body, 'data' => $data];
 
 $ministry = 'https://mtaess.gov.ma/fr/chiffres-cles/';
+$reference = 'Reference site aframedream.framer.website — verify before publishing';
 
 return [
     'why_choose' => [
@@ -168,8 +169,29 @@ return [
         $i(['fr' => 'Simple information pour le moment', 'ar' => 'مجرّد استعلام في الوقت الحالي', 'en' => 'Information only for now', 'es' => 'Solo información por ahora'], null, ['value' => 'information_only']),
     ],
 
-    // Intentionally empty until the owner adds verified content
-    'team_members' => [],
+    // Founders as presented on the owner's reference site (aframedream.framer.website); portraits are installed by MediaSeeder.
+    'team_members' => [
+        $i(
+            ['fr' => 'Samad BENBOU', 'ar' => 'Samad BENBOU', 'en' => 'Samad BENBOU', 'es' => 'Samad BENBOU'],
+            ['fr' => 'Fondateur', 'ar' => 'المؤسس', 'en' => 'Founder', 'es' => 'Fundador'],
+            ['image' => 'media/site/team-samad-benbou.webp', 'linkedin' => null]
+        ),
+        $i(
+            ['fr' => 'Soumiya TAGUIYA', 'ar' => 'Soumiya TAGUIYA', 'en' => 'Soumiya TAGUIYA', 'es' => 'Soumiya TAGUIYA'],
+            ['fr' => 'Relations investisseurs', 'ar' => 'علاقات المستثمرين', 'en' => 'Investor relations', 'es' => 'Relaciones con inversores'],
+            ['image' => 'media/site/team-soumiya-taguiya.webp', 'linkedin' => null]
+        ),
+    ],
+
+    // Intentionally empty until the owner adds real testimonials
     'testimonials' => [],
-    'stats' => [],
+
+    // Figures shown on the owner's reference site. Seeded INACTIVE: the owner confirms each one against company records,
+    // then switches it on in Admin → Content → Collections → Company figures.
+    'stats' => array_map(fn ($item) => $item + ['is_active' => false], [
+        $i(['fr' => 'Dirhams investis', 'ar' => 'درهم مستثمر', 'en' => 'Dirhams invested', 'es' => 'Dírhams invertidos'], null, ['value' => '189K', 'unit' => '', 'source' => $reference]),
+        $i(['fr' => 'Investisseurs', 'ar' => 'مستثمرين', 'en' => 'Investors', 'es' => 'Inversores'], null, ['value' => '+4', 'unit' => '', 'source' => $reference]),
+        $i(['fr' => 'Années d’expérience', 'ar' => 'سنوات من الخبرة', 'en' => 'Years of experience', 'es' => 'Años de experiencia'], null, ['value' => '+2', 'unit' => '', 'source' => $reference]),
+        $i(['fr' => 'A-Frame construite', 'ar' => 'منزل A-Frame مُنجَز', 'en' => 'A-frame built', 'es' => 'A-Frame construida'], null, ['value' => '+1', 'unit' => '', 'source' => $reference]),
+    ]),
 ];

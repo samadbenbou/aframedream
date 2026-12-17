@@ -21,7 +21,7 @@ return [
         'contact_budget_options' => ['label' => 'Project budget options (contact / quote form)', 'data' => ['value']],
         'investment_interests' => ['label' => 'Investment interest options', 'data' => ['value']],
         'testimonials' => ['label' => 'Testimonials', 'data' => ['author', 'role', 'image']],
-        'stats' => ['label' => 'Company figures (only verified figures)', 'data' => ['value', 'unit']],
+        'stats' => ['label' => 'Company figures (only verified figures)', 'data' => ['value', 'unit', 'source']],
     ],
 
     'pages' => [

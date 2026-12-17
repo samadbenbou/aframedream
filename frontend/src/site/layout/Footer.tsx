@@ -18,7 +18,7 @@ export function Footer() {
       <div className="container-arch">
         <div className="grid gap-12 border-b border-ivory/10 py-16 md:grid-cols-12 lg:py-24">
           <div className="md:col-span-12 lg:col-span-4">
-            <Logo variant="white" />
+            <Logo variant="white" className="h-12 lg:h-14" />
             <p className="mt-8 max-w-sm text-[14px] leading-relaxed text-ivory/65">
               {site.company.description || t('footer.description')}
             </p>

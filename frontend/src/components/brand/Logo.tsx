@@ -1,44 +1,43 @@
-import { OFFICIAL_LOGO_INSTALLED } from '@/config/brand';
+import { LOGO_FILES } from '@/config/brand';
 import clsx from 'clsx';
 
 type Variant = 'primary' | 'white';
 
 /**
- * A-FRAME DREAM logo.
- * When OFFICIAL_LOGO_INSTALLED is true the official SVG masters in /public/brand are used untouched.
- * Until then a provisional symbol + text wordmark is shown (documented in docs/BRAND.md).
+ * Official A-FRAME DREAM logo (files in /public/brand, see docs/BRAND.md).
+ * The artwork is used as supplied — never re-typeset, recoloured beyond the white version, or redrawn.
+ * `primary` (taupe + sage) for light backgrounds, `white` for dark backgrounds and photos.
  */
-export function Logo({ variant = 'primary', className, symbolOnly = false, title = 'A-FRAME DREAM' }: {
-  variant?: Variant; className?: string; symbolOnly?: boolean; title?: string;
+export function Logo({ variant = 'primary', className, stacked = false, title = 'A-FRAME DREAM' }: {
+  variant?: Variant; className?: string; stacked?: boolean; title?: string;
 }) {
-  const white = variant === 'white';
-  if (OFFICIAL_LOGO_INSTALLED) {
-    const src = symbolOnly ? (white ? '/brand/symbol-white.svg' : '/brand/symbol.svg') : white ? '/brand/logo-white.svg' : '/brand/logo-primary.svg';
-    return <img src={src} alt={title} className={clsx(symbolOnly ? 'h-9 w-auto' : 'h-11 w-auto min-w-[140px]', className)} />;
-  }
+  const files = stacked ? LOGO_FILES.stacked : LOGO_FILES.horizontal;
   return (
-    <span className={clsx('inline-flex items-center gap-3', className)} aria-label={title} role="img" dir="ltr">
-      <Symbol white={white} className={symbolOnly ? 'h-9 w-auto' : 'h-9 w-auto shrink-0'} />
-      {!symbolOnly && (
-        <span className={clsx('flex flex-col leading-none font-sans', white ? 'text-ivory' : 'text-taupe')} aria-hidden="true">
-          <span className="text-[15px] font-semibold tracking-[0.28em]">A-FRAME</span>
-          <span className={clsx('mt-1 text-[10.5px] font-medium tracking-[0.62em]', white ? 'text-ivory/80' : 'text-sage')}>DREAM</span>
-        </span>
-      )}
-    </span>
+    <img
+      src={variant === 'white' ? files.white : files.primary}
+      alt={title}
+      width={files.width}
+      height={files.height}
+      decoding="async"
+      draggable={false}
+      className={clsx('block w-auto max-w-full select-none object-contain object-left rtl:object-right', className ?? (stacked ? 'h-24' : 'h-10 lg:h-11'))}
+    />
   );
 }
 
+/** Symbol only (nested triangles), for compact places: collapsed sidebar, chat avatar, loader. */
 export function Symbol({ white = false, className }: { white?: boolean; className?: string }) {
-  const a = white ? '#FFFFFF' : '#716B63';
-  const b = white ? '#FFFFFF' : '#B0AE8F';
+  const files = LOGO_FILES.symbol;
   return (
-    <svg viewBox="0 0 120 100" className={className} aria-hidden="true" focusable="false">
-      <g fill="none" strokeWidth="3" strokeLinejoin="miter">
-        <path d="M48 10 L88 90 L8 90 Z" stroke={a} />
-        <path d="M72 10 L112 90 L32 90 Z" stroke={b} />
-        <path d="M60 52 L79 90 L41 90 Z" stroke={a} />
-      </g>
-    </svg>
+    <img
+      src={white ? files.white : files.primary}
+      alt=""
+      aria-hidden="true"
+      width={files.width}
+      height={files.height}
+      decoding="async"
+      draggable={false}
+      className={clsx('block w-auto select-none', className)}
+    />
   );
 }
