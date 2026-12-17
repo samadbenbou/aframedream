@@ -1,0 +1,70 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  BarChart3, BookOpen, Briefcase, Building2, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers,
+  LayoutDashboard, LayoutTemplate, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download,
+} from 'lucide-react';
+
+export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat'; end?: boolean }
+export interface NavGroup { key: string; items: NavItem[] }
+
+export const NAV: NavGroup[] = [
+  { key: 'main', items: [{ key: 'overview', to: '/admin', icon: LayoutDashboard, ability: 'dashboard.view', end: true }] },
+  {
+    key: 'crm',
+    items: [
+      { key: 'leads', to: '/admin/leads', icon: UserSquare2, ability: 'crm.view' },
+      { key: 'clients', to: '/admin/clients', icon: Building2, ability: 'crm.view' },
+      { key: 'client_projects', to: '/admin/client-projects', icon: FolderKanban, ability: 'crm.view' },
+    ],
+  },
+  {
+    key: 'erp',
+    items: [
+      { key: 'quotations', to: '/admin/quotations', icon: FileSpreadsheet, ability: 'quotes.view' },
+      { key: 'invoices', to: '/admin/invoices', icon: Receipt, ability: 'invoices.view' },
+    ],
+  },
+  {
+    key: 'content',
+    items: [
+      { key: 'pages', to: '/admin/content/pages', icon: LayoutTemplate, ability: 'cms.manage' },
+      { key: 'services', to: '/admin/content/services', icon: Briefcase, ability: 'cms.manage' },
+      { key: 'projects', to: '/admin/content/projects', icon: Layers, ability: 'cms.manage' },
+      { key: 'blog', to: '/admin/content/blog', icon: BookOpen, ability: 'cms.manage' },
+      { key: 'blog_categories', to: '/admin/content/blog-categories', icon: Tags, ability: 'cms.manage' },
+      { key: 'faqs', to: '/admin/content/faqs', icon: HelpCircle, ability: 'cms.manage' },
+      { key: 'gallery', to: '/admin/content/gallery', icon: Images, ability: 'cms.manage' },
+      { key: 'collections', to: '/admin/content/collections', icon: ListTree, ability: 'cms.manage' },
+      { key: 'media', to: '/admin/content/media', icon: Shapes, ability: 'cms.manage' },
+    ],
+  },
+  {
+    key: 'investment',
+    items: [
+      { key: 'guides', to: '/admin/investment/guides', icon: Download, ability: 'guides.manage' },
+      { key: 'market_data', to: '/admin/content/collections/market_indicators', icon: BarChart3, ability: 'cms.manage' },
+    ],
+  },
+  {
+    key: 'communication',
+    items: [{ key: 'chat', to: '/admin/chat', icon: MessagesSquare, ability: 'chat.use', badge: 'chat' }],
+  },
+  {
+    key: 'system',
+    items: [
+      { key: 'settings', to: '/admin/settings', icon: Settings, ability: 'settings.manage' },
+      { key: 'users', to: '/admin/users', icon: Users, ability: 'users.manage' },
+    ],
+  },
+];
+
+/** Segment → nav label key (for breadcrumbs). */
+export const SEGMENT_LABELS: Record<string, string> = {
+  leads: 'nav.leads', clients: 'nav.clients', 'client-projects': 'nav.client_projects', quotations: 'nav.quotations',
+  invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
+  blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
+  media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', settings: 'nav.settings',
+  users: 'nav.users', profile: 'nav.profile', new: 'common.new',
+};
+
+export { FileText };
