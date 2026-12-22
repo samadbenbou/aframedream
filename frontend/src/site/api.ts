@@ -1,12 +1,19 @@
 /** React Query hooks for the public API (docs/API.md §1). */
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { api } from '@/lib/api';
+import { api as http } from '@/lib/api';
 import type { Locale } from '@/lib/locales';
 import type {
   BlogCategory, CollectionItem, Faq, GalleryItem, PageData, Paginated, PostDetail, PostSummary, ProjectDetail,
   ProjectSummary, ServiceDetail, ServiceSummary, SiteData, Wrapped,
 } from '@/lib/types';
 import { useSite } from './context';
+
+/** Opened from the dashboard's Preview button (?preview=1): signed-in editors also see unpublished content. */
+const PREVIEW = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === '1';
+const api = {
+  get: <T,>(path: string, query: Record<string, string | number | boolean | null | undefined>, locale: Locale) =>
+    http.get<T>(path, PREVIEW ? { ...query, preview: 1 } : query, locale),
+};
 
 const unwrap = <T,>(p: Promise<Wrapped<T>>) => p.then((r) => r.data);
 

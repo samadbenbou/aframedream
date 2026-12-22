@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { usePage } from '../api';
 import { usePath } from '../context';
-import { text } from '../utils';
+import { isShown, text } from '../utils';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
@@ -21,7 +21,11 @@ export default function AboutPage() {
   const s = (k: string) => page?.sections?.[k];
   const hero = s('hero')?.content;
   const team = page?.collections?.team_members ?? [];
-  const values = page?.collections?.why_choose ?? [];
+  // Values written in the page section win; otherwise the shared "why choose us" list is shown.
+  const ownValues = s('values')?.content?.items;
+  const values: Array<{ id: number; title?: string | null; body?: string | null; data?: { icon?: unknown } }> = Array.isArray(ownValues) && ownValues.length
+    ? (ownValues as Array<{ title?: string; text?: string }>).map((v, i) => ({ id: i, title: v.title, body: v.text }))
+    : page?.collections?.why_choose ?? [];
   const stats = page?.collections?.stats ?? [];
 
   return (
@@ -66,16 +70,16 @@ export default function AboutPage() {
         </section>
       )}
 
-      {(s('values') || values.length > 0) && (
+      {s('values') && (
         <section className="bg-ivory py-24 sm:py-28">
           <div className="container-arch">
             <SectionHeading eyebrow={text(s('values')?.content, 'eyebrow', t('home.why.eyebrow'))} title={text(s('values')?.content, 'title', t('home.why.title'))} subtitle={text(s('values')?.content, 'subtitle')} />
             {text(s('values')?.content, 'body') && <Prose source={text(s('values')?.content, 'body')} className="mb-12 max-w-3xl" />}
-            <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <div className={'grid gap-px border border-line bg-line sm:grid-cols-2 ' + (values.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
               {values.map((v) => (
                 <div key={v.id} className="bg-ivory p-8">
-                  <ServiceIcon name={(v.data?.icon as string) ?? null} className="h-6 w-6 text-taupe" />
-                  <h3 className="mt-6 text-lg font-semibold">{v.title}</h3>
+                  {v.data && <ServiceIcon name={(v.data.icon as string) ?? null} className="mb-6 h-6 w-6 text-taupe" />}
+                  <h3 className="text-lg font-semibold">{v.title}</h3>
                   {v.body && <p className="mt-3 text-[14px] leading-relaxed text-charcoal-soft">{v.body}</p>}
                 </div>
               ))}
@@ -84,7 +88,7 @@ export default function AboutPage() {
         </section>
       )}
 
-      {team.length > 0 && (
+      {s('team') && team.length > 0 && (
         <section className="border-t border-line bg-ivory py-24 sm:py-28">
           <div className="container-arch">
             <SectionHeading eyebrow={text(s('team')?.content, 'eyebrow', t('about.team'))} title={text(s('team')?.content, 'title', t('about.teamTitle'))} subtitle={text(s('team')?.content, 'subtitle')} />
@@ -107,7 +111,7 @@ export default function AboutPage() {
           <Link to={path('investment')} className="btn-outline">{t('cta.discoverInvestment')}</Link>
         </div>
       </section>
-      <ContactCtaSection section={s('contact_cta')} />
+      {isShown(page, 'contact_cta') && <ContactCtaSection section={s('contact_cta')} />}
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowDown } from 'lucide-react';
@@ -7,7 +6,8 @@ import clsx from 'clsx';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Section } from '@/lib/types';
-import { usePath, useSite } from '../context';
+import { CmsLink } from '../components/CmsLink';
+import { useSite } from '../context';
 import { imageUrl, text } from '../utils';
 import { createProgressStore } from './progress';
 import { STAGES, smoothstep, stageIndexAt } from './stages';
@@ -46,8 +46,7 @@ function useMedia(query: string): boolean {
  */
 export function HeroExperience({ section }: { section?: Section }) {
   const { t } = useTranslation('site');
-  const { locale } = useSite();
-  const path = usePath();
+  const { locale, openGuide } = useSite();
   const reduce = !!useReducedMotion();
   const small = useMedia('(max-width: 767px)');
   const coarse = useMedia('(pointer: coarse)');
@@ -124,6 +123,7 @@ export function HeroExperience({ section }: { section?: Section }) {
   }, [store, reduce]);
 
   const c = section?.content;
+  const guide = { guide: openGuide };
   const title = text(c, 'title', t('hero.title'));
   const subtitle = text(c, 'subtitle', t('hero.subtitle'));
   const eyebrow = text(c, 'eyebrow', t('hero.eyebrow'));
@@ -163,9 +163,9 @@ export function HeroExperience({ section }: { section?: Section }) {
             <h1 id="hero-title" className="text-[2.6rem] font-semibold leading-[1.02] tracking-tight text-charcoal sm:text-6xl lg:text-[5.2rem]">{title}</h1>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-charcoal-soft sm:text-lg">{subtitle}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to={path('services')} className="btn-dark">{text(c, 'cta_primary', t('hero.ctaServices'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
-              <Link to={path('investment')} className="btn-outline bg-ivory/60 backdrop-blur-sm">{text(c, 'cta_secondary', t('hero.ctaInvestment'))}</Link>
-              <Link to={path('contact')} className="btn max-sm:hidden! justify-start px-0 text-charcoal underline decoration-sage underline-offset-[6px] hover:text-taupe sm:px-3">{text(c, 'cta_tertiary', t('hero.ctaContact'))}</Link>
+              <CmsLink to={section?.data?.cta_primary_link} fallback="services" actions={guide} className="btn-dark">{text(c, 'cta_primary', t('hero.ctaServices'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
+              <CmsLink to={section?.data?.cta_secondary_link} fallback="investment" actions={guide} className="btn-outline bg-ivory/60 backdrop-blur-sm">{text(c, 'cta_secondary', t('hero.ctaInvestment'))}</CmsLink>
+              <CmsLink to={section?.data?.cta_tertiary_link} fallback="contact" actions={guide} className="btn max-sm:hidden! justify-start px-0 text-charcoal underline decoration-sage underline-offset-[6px] hover:text-taupe sm:px-3">{text(c, 'cta_tertiary', t('hero.ctaContact'))}</CmsLink>
             </div>
           </div>
         </div>

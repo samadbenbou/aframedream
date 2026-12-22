@@ -43,7 +43,7 @@ function barPath(x: number, y: number, w: number, h: number) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export function SeriesChart({ title, series, height = 280 }: { title: string; series: MarketSeriesData; height?: number }) {
+export function SeriesChart({ title, note, series, height = 280 }: { title: string; note?: string | null; series: MarketSeriesData; height?: number }) {
   const { t } = useTranslation('site');
   const { locale } = useSite();
   const [wrapRef, width] = useWidth<HTMLDivElement>();
@@ -95,6 +95,7 @@ export function SeriesChart({ title, series, height = 280 }: { title: string; se
         <figcaption id={titleId} className="text-[15px] font-semibold text-charcoal">{title}</figcaption>
         {unit && <span className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-taupe">{unit}</span>}
       </div>
+      {note && <p className="mt-1 text-[12px] leading-relaxed text-charcoal-soft">{note}</p>}
       <div ref={wrapRef} className="relative mt-5" dir="ltr">
         {width > 0 && (
           <svg width={geo.W} height={height} role="img" aria-label={title} className="block overflow-visible"

@@ -5,6 +5,11 @@ export function sectionOf(page: PageData | undefined, key: string): Section | un
   return page?.sections?.[key];
 }
 
+/** False once the CMS has answered without this section (hidden or unpublished); true while loading or offline. */
+export function isShown(page: PageData | undefined, key: string): boolean {
+  return !page || !!page.sections?.[key];
+}
+
 export function text(content: SectionContent | undefined, field: keyof SectionContent | string, fallback = ''): string {
   const v = content?.[field as string];
   return typeof v === 'string' && v.trim() !== '' ? v : fallback;

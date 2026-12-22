@@ -8,7 +8,8 @@ import { api, ApiError } from '@/lib/api';
 import { formatDate, LOCALE_META, LOCALES, type Locale } from '@/lib/locales';
 import type { GuideRequestPayload, GuideRequestResult, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
-import { getUtm } from '../utils';
+import { usePage } from '../api';
+import { getUtm, text } from '../utils';
 import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
@@ -30,6 +31,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation('site');
   const { locale, site } = useSite();
   const uid = useId();
+  const done = usePage('guide').data?.sections?.success?.content;
   const [result, setResult] = useState<GuideRequestResult | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const countries = useMemo(() => countryOptions(locale), [locale]);
@@ -86,15 +88,15 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   if (result) {
     return (
       <SuccessPanel
-        title={t('guide.successTitle')}
-        body={result.download_url ? t('guide.successBody') : t('guide.noGuideYet')}
+        title={text(done, 'title', t('guide.successTitle'))}
+        body={result.download_url ? text(done, 'body', t('guide.successBody')) : text(done, 'unavailable', t('guide.noGuideYet'))}
         reference={result.reference}
         referenceLabel={t('forms.reference')}
       >
         {result.download_url ? (
           <div className="w-full">
             <a href={result.download_url} className="btn-primary" download>
-              <Download className="h-4 w-4" aria-hidden="true" /> {t('guide.downloadNow')}
+              <Download className="h-4 w-4" aria-hidden="true" /> {text(done, 'cta_primary', t('guide.downloadNow'))}
             </a>
             {result.guide && (
               <p className="mt-4 flex items-center gap-2 text-[12px] text-taupe">

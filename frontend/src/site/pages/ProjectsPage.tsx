@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { usePage, useProjects } from '../api';
 import { usePath, useSite } from '../context';
-import { text } from '../utils';
+import { isShown, text } from '../utils';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
@@ -31,7 +31,8 @@ export default function ProjectsPage() {
   return (
     <>
       <Seo title={page?.seo?.title || text(hero, 'title', t('nav.projects'))} description={page?.seo?.description || text(hero, 'subtitle', t('projects.subtitle'))} />
-      <PageHero eyebrow={text(hero, 'eyebrow', t('nav.projects'))} title={text(hero, 'title', t('projects.title'))} subtitle={text(hero, 'subtitle', t('projects.subtitle'))} crumbs={[{ label: t('nav.projects') }]} />
+      <PageHero eyebrow={text(hero, 'eyebrow', t('nav.projects'))} title={text(hero, 'title', t('projects.title'))} subtitle={text(hero, 'subtitle', t('projects.subtitle'))}
+        image={page?.sections?.hero?.data?.image || undefined} crumbs={[{ label: t('nav.projects') }]} />
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-arch">
           {usedServices.length > 1 && (
@@ -56,7 +57,7 @@ export default function ProjectsPage() {
           )}
         </div>
       </section>
-      <ContactCtaSection section={page?.sections?.contact_cta} />
+      {isShown(page, 'contact_cta') && <ContactCtaSection section={page?.sections?.contact_cta} />}
     </>
   );
 }

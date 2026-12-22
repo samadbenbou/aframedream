@@ -21,7 +21,7 @@ export interface PageSectionAdmin {
 
 const STANDARD_KEYS = ['eyebrow', 'title', 'subtitle', 'body', 'cta_primary', 'cta_secondary', 'cta_tertiary'];
 const SEO_KEYS = ['seo_title', 'seo_description'];
-const LINK_TARGETS = ['services', 'projects', 'investment', 'about', 'contact', 'quote', 'guide', 'blog', 'home', 'privacy', 'whatsapp', 'phone', 'email'];
+const LINK_TARGETS = ['services', 'projects', 'investment', 'about', 'contact', 'quote', 'meeting', 'guide', 'blog', 'home', 'privacy', 'whatsapp', 'phone', 'email'];
 const isImageKey = (k: string) => /(^|_)(image|poster|og_image|background)$/.test(k);
 const isImagesKey = (k: string) => /(^|_)images$/.test(k);
 const isLinkKey = (k: string) => /_link$/.test(k) || k === 'link';
@@ -59,9 +59,9 @@ export default function PageEditor() {
         title={t(`pages.names.${page}`, { defaultValue: page })} subtitle={t('cms.page_editor_help')}
       />
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.isLoading ? (
-        <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]"><Skeleton className="h-80" /><Skeleton className="h-[480px]" /></div>
+        <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]"><Skeleton className="h-80" /><Skeleton className="h-[480px]" /></div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
           <Card padded={false} className="h-max lg:sticky lg:top-20">
             <p className="border-b border-line px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-taupe dark:border-night-3 dark:text-ivory/50">{t('cms.sections')}</p>
             <ul className="p-1.5">
@@ -73,7 +73,7 @@ export default function PageEditor() {
                       <span className="truncate text-[13px] font-medium">{t(`pages.sections.${s.key}`, { defaultValue: s.key })}</span>
                     </button>
                     <TranslationDots status={s.translation_status} />
-                    <div className="flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                    <div className="hidden group-focus-within:flex group-hover:flex">
                       <button type="button" className="rounded p-1 text-taupe hover:text-charcoal disabled:opacity-30 dark:hover:text-ivory" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t('common.move_up')}><ArrowUp className="h-3 w-3" /></button>
                       <button type="button" className="rounded p-1 text-taupe hover:text-charcoal disabled:opacity-30 dark:hover:text-ivory" disabled={i === sections.length - 1} onClick={() => move(i, 1)} aria-label={t('common.move_down')}><ArrowDown className="h-3 w-3" /></button>
                     </div>
