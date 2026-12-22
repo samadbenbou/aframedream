@@ -189,6 +189,16 @@ return [
         ],
     ],
 
+    // The calendar itself is the booking URL in Settings → Contact
+    'booking' => [
+        'content' => [
+            'fr' => ['eyebrow' => 'Rendez-vous', 'title' => 'Réservez un échange avec notre équipe.', 'subtitle' => 'Choisissez directement le créneau qui vous convient dans notre agenda. Nous répondons à vos questions sur le projet et les modalités de participation.'],
+            'en' => ['eyebrow' => 'Book a meeting', 'title' => 'Schedule a call with our team.', 'subtitle' => 'Pick the time that suits you directly in our calendar. We will answer your questions about the project and how to take part.'],
+            'ar' => ['eyebrow' => 'حجز موعد', 'title' => 'احجز موعدًا مع فريقنا.', 'subtitle' => 'اختر الوقت الذي يناسبك مباشرة في جدول مواعيدنا، وسنجيب عن أسئلتك حول المشروع وصيغ المشاركة.'],
+            'es' => ['eyebrow' => 'Reservar una cita', 'title' => 'Reserve una reunión con nuestro equipo.', 'subtitle' => 'Elija directamente en nuestra agenda el horario que le convenga. Responderemos a sus preguntas sobre el proyecto y las formas de participar.'],
+        ],
+    ],
+
     'faq' => [
         'content' => [
             'en' => ['eyebrow' => 'Investment FAQ', 'title' => 'Your questions, answered.'],

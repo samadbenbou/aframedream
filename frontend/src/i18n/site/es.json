@@ -12,7 +12,8 @@
     "allServices": "Todos los servicios",
     "language": "Idioma",
     "skip": "Saltar al contenido",
-    "main": "Navegación principal"
+    "main": "Navegación principal",
+    "toggleServices": "Mostrar los servicios"
   },
   "cta": {
     "requestQuote": "Solicitar presupuesto",
@@ -189,7 +190,8 @@
       "consent": "Acepte la política de privacidad.",
       "tooMany": "Demasiados intentos. Vuelva a intentarlo en unos minutos.",
       "generic": "Se ha producido un error. Inténtelo de nuevo o contáctenos por WhatsApp."
-    }
+    },
+    "sendWhatsApp": "Enviar este mensaje por WhatsApp"
   },
   "guide": {
     "eyebrow": "Guía de inversión",
@@ -534,6 +536,13 @@
           "icon": ""
         }
       ]
+    },
+    "booking": {
+      "eyebrow": "Reservar una cita",
+      "title": "Reserve una reunión con nuestro equipo.",
+      "subtitle": "Elija directamente en nuestra agenda el horario que le convenga. Responderemos a sus preguntas sobre el proyecto y las formas de participar.",
+      "frameTitle": "Agenda de citas",
+      "notShowing": "¿No se muestra la agenda?"
     }
   },
   "home": {

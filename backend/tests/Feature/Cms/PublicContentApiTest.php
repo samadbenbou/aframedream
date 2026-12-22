@@ -32,7 +32,7 @@ class PublicContentApiTest extends TestCase
             ->assertJsonPath('data.contact.email', 'contact@aframedream.ma')
             ->assertJsonPath('data.contact.whatsapp_url', 'https://wa.me/212604537295')
             ->assertJsonPath('data.social.youtube', null)
-            ->assertJsonCount(5, 'data.navigation.services')
+            ->assertJsonCount(6, 'data.navigation.services')
             ->assertJsonPath('data.navigation.services.0.alternates.fr', 'construction-bois')
             ->assertJsonStructure(['data' => [
                 'forms' => ['budget_options' => [['value', 'label']], 'contact_budget_options', 'investment_interests', 'privacy_version'],
@@ -77,7 +77,7 @@ class PublicContentApiTest extends TestCase
         $this->assertNotContains('why', $en->json('data.order'));
         $this->assertSame('hero', $en->json('data.order.0'));
         $en->assertJsonPath('data.sections.hero.content.title', 'Design Your Escape.')
-            ->assertJsonCount(5, 'data.data.featured_services')
+            ->assertJsonCount(6, 'data.data.featured_services')
             ->assertJsonCount(3, 'data.data.latest_posts')
             ->assertJsonStructure(['data' => ['collections' => ['why_choose', 'approach_steps', 'stats', 'testimonials'], 'seo' => ['title', 'description']]]);
 

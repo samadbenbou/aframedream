@@ -20,6 +20,7 @@ import { Gallery } from '../components/Gallery';
 import { Modal } from '../components/Modal';
 import { LeadForm } from '../forms/LeadForm';
 import { BookingLink } from '../components/BookingLink';
+import { BookingCalendar } from '../investment/BookingCalendar';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { HeroPoster } from '../three/HeroPoster';
@@ -29,7 +30,7 @@ import { SeriesChart } from '../investment/Charts';
 import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
-const DEFAULT_ORDER = ['hero', 'who', 'overview', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'faq', 'cta'];
+const DEFAULT_ORDER = ['hero', 'who', 'overview', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -51,6 +52,13 @@ export default function InvestmentPage() {
   const page = q.data;
   const [modal, setModal] = useState<Modals>(null);
   const hero = page?.sections?.hero?.content;
+  const { site } = useSite();
+  // "Book a meeting" goes to the online calendar when there is one, otherwise to the request form.
+  const open = (m: Modals) => {
+    const booking = m === 'meeting' && site.contact.booking_url ? document.getElementById('booking') : null;
+    if (booking) booking.scrollIntoView({ behavior: 'smooth' });
+    else setModal(m);
+  };
 
   const order = useMemo(() => {
     // Order and visibility come from the CMS; the default structure is only used until it answers.
@@ -59,7 +67,7 @@ export default function InvestmentPage() {
 
   const render: Record<string, (p: P) => ReactNode> = {
     hero: InvestHero, who: WhoSection, overview: OverviewSection, location: LocationSection, market: MarketSection,
-    disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, faq: InvestFaq, cta: FinalCta,
+    disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
   };
   let n = 0;
 
@@ -69,9 +77,10 @@ export default function InvestmentPage() {
         description={page?.seo?.description || text(hero, 'seo_description', t('investment.seoDescription'))} image={page?.seo?.image} />
       {order.map((key) => {
         const C = render[key];
+        if (key === 'booking' && !site.contact.booking_url) return null;
         const numbered = !['hero', 'disclaimer', 'cta'].includes(key);
         const index = numbered ? String(++n).padStart(2, '0') : '';
-        return <C key={key} s={page?.sections?.[key]} page={page} index={index} open={setModal} />;
+        return <C key={key} s={page?.sections?.[key]} page={page} index={index} open={open} />;
       })}
       {(['discuss', 'meeting'] as const).map((m) => (
         <Modal key={m} open={modal === m} onClose={() => setModal(null)} title={t(`investment.modals.${m}Title`)} size="lg">
@@ -350,6 +359,22 @@ function ProcessSection({ s, page, index }: P) {
             </Reveal>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+function BookingSection({ s, index }: P) {
+  const { t } = useTranslation('site');
+  const { site } = useSite();
+  const c = s?.content;
+  return (
+    <section className="scroll-mt-20 border-t border-line bg-ivory py-24 sm:py-32" id="booking">
+      <div className="container-arch grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('investment.booking.eyebrow'))} title={text(c, 'title', t('investment.booking.title'))} subtitle={text(c, 'subtitle', t('investment.booking.subtitle'))} />
+        </div>
+        <div className="lg:col-span-8"><BookingCalendar url={site.contact.booking_url!} /></div>
       </div>
     </section>
   );

@@ -113,6 +113,16 @@ return [
                 ['fr' => 'Par une filtration performante, une couverture du bassin, une pompe à vitesse variable et une implantation qui limite l’évaporation.', 'ar' => 'عبر ترشيح عالي الأداء وغطاء للحوض ومضخّة بسرعة متغيّرة وموقع يحدّ من التبخّر.', 'en' => 'With efficient filtration, a pool cover, a variable-speed pump and a layout that limits evaporation.', 'es' => 'Con una filtración eficiente, una cubierta para la piscina, una bomba de velocidad variable y una implantación que limite la evaporación.']
             ),
         ],
+        'solar' => [
+            $q(
+                ['fr' => 'Faut-il des batteries ?', 'ar' => 'هل البطاريات ضرورية؟', 'en' => 'Do I need batteries?', 'es' => '¿Hacen falta baterías?'],
+                ['fr' => 'Pas toujours. Elles sont utiles sur un site isolé ou pour consommer le soir l’énergie produite en journée. L’étude de vos besoins permet de trancher.', 'ar' => 'ليس دائمًا. فهي مفيدة في موقع معزول أو لاستهلاك الطاقة المنتَجة نهارًا خلال المساء. وتسمح دراسة احتياجاتكم بالحسم.', 'en' => 'Not always. They are useful on an off-grid site, or to use in the evening the energy produced during the day. The needs assessment settles the question.', 'es' => 'No siempre. Son útiles en un lugar aislado o para consumir por la noche la energía producida durante el día. El estudio de sus necesidades permite decidir.']
+            ),
+            $q(
+                ['fr' => 'Peut-on poser des panneaux sur un toit A-Frame ?', 'ar' => 'هل يمكن تركيب الألواح على سقف A-Frame؟', 'en' => 'Can panels be fitted to an A-frame roof?', 'es' => '¿Se pueden colocar paneles en un tejado A-Frame?'],
+                ['fr' => 'Oui, si l’orientation s’y prête. La forte pente du toit demande des fixations adaptées ; sinon, une installation au sol est une bonne alternative.', 'ar' => 'نعم، إذا كان الاتجاه مناسبًا. ويتطلّب الميل الكبير للسقف تثبيتًا ملائمًا، وإلا فالتركيب على الأرض بديل جيد.', 'en' => 'Yes, if the orientation is right. The steep pitch needs suitable fixings; otherwise a ground installation is a good alternative.', 'es' => 'Sí, si la orientación lo permite. La fuerte pendiente exige fijaciones adecuadas; si no, una instalación en suelo es una buena alternativa.']
+            ),
+        ],
         'landscaping' => [
             $q(
                 ['fr' => 'Quelles plantes choisir sous le climat de Marrakech ?', 'ar' => 'ما النباتات المناسبة لمناخ مراكش؟', 'en' => 'Which plants suit the Marrakech climate?', 'es' => '¿Qué plantas convienen al clima de Marrakech?'],

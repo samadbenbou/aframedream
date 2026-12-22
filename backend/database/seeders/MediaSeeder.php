@@ -14,7 +14,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Installs the owner's own visuals (database/seeders/assets/media, manifest in content/media.php):
+ * Installs the owner's own visuals and the stock photos that illustrate the services (database/seeders/assets/media, manifest in content/media.php):
  * copies them to the public disk, registers them in the media library, and assigns them to image fields that
  * are still empty. Non-destructive and idempotent — an image chosen in the admin is never replaced, and re-running
  * creates nothing twice.
@@ -37,6 +37,7 @@ class MediaSeeder extends Seeder
 
         $this->sections($manifest['sections'], $paths);
         $this->services($manifest['services'], $paths);
+        $this->serviceGalleries($manifest, $paths);
         $this->projects($manifest['projects'], $paths);
         $this->posts($manifest['posts'], $paths);
         $this->gallery($manifest, $paths);
@@ -93,6 +94,25 @@ class MediaSeeder extends Seeder
             if ($service && ! $service->hero_image) {
                 $service->update(['hero_image' => $paths[$fileKey]]);
             }
+        }
+    }
+
+    private function serviceGalleries(array $manifest, array $paths): void
+    {
+        $definitions = require __DIR__.'/content/services.php';
+        foreach ($manifest['service_galleries'] as $serviceKey => $fileKeys) {
+            $service = Service::query()->whereSlug($definitions[$serviceKey]['slug']['en'], 'en')->first();
+            if (! $service || $service->gallery) {
+                continue;
+            }
+            $service->update(['gallery' => array_map(function (string $fileKey) use ($manifest, $paths) {
+                $alt = [];
+                foreach ($manifest['files'][$fileKey]['alt'] as $locale => $text) {
+                    $alt[$locale] = $manifest['stock_label'][$locale].' — '.$text;
+                }
+
+                return ['path' => $paths[$fileKey], 'alt' => $alt];
+            }, $fileKeys)]);
         }
     }
 

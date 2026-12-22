@@ -32,6 +32,7 @@ php artisan key:generate
 php artisan migrate --seed      # settings, 4-language content, first admin
 php artisan guides:generate     # investment-guide PDFs (fr, ar, en, es) from CMS content
 php artisan storage:link
+php artisan content:snapshot    # after changing seeded content: refreshes the static copy shown when the API is down
 php artisan serve               # http://localhost:8000
 php artisan reverb:start        # WebSockets on :8080 (live chat, notifications) — separate terminal
 
@@ -76,7 +77,8 @@ Defined in `backend/config/permissions.php`.
    Settings → Contact if it is no longer used.
 4. **Madani Arabic** — add the licensed font files (web: `.woff2`, PDFs: `.ttf`).
 5. **Photography** — the seeded visuals are the reference site's concept renders (captioned as such). Confirm the
-   rights to use them and add real site photos — pools and landscaping have none yet.
+   rights to use them. Services are illustrated with free Unsplash photos (captioned as illustrations): replace them
+   with photos of your own work in Admin → Content → Services when you have some.
 6. **Logo masters (optional)** — the official logo is installed from the reference site's PNGs; SVG masters from the
    designer can replace them without code changes (docs/BRAND.md).
 7. **Legal identifiers** — ICE, RC, IF, Patente, CNSS, bank / RIB in Admin → Settings (printed on quotations and invoices).

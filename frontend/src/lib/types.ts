@@ -31,6 +31,8 @@ export interface SiteData {
   seo: { default_title: string; default_description: string; og_image: string | null };
   realtime: { enabled: boolean; key: string | null; host: string | null; port: number | null; scheme: string | null };
   routes: Record<string, Record<Locale, string>>;
+  /** Set only in the bundled snapshot (src/site/snapshot.ts): the API is unreachable, so chat is unavailable. */
+  offline?: boolean;
 }
 
 export interface SectionContent {
