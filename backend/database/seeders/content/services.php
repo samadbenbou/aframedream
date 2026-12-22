@@ -1,6 +1,6 @@
 <?php
 
-/* The five A-FRAME DREAM services. Keys are internal identifiers used by faqs.php / projects.php. */
+/* The six A-FRAME DREAM services. Keys are internal identifiers used by faqs.php / projects.php. */
 return [
     'wooden-construction' => [
         'icon' => 'hammer',
@@ -152,7 +152,7 @@ return [
         'icon' => 'waves',
         'slug' => ['fr' => 'piscines', 'ar' => 'swimming-pools', 'en' => 'swimming-pools', 'es' => 'piscinas'],
         'fr' => [
-            'title' => 'Piscines',
+            'title' => 'Construction de Piscines',
             'subtitle' => 'Des bassins dessinés pour le lieu, le climat et l’usage.',
             'excerpt' => 'Conception, construction et rénovation de piscines, finitions et abords : un bassin intégré à l’architecture et au jardin.',
             'body' => "Sous le climat de Marrakech, la piscine est souvent le cœur de la vie en extérieur. Nous la concevons comme une partie de l’architecture et du jardin, et non comme un équipement isolé.\n\nNous prenons en charge la **conception**, la **construction** et la **rénovation** de piscines, ainsi que les **finitions** (revêtements, margelles, éclairage) et les **abords** : plages, terrasses bois, plantations et ombrage.\n\n## Points d’attention\n- Implantation, orientation et intimité\n- Gestion de l’eau et équipements de filtration économes\n- Matériaux adaptés à l’ensoleillement et aux fortes chaleurs",
@@ -169,7 +169,7 @@ return [
             'seo_description' => 'Conception, construction et rénovation de piscines à Marrakech et au Maroc, avec finitions, abords et intégration paysagère.',
         ],
         'en' => [
-            'title' => 'Swimming Pools',
+            'title' => 'Swimming Pool Construction',
             'subtitle' => 'Pools designed for the place, the climate and the way you live.',
             'excerpt' => 'Swimming pool design, construction, renovation, finishing and surroundings: a pool integrated into the architecture and the garden.',
             'body' => "In Marrakech's climate, the pool is often the heart of outdoor living. We design it as part of the architecture and the garden, not as an isolated piece of equipment.\n\nWe handle **pool design**, **construction** and **renovation**, as well as **finishing** (linings, copings, lighting) and the **surroundings**: pool decks, wooden terraces, planting and shade.\n\n## What we pay attention to\n- Position, orientation and privacy\n- Water management and efficient filtration equipment\n- Materials suited to strong sun and high temperatures",
@@ -186,7 +186,7 @@ return [
             'seo_description' => 'Swimming pool design, construction and renovation in Marrakech and Morocco, including finishing, surroundings and landscape integration.',
         ],
         'ar' => [
-            'title' => 'المسابح',
+            'title' => 'بناء المسابح',
             'subtitle' => 'أحواض مصمّمة للمكان والمناخ وطريقة الاستعمال.',
             'excerpt' => 'تصميم المسابح وبناؤها وتجديدها، تشطيباتها ومحيطها: مسبح مندمج في العمارة والحديقة.',
             'body' => "في مناخ مراكش، يكون المسبح غالبًا قلب الحياة في الهواء الطلق. لذلك نصمّمه كجزء من العمارة والحديقة، لا كتجهيز معزول.\n\nنتكفّل بـ**تصميم** المسابح و**بنائها** و**تجديدها**، وبـ**التشطيبات** (التكسيات، الحواف، الإضاءة) و**المحيط**: الأرصفة، الشرفات الخشبية، الغطاء النباتي والظلال.\n\n## ما نوليه عناية خاصة\n- الموقع والاتجاه والخصوصية\n- تدبير الماء وتجهيزات ترشيح اقتصادية\n- مواد ملائمة لأشعة الشمس القوية والحرارة المرتفعة",
@@ -203,7 +203,7 @@ return [
             'seo_description' => 'تصميم المسابح وبناؤها وتجديدها في مراكش والمغرب، مع التشطيبات والمحيط والاندماج في المشهد الطبيعي.',
         ],
         'es' => [
-            'title' => 'Piscinas',
+            'title' => 'Construcción de Piscinas',
             'subtitle' => 'Piscinas diseñadas para el lugar, el clima y su uso.',
             'excerpt' => 'Diseño, construcción y renovación de piscinas, acabados y entorno: una piscina integrada en la arquitectura y el jardín.',
             'body' => "Con el clima de Marrakech, la piscina suele ser el corazón de la vida al aire libre. La diseñamos como parte de la arquitectura y del jardín, no como un equipamiento aislado.\n\nNos encargamos del **diseño**, la **construcción** y la **renovación** de piscinas, así como de los **acabados** (revestimientos, coronaciones, iluminación) y del **entorno**: playas, terrazas de madera, vegetación y sombra.\n\n## Puntos de atención\n- Implantación, orientación e intimidad\n- Gestión del agua y equipos de filtración eficientes\n- Materiales adaptados al sol intenso y a las altas temperaturas",
@@ -221,11 +221,84 @@ return [
         ],
     ],
 
+    'solar' => [
+        'icon' => 'solar-panel',
+        'slug' => ['fr' => 'panneaux-solaires', 'ar' => 'solar-panels', 'en' => 'solar-panels', 'es' => 'paneles-solares'],
+        'fr' => [
+            'title' => 'Installation de Panneaux Solaires',
+            'subtitle' => 'Une énergie propre, intégrée à votre projet.',
+            'excerpt' => 'Étude, pose et raccordement de panneaux solaires pour maisons, cabanes A-Frame, piscines et pompage : une installation dimensionnée selon vos besoins.',
+            'body' => "Le soleil est l’une des grandes ressources du Maroc. Une installation bien dimensionnée réduit la dépendance au réseau et donne de l’autonomie aux sites isolés.\n\nNous prenons en charge l’**étude des besoins**, le **choix des équipements**, la **pose des panneaux** et la **mise en service**, en toiture ou au sol. Sur une construction neuve, le solaire est pensé dès la conception : orientation, pente du toit et passage des câbles.\n\n## Notre approche\n- Analyse de la consommation et de l’ensoleillement du site\n- Dimensionnement des panneaux, de l’onduleur et, si besoin, des batteries\n- Fixations adaptées à la toiture et étanchéité soignée\n- Mise en service et explications d’utilisation",
+            'benefits' => ['Moins de dépendance au réseau', 'Solution adaptée aux sites isolés', 'Intégration soignée à l’architecture', 'Installation dimensionnée selon vos usages'],
+            'features' => [
+                ['title' => 'Étude & dimensionnement', 'text' => 'Besoins, orientation et équipements adaptés.'],
+                ['title' => 'Pose en toiture', 'text' => 'Fixations solides et étanchéité préservée.'],
+                ['title' => 'Installation au sol', 'text' => 'Structures orientées pour les terrains dégagés.'],
+                ['title' => 'Sites isolés', 'text' => 'Panneaux et batteries pour cabanes et écolodges.'],
+                ['title' => 'Piscine & pompage', 'text' => 'Alimentation solaire de la filtration et de l’irrigation.'],
+                ['title' => 'Entretien', 'text' => 'Nettoyage, contrôle et suivi de l’installation.'],
+            ],
+            'seo_title' => 'Installation de panneaux solaires à Marrakech',
+            'seo_description' => 'Étude, pose et mise en service de panneaux solaires à Marrakech et au Maroc : maisons, cabanes A-Frame, piscines, pompage et sites isolés.',
+        ],
+        'en' => [
+            'title' => 'Solar Panel Installation',
+            'subtitle' => 'Clean energy, integrated into your project.',
+            'excerpt' => 'Design, installation and connection of solar panels for houses, A-frame cabins, pools and water pumping, sized to your needs.',
+            'body' => "Sunshine is one of Morocco’s great resources. A well-sized installation reduces dependence on the grid and gives remote sites their own power.\n\nWe handle the **needs assessment**, the **choice of equipment**, the **panel installation** and the **commissioning**, on the roof or on the ground. On a new build, solar is planned from the design stage: orientation, roof pitch and cable routes.\n\n## Our approach\n- Analysis of consumption and sun exposure on site\n- Sizing of panels, inverter and, where needed, batteries\n- Fixings suited to the roof, with careful waterproofing\n- Commissioning and a clear handover",
+            'benefits' => ['Less dependence on the grid', 'Suited to remote sites', 'Carefully integrated into the architecture', 'Sized to the way you use energy'],
+            'features' => [
+                ['title' => 'Study & sizing', 'text' => 'Needs, orientation and suitable equipment.'],
+                ['title' => 'Roof installation', 'text' => 'Solid fixings that keep the roof watertight.'],
+                ['title' => 'Ground installation', 'text' => 'Well-oriented structures for open land.'],
+                ['title' => 'Off-grid sites', 'text' => 'Panels and batteries for cabins and eco-lodges.'],
+                ['title' => 'Pools & pumping', 'text' => 'Solar power for filtration and irrigation.'],
+                ['title' => 'Maintenance', 'text' => 'Cleaning, checks and follow-up.'],
+            ],
+            'seo_title' => 'Solar panel installation in Marrakech',
+            'seo_description' => 'Design, installation and commissioning of solar panels in Marrakech and across Morocco: houses, A-frame cabins, pools, pumping and off-grid sites.',
+        ],
+        'ar' => [
+            'title' => 'تركيب الألواح الشمسية',
+            'subtitle' => 'طاقة نظيفة مدمجة في مشروعكم.',
+            'excerpt' => 'دراسة وتركيب وربط الألواح الشمسية للمنازل وأكواخ A-Frame والمسابح وضخ المياه، بقدرة تناسب احتياجاتكم.',
+            'body' => "الشمس من أهم موارد المغرب. والتركيب المحسوب جيدًا يقلّل الاعتماد على الشبكة ويمنح المواقع المعزولة استقلاليتها.\n\nنتكفّل بـ**دراسة الاحتياجات** و**اختيار التجهيزات** و**تركيب الألواح** و**التشغيل**، على السطح أو على الأرض. وفي البناء الجديد نفكّر في الطاقة الشمسية منذ التصميم: الاتجاه وميل السقف ومسار الكابلات.\n\n## منهجنا\n- تحليل الاستهلاك وتعرّض الموقع للشمس\n- تحديد قدرة الألواح والعاكس والبطاريات عند الحاجة\n- تثبيت ملائم للسقف مع عناية بالعزل المائي\n- التشغيل وشرح طريقة الاستعمال",
+            'benefits' => ['اعتماد أقل على الشبكة', 'حل ملائم للمواقع المعزولة', 'اندماج متقن مع الهندسة المعمارية', 'قدرة محسوبة حسب استعمالكم'],
+            'features' => [
+                ['title' => 'الدراسة وتحديد القدرة', 'text' => 'الاحتياجات والاتجاه والتجهيزات المناسبة.'],
+                ['title' => 'التركيب على السطح', 'text' => 'تثبيت متين مع الحفاظ على العزل المائي.'],
+                ['title' => 'التركيب على الأرض', 'text' => 'هياكل موجّهة جيدًا للأراضي المفتوحة.'],
+                ['title' => 'المواقع المعزولة', 'text' => 'ألواح وبطاريات للأكواخ والنُّزل البيئية.'],
+                ['title' => 'المسابح والضخ', 'text' => 'طاقة شمسية للترشيح والري.'],
+                ['title' => 'الصيانة', 'text' => 'التنظيف والمراقبة والمتابعة.'],
+            ],
+            'seo_title' => 'تركيب الألواح الشمسية في مراكش',
+            'seo_description' => 'دراسة وتركيب وتشغيل الألواح الشمسية في مراكش والمغرب: المنازل وأكواخ A-Frame والمسابح والضخ والمواقع المعزولة.',
+        ],
+        'es' => [
+            'title' => 'Instalación de Paneles Solares',
+            'subtitle' => 'Energía limpia, integrada en su proyecto.',
+            'excerpt' => 'Estudio, montaje y conexión de paneles solares para casas, cabañas A-Frame, piscinas y bombeo, con una instalación dimensionada según sus necesidades.',
+            'body' => "El sol es uno de los grandes recursos de Marruecos. Una instalación bien dimensionada reduce la dependencia de la red y da autonomía a los lugares aislados.\n\nNos encargamos del **estudio de necesidades**, la **elección de los equipos**, el **montaje de los paneles** y la **puesta en marcha**, en cubierta o en suelo. En una obra nueva, la energía solar se piensa desde el diseño: orientación, pendiente del tejado y paso de cables.\n\n## Nuestro enfoque\n- Análisis del consumo y del soleamiento del lugar\n- Dimensionado de paneles, inversor y, si hace falta, baterías\n- Fijaciones adaptadas a la cubierta y estanqueidad cuidada\n- Puesta en marcha y explicación del uso",
+            'benefits' => ['Menos dependencia de la red', 'Adecuado para lugares aislados', 'Integración cuidada en la arquitectura', 'Instalación dimensionada según su uso'],
+            'features' => [
+                ['title' => 'Estudio y dimensionado', 'text' => 'Necesidades, orientación y equipos adecuados.'],
+                ['title' => 'Montaje en cubierta', 'text' => 'Fijaciones sólidas que respetan la estanqueidad.'],
+                ['title' => 'Instalación en suelo', 'text' => 'Estructuras bien orientadas para terrenos abiertos.'],
+                ['title' => 'Lugares aislados', 'text' => 'Paneles y baterías para cabañas y ecolodges.'],
+                ['title' => 'Piscina y bombeo', 'text' => 'Energía solar para la filtración y el riego.'],
+                ['title' => 'Mantenimiento', 'text' => 'Limpieza, control y seguimiento.'],
+            ],
+            'seo_title' => 'Instalación de paneles solares en Marrakech',
+            'seo_description' => 'Estudio, montaje y puesta en marcha de paneles solares en Marrakech y en todo Marruecos: casas, cabañas A-Frame, piscinas, bombeo y lugares aislados.',
+        ],
+    ],
+
     'landscaping' => [
         'icon' => 'sprout',
         'slug' => ['fr' => 'jardinage-et-amenagement-paysager', 'ar' => 'gardening-landscaping', 'en' => 'gardening-landscaping', 'es' => 'jardineria-y-paisajismo'],
         'fr' => [
-            'title' => 'Jardinage et Aménagement Paysager',
+            'title' => 'Plantation et Aménagement Paysager',
             'subtitle' => 'Des jardins adaptés au climat, beaux en toute saison.',
             'excerpt' => 'Conception de jardins, aménagement paysager, plantations, irrigation et entretien : des espaces verts sobres en eau et pleins de caractère.',
             'body' => "Un beau jardin à Marrakech est d’abord un jardin adapté : des végétaux qui supportent la chaleur, une irrigation maîtrisée et des zones d’ombre bien placées.\n\nNous réalisons la **conception de jardins**, l’**aménagement paysager**, les **plantations**, les **solutions d’irrigation** et l’**entretien**, pour des espaces extérieurs naturels, accueillants et durables.\n\n## Notre approche\n- Palette végétale adaptée au climat et sobre en eau\n- Irrigation goutte-à-goutte et programmation\n- Minéral, bois et végétal composés ensemble",
@@ -242,7 +315,7 @@ return [
             'seo_description' => 'Conception de jardins, aménagement paysager, plantations, irrigation et entretien à Marrakech et au Maroc.',
         ],
         'en' => [
-            'title' => 'Gardening & Landscaping',
+            'title' => 'Planting & Landscaping',
             'subtitle' => 'Gardens suited to the climate, beautiful in every season.',
             'excerpt' => 'Garden design, landscaping, planting, irrigation and maintenance: water-wise green spaces full of character.',
             'body' => "A beautiful garden in Marrakech is first and foremost a well-adapted one: plants that tolerate the heat, controlled irrigation and well-placed shade.\n\nWe provide **garden design**, **landscaping**, **planting**, **irrigation solutions** and **garden maintenance** for natural, welcoming and lasting outdoor spaces.\n\n## Our approach\n- A plant palette suited to the climate and sparing with water\n- Drip irrigation and scheduling\n- Stone, wood and planting composed together",
@@ -259,7 +332,7 @@ return [
             'seo_description' => 'Garden design, landscaping, planting, irrigation and maintenance in Marrakech and across Morocco.',
         ],
         'ar' => [
-            'title' => 'البستنة وتنسيق الحدائق',
+            'title' => 'الغرس وتنسيق الحدائق',
             'subtitle' => 'حدائق ملائمة للمناخ وجميلة في كل الفصول.',
             'excerpt' => 'تصميم الحدائق، تنسيق المساحات، الغرس، الري والصيانة: مساحات خضراء مقتصدة في الماء وغنية بالطابع.',
             'body' => "الحديقة الجميلة في مراكش هي أولًا حديقة ملائمة: نباتات تتحمّل الحرارة، وريّ متحكَّم فيه، وظلال في أماكنها الصحيحة.\n\nننجز **تصميم الحدائق** و**تنسيق المساحات** و**الغرس** و**حلول الري** و**الصيانة**، من أجل فضاءات خارجية طبيعية ومضيافة ومستدامة.\n\n## منهجنا\n- تشكيلة نباتية ملائمة للمناخ ومقتصدة في الماء\n- الري بالتنقيط والبرمجة\n- الحجر والخشب والنبات في تركيبة واحدة",
@@ -276,7 +349,7 @@ return [
             'seo_description' => 'تصميم الحدائق وتنسيقها والغرس والري والصيانة في مراكش والمغرب.',
         ],
         'es' => [
-            'title' => 'Jardinería y Paisajismo',
+            'title' => 'Plantación y Paisajismo',
             'subtitle' => 'Jardines adaptados al clima, bellos en cada estación.',
             'excerpt' => 'Diseño de jardines, paisajismo, plantaciones, riego y mantenimiento: espacios verdes con poco consumo de agua y mucho carácter.',
             'body' => "Un jardín bonito en Marrakech es, ante todo, un jardín adaptado: plantas que toleran el calor, un riego controlado y sombras bien situadas.\n\nRealizamos **diseño de jardines**, **paisajismo**, **plantaciones**, **soluciones de riego** y **mantenimiento**, para espacios exteriores naturales, acogedores y duraderos.\n\n## Nuestro enfoque\n- Una paleta vegetal adaptada al clima y con bajo consumo de agua\n- Riego por goteo y programación\n- Piedra, madera y vegetación compuestas en conjunto",

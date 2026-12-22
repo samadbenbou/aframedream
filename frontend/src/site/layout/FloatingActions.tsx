@@ -16,7 +16,7 @@ export function FloatingActions({ chatOpen, unread }: { chatOpen: boolean; unrea
         aria-label={t('cta.whatsappUs')}>
         <WhatsAppIcon className="h-5 w-5" />
       </a>
-      <button type="button" onClick={openChat}
+      {!site.offline && <button type="button" onClick={openChat}
         className="relative flex h-14 items-center gap-2 rounded-full bg-charcoal ps-5 pe-6 text-[13px] font-medium text-ivory shadow-[0_14px_34px_-14px_rgba(48,46,42,0.7)] transition-colors hover:bg-taupe"
         aria-label={t('chat.open')}>
         <MessageCircle className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -24,7 +24,7 @@ export function FloatingActions({ chatOpen, unread }: { chatOpen: boolean; unrea
         {unread > 0 && (
           <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-sage px-1 text-[11px] font-semibold text-charcoal" aria-label={t('chat.unread', { count: unread })}>{unread}</span>
         )}
-      </button>
+      </button>}
     </div>
   );
 }

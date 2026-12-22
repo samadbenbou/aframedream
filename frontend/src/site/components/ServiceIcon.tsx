@@ -2,7 +2,7 @@ import {
   Armchair, Award, BadgeCheck, Building2, Compass, Droplets, Fence, Flower2, Hammer, Handshake, Home, Hotel, Lamp, Layers,
   Leaf, Lightbulb, MapPin, Mountain, Move, PenTool, Recycle, Route, Ruler, ShieldCheck, Sparkles, Sprout, Sun, Tent, TrendingUp,
   Trees, Users, Waves, Wind, Clock, Coins, Plane, Car, TreePine, BedDouble, Boxes, CalendarCheck, ChartLine, ConciergeBell, FileCheck,
-  Globe, KeyRound, Timer, Triangle, type LucideIcon,
+  Globe, KeyRound, Timer, Triangle, SolarPanel, type LucideIcon,
 } from 'lucide-react';
 
 const MAP: Record<string, LucideIcon> = {
@@ -13,7 +13,7 @@ const MAP: Record<string, LucideIcon> = {
   sparkles: Sparkles, award: Award, 'badge-check': BadgeCheck, handshake: Handshake, hotel: Hotel, layers: Layers, lightbulb: Lightbulb,
   tent: Tent, users: Users, wind: Wind, coins: Coins, plane: Plane, car: Car, 'bed-double': BedDouble, boxes: Boxes,
   'calendar-check': CalendarCheck, 'chart-line': ChartLine, 'concierge-bell': ConciergeBell, 'file-check': FileCheck, globe: Globe,
-  'key-round': KeyRound, timer: Timer, triangle: Triangle,
+  'key-round': KeyRound, timer: Timer, triangle: Triangle, 'solar-panel': SolarPanel,
 };
 
 export function ServiceIcon({ name, className = 'h-5 w-5', strokeWidth = 1.4 }: { name?: string | null; className?: string; strokeWidth?: number }) {

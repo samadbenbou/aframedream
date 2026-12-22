@@ -12,7 +12,8 @@
     "allServices": "Tous les services",
     "language": "Langue",
     "skip": "Aller au contenu",
-    "main": "Navigation principale"
+    "main": "Navigation principale",
+    "toggleServices": "Afficher les services"
   },
   "cta": {
     "requestQuote": "Demander un devis",
@@ -96,7 +97,7 @@
   },
   "services": {
     "title": "Architecture bois et vie en extérieur, de la conception à la réalisation.",
-    "subtitle": "Construction bois, maisons et cabanes A-Frame, piscines, jardins et espaces extérieurs, conçus et réalisés par une seule équipe coordonnée.",
+    "subtitle": "Construction bois, maisons et cabanes A-Frame, piscines, panneaux solaires, jardins et espaces extérieurs, conçus et réalisés par une seule équipe coordonnée.",
     "benefits": "Les points forts",
     "details": "En détail",
     "detailsTitle": "Ce que comprend « {{service}} ».",
@@ -189,7 +190,8 @@
       "consent": "Merci d’accepter la politique de confidentialité.",
       "tooMany": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
       "generic": "Une erreur est survenue. Réessayez ou contactez-nous par WhatsApp."
-    }
+    },
+    "sendWhatsApp": "Envoyer ce message par WhatsApp"
   },
   "guide": {
     "eyebrow": "Guide investisseur",
@@ -534,6 +536,13 @@
           "icon": ""
         }
       ]
+    },
+    "booking": {
+      "eyebrow": "Rendez-vous",
+      "title": "Réservez un échange avec notre équipe.",
+      "subtitle": "Choisissez directement le créneau qui vous convient dans notre agenda. Nous répondons à vos questions sur le projet et les modalités de participation.",
+      "frameTitle": "Agenda de rendez-vous",
+      "notShowing": "L’agenda ne s’affiche pas ?"
     }
   },
   "home": {

@@ -7,7 +7,7 @@ import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import type { LeadPayload, LeadSource, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
-import { getUtm } from '../utils';
+import { getUtm, whatsappLink } from '../utils';
 import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
@@ -70,8 +70,10 @@ export function LeadForm({ variant = 'contact', defaultServiceId, compact = fals
     },
   });
 
+  const [failedMessage, setFailedMessage] = useState<string | null>(null);
   const onSubmit = handleSubmit(async (v) => {
     setFormError(null);
+    setFailedMessage(null);
     const payload: LeadPayload = {
       source: SOURCE[variant],
       full_name: v.full_name,
@@ -110,6 +112,9 @@ export function LeadForm({ variant = 'contact', defaultServiceId, compact = fals
         setFormError(t('forms.errors.tooMany'));
       } else {
         setFormError(t('forms.errors.generic'));
+        // The server could not take the request: let the visitor send the same text on WhatsApp instead of losing it.
+        const service = site.navigation.services.find((s) => s.id === Number(v.service_id))?.title;
+        setFailedMessage([t(`forms.submit.${variant}`), service, v.full_name, v.email, v.phone, v.project_location, [v.preferred_date, v.preferred_time].filter(Boolean).join(' '), v.message].filter(Boolean).join('\n'));
       }
     }
   });
@@ -183,6 +188,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, compact = fals
         <ConsentField id={id('consent')} error={errors.consent?.message} {...register('consent')} />
       </div>
       {formError && <p className="mt-6 border-s-2 border-[#8a3b2e] ps-3 text-[13px] text-[#8a3b2e]" role="alert">{formError}</p>}
+      {failedMessage && <a href={whatsappLink(site.contact.whatsapp, failedMessage)} target="_blank" rel="noopener noreferrer" className="btn-outline mt-4">{t('forms.sendWhatsApp')}</a>}
       <button type="submit" disabled={isSubmitting} className="btn-primary mt-9 w-full sm:w-auto">
         {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
         {isSubmitting ? t('forms.sending') : t(`forms.submit.${variant}`)}

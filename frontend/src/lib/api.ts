@@ -10,10 +10,13 @@ export const API_BASE = '/api/v1';
 export class ApiError extends Error {
   status: number;
   errors: Record<string, string[]>;
-  constructor(status: number, message: string, errors: Record<string, string[]> = {}) {
+  /** True when the answer came from the Laravel API (JSON), false for a web server / static host error page. */
+  fromApi: boolean;
+  constructor(status: number, message: string, errors: Record<string, string[]> = {}, fromApi = false) {
     super(message);
     this.status = status;
     this.errors = errors;
+    this.fromApi = fromApi;
   }
   /** First validation message for a field. */
   field(name: string): string | undefined {
@@ -100,7 +103,7 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
     /* non-JSON */
   }
   if (!res.ok) {
-    throw new ApiError(res.status, json?.message ?? res.statusText ?? 'Request failed', json?.errors ?? {});
+    throw new ApiError(res.status, json?.message ?? res.statusText ?? 'Request failed', json?.errors ?? {}, json !== null);
   }
   return json as T;
 }
