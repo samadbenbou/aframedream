@@ -13,6 +13,13 @@ nginx ─┬─ /assets, /brand, /fonts …  → frontend/dist (static, long cac
 MySQL 8 · queue worker (supervisor) · Reverb (supervisor) · scheduler (cron)
 ```
 
+## Static hosting only (Vercel)
+
+Vercel serves the frontend without Laravel: `/admin`, the forms, the guide download and the live chat do not work there.
+The public pages still show their content, from the snapshot in `frontend/public/content` (written by
+`php artisan content:snapshot`, committed to Git), and `frontend/vercel.json` makes direct links work. Changes made in
+`/admin` only appear on a server that runs the backend, as below.
+
 ## 1. Server packages
 
 ```bash

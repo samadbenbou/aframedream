@@ -18,7 +18,8 @@ export default function BlogPage() {
   const pageNo = Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1);
   const cms = usePage('blog').data;
   const hero = cms?.sections?.hero?.content;
-  const cats = useBlogCategories().data ?? [];
+  // Categories without articles would only lead to an empty page.
+  const cats = (useBlogCategories().data ?? []).filter((c) => c.count !== 0);
   const q = useBlog({ category, page: pageNo, per_page: 9 });
   const posts = q.data?.data ?? [];
   const meta = q.data?.meta;

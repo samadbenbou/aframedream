@@ -12,7 +12,8 @@
     "allServices": "All services",
     "language": "Language",
     "skip": "Skip to content",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "toggleServices": "Show services"
   },
   "cta": {
     "requestQuote": "Request a Quote",
@@ -96,7 +97,7 @@
   },
   "services": {
     "title": "Wooden architecture and outdoor living, from design to completion.",
-    "subtitle": "Wooden construction, A-frame houses and cabins, swimming pools, gardens and outdoor spaces — designed and delivered by one coordinated team.",
+    "subtitle": "Wooden construction, A-frame houses and cabins, swimming pools, solar panels, gardens and outdoor spaces — designed and delivered by one coordinated team.",
     "benefits": "Key benefits",
     "details": "In detail",
     "detailsTitle": "What “{{service}}” includes.",
@@ -189,7 +190,8 @@
       "consent": "Please accept the privacy policy.",
       "tooMany": "Too many attempts. Please try again in a few minutes.",
       "generic": "Something went wrong. Please try again or contact us on WhatsApp."
-    }
+    },
+    "sendWhatsApp": "Send this message on WhatsApp"
   },
   "guide": {
     "eyebrow": "Investment guide",
@@ -534,6 +536,13 @@
           "icon": ""
         }
       ]
+    },
+    "booking": {
+      "eyebrow": "Book a meeting",
+      "title": "Schedule a call with our team.",
+      "subtitle": "Pick the time that suits you directly in our calendar. We will answer your questions about the project and how to take part.",
+      "frameTitle": "Booking calendar",
+      "notShowing": "Calendar not showing?"
     }
   },
   "home": {

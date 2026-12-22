@@ -162,10 +162,10 @@ return [
     'services' => [
         'data' => ['cta_primary_link' => 'services'],
         'content' => [
-            'en' => ['eyebrow' => 'Our services', 'title' => 'From the timber frame to the garden.', 'subtitle' => 'Five complementary areas of expertise, coordinated by a single team.', 'cta_primary' => 'All services'],
-            'fr' => ['eyebrow' => 'Nos services', 'title' => 'De l’ossature bois au jardin.', 'subtitle' => 'Cinq expertises complémentaires, coordonnées par une seule équipe.', 'cta_primary' => 'Tous nos services'],
-            'ar' => ['eyebrow' => 'خدماتنا', 'title' => 'من الهيكل الخشبي إلى الحديقة.', 'subtitle' => 'خمس خبرات متكاملة ينسّقها فريق واحد.', 'cta_primary' => 'جميع الخدمات'],
-            'es' => ['eyebrow' => 'Nuestros servicios', 'title' => 'De la estructura de madera al jardín.', 'subtitle' => 'Cinco especialidades complementarias, coordinadas por un único equipo.', 'cta_primary' => 'Todos los servicios'],
+            'en' => ['eyebrow' => 'Our services', 'title' => 'From the timber frame to the garden.', 'subtitle' => 'Six complementary areas of expertise, coordinated by a single team.', 'cta_primary' => 'All services'],
+            'fr' => ['eyebrow' => 'Nos services', 'title' => 'De l’ossature bois au jardin.', 'subtitle' => 'Six expertises complémentaires, coordonnées par une seule équipe.', 'cta_primary' => 'Tous nos services'],
+            'ar' => ['eyebrow' => 'خدماتنا', 'title' => 'من الهيكل الخشبي إلى الحديقة.', 'subtitle' => 'ست خبرات متكاملة ينسّقها فريق واحد.', 'cta_primary' => 'جميع الخدمات'],
+            'es' => ['eyebrow' => 'Nuestros servicios', 'title' => 'De la estructura de madera al jardín.', 'subtitle' => 'Seis especialidades complementarias, coordinadas por un único equipo.', 'cta_primary' => 'Todos los servicios'],
         ],
     ],
 

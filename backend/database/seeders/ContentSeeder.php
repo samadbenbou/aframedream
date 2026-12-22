@@ -18,8 +18,8 @@ use Illuminate\Database\Seeder;
  * page sections are created when missing, and each content type is only seeded while its table is empty,
  * so re-running never overwrites edits made in the admin CMS.
  *
- * No stock photos and no invented projects, clients, testimonials or figures. Images (the owner's own visuals) are
- * attached afterwards by MediaSeeder, which only fills empty image fields.
+ * No invented projects, clients, testimonials or figures. Images (the owner's own visuals, and captioned stock photos
+ * for the services) are attached afterwards by MediaSeeder, which only fills empty image fields.
  */
 class ContentSeeder extends Seeder
 {

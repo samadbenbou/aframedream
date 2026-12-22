@@ -1,6 +1,6 @@
 /** React Query hooks for the public API (docs/API.md §1). */
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { api } from '@/lib/api';
+import { siteApi as api } from './snapshot';
 import type { Locale } from '@/lib/locales';
 import type {
   BlogCategory, CollectionItem, Faq, GalleryItem, PageData, Paginated, PostDetail, PostSummary, ProjectDetail,

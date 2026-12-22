@@ -6,11 +6,13 @@ use App\Models\CollectionItem;
 use App\Models\GalleryItem;
 use App\Models\Media;
 use App\Models\PageSection;
+use App\Models\Service;
 use App\Models\Setting;
 use Database\Seeders\ContentSeeder;
 use Database\Seeders\MediaSeeder;
 use Database\Seeders\SettingsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -31,7 +33,7 @@ class MediaSeederTest extends TestCase
 
         Storage::disk('public')->assertExists('media/site/aframe-cabins-waterside-dusk.webp');
         Storage::disk('public')->assertExists('media/site/team-samad-benbou.webp');
-        $this->assertSame(9, Media::count());
+        $this->assertSame(32, Media::count());
         $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', PageSection::where('page', 'home')->where('key', 'hero')->first()->data['image']);
         $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', Setting::get('seo.og_image'));
         $this->assertGreaterThan(0, GalleryItem::where('collection', 'investment')->count());
@@ -49,8 +51,45 @@ class MediaSeederTest extends TestCase
         $this->seed(MediaSeeder::class);
 
         $this->assertSame('media/2026/12/chosen.jpg', $section->fresh()->data['image']);
-        $this->assertSame(9, Media::count());
+        $this->assertSame(32, Media::count());
         $this->assertSame(13, GalleryItem::count());
+    }
+
+    public function test_every_service_gets_a_hero_image_and_a_captioned_gallery(): void
+    {
+        $this->seed(MediaSeeder::class);
+
+        $services = Service::all();
+        $this->assertCount(6, $services);
+        foreach ($services as $service) {
+            $this->assertNotEmpty($service->hero_image, $service->tr('title', 'en'));
+            $this->assertCount(3, $service->gallery);
+            $this->assertStringStartsWith('Illustrative photo', $service->gallery[0]['alt']['en']);
+        }
+    }
+
+    public function test_the_content_snapshot_covers_every_language_and_copies_its_images(): void
+    {
+        $this->seed(MediaSeeder::class);
+        $dir = sys_get_temp_dir().'/afd-snapshot-'.uniqid();
+
+        try {
+            $this->artisan('content:snapshot', ['--path' => $dir])->assertSuccessful();
+
+            foreach (['fr', 'ar', 'en', 'es'] as $locale) {
+                $raw = file_get_contents("$dir/content/$locale.json");
+                $snapshot = json_decode($raw, true);
+                $this->assertTrue($snapshot['site']['data']['offline']);
+                $this->assertCount(6, $snapshot['site']['data']['navigation']['services']);
+                foreach ($snapshot['blog']['data'] as $post) {
+                    $this->assertArrayHasKey('blog/'.$post['slug'], $snapshot);
+                }
+                $this->assertStringNotContainsString('/storage/', $raw);
+            }
+            $this->assertFileExists($dir.$snapshot['services']['data'][0]['hero_image']);
+        } finally {
+            File::deleteDirectory($dir);
+        }
     }
 
     public function test_reference_figures_are_seeded_inactive_until_verified(): void

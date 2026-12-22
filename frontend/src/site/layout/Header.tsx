@@ -74,21 +74,30 @@ export function Header() {
             <Logo />
           </Link>
 
-          <nav aria-label={t('nav.main')} className="hidden items-center gap-1 xl:flex">
+          <nav aria-label={t('nav.main')} className="hidden items-center gap-1 whitespace-nowrap xl:flex">
             {NAV.map((item) =>
               item.key === 'services' ? (
-                <div key={item.key} className="relative" onMouseEnter={openServices} onMouseLeave={closeServices}>
-                  <NavLink to={path('services')} className={({ isActive }) => clsx('inline-flex items-center gap-1 px-3 py-2 text-[13px] font-medium transition-colors hover:text-taupe', isActive ? 'text-taupe' : 'text-charcoal')}
-                    onFocus={openServices} aria-haspopup="true" aria-expanded={servicesOpen}>
-                    {t(item.label)} <ChevronDown className={clsx('h-3.5 w-3.5 transition-transform', servicesOpen && 'rotate-180')} aria-hidden="true" />
+                <div key={item.key} className="relative flex items-center" onMouseEnter={openServices} onMouseLeave={closeServices}
+                  onKeyDown={(e) => { if (e.key === 'Escape') setServicesOpen(false); }}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) closeServices(); }}>
+                  <NavLink to={path('services')} className={({ isActive }) => clsx('inline-flex items-center py-2 ps-3 pe-1 text-[13px] font-medium transition-colors hover:text-taupe', isActive ? 'text-taupe' : 'text-charcoal')}>
+                    {t(item.label)}
                   </NavLink>
+                  {/* Separate toggle so the submenu also opens by touch and keyboard, where there is no hover. */}
+                  <button type="button" className="inline-flex h-9 w-7 items-center justify-center align-middle text-charcoal hover:text-taupe"
+                    onPointerDown={(e) => { if (e.pointerType === 'mouse') e.preventDefault(); }}
+                    onClick={(e) => { if (e.detail === 0 || !window.matchMedia('(hover: hover)').matches) setServicesOpen((o) => !o); else openServices(); }}
+                    aria-label={t('nav.toggleServices')} aria-expanded={servicesOpen} aria-controls="services-menu">
+                    <ChevronDown className={clsx('h-3.5 w-3.5 transition-transform', servicesOpen && 'rotate-180')} aria-hidden="true" />
+                  </button>
                   <AnimatePresence>
                     {servicesOpen && services.length > 0 && (
-                      <motion.div
+                      <motion.div id="services-menu"
                         initial={{ opacity: 0, y: reduce ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 6 }} transition={{ duration: 0.2 }}
-                        className="absolute start-1/2 top-full z-50 mt-3 w-[640px] -translate-x-1/2 rtl:translate-x-1/2 border border-line bg-ivory p-3 shadow-[0_30px_60px_-30px_rgba(48,46,42,0.4)]"
-                        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) closeServices(); }}
+                        className="absolute start-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-3 rtl:translate-x-1/2"
                       >
+                        {/* The padding above keeps the pointer inside the menu on its way down from the link. */}
+                        <div className="border border-line bg-ivory p-3 shadow-[0_30px_60px_-30px_rgba(48,46,42,0.4)]">
                         <div className="grid grid-cols-2 gap-1">
                           {services.map((s) => (
                             <Link key={s.id} to={path('services', s.slug)} className="group flex gap-4 p-4 transition-colors hover:bg-sand-light/60">
@@ -103,6 +112,7 @@ export function Header() {
                         <Link to={path('services')} className="mt-2 flex items-center justify-between border-t border-line px-4 pb-1 pt-4 text-[12px] font-medium tracking-[0.08em] text-taupe hover:text-charcoal">
                           {t('nav.allServices')} <ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" />
                         </Link>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -118,8 +128,8 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden sm:block"><LanguageSwitcher /></div>
-            <Link to={path('quote')} className="btn-outline hidden !px-4 !py-2.5 lg:inline-flex">{t('cta.requestQuote')}</Link>
-            <Link to={path('investment')} className="btn-primary hidden !px-4 !py-2.5 md:inline-flex">{t('cta.investWithUs')}</Link>
+            <Link to={path('quote')} className="btn-outline hidden whitespace-nowrap !px-4 !py-2.5 lg:inline-flex xl:hidden min-[1440px]:inline-flex">{t('cta.requestQuote')}</Link>
+            <Link to={path('investment')} className="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 md:inline-flex">{t('cta.investWithUs')}</Link>
             <button type="button" className="inline-flex h-11 w-11 items-center justify-center text-charcoal xl:hidden" onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t('nav.close') : t('nav.menu')}>
               {menuOpen ? <X className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" /> : <Menu className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />}
