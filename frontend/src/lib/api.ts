@@ -10,7 +10,7 @@ export const API_BASE = '/api/v1';
 export class ApiError extends Error {
   status: number;
   errors: Record<string, string[]>;
-  /** True when the answer came from the Laravel API (JSON), false for a web server / static host error page. */
+  /** True when the answer came from the Laravel API ({message}). Hosts have their own errors, sometimes also JSON: Vercel sends {error}. */
   fromApi: boolean;
   constructor(status: number, message: string, errors: Record<string, string[]> = {}, fromApi = false) {
     super(message);
@@ -103,7 +103,7 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
     /* non-JSON */
   }
   if (!res.ok) {
-    throw new ApiError(res.status, json?.message ?? res.statusText ?? 'Request failed', json?.errors ?? {}, json !== null);
+    throw new ApiError(res.status, json?.message ?? res.statusText ?? 'Request failed', json?.errors ?? {}, typeof json?.message === 'string');
   }
   return json as T;
 }
