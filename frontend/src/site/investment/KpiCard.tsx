@@ -28,6 +28,7 @@ export function KpiCard({ item, scope }: { item: CollectionItem<MarketIndicatorD
         )}
         {d.year && <span className="text-taupe">{d.year}</span>}
       </div>
+      {item.body && <p className="mt-4 text-[12px] leading-relaxed text-charcoal-soft">{item.body}</p>}
       {d.source && (
         <p className="mt-auto pt-5 text-[11px] text-taupe">
           {d.source_url

@@ -7,11 +7,12 @@ import { LOCALE_META } from '@/lib/locales';
 import { usePage, useFaqs, useGallery } from '../api';
 import { usePath, useSite } from '../context';
 import { useMediaQuery } from '../hooks';
-import { text, imageUrl, whatsappLink } from '../utils';
+import { text, imageUrl } from '../utils';
 import { Seo } from '../components/Seo';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { Prose } from '../components/Prose';
+import { CmsLink } from '../components/CmsLink';
 import { Img } from '../components/Img';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { FaqAccordion } from '../components/FaqAccordion';
@@ -60,9 +61,8 @@ export default function InvestmentPage() {
   };
 
   const order = useMemo(() => {
-    const cms = page?.order?.filter((k) => DEFAULT_ORDER.includes(k)) ?? [];
-    // Keep the narrative complete: sections absent from the CMS still render with their fallback copy.
-    return cms.length ? [...cms, ...DEFAULT_ORDER.filter((k) => !cms.includes(k))] : DEFAULT_ORDER;
+    // Order and visibility come from the CMS; the default structure is only used until it answers.
+    return page ? page.order.filter((k) => DEFAULT_ORDER.includes(k)) : DEFAULT_ORDER;
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
@@ -101,6 +101,7 @@ function InvestHero({ s, open }: P) {
   const { t } = useTranslation('site');
   const { locale, openGuide } = useSite();
   const c = s?.content;
+  const actions = { guide: openGuide, contact: () => open('discuss'), meeting: () => open('meeting') };
   const image = imageUrl(s?.data?.image);
   const dir = LOCALE_META[locale].dir;
   const wide = useMediaQuery('(min-width: 640px)');
@@ -121,9 +122,9 @@ function InvestHero({ s, open }: P) {
           <h1 className="mt-6 text-[2.4rem] font-semibold leading-[1.05] tracking-tight text-charcoal sm:text-6xl lg:text-7xl">{text(c, 'title', t('investment.hero.title'))}</h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-charcoal-soft sm:text-lg">{text(c, 'subtitle', t('investment.hero.subtitle'))}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <button type="button" onClick={openGuide} className="btn-dark"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_primary', t('cta.downloadGuide'))}</button>
-            <button type="button" onClick={() => open('discuss')} className="btn-outline bg-ivory/60"><MessageSquareText className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_secondary', t('investment.hero.discuss'))}</button>
-            <button type="button" onClick={() => open('meeting')} className="btn-outline bg-ivory/60"><CalendarDays className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_tertiary', t('investment.hero.meeting'))}</button>
+            <CmsLink to={s?.data?.cta_primary_link} fallback="guide" actions={actions} className="btn-dark"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_primary', t('cta.downloadGuide'))}</CmsLink>
+            <CmsLink to={s?.data?.cta_secondary_link} fallback="contact" actions={actions} className="btn-outline bg-ivory/60"><MessageSquareText className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_secondary', t('investment.hero.discuss'))}</CmsLink>
+            <CmsLink to={s?.data?.cta_tertiary_link} fallback="meeting" actions={actions} className="btn-outline bg-ivory/60"><CalendarDays className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_tertiary', t('investment.hero.meeting'))}</CmsLink>
           </div>
           <p className="mt-10 inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-taupe">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('investment.hero.location')}
@@ -264,7 +265,7 @@ function MarketSection({ s, page, index }: P) {
         {series.length > 0 && (
           <div className="mt-16 grid gap-6 lg:grid-cols-2">
             {series.map((sr) => (
-              <Reveal key={sr.id}><SeriesChart title={sr.title ?? ''} series={sr.data} /></Reveal>
+              <Reveal key={sr.id}><SeriesChart title={sr.title ?? ''} note={sr.body} series={sr.data} /></Reveal>
             ))}
           </div>
         )}
@@ -399,7 +400,8 @@ function InvestFaq({ s, index }: P) {
 
 function FinalCta({ s, open }: P) {
   const { t } = useTranslation('site');
-  const { site, openGuide } = useSite();
+  const { openGuide } = useSite();
+  const actions = { guide: openGuide, contact: () => open('discuss'), meeting: () => open('meeting') };
   const path = usePath();
   const c = s?.content;
   return (
@@ -412,9 +414,9 @@ function FinalCta({ s, open }: P) {
           <h2 className="text-3xl font-semibold leading-tight sm:text-5xl">{text(c, 'title', t('investment.cta.title'))}</h2>
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ivory/80 sm:text-base">{text(c, 'body', t('investment.cta.body'))}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <button type="button" onClick={() => open('discuss')} className="btn bg-ivory text-charcoal hover:bg-charcoal hover:text-ivory">{text(c, 'cta_primary', t('investment.cta.primary'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></button>
-            <a href={whatsappLink(site.contact.whatsapp, t('whatsapp.investmentMessage'))} target="_blank" rel="noopener noreferrer" className="btn-light"><WhatsAppIcon className="h-4 w-4" />{text(c, 'cta_secondary', t('cta.whatsappUs'))}</a>
-            <button type="button" onClick={openGuide} className="btn-light"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_tertiary', t('cta.downloadGuide'))}</button>
+            <CmsLink to={s?.data?.cta_primary_link} fallback="contact" actions={actions} className="btn bg-ivory text-charcoal hover:bg-charcoal hover:text-ivory">{text(c, 'cta_primary', t('investment.cta.primary'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
+            <CmsLink to={s?.data?.cta_secondary_link} fallback="whatsapp" whatsappMessage={t('whatsapp.investmentMessage')} actions={actions} className="btn-light"><WhatsAppIcon className="h-4 w-4" />{text(c, 'cta_secondary', t('cta.whatsappUs'))}</CmsLink>
+            <CmsLink to={s?.data?.cta_tertiary_link} fallback="guide" actions={actions} className="btn-light"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_tertiary', t('cta.downloadGuide'))}</CmsLink>
           </div>
           <p className="mt-8 text-[13px] text-ivory/70">
             {t('investment.cta.or')} <Link to={path('guide')} className="underline underline-offset-4 hover:text-ivory">{t('investment.cta.guidePage')}</Link>

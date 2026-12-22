@@ -39,12 +39,31 @@ class PublicContentApiTest extends TestCase
                 'seo' => ['default_title', 'default_description'], 'routes',
             ]]);
 
-        $this->assertStringContainsString('max-age=300', $response->headers->get('Cache-Control'));
+        $this->assertStringContainsString('no-cache', $response->headers->get('Cache-Control'));
         $this->assertStringContainsString('public', $response->headers->get('Cache-Control'));
 
         $this->getJson('/api/v1/site?locale=ar')->assertOk()
             ->assertJsonPath('data.dir', 'rtl')
             ->assertJsonPath('data.navigation.services.0.title', 'البناء بالخشب');
+    }
+
+    public function test_a_saved_edit_invalidates_the_browser_copy(): void
+    {
+        $etag = $this->getJson('/api/v1/pages/home?locale=fr')->assertOk()->headers->get('ETag');
+        $this->assertNotEmpty($etag);
+        $this->getJson('/api/v1/pages/home?locale=fr', ['If-None-Match' => $etag])->assertStatus(304);
+
+        $hero = PageSection::where('page', 'home')->where('key', 'hero')->first();
+        $this->actingAs(User::factory()->role('editor')->create());
+        $this->putJson("/api/v1/admin/page-sections/{$hero->id}", ['content' => ['fr' => ['title' => 'Nouveau titre']]])->assertOk();
+
+        $this->getJson('/api/v1/pages/home?locale=fr', ['If-None-Match' => $etag])->assertOk()
+            ->assertJsonPath('data.sections.hero.content.title', 'Nouveau titre');
+    }
+
+    public function test_privacy_page_exposes_its_own_seo_title(): void
+    {
+        $this->assertNotEmpty($this->getJson('/api/v1/pages/privacy?locale=fr')->assertOk()->json('data.seo.title'));
     }
 
     public function test_page_sections_are_filtered_by_locale_publication(): void

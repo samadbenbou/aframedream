@@ -30,6 +30,17 @@ class AuthenticationTest extends TestCase
         $this->assertNotNull($user->fresh()->last_login_at);
     }
 
+    public function test_login_works_on_any_domain_that_serves_the_api_but_not_from_other_origins(): void
+    {
+        $this->staff('admin', ['email' => 'a@aframedream.ma', 'password' => 'Secret12345']);
+        $body = ['email' => 'a@aframedream.ma', 'password' => 'Secret12345'];
+
+        $this->withHeaders(['Origin' => 'https://evil.example', 'Referer' => 'https://evil.example/'])
+            ->postJson('https://staging.example.com/api/v1/auth/login', $body)->assertStatus(400);
+        $this->withHeaders(['Origin' => 'https://staging.example.com', 'Referer' => 'https://staging.example.com/admin/login'])
+            ->postJson('https://staging.example.com/api/v1/auth/login', $body)->assertOk();
+    }
+
     public function test_wrong_password_is_rejected_with_a_localized_message(): void
     {
         $this->staff('admin', ['email' => 'a@aframedream.ma', 'password' => 'Secret12345']);

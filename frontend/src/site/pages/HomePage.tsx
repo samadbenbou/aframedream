@@ -17,7 +17,7 @@ export default function HomePage() {
   const q = usePage('home');
   const page = q.data;
   // When the CMS is reachable its order wins; otherwise render the default structure with built-in copy.
-  const order = page?.order?.length ? page.order : DEFAULT_ORDER;
+  const order = page ? page.order : DEFAULT_ORDER;
   const col = (g: string) => page?.collections?.[g] ?? [];
   let n = 0;
   const idx = () => String(++n).padStart(2, '0');
@@ -26,7 +26,7 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     name: site.company.name || 'A-FRAME DREAM',
-    description: site.seo.default_description || undefined,
+    description: site.company.description || site.seo.default_description || undefined,
     email: site.contact.email,
     telephone: site.contact.phone,
     address: { '@type': 'PostalAddress', streetAddress: 'Gueliz', addressLocality: 'Marrakech', postalCode: '40000', addressCountry: 'MA' },

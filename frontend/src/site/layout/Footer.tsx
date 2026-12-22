@@ -3,14 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { WhatsAppIcon } from '@/components/icons/Social';
+import { usePage } from '../api';
 import { usePath, useSite } from '../context';
 import { SocialLinks } from './SocialLinks';
-import { telLink, whatsappLink } from '../utils';
+import { telLink, text, whatsappLink } from '../utils';
 
 export function Footer() {
   const { t } = useTranslation('site');
   const { site } = useSite();
   const path = usePath();
+  const brand = usePage('footer').data?.sections?.brand?.content;
   const year = new Date().getFullYear();
 
   return (
@@ -19,8 +21,9 @@ export function Footer() {
         <div className="grid gap-12 border-b border-ivory/10 py-16 md:grid-cols-12 lg:py-24">
           <div className="md:col-span-12 lg:col-span-4">
             <Logo variant="white" className="h-12 lg:h-14" />
-            <p className="mt-8 max-w-sm text-[14px] leading-relaxed text-ivory/65">
-              {site.company.description || t('footer.description')}
+            {site.company.tagline && <p className="mt-8 max-w-sm text-[15px] font-medium text-ivory/90">{site.company.tagline}</p>}
+            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-ivory/65">
+              {text(brand, 'body', site.company.description || t('footer.description'))}
             </p>
             <div className="mt-8 flex flex-col gap-2">
               <p className="text-[11px] uppercase tracking-[0.2em] text-sage">{t('footer.follow')}</p>
@@ -63,7 +66,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-4 py-8 text-[12px] text-ivory/50 md:flex-row md:items-center md:justify-between">
           <p>© {year} {site.company.name || 'A-FRAME DREAM'}. {t('footer.rights')}</p>
-          <p className="max-w-xl text-ivory/40 md:text-end">{t('footer.legalNote')}</p>
+          <p className="max-w-xl text-ivory/40 md:text-end">{text(brand, 'legal', t('footer.legalNote'))}</p>
           <Link to={path('privacy')} className="hover:text-ivory">{t('footer.privacy')}</Link>
         </div>
       </div>

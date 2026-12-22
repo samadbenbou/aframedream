@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { usePage, useServices } from '../api';
 import { useSite } from '../context';
-import { text } from '../utils';
+import { isShown, text } from '../utils';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
@@ -22,7 +22,7 @@ export default function ServicesPage() {
     <>
       <Seo title={page?.seo?.title || text(hero, 'title', t('nav.services'))} description={page?.seo?.description || text(hero, 'subtitle', t('services.subtitle'))} />
       <PageHero eyebrow={text(hero, 'eyebrow', t('nav.services'))} title={text(hero, 'title', t('services.title'))} subtitle={text(hero, 'subtitle', t('services.subtitle'))}
-        crumbs={[{ label: t('nav.services') }]} />
+        image={page?.sections?.hero?.data?.image || undefined} crumbs={[{ label: t('nav.services') }]} />
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-arch">
           {q.isLoading && !services.length ? (
@@ -36,7 +36,7 @@ export default function ServicesPage() {
           )}
         </div>
       </section>
-      <ContactCtaSection section={page?.sections?.contact_cta} />
+      {isShown(page, 'contact_cta') && <ContactCtaSection section={page?.sections?.contact_cta} />}
     </>
   );
 }

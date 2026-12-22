@@ -6,6 +6,7 @@ import type { CollectionItem, Section } from '@/lib/types';
 import { usePath, useSite } from '../context';
 import { text } from '../utils';
 import { Reveal } from '../components/Reveal';
+import { CmsLink } from '../components/CmsLink';
 import { SectionHeading } from '../components/SectionHeading';
 import { Prose } from '../components/Prose';
 import { Img } from '../components/Img';
@@ -13,7 +14,6 @@ import { ServiceIcon } from '../components/ServiceIcon';
 import { FeaturedProject, PostCard, ProjectCard, ServiceCard } from '../components/Cards';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { Gallery } from '../components/Gallery';
-import { ContactActions } from '../components/ContactActions';
 import { EmptyState, ErrorState } from '../components/States';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useBlog, useFaqs, useGallery, useProjects } from '../api';
@@ -40,7 +40,6 @@ export function IntroSection({ section }: P) {
 
 export function AboutSection({ section, index }: P) {
   const { t } = useTranslation('site');
-  const path = usePath();
   const c = section?.content;
   return (
     <section className="bg-ivory py-24 sm:py-32">
@@ -52,7 +51,7 @@ export function AboutSection({ section, index }: P) {
           <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('home.about.eyebrow'))} title={text(c, 'title', t('home.about.title'))} className="!mb-8" />
           <Reveal delay={0.1}>
             <Prose source={text(c, 'body', t('home.about.body'))} />
-            <Link to={path('about')} className="btn-outline mt-10">{text(c, 'cta_primary', t('cta.aboutUs'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
+            <CmsLink to={section?.data?.cta_primary_link} fallback="about" className="btn-outline mt-10">{text(c, 'cta_primary', t('cta.aboutUs'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
           </Reveal>
         </div>
       </div>
@@ -63,7 +62,6 @@ export function AboutSection({ section, index }: P) {
 export function ServicesSection({ section, index }: P) {
   const { t } = useTranslation('site');
   const { site, siteReady } = useSite();
-  const path = usePath();
   const c = section?.content;
   const services = site.navigation.services;
   return (
@@ -71,7 +69,7 @@ export function ServicesSection({ section, index }: P) {
       <div className="container-arch">
         <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('home.services.eyebrow'))} title={text(c, 'title', t('home.services.title'))}
           subtitle={text(c, 'subtitle', t('home.services.subtitle'))}
-          action={<Link to={path('services')} className="btn-outline">{t('nav.allServices')}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>} />
+          action={<CmsLink to={section?.data?.cta_primary_link} fallback="services" className="btn-outline">{text(c, 'cta_primary', t('nav.allServices'))}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>} />
         {!siteReady && !services.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-96" />)}</div>
         ) : (
@@ -95,7 +93,7 @@ export function ProjectsSection({ section, index }: P) {
       <div className="container-arch">
         <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('home.projects.eyebrow'))} title={text(c, 'title', t('home.projects.title'))}
           subtitle={text(c, 'subtitle')}
-          action={projects.length > 0 ? <Link to={path('projects')} className="btn-outline">{t('cta.viewAllProjects')}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link> : undefined} />
+          action={projects.length > 0 ? <CmsLink to={section?.data?.cta_primary_link} fallback="projects" className="btn-outline">{text(c, 'cta_primary', t('cta.viewAllProjects'))}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink> : undefined} />
         {q.isLoading ? (
           <div className="grid gap-8 md:grid-cols-2"><Skeleton className="aspect-[16/10]" /><Skeleton className="aspect-[16/10]" /></div>
         ) : q.isError ? (
@@ -171,7 +169,6 @@ export function ApproachSection({ section, items, index }: P & { items: Collecti
 export function InvestmentTeaser({ section, index }: P) {
   const { t } = useTranslation('site');
   const { openGuide } = useSite();
-  const path = usePath();
   const c = section?.content;
   return (
     <section className="relative overflow-hidden bg-sand py-24 sm:py-32">
@@ -181,8 +178,8 @@ export function InvestmentTeaser({ section, index }: P) {
           <h2 className="mt-6 text-3xl font-semibold leading-tight text-charcoal sm:text-5xl">{text(c, 'title', t('home.investment.title'))}</h2>
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-charcoal-soft sm:text-base">{text(c, 'subtitle', text(c, 'body', t('home.investment.subtitle')))}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to={path('investment')} className="btn-dark">{text(c, 'cta_primary', t('cta.discoverInvestment'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
-            <button type="button" onClick={openGuide} className="btn-outline"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_secondary', t('cta.downloadGuide'))}</button>
+            <CmsLink to={section?.data?.cta_primary_link} fallback="investment" actions={{ guide: openGuide }} className="btn-dark">{text(c, 'cta_primary', t('cta.discoverInvestment'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
+            <CmsLink to={section?.data?.cta_secondary_link} fallback="guide" actions={{ guide: openGuide }} className="btn-outline"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_secondary', t('cta.downloadGuide'))}</CmsLink>
           </div>
         </Reveal>
         <Reveal className="lg:col-span-6" delay={0.1}>
@@ -210,7 +207,6 @@ export function GallerySection({ section, index }: P) {
 
 export function BlogSection({ section, index }: P) {
   const { t } = useTranslation('site');
-  const path = usePath();
   const c = section?.content;
   const q = useBlog({ per_page: 3 });
   const posts = q.data?.data ?? [];
@@ -219,7 +215,7 @@ export function BlogSection({ section, index }: P) {
     <section className="border-t border-line bg-ivory py-24 sm:py-32">
       <div className="container-arch">
         <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('home.blog.eyebrow'))} title={text(c, 'title', t('home.blog.title'))}
-          action={<Link to={path('blog')} className="btn-outline">{t('cta.allArticles')}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>} />
+          action={<CmsLink to={section?.data?.cta_primary_link} fallback="blog" className="btn-outline">{text(c, 'cta_primary', t('cta.allArticles'))}<ArrowUpRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>} />
         <div className="grid gap-10 md:grid-cols-3">
           {q.isLoading
             ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="aspect-[16/14]" />)
@@ -252,7 +248,6 @@ export function FaqSection({ section, index, context = 'general' }: P & { contex
 
 export function ContactCtaSection({ section }: P) {
   const { t } = useTranslation('site');
-  const path = usePath();
   const c = section?.content;
   return (
     <section className="bg-taupe py-24 text-ivory sm:py-28">
@@ -263,8 +258,11 @@ export function ContactCtaSection({ section }: P) {
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ivory/80">{text(c, 'subtitle', text(c, 'body', t('home.contact.subtitle')))}</p>
         </Reveal>
         <Reveal className="flex flex-col gap-3 lg:col-span-5 lg:items-end" delay={0.08}>
-          <Link to={path('contact')} className="btn bg-ivory text-charcoal hover:bg-charcoal hover:text-ivory">{text(c, 'cta_primary', t('cta.contactTeam'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
-          <ContactActions tone="dark" />
+          <CmsLink to={section?.data?.cta_primary_link} fallback="contact" className="btn bg-ivory text-charcoal hover:bg-charcoal hover:text-ivory">{text(c, 'cta_primary', t('cta.contactTeam'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
+          <div className="flex flex-wrap gap-3">
+            <CmsLink to={section?.data?.cta_tertiary_link} fallback="phone" className="btn-light">{text(c, 'cta_tertiary', t('cta.callUs'))}</CmsLink>
+            <CmsLink to={section?.data?.cta_secondary_link} fallback="whatsapp" className="btn-light">{text(c, 'cta_secondary', t('cta.whatsappUs'))}</CmsLink>
+          </div>
         </Reveal>
       </div>
     </section>
