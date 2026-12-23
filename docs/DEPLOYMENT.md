@@ -54,6 +54,14 @@ built-in content (`frontend/public/content`, written by `php artisan content:sna
    `APP_URL` once the site has its own domain. Optional: `MAIL_*`, `LEADS_NOTIFY_EMAILS`, `APP_KEY`.
 4. Redeploy. The first request creates the tables, the starter content and the administrator.
 
+Checking the installation: open `/api/v1/site` on the site.
+
+| Answer | Meaning |
+|---|---|
+| Vercel's "The page could not be found" | The API is not deployed: the Root Directory is still `frontend`, or the project was not redeployed |
+| `{"error":"no database"}` | The API runs, but the `TIDB_*` variables are missing (this is normal on previews) |
+| Contact details and settings in JSON | Everything runs |
+
 How it differs from a server:
 - Uploaded files are stored in the database. Vercel refuses requests over 4.5 MB: large photos are resized in the browser, videos must be linked.
 - Published changes appear on the website after about 10 seconds, on the second page load (the CDN refreshes in the background).
