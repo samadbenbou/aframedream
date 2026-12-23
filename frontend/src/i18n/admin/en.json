@@ -1003,6 +1003,7 @@
       "admin": "Full access, including users and settings.",
       "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management.",
       "sales": "Leads, clients, quotations, invoices and suppliers (read only), chat and the investment guide.",
+      "marketing": "Website content, blog, media, the investment guide, chat, leads and clients (read and export).",
       "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay).",
       "editor": "Website content, media and the investment guide."
     },
@@ -1169,8 +1170,9 @@
       "admin": "Administrator",
       "manager": "Manager",
       "sales": "Sales",
+      "marketing": "Marketing",
       "accountant": "Accountant",
-      "editor": "Editor"
+      "editor": "Content writer"
     },
     "content_status": {
       "draft": "Draft",

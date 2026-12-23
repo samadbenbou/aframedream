@@ -22,7 +22,7 @@ aframedream/
 | Documents | mPDF A4 templates (FR/EN/ES LTR, AR RTL with Arabic shaping) + print-ready HTML; investment-guide brochure generated from CMS content (`php artisan guides:generate`) |
 | Investment guide | private-disk PDFs per language; download only through a one-time-issued, hashed, expiring, count-limited token created after a valid form submission |
 | Live chat | `conversations` / `messages`; Laravel Reverb WebSockets (`chat.{token}` public-by-secret channel for the visitor, private `admin.chat` for staff); polling fallback |
-| Auth & permissions | Sanctum SPA cookie sessions; roles `admin, manager, sales, accountant, editor` mapped to abilities in `config/permissions.php`, enforced by the `ability:` middleware and exposed to the UI |
+| Auth & permissions | Sanctum SPA cookie sessions; roles `admin, manager, sales, marketing, accountant, editor` mapped to abilities in `config/permissions.php`, enforced by the `ability:` middleware and exposed to the UI |
 | Notifications | database + mail + broadcast notifications for new leads / conversations |
 | SEO | `/sitemap.xml` with hreflang alternates, `/robots.txt`, server-side `<title>`/meta/canonical/hreflang/OG injection into the SPA shell for every localized URL |
 

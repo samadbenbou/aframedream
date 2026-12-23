@@ -34,6 +34,7 @@ return [
             'cms.manage', 'guides.manage', 'chat.use', 'settings.manage',
         ],
         'sales' => ['dashboard.view', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view', 'purchases.view', 'chat.use', 'guides.manage'],
+        'marketing' => ['dashboard.view', 'crm.view', 'crm.export', 'cms.manage', 'guides.manage', 'chat.use'],
         'accountant' => ['dashboard.view', 'crm.view', 'quotes.view', 'quotes.manage', 'invoices.view', 'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view'],
         'editor' => ['dashboard.view', 'cms.manage', 'guides.manage'],
     ],

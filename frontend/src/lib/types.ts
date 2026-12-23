@@ -113,7 +113,7 @@ export interface ChatMessage { id: number; sender_type: 'visitor' | 'staff' | 's
 export interface ChatConversation { id: number; status: 'open' | 'closed'; visitor_name: string | null; locale: Locale; created_at: string; last_message_at: string | null }
 
 /* ---------- Auth / admin ---------- */
-export type Role = 'admin' | 'manager' | 'sales' | 'accountant' | 'editor';
+export type Role = 'admin' | 'manager' | 'sales' | 'marketing' | 'accountant' | 'editor';
 export interface AuthUser {
   id: number; name: string; email: string; role: Role; phone: string | null; job_title: string | null; locale: Locale;
   theme: 'light' | 'dark' | 'system'; avatar_url: string | null; notify_new_leads: boolean; abilities: string[]; last_login_at: string | null;

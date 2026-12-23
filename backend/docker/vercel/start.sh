@@ -12,6 +12,10 @@ serve_nginx() {
 export DB_HOST="${DB_HOST:-${TIDB_HOST:-}}" DB_PORT="${DB_PORT:-${TIDB_PORT:-4000}}"
 export DB_USERNAME="${DB_USERNAME:-${TIDB_USER:-}}" DB_PASSWORD="${DB_PASSWORD:-${TIDB_PASSWORD:-}}"
 export DB_DATABASE="${DB_DATABASE:-${TIDB_DATABASE:-}}"
+# The integration can hand over one of the database server's own databases, where nothing can be created.
+case "$DB_DATABASE" in
+    ""|sys|mysql|information_schema|performance_schema|INFORMATION_SCHEMA|PERFORMANCE_SCHEMA) export DB_DATABASE=aframedream ;;
+esac
 
 if [ -z "$DB_HOST" ]; then
     echo "No database is connected yet." >&2
@@ -35,7 +39,6 @@ if [ -z "${MAIL_MAILER:-}" ]; then
 fi
 
 runuser -u www-data -- php artisan config:cache
-runuser -u www-data -- php artisan app:install --migrate
 
 php-fpm8.3 --daemonize
 serve_nginx nginx.conf
