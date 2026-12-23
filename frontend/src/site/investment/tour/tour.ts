@@ -21,7 +21,7 @@ export function firstLook(size: number, view: ViewKey): { yaw: number; pitch: nu
   const { at } = cabin(size).views[view];
   if (EXTERIOR.includes(view)) return direction(at, [0, 0.33 * size, 0.2 * size]);
   if (view === 'living') return { yaw: 0.05, pitch: 0.04 };
-  if (view === 'kitchen') return { yaw: size < 10 ? 0.05 : 0.35, pitch: -0.05 };
+  if (view === 'kitchen') return { yaw: size < 10 ? -0.8 : 0.8, pitch: -0.12 };
   return { yaw: 0, pitch: -0.12 };
 }
 

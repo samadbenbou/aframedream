@@ -559,7 +559,7 @@
       "sizeLabel": "Taille de la maison",
       "viewLabel": "Point de vue",
       "footprint": "{{area}} m² au sol",
-      "hint": "Faites glisser pour regarder autour de vous",
+      "hint": "Glissez pour regarder autour",
       "full": "Plein écran",
       "exitFull": "Quitter le plein écran",
       "zoomIn": "Zoomer",
