@@ -23,13 +23,14 @@ import { BookingCalendar } from '../investment/BookingCalendar';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { HeroPoster } from '../three/HeroPoster';
+import { CabinTour } from '../investment/tour/CabinTour';
 import { RouteMap } from '../investment/RouteMap';
 import { KpiCard } from '../investment/KpiCard';
 import { SeriesChart } from '../investment/Charts';
 import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
-const DEFAULT_ORDER = ['hero', 'who', 'overview', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
+const DEFAULT_ORDER = ['hero', 'who', 'overview', 'tour', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -66,7 +67,7 @@ export default function InvestmentPage() {
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
-    hero: InvestHero, who: WhoSection, overview: OverviewSection, location: LocationSection, market: MarketSection,
+    hero: InvestHero, who: WhoSection, overview: OverviewSection, tour: TourSection, location: LocationSection, market: MarketSection,
     disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
   };
   let n = 0;
@@ -191,6 +192,19 @@ function OverviewSection({ s, page, index }: P) {
             ))}
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+function TourSection({ s, index }: P) {
+  const { t } = useTranslation('site');
+  const c = s?.content;
+  return (
+    <section className="scroll-mt-20 border-t border-line bg-ivory py-24 sm:py-32" id="tour">
+      <div className="container-arch">
+        <SectionHeading index={index} eyebrow={text(c, 'eyebrow', t('investment.tour.eyebrow'))} title={text(c, 'title', t('investment.tour.title'))} subtitle={text(c, 'subtitle', t('investment.tour.subtitle'))} />
+        <CabinTour />
       </div>
     </section>
   );

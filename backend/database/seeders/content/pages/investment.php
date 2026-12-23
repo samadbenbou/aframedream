@@ -103,6 +103,15 @@ return [
         ],
     ],
 
+    'tour' => [
+        'content' => [
+            'en' => ['eyebrow' => 'Virtual visit', 'title' => 'Step inside your future A-frame.', 'subtitle' => 'Walk around the cabin and through its rooms in 360°, and compare the sizes from 6 × 6 m to 12 × 12 m.'],
+            'fr' => ['eyebrow' => 'Visite virtuelle', 'title' => 'Entrez dans votre futur A-Frame.', 'subtitle' => 'Faites le tour de la maison et parcourez ses pièces à 360°, puis comparez les tailles de 6 × 6 m à 12 × 12 m.'],
+            'ar' => ['eyebrow' => 'جولة افتراضية', 'title' => 'ادخل إلى منزل A-Frame الذي تحلم به.', 'subtitle' => 'تجوّل حول المنزل وداخل غرفه بزاوية 360 درجة، وقارن بين المقاسات من 6 × 6 م إلى 12 × 12 م.'],
+            'es' => ['eyebrow' => 'Visita virtual', 'title' => 'Entre en su futura A-Frame.', 'subtitle' => 'Recorra la casa por fuera y por dentro en 360° y compare los tamaños, de 6 × 6 m a 12 × 12 m.'],
+        ],
+    ],
+
     'location' => [
         'data' => ['image' => null, 'map_query' => 'RN8 Marrakech Essaouira, Morocco'],
         'content' => [

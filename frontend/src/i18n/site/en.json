@@ -543,6 +543,30 @@
       "subtitle": "Pick the time that suits you directly in our calendar. We will answer your questions about the project and how to take part.",
       "frameTitle": "Booking calendar",
       "notShowing": "Calendar not showing?"
+    },
+    "tour": {
+      "eyebrow": "Virtual visit",
+      "title": "Step inside your future A-frame.",
+      "subtitle": "Walk around the cabin and through its rooms in 360°, and compare the sizes from 6 × 6 m to 12 × 12 m.",
+      "views": {
+        "garden": "Garden",
+        "pool": "Pool",
+        "living": "Living room",
+        "kitchen": "Kitchen",
+        "mezzanine": "Mezzanine bedroom"
+      },
+      "canvas": "360° view: {{view}}, {{size}} × {{size}} m cabin. Use the arrow keys to look around.",
+      "sizeLabel": "Cabin size",
+      "viewLabel": "Viewpoint",
+      "footprint": "{{area}} m² footprint",
+      "hint": "Drag to look around",
+      "full": "Full screen",
+      "exitFull": "Exit full screen",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "loading": "Loading the view",
+      "retry": "Load the view again",
+      "note": "Computer-generated concept images. Layout, finishes, furniture and surroundings are indicative and are defined with you for each project."
     }
   },
   "home": {
