@@ -12,6 +12,7 @@ use App\Models\Service;
 use App\Support\Cms\CmsCache;
 use App\Support\Locales;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 /**
  * Editorial content in fr / ar / en / es (database/seeders/content/*). Idempotent and non-destructive:
@@ -206,7 +207,7 @@ class ContentSeeder extends Seeder
                 'reading_minutes' => $post['reading_minutes'],
                 'status' => 'published',
                 'published_locales' => $this->localesOf($post['title']),
-                'published_at' => now()->subDays($post['days_ago'])->setTime(9, 0),
+                'published_at' => Carbon::parse($post['published_at']),
             ]);
         }
     }

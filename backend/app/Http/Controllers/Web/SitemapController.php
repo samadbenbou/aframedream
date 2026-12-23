@@ -30,9 +30,10 @@ class SitemapController extends Controller
         return response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
-    private function build(): string
+    /** The sitemap XML; $base overrides the public address (used by content:snapshot). */
+    public function build(?string $base = null): string
     {
-        $base = rtrim((string) config('site.frontend_url', config('app.url')), '/');
+        $base = rtrim($base ?? (string) config('site.frontend_url', config('app.url')), '/');
         $routes = config('site.routes');
         $url = function (string $l, string $page, ?string $slug = null) use ($base, $routes) {
             $parts = array_filter([$l, $routes[$page][$l] ?? '', $slug], fn ($p) => $p !== null && $p !== '');

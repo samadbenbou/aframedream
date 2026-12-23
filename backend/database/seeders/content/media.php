@@ -186,6 +186,44 @@ return [
             'file' => 'unsplash-house-garden-evening.webp', 'folder' => 'services',
             'alt' => ['fr' => 'Maison contemporaine ouverte sur son jardin', 'ar' => 'منزل عصري مفتوح على حديقته', 'en' => 'Contemporary house opening onto its garden', 'es' => 'Casa contemporánea abierta a su jardín'],
         ],
+
+        // Blog covers
+        'u_morocco_kasbah' => [ // images.unsplash.com/photo-1489749798305-4fea3ae63d43
+            'file' => 'unsplash-morocco-kasbah-palm-grove.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Kasbah et palmeraie dans une vallée du sud du Maroc', 'ar' => 'قصبة وواحة نخيل في وادٍ بجنوب المغرب', 'en' => 'Kasbah and palm grove in a southern Moroccan valley', 'es' => 'Kasba y palmeral en un valle del sur de Marruecos'],
+        ],
+        'u_koutoubia' => [ // images.unsplash.com/photo-1597212618440-806262de4f6b
+            'file' => 'unsplash-marrakech-koutoubia-atlas.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Minaret de la Koutoubia à Marrakech devant l’Atlas enneigé', 'ar' => 'صومعة الكتبية في مراكش أمام الأطلس المكسو بالثلج', 'en' => 'Koutoubia minaret in Marrakech with the snowy Atlas behind', 'es' => 'Minarete de la Koutoubia en Marrakech ante el Atlas nevado'],
+        ],
+        'u_hikers' => [ // images.unsplash.com/photo-1551632811-561732d1e306
+            'file' => 'unsplash-hikers-snowy-mountains.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Randonneurs sur un sentier face à des sommets enneigés', 'ar' => 'متنزهون على مسلك أمام قمم مكسوة بالثلج', 'en' => 'Hikers on a trail facing snowy peaks', 'es' => 'Senderistas en un camino frente a cumbres nevadas'],
+        ],
+        'u_dunes' => [ // images.unsplash.com/photo-1559586616-361e18714958
+            'file' => 'unsplash-desert-dunes-camels.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Dromadaires sur des dunes orangées', 'ar' => 'جمال فوق كثبان برتقالية', 'en' => 'Camels on orange dunes', 'es' => 'Dromedarios sobre dunas anaranjadas'],
+        ],
+        'u_stadium' => [ // images.unsplash.com/photo-1522778119026-d647f0596c20
+            'file' => 'unsplash-football-stadium.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Stade de football un soir de match', 'ar' => 'ملعب كرة قدم في ليلة مباراة', 'en' => 'Football stadium on a match night', 'es' => 'Estadio de fútbol en una noche de partido'],
+        ],
+        'u_hillside_house' => [ // images.unsplash.com/photo-1542718610-a1d656d1884c
+            'file' => 'unsplash-wooden-house-hillside-sunset.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Maison en bois sur une colline au coucher du soleil', 'ar' => 'منزل خشبي على تلة عند الغروب', 'en' => 'Wooden house on a hillside at sunset', 'es' => 'Casa de madera en una ladera al atardecer'],
+        ],
+        'u_forest_cabin' => [ // images.unsplash.com/photo-1587061949409-02df41d5e562
+            'file' => 'unsplash-wooden-cabin-tall-forest.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Cabane en bois au toit pentu dans une haute forêt', 'ar' => 'كوخ خشبي بسقف منحدر وسط غابة عالية', 'en' => 'Steep-roofed wooden cabin in a tall forest', 'es' => 'Cabaña de madera de tejado inclinado en un bosque alto'],
+        ],
+        'u_milky_way' => [ // images.unsplash.com/photo-1519681393784-d120267933ba
+            'file' => 'unsplash-milky-way-mountains.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Voie lactée au-dessus de montagnes enneigées', 'ar' => 'درب التبانة فوق جبال مكسوة بالثلج', 'en' => 'Milky Way above snowy mountains', 'es' => 'Vía Láctea sobre montañas nevadas'],
+        ],
+        'u_boathouse' => [ // images.unsplash.com/photo-1470770841072-f978cf4d019e
+            'file' => 'unsplash-mountain-lake-wooden-boathouse.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Maison en bois sur pilotis au bord d’un lac de montagne', 'ar' => 'منزل خشبي على أعمدة فوق بحيرة جبلية', 'en' => 'Wooden house on stilts on a mountain lake', 'es' => 'Casa de madera sobre pilotes en un lago de montaña'],
+        ],
     ],
 
     // page => section => file key (only filled while the section's image is empty)
@@ -219,6 +257,15 @@ return [
         'what-is-an-a-frame-house' => 'autumn',
         'designing-a-swimming-pool-for-marrakech-climate' => 'u_pool_dusk',
         'wooden-construction-in-morocco-comfort-and-insulation' => 'u_carpenter',
+        'best-time-to-visit-morocco' => 'u_morocco_kasbah',
+        'nature-day-trips-from-marrakech' => 'u_koutoubia',
+        'climbing-mount-toubkal' => 'u_hikers',
+        'morocco-desert-agafay-zagora-merzouga' => 'u_dunes',
+        'world-cup-2030-morocco-tourism' => 'u_stadium',
+        'opening-tourist-accommodation-in-morocco' => 'u_hillside_house',
+        'a-frame-houses-around-the-world' => 'u_forest_cabin',
+        'best-places-for-stargazing' => 'u_milky_way',
+        'how-to-choose-a-sustainable-nature-stay' => 'u_boathouse',
     ],
 
     // gallery collection => file keys (created only while that collection has no items)

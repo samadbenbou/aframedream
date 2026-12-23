@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Cms;
 
+use App\Http\Controllers\Web\SitemapController;
+use App\Models\BlogPost;
 use App\Models\CollectionItem;
 use App\Models\GalleryItem;
 use App\Models\Media;
@@ -33,7 +35,7 @@ class MediaSeederTest extends TestCase
 
         Storage::disk('public')->assertExists('media/site/aframe-cabins-waterside-dusk.webp');
         Storage::disk('public')->assertExists('media/site/team-samad-benbou.webp');
-        $this->assertSame(33, Media::count());
+        $this->assertSame(42, Media::count());
         $this->assertSame('media/site/unsplash-a-frame-cabin-forest-large.webp', PageSection::where('page', 'home')->where('key', 'hero')->first()->data['image']);
         $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', Setting::get('seo.og_image'));
         $this->assertGreaterThan(0, GalleryItem::where('collection', 'investment')->count());
@@ -51,7 +53,7 @@ class MediaSeederTest extends TestCase
         $this->seed(MediaSeeder::class);
 
         $this->assertSame('media/2026/12/chosen.jpg', $section->fresh()->data['image']);
-        $this->assertSame(33, Media::count());
+        $this->assertSame(42, Media::count());
         $this->assertSame(13, GalleryItem::count());
     }
 
@@ -86,9 +88,32 @@ class MediaSeederTest extends TestCase
                 }
                 $this->assertStringNotContainsString('/storage/', $raw);
             }
+            $sitemap = file_get_contents("$dir/sitemap.xml");
+            $this->assertStringContainsString('<loc>https://aframedream.vercel.app/fr/blog/quand-partir-au-maroc</loc>', $sitemap);
+            $this->assertStringContainsString('Sitemap: https://aframedream.vercel.app/sitemap.xml', file_get_contents("$dir/robots.txt"));
             $this->assertFileExists($dir.$snapshot['services']['data'][0]['hero_image']);
         } finally {
             File::deleteDirectory($dir);
+        }
+    }
+
+    public function test_every_article_has_a_cover_and_its_internal_links_exist(): void
+    {
+        $this->seed(MediaSeeder::class);
+        preg_match_all('#<loc>(.*?)</loc>#', app(SitemapController::class)->build(''), $m);
+
+        foreach (BlogPost::all() as $post) {
+            $this->assertNotEmpty($post->cover_image, $post->tr('title', 'en'));
+            foreach (['fr', 'ar', 'en', 'es'] as $locale) {
+                $body = $post->tr('body', $locale);
+                $this->assertDoesNotMatchRegularExpression('/^# /m', $body);
+                $this->assertLessThanOrEqual(160, mb_strlen($post->tr('seo_description', $locale)));
+                preg_match_all('#\]\((/[^)]+)\)#', $body, $links);
+                foreach ($links[1] as $link) {
+                    $this->assertStringStartsWith("/$locale/", $link);
+                    $this->assertContains($link, $m[1]);
+                }
+            }
         }
     }
 

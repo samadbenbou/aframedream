@@ -133,10 +133,11 @@ class PublicContentApiTest extends TestCase
     public function test_blog_projects_faqs_and_collections(): void
     {
         $this->getJson('/api/v1/blog?locale=en')->assertOk()
-            ->assertJsonCount(3, 'data')
+            ->assertJsonCount(9, 'data')
+            ->assertJsonPath('meta.total', 12)
             ->assertJsonStructure(['data' => [['slug', 'title', 'excerpt', 'published_at', 'reading_minutes', 'category' => ['slug', 'name'], 'alternates']], 'meta' => ['current_page', 'total']]);
         $this->getJson('/api/v1/blog?locale=es&category=arquitectura')->assertOk()->assertJsonCount(2, 'data');
-        $this->getJson('/api/v1/blog/categories?locale=fr')->assertOk()->assertJsonCount(3, 'data');
+        $this->getJson('/api/v1/blog/categories?locale=fr')->assertOk()->assertJsonCount(5, 'data');
         $this->getJson('/api/v1/blog/que-es-una-casa-a-frame?locale=es')->assertOk()
             ->assertJsonPath('data.title', '¿Qué es una casa A-Frame?');
 
