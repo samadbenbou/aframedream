@@ -12,7 +12,7 @@ import { useAdminLocale } from '../../core/locale';
 import { RoleAbilities } from '../../components/RoleAbilities';
 import { useTheme, type ThemePref } from '../../core/theme';
 import { dateTime } from '../../core/format';
-import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PageHeader, Select, useToast } from '../../components/ui';
+import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PasswordInput, PageHeader, Select, useToast } from '../../components/ui';
 
 export default function Profile() {
   const { t } = useT();
@@ -99,9 +99,9 @@ export default function Profile() {
           <Card>
             <CardHeader title={t('profile.password')} subtitle={t('users.password_hint')} />
             <form className="space-y-3" onSubmit={pw.handleSubmit((v) => changePw.mutate(v))} noValidate>
-              <Field label={t('profile.current_password')} error={perr.current_password?.message} htmlFor="pw-cur"><Input id="pw-cur" type="password" dir="ltr" autoComplete="current-password" {...pw.register('current_password')} invalid={!!perr.current_password} /></Field>
-              <Field label={t('users.new_password')} error={perr.password?.message} htmlFor="pw-new"><Input id="pw-new" type="password" dir="ltr" autoComplete="new-password" {...pw.register('password')} invalid={!!perr.password} /></Field>
-              <Field label={t('profile.confirm_password')} error={perr.password_confirmation?.message} htmlFor="pw-conf"><Input id="pw-conf" type="password" dir="ltr" autoComplete="new-password" {...pw.register('password_confirmation')} invalid={!!perr.password_confirmation} /></Field>
+              <Field label={t('profile.current_password')} error={perr.current_password?.message} htmlFor="pw-cur"><PasswordInput id="pw-cur" autoComplete="current-password" {...pw.register('current_password')} invalid={!!perr.current_password} /></Field>
+              <Field label={t('users.new_password')} error={perr.password?.message} htmlFor="pw-new"><PasswordInput id="pw-new" autoComplete="new-password" {...pw.register('password')} invalid={!!perr.password} /></Field>
+              <Field label={t('profile.confirm_password')} error={perr.password_confirmation?.message} htmlFor="pw-conf"><PasswordInput id="pw-conf" autoComplete="new-password" {...pw.register('password_confirmation')} invalid={!!perr.password_confirmation} /></Field>
               <Button type="submit" variant="secondary" icon={<KeyRound className="h-4 w-4" />} loading={changePw.isPending}>{t('profile.change_password')}</Button>
             </form>
           </Card>

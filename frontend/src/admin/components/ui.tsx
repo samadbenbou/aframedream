@@ -5,7 +5,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
-import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, Loader2, X, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, Info, Loader2, X, XCircle } from 'lucide-react';
 import { useT } from '../core/i18n';
 
 /* ---------- Buttons ---------- */
@@ -52,6 +52,29 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   { className, invalid, ...rest }, ref,
 ) {
   return <input ref={ref} className={clsx(sized(className), invalid && 'border-[#9b3d33] focus:border-[#9b3d33]')} aria-invalid={invalid || undefined} {...rest} />;
+});
+
+/** Password field with a button that shows or hides what is typed. Passwords read left to right in every language. */
+export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'dir'> & { invalid?: boolean }>(function PasswordInput(
+  { className, ...rest }, ref,
+) {
+  const { t } = useT();
+  const [visible, setVisible] = useState(false);
+  const Icon = visible ? EyeOff : Eye;
+  return (
+    <div dir="ltr" className="relative">
+      <Input ref={ref} type={visible ? 'text' : 'password'} className={clsx('pr-11', className)} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...rest} />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={t(visible ? 'auth.hide_password' : 'auth.show_password')}
+        title={t(visible ? 'auth.hide_password' : 'auth.show_password')}
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded text-taupe hover:text-charcoal focus-visible:outline-2 focus-visible:-outline-offset-2 dark:text-ivory/55 dark:hover:text-ivory"
+      >
+        <Icon className="h-4 w-4" aria-hidden />
+      </button>
+    </div>
+  );
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(function Textarea(

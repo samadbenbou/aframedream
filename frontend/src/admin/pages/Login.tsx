@@ -7,7 +7,7 @@ import { Lock } from 'lucide-react';
 import { ApiError } from '@/lib/api';
 import { useAuth } from '../core/auth';
 import { useT } from '../core/i18n';
-import { Button, Checkbox, Field, Input } from '../components/ui';
+import { Button, Checkbox, Field, Input, PasswordInput } from '../components/ui';
 import { AUTH_LINK, AuthShell, Notice, useAuthError } from '../components/AuthShell';
 
 export default function Login() {
@@ -48,7 +48,7 @@ export default function Login() {
             <Input id="email" type="email" autoComplete="username" dir="ltr" {...register('email')} invalid={!!formState.errors.email} />
           </Field>
           <Field label={t('auth.password')} error={formState.errors.password?.message} htmlFor="password">
-            <Input id="password" type="password" autoComplete="current-password" dir="ltr" {...register('password')} invalid={!!formState.errors.password} />
+            <PasswordInput id="password" autoComplete="current-password" {...register('password')} invalid={!!formState.errors.password} />
           </Field>
           <Checkbox label={t('auth.remember')} checked={remember} onChange={setRemember} />
         </div>

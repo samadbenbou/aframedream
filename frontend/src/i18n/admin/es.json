@@ -130,7 +130,9 @@
     "reset_submit": "Guardar la contraseña",
     "reset_done": "Tu contraseña está guardada. Ya puedes iniciar sesión.",
     "link_incomplete": "Este enlace está incompleto. Ábrelo directamente desde el mensaje recibido o solicita uno nuevo.",
-    "new_link": "Solicitar un nuevo enlace"
+    "new_link": "Solicitar un nuevo enlace",
+    "show_password": "Mostrar la contraseña",
+    "hide_password": "Ocultar la contraseña"
   },
   "header": {
     "account": "Cuenta",

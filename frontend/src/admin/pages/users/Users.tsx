@@ -14,7 +14,7 @@ import { useMeta } from '../../core/meta';
 import { dateTime, relativeTime } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
 import { RoleAbilities } from '../../components/RoleAbilities';
-import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
+import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PasswordInput, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
 
 type UserRow = AuthUser & { is_active: boolean; created_at: string };
 /** A personal link that lets someone choose their own password. */
@@ -176,7 +176,7 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
         )}
         {!(creating && invite) && (
           <Field label={creating ? t('users.password') : t('users.new_password')} required={creating} hint={creating ? t('users.password_hint') : t('users.password_keep')} error={errors.password?.message} htmlFor="u-pass">
-            <Input id="u-pass" type="password" autoComplete="new-password" dir="ltr" {...register('password')} invalid={!!errors.password} />
+            <PasswordInput id="u-pass" autoComplete="new-password" {...register('password')} invalid={!!errors.password} />
           </Field>
         )}
         {!creating && !isSelf && initial.is_active && (
