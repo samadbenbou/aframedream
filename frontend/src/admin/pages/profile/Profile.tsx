@@ -9,6 +9,7 @@ import type { AuthUser } from '@/lib/types';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useAuth } from '../../core/auth';
 import { useAdminLocale } from '../../core/locale';
+import { RoleAbilities } from '../../components/RoleAbilities';
 import { useTheme, type ThemePref } from '../../core/theme';
 import { dateTime } from '../../core/format';
 import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PageHeader, Select, useToast } from '../../components/ui';
@@ -91,7 +92,9 @@ export default function Profile() {
         <div className="space-y-5">
           <Card>
             <CardHeader title={t('profile.account')} />
-            <Dl items={[[t('users.role'), enumLabel('role', user.role)], [t('users.last_login'), dateTime(user.last_login_at, locale)], [t('profile.abilities'), String(user.abilities.length)]]} />
+            <Dl items={[[t('users.role'), enumLabel('role', user.role)], [t('users.last_login'), dateTime(user.last_login_at, locale)]]} />
+            <p className="mb-2 mt-4 text-[12.5px] font-semibold">{t('profile.abilities')}</p>
+            <RoleAbilities granted={user.abilities} />
           </Card>
           <Card>
             <CardHeader title={t('profile.password')} subtitle={t('users.password_hint')} />

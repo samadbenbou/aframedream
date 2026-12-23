@@ -24,6 +24,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Language of the API's messages when a call does not name one. The dashboard sets it; the website always passes its own. */
+let defaultLocale: Locale | null = null;
+export function setApiLocale(locale: Locale | null): void {
+  defaultLocale = locale;
+}
+
 let csrfReady: Promise<void> | null = null;
 function readCookie(name: string): string | null {
   const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/[-.]/g, '\\$&') + '=([^;]*)'));
@@ -65,7 +71,8 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
   if (method !== 'GET') await ensureCsrf();
 
   const headers: Record<string, string> = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
-  if (opts.locale) headers['X-Locale'] = opts.locale;
+  const locale = opts.locale ?? defaultLocale;
+  if (locale) headers['X-Locale'] = locale;
   if (!isForm && opts.body !== undefined) headers['Content-Type'] = 'application/json';
   const xsrf = readCookie('XSRF-TOKEN');
   if (xsrf) headers['X-XSRF-TOKEN'] = xsrf;

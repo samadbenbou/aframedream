@@ -3,19 +3,22 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, ShieldCheck, Trash2, UserCog } from 'lucide-react';
+import { Copy, KeyRound, Plus, ShieldCheck, Trash2, UserCog } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { LOCALES, LOCALE_META } from '@/lib/locales';
-import type { AuthUser, Paginated, Role } from '@/lib/types';
+import type { AuthUser, Paginated, Role, Wrapped } from '@/lib/types';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useAdminLocale } from '../../core/locale';
 import { useAuth } from '../../core/auth';
 import { useMeta } from '../../core/meta';
 import { dateTime, relativeTime } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
+import { RoleAbilities } from '../../components/RoleAbilities';
 import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
 
 type UserRow = AuthUser & { is_active: boolean; created_at: string };
+/** A personal link that lets someone choose their own password. */
+interface AccessLink { url: string; expires_at: string; emailed: boolean }
 const ROLES: Role[] = ['admin', 'manager', 'sales', 'accountant', 'editor'];
 const ROLE_TONE: Record<Role, 'dark' | 'taupe' | 'sage' | 'sand' | 'info'> = { admin: 'dark', manager: 'taupe', sales: 'sage', accountant: 'sand', editor: 'info' };
 
@@ -61,7 +64,7 @@ export default function Users() {
                     </Td>
                     <Td><Badge tone={ROLE_TONE[u.role]}>{enumLabel('role', u.role)}</Badge>{u.job_title && <span className="ms-2 hidden text-[12px] text-taupe xl:inline">{u.job_title}</span>}</Td>
                     <Td className="hidden md:table-cell">{LOCALE_META[u.locale]?.label}</Td>
-                    <Td className="hidden text-[12.5px] lg:table-cell" >{u.last_login_at ? <span title={dateTime(u.last_login_at, locale)}>{relativeTime(u.last_login_at, locale)}</span> : '—'}</Td>
+                    <Td className="hidden text-[12.5px] lg:table-cell" >{u.last_login_at ? <span title={dateTime(u.last_login_at, locale)}>{relativeTime(u.last_login_at, locale)}</span> : <span className="text-taupe">{t('users.never_signed_in')}</span>}</Td>
                     <Td>{u.is_active ? <Badge tone="success">{t('users.active')}</Badge> : <Badge tone="neutral">{t('users.inactive')}</Badge>}</Td>
                   </Tr>
                 ))}
@@ -85,6 +88,8 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
   const toast = useToast();
   const confirm = useConfirm();
   const creating = !initial.id;
+  const [invite, setInvite] = useState(true);
+  const [issued, setIssued] = useState<{ link: AccessLink; name: string; email: string } | null>(null);
   const schema = z.object({
     name: z.string().trim().min(2, t('validation.required')).max(120),
     email: z.string().trim().email(t('validation.email')),
@@ -94,7 +99,7 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
     locale: z.enum(LOCALES),
     is_active: z.boolean(),
     notify_new_leads: z.boolean(),
-    password: creating
+    password: creating && !invite
       ? z.string().min(10, t('validation.password_rules')).regex(/[A-Za-z]/, t('validation.password_rules')).regex(/\d/, t('validation.password_rules'))
       : z.string().refine((v) => !v || (v.length >= 10 && /[A-Za-z]/.test(v) && /\d/.test(v)), t('validation.password_rules')).optional(),
   });
@@ -109,10 +114,16 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
   const save = useMutation({
     mutationFn: (v: Form) => {
       const body: Record<string, unknown> = { ...v, phone: v.phone || null, job_title: v.job_title || null };
-      if (!v.password) delete body.password;
-      return creating ? api.post('admin/users', body) : api.put(`admin/users/${initial.id}`, body);
+      if (!v.password || (creating && invite)) delete body.password;
+      return creating ? api.post<{ access_link?: AccessLink | null }>('admin/users', body) : api.put<{ access_link?: AccessLink | null }>(`admin/users/${initial.id}`, body);
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['admin', 'users'] }); qc.invalidateQueries({ queryKey: ['admin', 'meta'] }); toast(t('common.saved')); onClose(); },
+    onSuccess: (res, v) => {
+      qc.invalidateQueries({ queryKey: ['admin', 'users'] });
+      qc.invalidateQueries({ queryKey: ['admin', 'meta'] });
+      if (res.access_link) return setIssued({ link: res.access_link, name: v.name, email: v.email });
+      toast(t('common.saved'));
+      onClose();
+    },
     onError: (e) => {
       if (e instanceof ApiError && e.status === 422) for (const [k, m] of Object.entries(e.errors)) setError(k as keyof Form, { message: m[0] });
       toast((e as Error).message, 'error');
@@ -123,9 +134,15 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['admin', 'users'] }); toast(t('common.deleted')); onClose(); },
     onError: (e) => toast((e as Error).message, 'error'),
   });
+  const sendLink = useMutation({
+    mutationFn: () => api.post<Wrapped<AccessLink>>(`admin/users/${initial.id}/access-link`),
+    onSuccess: (res) => setIssued({ link: res.data, name: initial.name!, email: initial.email! }),
+    onError: (e) => toast((e as Error).message, 'error'),
+  });
   const role = watch('role');
-  const abilities = meta?.abilities ?? {};
   const isSelf = initial.id === me?.id;
+
+  if (issued) return <AccessLinkDrawer {...issued} onClose={onClose} />;
 
   return (
     <Drawer open onClose={onClose} title={creating ? t('users.new') : initial.name}
@@ -146,9 +163,28 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
           </Field>
           <Field label={t('users.language')} htmlFor="u-locale"><Select id="u-locale" {...register('locale')}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}</Select></Field>
         </div>
-        <Field label={creating ? t('users.password') : t('users.new_password')} required={creating} hint={creating ? t('users.password_hint') : t('users.password_keep')} error={errors.password?.message} htmlFor="u-pass">
-          <Input id="u-pass" type="password" autoComplete="new-password" dir="ltr" {...register('password')} invalid={!!errors.password} />
-        </Field>
+        {creating && (
+          <fieldset className="space-y-2">
+            <legend className="mb-1.5 text-[12.5px] font-medium">{t('users.access')}</legend>
+            {([[true, 'users.access_invite'], [false, 'users.access_password']] as const).map(([value, label]) => (
+              <label key={label} className="flex cursor-pointer items-start gap-2 text-[13px]">
+                <input type="radio" name="access" className="mt-0.5 h-4 w-4 shrink-0 accent-taupe dark:accent-sage" checked={invite === value} onChange={() => setInvite(value)} />
+                {t(label)}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {!(creating && invite) && (
+          <Field label={creating ? t('users.password') : t('users.new_password')} required={creating} hint={creating ? t('users.password_hint') : t('users.password_keep')} error={errors.password?.message} htmlFor="u-pass">
+            <Input id="u-pass" type="password" autoComplete="new-password" dir="ltr" {...register('password')} invalid={!!errors.password} />
+          </Field>
+        )}
+        {!creating && !isSelf && initial.is_active && (
+          <div>
+            <Button variant="secondary" icon={<KeyRound className="h-4 w-4" />} loading={sendLink.isPending} onClick={() => sendLink.mutate()}>{t('users.send_link')}</Button>
+            <p className="mt-1.5 text-[12px] text-taupe dark:text-ivory/60">{t('users.send_link_help')}</p>
+          </div>
+        )}
         <div className="flex flex-wrap gap-5">
           <Checkbox label={t('users.active')} checked={watch('is_active')} disabled={isSelf} onChange={(v) => setValue('is_active', v)} />
           <Checkbox label={t('users.notify_new_leads')} checked={watch('notify_new_leads')} onChange={(v) => setValue('notify_new_leads', v)} />
@@ -156,9 +192,34 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
         <div className="rounded-md border border-line bg-ivory/60 p-3 dark:border-night-3 dark:bg-night/40">
           <p className="mb-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold"><ShieldCheck className="h-4 w-4 text-sage" />{t('users.role_abilities', { role: enumLabel('role', role) })}</p>
           <p className="text-[12px] leading-relaxed text-taupe dark:text-ivory/60">{t(`users.role_help.${role}`)}</p>
-          {Object.keys(abilities).length > 0 && <p className="mt-2 text-[11px] text-taupe-light">{t('users.abilities_count', { count: Object.keys(abilities).length })}</p>}
+          {meta && <RoleAbilities className="mt-3" granted={meta.role_abilities[role]} />}
         </div>
       </form>
+    </Drawer>
+  );
+}
+
+/** Shown once: the server keeps only a hash of the link. */
+function AccessLinkDrawer({ link, name, email, onClose }: { link: AccessLink; name: string; email: string; onClose: () => void }) {
+  const { t } = useT();
+  const { locale } = useAdminLocale();
+  const toast = useToast();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link.url);
+      toast(t('users.link_copied'));
+    } catch {
+      document.querySelector<HTMLInputElement>('#u-link')?.select();
+    }
+  };
+  return (
+    <Drawer open onClose={onClose} title={t('users.link_title', { name })} footer={<div className="flex w-full justify-end"><Button variant="primary" onClick={onClose}>{t('common.done')}</Button></div>}>
+      <div className="space-y-4 text-[13px] leading-relaxed">
+        <p>{link.emailed ? t('users.link_emailed', { email }) : t('users.link_not_emailed')}</p>
+        <Input id="u-link" readOnly dir="ltr" value={link.url} aria-label={t('users.link_title', { name })} onFocus={(e) => e.currentTarget.select()} />
+        <Button variant="secondary" icon={<Copy className="h-4 w-4" />} onClick={copy}>{t('users.copy_link')}</Button>
+        <p className="text-[12px] text-taupe dark:text-ivory/60">{t('users.link_expires', { date: dateTime(link.expires_at, locale) })}</p>
+      </div>
     </Drawer>
   );
 }
