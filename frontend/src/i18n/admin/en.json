@@ -100,7 +100,8 @@
     "generic_title": "Something went wrong",
     "generic_text": "The data could not be loaded. Check your connection and try again.",
     "not_found_title": "Not found",
-    "not_found_text": "This item does not exist or has been deleted."
+    "not_found_text": "This item does not exist or has been deleted.",
+    "file_too_large": "This file is too large for the site’s hosting. Choose a file of 4 MB or less."
   },
   "auth": {
     "title": "Sign in",

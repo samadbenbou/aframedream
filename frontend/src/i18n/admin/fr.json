@@ -100,7 +100,8 @@
     "generic_title": "Une erreur est survenue",
     "generic_text": "Les données n’ont pas pu être chargées. Vérifiez votre connexion et réessayez.",
     "not_found_title": "Introuvable",
-    "not_found_text": "Cet élément n’existe pas ou a été supprimé."
+    "not_found_text": "Cet élément n’existe pas ou a été supprimé.",
+    "file_too_large": "Ce fichier est trop volumineux pour l’hébergement du site. Choisissez un fichier de 4 Mo maximum."
   },
   "auth": {
     "title": "Connexion",

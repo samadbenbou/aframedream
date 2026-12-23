@@ -4,6 +4,7 @@ import { Ban, Download, Paperclip, Trash2, Wallet } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import type { ClientProject, Paginated, SupplierInvoice, Wrapped } from '@/lib/types';
 import { useAuth } from '../../core/auth';
+import { fitForUpload, uploadWithProgress } from '../../core/upload';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useAdminLocale } from '../../core/locale';
 import { useMeta } from '../../core/meta';
@@ -91,9 +92,11 @@ export function SupplierInvoiceDrawer({ id, supplierId, onClose, onCreated }: { 
   });
   const upload = (f?: File) => {
     if (!f) return;
-    const body = new FormData();
-    body.append('file', f);
-    act.mutate(() => api.post<Wrapped<SupplierInvoice>>(`admin/supplier-invoices/${id}/attachment`, body));
+    act.mutate(async () => {
+      const body = new FormData();
+      body.append('file', await fitForUpload(f));
+      return uploadWithProgress<Wrapped<SupplierInvoice>>(`admin/supplier-invoices/${id}/attachment`, body);
+    });
   };
 
   const up = (patch: Partial<Form>) => setForm((x) => {

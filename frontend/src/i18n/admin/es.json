@@ -100,7 +100,8 @@
     "generic_title": "Algo ha fallado",
     "generic_text": "No se han podido cargar los datos. Comprueba tu conexión e inténtalo de nuevo.",
     "not_found_title": "No encontrado",
-    "not_found_text": "Este elemento no existe o ha sido eliminado."
+    "not_found_text": "Este elemento no existe o ha sido eliminado.",
+    "file_too_large": "Este archivo es demasiado grande para el alojamiento del sitio. Elige un archivo de 4 MB como máximo."
   },
   "auth": {
     "title": "Iniciar sesión",
