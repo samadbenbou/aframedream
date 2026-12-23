@@ -25,8 +25,8 @@ const PHONE = /^[+()0-9\s.\-]{6,24}$/;
  * Lead capture form used for contact, quote request, meeting booking and investment discussion.
  * Every submission creates a CRM lead (POST /api/v1/leads).
  */
-export function LeadForm({ variant = 'contact', defaultServiceId, compact = false, onSuccess }: {
-  variant?: LeadVariant; defaultServiceId?: number | null; compact?: boolean; onSuccess?: (ref: string) => void;
+export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocation, compact = false, onSuccess }: {
+  variant?: LeadVariant; defaultServiceId?: number | null; defaultLocation?: string; compact?: boolean; onSuccess?: (ref: string) => void;
 }) {
   const { t } = useTranslation('site');
   const { locale, site } = useSite();
@@ -66,7 +66,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, compact = fals
     resolver: zodResolver(schema),
     defaultValues: {
       full_name: '', email: '', phone: '', country: isInvestor ? '' : undefined, service_id: defaultServiceId ? String(defaultServiceId) : '',
-      project_location: '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: '', consent: false, website: '',
+      project_location: defaultLocation ?? '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: '', consent: false, website: '',
     },
   });
 
@@ -187,7 +187,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, compact = fals
       <div className="mt-8">
         <ConsentField id={id('consent')} error={errors.consent?.message} {...register('consent')} />
       </div>
-      {formError && <p className="mt-6 border-s-2 border-[#8a3b2e] ps-3 text-[13px] text-[#8a3b2e]" role="alert">{formError}</p>}
+      {formError && <p className="mt-6 border-s-2 border-[#ffb4a2] ps-3 text-[15px] text-[#ffb4a2]" role="alert">{formError}</p>}
       {failedMessage && <a href={whatsappLink(site.contact.whatsapp, failedMessage)} target="_blank" rel="noopener noreferrer" className="btn-outline mt-4">{t('forms.sendWhatsApp')}</a>}
       <button type="submit" disabled={isSubmitting} className="btn-primary mt-9 w-full sm:w-auto">
         {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}

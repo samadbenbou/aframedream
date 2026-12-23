@@ -76,11 +76,13 @@ export function Gallery({ items, categories, showFilter = true, placeholderCount
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-[13px] text-taupe">{t('gallery.comingSoon')}</p>
+        <p className="mt-6 text-[15px] text-mist-dim">{t('gallery.comingSoon')}</p>
       </div>
     );
   }
 
+  // With seven pictures the last one would sit alone on its row: let it fill the width.
+  const isAlone = (i: number) => visible.length === 7 && i === 6;
   const current = index !== null ? visible[index] : null;
 
   return (
@@ -94,7 +96,7 @@ export function Gallery({ items, categories, showFilter = true, placeholderCount
               role="tab"
               aria-selected={filter === c}
               onClick={() => { setFilter(c); setIndex(null); }}
-              className={clsx('border px-4 py-2 text-[12px] font-medium tracking-[0.06em] transition-colors', filter === c ? 'border-charcoal bg-charcoal text-ivory' : 'border-line text-charcoal-soft hover:border-charcoal')}
+              className="pill"
             >
               {t(`gallery.categories.${c}`, { defaultValue: c })}
             </button>
@@ -103,26 +105,26 @@ export function Gallery({ items, categories, showFilter = true, placeholderCount
       )}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
         {visible.map((item, i) => (
-          <Reveal key={item.id} delay={(i % 6) * 0.05} className={clsx(i % 7 === 0 && 'col-span-2 md:row-span-2')}>
+          <Reveal key={item.id} delay={(i % 6) * 0.05} className={clsx(i % 7 === 0 && 'col-span-2 md:row-span-2', isAlone(i) && 'md:col-span-3')}>
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block h-full w-full overflow-hidden text-start"
+              className="group relative block h-full w-full overflow-hidden rounded-3xl text-start"
               aria-label={item.caption || item.alt || t('gallery.open')}
             >
               <Img
                 src={item.url}
                 alt={item.alt}
                 variant={CATEGORY_VARIANT[item.category ?? ''] ?? variantFor(item.id)}
-                className={clsx('w-full transition-transform duration-700 group-hover:scale-[1.03]', i % 7 === 0 ? 'aspect-[4/3] md:aspect-auto md:h-full' : 'aspect-square')}
+                className={clsx('w-full transition-transform duration-700 group-hover:scale-[1.03]', i % 7 === 0 ? 'aspect-[4/3] md:aspect-auto md:h-full' : 'aspect-square', isAlone(i) && 'md:aspect-[21/9]!')}
               />
               {item.type === 'video' && (
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ivory/90 text-charcoal"><Play className="ms-0.5 h-5 w-5" aria-hidden="true" /></span>
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full glass-blur text-mist"><Play className="ms-0.5 h-5 w-5" aria-hidden="true" /></span>
                 </span>
               )}
               {item.caption && (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-charcoal/60 to-transparent p-4 text-[12px] text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/80 to-transparent p-4 text-[13px] text-mist opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   {item.caption}
                 </span>
               )}
@@ -140,18 +142,18 @@ export function Gallery({ items, categories, showFilter = true, placeholderCount
               ) : imageUrl(current.url) ? (
                 <img src={imageUrl(current.url)!} alt={current.alt ?? ''} className="max-h-[78svh] w-auto max-w-full object-contain" />
               ) : (
-                <ArchPlaceholder variant="cabin" className="aspect-[4/3] w-full max-w-3xl" />
+                <ArchPlaceholder variant="cabin" className="aspect-[4/3] w-full max-w-3xl rounded-3xl" />
               )}
             </div>
-            <div className="mt-5 flex items-center justify-between gap-4 text-ivory">
-              <button type="button" onClick={() => go(-1)} className="inline-flex h-11 w-11 items-center justify-center border border-ivory/30 hover:bg-ivory/10" aria-label={t('common.previous')}>
+            <div className="mt-5 flex items-center justify-between gap-4 text-mist">
+              <button type="button" onClick={() => go(-1)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 hover:bg-white/10" aria-label={t('common.previous')}>
                 <ChevronLeft className="flip-rtl h-5 w-5" aria-hidden="true" />
               </button>
-              <p className="text-center text-[13px] text-ivory/80">
+              <p className="text-center text-[15px] text-mist-dim">
                 {current.caption}
-                <span className="ms-3 text-ivory/50">{(index ?? 0) + 1} / {visible.length}</span>
+                <span className="ms-3 text-mist-dim">{(index ?? 0) + 1} / {visible.length}</span>
               </p>
-              <button type="button" onClick={() => go(1)} className="inline-flex h-11 w-11 items-center justify-center border border-ivory/30 hover:bg-ivory/10" aria-label={t('common.next')}>
+              <button type="button" onClick={() => go(1)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 hover:bg-white/10" aria-label={t('common.next')}>
                 <ChevronRight className="flip-rtl h-5 w-5" aria-hidden="true" />
               </button>
             </div>

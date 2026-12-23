@@ -41,20 +41,20 @@ export default function PostPage() {
   return (
     <>
       <Seo title={p.seo?.title || p.title} description={p.seo?.description || p.excerpt} image={p.seo?.image || p.cover_image} type="article" jsonLd={jsonLd} />
-      <article className="bg-ivory pb-24 pt-32 sm:pt-40">
+      <article className="bg-white/[0.06] pb-24 pt-32 sm:pt-40">
         <header className="container-arch max-w-4xl">
           <Breadcrumbs items={[{ label: t('nav.blog'), to: path('blog') }, { label: p.title }]} />
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] uppercase tracking-[0.16em] text-taupe">
-            {p.category && <Link to={`${path('blog')}?category=${encodeURIComponent(p.category.slug)}`} className="font-semibold text-charcoal hover:text-taupe">{p.category.name}</Link>}
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-mist-dim">
+            {p.category && <Link to={`${path('blog')}?category=${encodeURIComponent(p.category.slug)}`} className="font-medium text-mist hover:text-glow">{p.category.name}</Link>}
             {p.published_at && <time dateTime={p.published_at}>{formatDate(p.published_at, locale, { dateStyle: 'long' })}</time>}
             <span>{t('common.minutesRead', { count: p.reading_minutes })}</span>
           </div>
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">{p.title}</h1>
-          {p.excerpt && <p className="mt-6 text-lg leading-relaxed text-charcoal-soft">{p.excerpt}</p>}
-          {p.author && <p className="mt-6 text-[13px] text-taupe">{t('blog.by', { author: p.author })}</p>}
+          <h1 className="mt-6 text-4xl font-medium leading-[1.1] tracking-tight text-mist sm:text-5xl lg:text-6xl">{p.title}</h1>
+          {p.excerpt && <p className="mt-6 text-lg leading-relaxed text-mist-dim">{p.excerpt}</p>}
+          {p.author && <p className="mt-6 text-[15px] text-mist-dim">{t('blog.by', { author: p.author })}</p>}
         </header>
         <Reveal className="container-arch mt-12 max-w-5xl">
-          <Img src={p.cover_image} alt={p.title} variant="landscape" eager className="aspect-[16/9] w-full" />
+          <Img src={p.cover_image} alt={p.title} variant="landscape" eager className="aspect-[16/9] w-full rounded-3xl" />
         </Reveal>
         <div className="container-arch mt-14 max-w-3xl">
           <Prose source={p.body} size="lg" />
@@ -62,7 +62,7 @@ export default function PostPage() {
         </div>
       </article>
       {p.related.length > 0 && (
-        <section className="border-t border-line bg-ivory py-20 sm:py-28">
+        <section className="py-14 sm:py-20">
           <div className="container-arch">
             <SectionHeading eyebrow={t('nav.blog')} title={t('blog.related')} />
             <div className="grid gap-10 md:grid-cols-3">{p.related.slice(0, 3).map((r) => <PostCard key={r.id} post={r} />)}</div>

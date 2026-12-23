@@ -56,6 +56,19 @@ export default function SiteApp() {
     persistLocale(locale);
   }, [locale]);
 
+  // The dashboard shares the page shell, so the website look is switched on only while the website is shown.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const previous = theme?.content;
+    root.classList.add('site');
+    if (theme) theme.content = '#0b1614';
+    return () => {
+      root.classList.remove('site');
+      if (theme && previous) theme.content = previous;
+    };
+  }, []);
+
   useEffect(() => {
     let alive = true;
     setLanguage('site', locale).then(() => alive && setReady(true));
@@ -72,17 +85,21 @@ export default function SiteApp() {
     [locale, site, siteQ.data, alternates, openGuide, openChat],
   );
 
-  if (!ready && !i18n.hasResourceBundle(locale, 'site')) return <PageLoader />;
+  if (!ready && !i18n.hasResourceBundle(locale, 'site')) return <PageLoader dark />;
 
   const seg = (k: keyof typeof PAGE_SEGMENTS) => PAGE_SEGMENTS[k][locale];
 
   return (
     <SiteProvider value={ctx}>
       <ScrollToTop />
-      <div className="flex min-h-svh flex-col bg-ivory text-charcoal">
+      {/* One pre-blurred photo behind every page; it is what shows through the glass cards. */}
+      <div className="fixed inset-0 -z-10 bg-ink" aria-hidden="true">
+        <img src="/media/site/backdrop.webp" alt="" className="h-full w-full object-cover opacity-45" />
+      </div>
+      <div className="flex min-h-svh flex-col">
         <Header />
         <main id="main" className="flex-1" tabIndex={-1}>
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<PageLoader dark />}>
             <Routes>
               <Route index element={<HomePage />} />
               <Route path={seg('about')} element={<AboutPage />} />

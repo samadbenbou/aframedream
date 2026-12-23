@@ -42,14 +42,14 @@ export default function ProjectPage() {
       <Seo title={p.seo?.title || p.title} description={p.seo?.description || p.summary} image={p.seo?.image || p.cover_image} type="article" />
       <PageHero eyebrow={t('nav.projects')} title={p.title} subtitle={p.summary} image={p.cover_image} variant="cabin"
         crumbs={[{ label: t('nav.projects'), to: path('projects') }, { label: p.title }]} />
-      <section className="bg-ivory py-20 sm:py-28">
+      <section className="py-14 sm:py-20">
         <div className="container-arch grid gap-14 lg:grid-cols-12">
           {facts.length > 0 && (
             <Reveal className="lg:col-span-4">
-              <dl className="border-t border-line">
+              <dl className="border-t border-white/12">
                 {facts.map((f, i) => (
-                  <div key={i} className="flex justify-between gap-6 border-b border-line py-4 text-[14px]">
-                    <dt className="text-taupe">{f.label}</dt><dd className="text-end font-medium text-charcoal">{f.value}</dd>
+                  <div key={i} className="flex justify-between gap-6 border-b border-white/12 py-4 text-base">
+                    <dt className="text-mist-dim">{f.label}</dt><dd className="text-end font-medium text-mist">{f.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -59,14 +59,14 @@ export default function ProjectPage() {
           <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.06}><Prose source={p.body} size="lg" /></Reveal>
         </div>
       </section>
-      <section className="border-t border-line bg-ivory py-20 sm:py-28">
+      <section className="py-14 sm:py-20">
         <div className="container-arch">
           <SectionHeading eyebrow={t('common.gallery')} title={t('projects.galleryTitle')} />
           <Gallery items={gallery} showFilter={false} placeholderCount={3} />
         </div>
       </section>
       {p.related.length > 0 && (
-        <section className="border-t border-line bg-ivory py-20 sm:py-28">
+        <section className="py-14 sm:py-20">
           <div className="container-arch">
             <SectionHeading eyebrow={t('nav.projects')} title={t('common.relatedProjects')} />
             <div className="grid gap-10 md:grid-cols-3">{p.related.map((r) => <ProjectCard key={r.id} project={r} />)}</div>

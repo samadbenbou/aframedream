@@ -23,15 +23,15 @@ export default function ServicesPage() {
       <Seo title={page?.seo?.title || text(hero, 'title', t('nav.services'))} description={page?.seo?.description || text(hero, 'subtitle', t('services.subtitle'))} />
       <PageHero eyebrow={text(hero, 'eyebrow', t('nav.services'))} title={text(hero, 'title', t('services.title'))} subtitle={text(hero, 'subtitle', t('services.subtitle'))}
         image={page?.sections?.hero?.data?.image || undefined} crumbs={[{ label: t('nav.services') }]} />
-      <section className="bg-ivory py-20 sm:py-24">
+      <section className="py-20 sm:py-24">
         <div className="container-arch">
           {q.isLoading && !services.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-96" />)}</div>
           ) : q.isError && !services.length ? (
             <ErrorState onRetry={() => q.refetch()} />
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 0.06}><ServiceCard service={s} index={i} /></Reveal>)}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 0.06}><ServiceCard service={s} /></Reveal>)}
             </div>
           )}
         </div>

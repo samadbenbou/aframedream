@@ -12,17 +12,17 @@ export function FloatingActions({ chatOpen, unread }: { chatOpen: boolean; unrea
   return (
     <div className="fixed bottom-5 end-5 z-40 flex flex-col items-end gap-3 print:hidden">
       <a href={whatsappLink(site.contact.whatsapp, t('whatsapp.defaultMessage'))} target="_blank" rel="noopener noreferrer"
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-ivory text-charcoal shadow-[0_10px_30px_-12px_rgba(48,46,42,0.45)] transition-colors hover:bg-charcoal hover:text-ivory"
+        className="glass-blur flex h-13 w-13 items-center justify-center rounded-full text-mist transition-colors hover:bg-ink/70"
         aria-label={t('cta.whatsappUs')}>
         <WhatsAppIcon className="h-5 w-5" />
       </a>
       {!site.offline && <button type="button" onClick={openChat}
-        className="relative flex h-14 items-center gap-2 rounded-full bg-charcoal ps-5 pe-6 text-[13px] font-medium text-ivory shadow-[0_14px_34px_-14px_rgba(48,46,42,0.7)] transition-colors hover:bg-taupe"
+        className="relative flex h-14 items-center gap-2 rounded-full bg-glow ps-5 pe-6 text-base font-medium text-ink shadow-xl transition-colors hover:bg-white"
         aria-label={t('chat.open')}>
         <MessageCircle className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         <span className="hidden sm:inline">{t('chat.launcher')}</span>
         {unread > 0 && (
-          <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-sage px-1 text-[11px] font-semibold text-charcoal" aria-label={t('chat.unread', { count: unread })}>{unread}</span>
+          <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-mist px-1 text-[13px] font-medium text-ink" aria-label={t('chat.unread', { count: unread })}>{unread}</span>
         )}
       </button>}
     </div>

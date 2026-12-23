@@ -97,14 +97,14 @@ export function ArchPlaceholder({ variant = 'cabin', className, label, tone = 's
 }) {
   const gridId = `afd-grid-${useId().replace(/:/g, '')}`;
   return (
-    <div className={clsx('relative overflow-hidden', tone === 'sand' ? 'bg-sand-light' : 'bg-ivory', className)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <div className={clsx('relative overflow-hidden', tone === 'sand' ? 'bg-sand-light' : 'bg-ivory', 'in-[.site]:bg-ink-2', className)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <pattern id={gridId} width="20" height="20" patternUnits="userSpaceOnUse">
             <path d="M20 0 H0 V20" fill="none" stroke="#D8CDBA" strokeWidth="0.6" />
           </pattern>
         </defs>
-        <rect width="400" height="300" fill={`url(#${gridId})`} opacity="0.55" />
+        <rect width="400" height="300" fill={`url(#${gridId})`} opacity="0.55" className="in-[.site]:opacity-10" />
         <Art variant={variant} />
       </svg>
     </div>

@@ -1,6 +1,6 @@
-# Home hero — scroll-driven A-frame construction
+# Build sequence: scroll-driven A-frame construction
 
-The home page hero builds a wooden A-frame house step by step as the visitor scrolls.
+A section of the home page, after the introduction, builds a wooden A-frame house step by step as the visitor scrolls.
 Everything here is code-split: the 3D bundle (three + @react-three/fiber) loads only on the home page,
 after first paint, and only when WebGL is available.
 
@@ -8,8 +8,7 @@ after first paint, and only when WebGL is available.
 
 | File | Role |
 | --- | --- |
-| `HeroExperience.tsx` | The section: tall scroll track + sticky viewport, GSAP ScrollTrigger (scrub) → progress 0..1, headline/CTA, stage captions, progress rail, poster ↔ canvas cross-fade, reduced-motion handling. |
-| `HeroPoster.tsx` | Static SVG of the finished house. Shown instantly (LCP), kept as the fallback when WebGL is missing and as the only visual under `prefers-reduced-motion`. |
+| `BuildSequence.tsx` | The section: tall scroll track + sticky viewport, GSAP ScrollTrigger (scrub) → progress 0..1, stage captions, progress bar. Left out under reduced motion or without WebGL. |
 | `progress.ts` | Tiny external store (`get / set / subscribe`). Scroll writes to it; the scene reads it inside `useFrame` — React does not re-render on scroll. |
 | `stages.ts` | The 9 stages and their (overlapping) progress ranges + easing helpers. `stageT(p, key)` gives a local 0..1 for one stage. |
 | `Scene.tsx` | `<Canvas frameloop="demand">` (a frame is rendered only when progress changes), dpr clamp, shadows on desktop only, fog/background, lights, camera rig, model. |

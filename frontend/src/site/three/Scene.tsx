@@ -16,7 +16,7 @@ import { Finish } from './parts/Finish';
 import { Landscape } from './parts/Landscape';
 import { Interior } from './parts/Interior';
 
-const BG = '#ECE7DE';
+const BG = '#14231f';
 
 /** Re-render (frameloop="demand") whenever the scroll progress changes. */
 function ProgressInvalidator({ store }: { store: ProgressStore }) {
