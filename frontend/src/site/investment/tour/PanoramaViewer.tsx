@@ -242,27 +242,27 @@ export function PanoramaViewer({ size, view, onView, children }: { size: number;
     e.preventDefault();
   };
 
-  const tool = 'grid h-11 w-11 place-items-center bg-charcoal/70 text-ivory backdrop-blur-sm transition-colors hover:bg-charcoal focus-visible:outline-ivory';
+  const tool = 'glass-blur grid h-11 w-11 place-items-center rounded-full text-mist transition-colors hover:bg-ink/65';
   const name = t(`investment.tour.views.${view}`);
   return (
     <div ref={box} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
-      className={clsx('overflow-hidden bg-sand', full ? 'fixed inset-0 z-[100]' : 'relative h-[72svh] max-h-[780px] min-h-[440px]')}>
+      className={clsx('overflow-hidden bg-ink-2', full ? 'fixed inset-0 z-[100]' : 'relative rounded-3xl h-[72svh] max-h-[780px] min-h-[440px]')}>
       {/* On a phone a vertical swipe scrolls the page and a horizontal one looks around. */}
       <canvas ref={canvas} tabIndex={0} role="application" aria-label={t('investment.tour.canvas', { view: name, size })}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
-        className={clsx('absolute inset-0 h-full w-full cursor-grab select-none active:cursor-grabbing focus-visible:-outline-offset-4 focus-visible:outline-ivory', full ? 'touch-none' : 'touch-pan-y', noGl && 'hidden')} />
+        className={clsx('absolute inset-0 h-full w-full cursor-grab select-none active:cursor-grabbing focus-visible:-outline-offset-4', full ? 'touch-none' : 'touch-pan-y', noGl && 'hidden')} />
       {noGl && <img src={panoramaUrl(size, view, true)} alt={t('investment.tour.canvas', { view: name, size })} className="absolute inset-0 h-full w-full object-cover" />}
 
       {!noGl && status === 'ready' && links.map((l) => (
         <button key={`${view}-${l.key}`} type="button" onClick={() => { setTouched(true); onView(l.key); }} style={{ visibility: 'hidden' }}
           ref={(el) => { if (el) spots.current.set(l.key, el); else spots.current.delete(l.key); }}
-          className="absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-full bg-ivory/90 py-2 pe-4 ps-2 text-[12px] font-semibold text-charcoal shadow-lg transition-colors hover:bg-charcoal hover:text-ivory">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-charcoal text-ivory"><Footprints className="h-3.5 w-3.5" aria-hidden="true" /></span>
+          className="glass-chip absolute left-0 top-0 whitespace-nowrap ps-2">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-glow text-ink"><Footprints className="h-3.5 w-3.5" aria-hidden="true" /></span>
           {t(`investment.tour.views.${l.key}`)}
         </button>
       ))}
 
-      <p className="pointer-events-none absolute start-4 top-4 bg-charcoal/70 px-4 py-2.5 text-[13px] font-medium text-ivory backdrop-blur-sm" aria-live="polite">
+      <p className="pointer-events-none absolute start-4 top-4 glass-blur rounded-full px-5 py-2.5 text-[15px] font-medium text-mist" aria-live="polite">
         <span dir="ltr">{size} × {size} m</span> · {name}
       </p>
       <div className="absolute end-4 top-4 flex flex-col gap-1.5">
@@ -274,15 +274,15 @@ export function PanoramaViewer({ size, view, onView, children }: { size: number;
       </div>
 
       {status === 'loading' && near && !noGl && (
-        <LoaderCircle className="pointer-events-none absolute left-1/2 top-1/2 -ms-4 -mt-4 h-8 w-8 animate-spin text-ivory drop-shadow" aria-label={t('investment.tour.loading')} />
+        <LoaderCircle className="pointer-events-none absolute left-1/2 top-1/2 -ms-4 -mt-4 h-8 w-8 animate-spin text-mist drop-shadow" aria-label={t('investment.tour.loading')} />
       )}
       {status === 'error' && !noGl && (
         <div className="absolute inset-0 grid place-items-center">
-          <button type="button" className="btn-dark" onClick={() => setAttempt((n) => n + 1)}><RotateCcw className="h-4 w-4" aria-hidden="true" />{t('investment.tour.retry')}</button>
+          <button type="button" className="btn-primary" onClick={() => setAttempt((n) => n + 1)}><RotateCcw className="h-4 w-4" aria-hidden="true" />{t('investment.tour.retry')}</button>
         </div>
       )}
       {!touched && status === 'ready' && !noGl && (
-        <p className="pointer-events-none absolute bottom-20 left-1/2 flex w-max max-w-[90%] -translate-x-1/2 items-center gap-2 bg-charcoal/70 px-4 py-2 text-[12px] text-ivory backdrop-blur-sm">
+        <p className="pointer-events-none glass-blur absolute bottom-22 left-1/2 flex w-max max-w-[90%] -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2 text-[15px] text-mist">
           <Hand className="h-4 w-4 shrink-0" aria-hidden="true" />{t('investment.tour.hint')}
         </p>
       )}

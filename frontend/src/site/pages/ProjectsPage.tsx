@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import clsx from 'clsx';
 import { usePage, useProjects } from '../api';
 import { usePath, useSite } from '../context';
-import { text } from '../utils';
+import { isShown, text } from '../utils';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
@@ -31,14 +30,15 @@ export default function ProjectsPage() {
   return (
     <>
       <Seo title={page?.seo?.title || text(hero, 'title', t('nav.projects'))} description={page?.seo?.description || text(hero, 'subtitle', t('projects.subtitle'))} />
-      <PageHero eyebrow={text(hero, 'eyebrow', t('nav.projects'))} title={text(hero, 'title', t('projects.title'))} subtitle={text(hero, 'subtitle', t('projects.subtitle'))} crumbs={[{ label: t('nav.projects') }]} />
-      <section className="bg-ivory py-20 sm:py-24">
+      <PageHero eyebrow={text(hero, 'eyebrow', t('nav.projects'))} title={text(hero, 'title', t('projects.title'))} subtitle={text(hero, 'subtitle', t('projects.subtitle'))}
+        image={page?.sections?.hero?.data?.image || undefined} crumbs={[{ label: t('nav.projects') }]} />
+      <section className="py-20 sm:py-24">
         <div className="container-arch">
           {usedServices.length > 1 && (
             <div className="mb-10 flex flex-wrap gap-2">
               {[{ id: 'all' as const, title: t('common.all') }, ...usedServices].map((s) => (
                 <button key={s.id} type="button" onClick={() => setService(s.id)} aria-pressed={service === s.id}
-                  className={clsx('border px-4 py-2 text-[12px] font-medium', service === s.id ? 'border-charcoal bg-charcoal text-ivory' : 'border-line hover:border-charcoal')}>{s.title}</button>
+                  className="pill">{s.title}</button>
               ))}
             </div>
           )}
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
           )}
         </div>
       </section>
-      <ContactCtaSection section={page?.sections?.contact_cta} />
+      {isShown(page, 'contact_cta') && <ContactCtaSection section={page?.sections?.contact_cta} />}
     </>
   );
 }

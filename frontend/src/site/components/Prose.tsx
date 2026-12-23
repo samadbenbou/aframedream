@@ -20,9 +20,9 @@ export function Prose({ source, className, size = 'base' }: { source?: string | 
     <Markdown
       source={normalize(source)}
       className={clsx(
-        'prose max-w-none text-charcoal-soft prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-charcoal',
-        'prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-lg prose-strong:text-charcoal prose-a:text-taupe',
-        'prose-li:marker:text-sage prose-blockquote:border-s-sage prose-blockquote:text-charcoal prose-blockquote:font-medium',
+        'prose max-w-none text-mist-dim prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-mist',
+        'prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-lg prose-strong:text-mist prose-a:text-mist-dim',
+        'prose-li:marker:text-glow prose-blockquote:border-s-glow prose-blockquote:text-mist prose-blockquote:font-medium',
         size === 'lg' ? 'prose-lg' : 'prose-base',
         className,
       )}

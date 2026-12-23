@@ -67,7 +67,7 @@ class PageController extends PublicController
             $collections[$group] = $this->collection($request, $group, $locale, $preview);
         }
 
-        $hero = $out['hero']['content'] ?? (object) [];
+        $hero = $out['hero']['content'] ?? $out['content']['content'] ?? (object) []; // the privacy page has no hero
         $heroData = $out['hero']['data'] ?? (object) [];
 
         return [

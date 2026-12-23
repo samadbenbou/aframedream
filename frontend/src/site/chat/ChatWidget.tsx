@@ -155,44 +155,44 @@ export function ChatWidget({ open, onClose, onUnread }: { open: boolean; onClose
         <motion.section
           role="dialog"
           aria-label={t('chat.title')}
-          className="fixed inset-x-3 bottom-3 z-[60] flex max-h-[min(640px,calc(100svh-24px))] flex-col border border-line bg-ivory shadow-[0_30px_80px_-30px_rgba(48,46,42,0.55)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:w-[380px]"
+          className="fixed inset-x-3 bottom-3 z-[60] flex max-h-[min(640px,calc(100svh-24px))] flex-col overflow-hidden rounded-3xl border border-white/18 bg-ink-2 text-mist shadow-2xl sm:inset-x-auto sm:end-5 sm:bottom-5 sm:w-[380px]"
           initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 12 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <header className="flex items-center gap-3 bg-charcoal px-5 py-4 text-ivory">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ivory"><Symbol className="h-5 w-auto" /></span>
+          <header className="flex items-center gap-3 bg-ink px-5 py-4 text-mist">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06]"><Symbol className="h-5 w-auto" /></span>
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-semibold">{t('chat.title')}</p>
-              <p className="flex items-center gap-1.5 text-[11px] text-ivory/65">
-                <span className={clsx('h-1.5 w-1.5 rounded-full', live ? 'bg-sage' : 'bg-ivory/40')} aria-hidden="true" />
+              <p className="text-base font-medium">{t('chat.title')}</p>
+              <p className="flex items-center gap-1.5 text-[13px] text-mist-dim">
+                <span className={clsx('h-1.5 w-1.5 rounded-full', live ? 'bg-sage' : 'bg-white/[0.06]/40')} aria-hidden="true" />
                 {t('chat.subtitle')}
               </p>
             </div>
-            <button type="button" onClick={onClose} className="inline-flex h-9 w-9 items-center justify-center hover:bg-ivory/10" aria-label={t('chat.minimize')}>
+            <button type="button" onClick={onClose} className="inline-flex h-9 w-9 items-center justify-center hover:bg-white/10" aria-label={t('chat.minimize')}>
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
           </header>
 
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-5" aria-live="polite">
-            <div className="max-w-[85%] bg-sand-light px-4 py-3 text-[13px] leading-relaxed text-charcoal">{t('chat.welcome')}</div>
+            <div className="max-w-[85%] rounded-2xl bg-white/[0.06] px-4 py-3 text-[15px] leading-relaxed text-mist">{t('chat.welcome')}</div>
             {thread?.messages.map((m) => (
               <div key={m.id} className={clsx('flex flex-col', m.sender_type === 'visitor' ? 'items-end' : 'items-start')}>
-                <div className={clsx('max-w-[85%] whitespace-pre-wrap px-4 py-3 text-[13px] leading-relaxed',
-                  m.sender_type === 'visitor' ? 'bg-taupe text-ivory' : m.sender_type === 'system' ? 'border border-line text-taupe' : 'bg-sand-light text-charcoal')}>
+                <div className={clsx('max-w-[85%] rounded-2xl whitespace-pre-wrap px-4 py-3 text-[15px] leading-relaxed',
+                  m.sender_type === 'visitor' ? 'bg-glow text-ink' : m.sender_type === 'system' ? 'border border-white/12 text-mist-dim' : 'bg-white/[0.06] text-mist')}>
                   {m.body}
                 </div>
-                <span className="mt-1 text-[10px] text-taupe">
+                <span className="mt-1 text-[13px] text-mist-dim">
                   {m.sender_type === 'visitor' ? t('chat.you') : m.author || t('chat.team')} · {formatDate(m.created_at, locale, { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
             ))}
-            {closed && <p className="text-center text-[12px] text-taupe">{t('chat.closed')}</p>}
+            {closed && <p className="text-center text-[13px] text-mist-dim">{t('chat.closed')}</p>}
           </div>
 
-          <div className="border-t border-line p-4">
+          <div className="border-t border-white/12 p-4">
             {!token && (
               <div className="mb-3 grid grid-cols-2 gap-3">
-                <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('chat.namePlaceholder')} aria-label={t('chat.namePlaceholder')} className="field !py-2 text-[13px]" autoComplete="name" maxLength={120} />
-                <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('chat.emailPlaceholder')} aria-label={t('chat.emailPlaceholder')} className="field !py-2 text-[13px]" type="email" dir="ltr" autoComplete="email" maxLength={190} />
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('chat.namePlaceholder')} aria-label={t('chat.namePlaceholder')} className="field" autoComplete="name" maxLength={120} />
+                <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('chat.emailPlaceholder')} aria-label={t('chat.emailPlaceholder')} className="field" type="email" dir="ltr" autoComplete="email" maxLength={190} />
               </div>
             )}
             {closed ? (
@@ -207,15 +207,15 @@ export function ChatWidget({ open, onClose, onUnread }: { open: boolean; onClose
                   maxLength={2000}
                   placeholder={t('chat.messagePlaceholder')}
                   aria-label={t('chat.messagePlaceholder')}
-                  className="field flex-1 resize-none !py-2 text-[13px]"
+                  className="field flex-1 resize-none"
                 />
                 <button type="submit" disabled={sending || draft.trim().length < 1} className="btn-primary !h-11 !w-11 !p-0" aria-label={t('chat.send')}>
                   {sending ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="flip-rtl h-4 w-4" aria-hidden="true" />}
                 </button>
               </form>
             )}
-            {error && <p className="mt-2 text-[12px] text-[#8a3b2e]" role="alert">{error}</p>}
-            <p className="mt-3 text-[10.5px] leading-snug text-taupe">{t('chat.privacy')}</p>
+            {error && <p className="mt-2 text-[13px] text-[#ffb4a2]" role="alert">{error}</p>}
+            <p className="mt-3 text-[13px] leading-snug text-mist-dim">{t('chat.privacy')}</p>
           </div>
           <button type="button" onClick={onClose} className="sr-only focus:not-sr-only" aria-label={t('common.close')}><X className="h-4 w-4" /></button>
         </motion.section>

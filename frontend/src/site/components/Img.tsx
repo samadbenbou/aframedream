@@ -13,7 +13,7 @@ export function Img({ src, alt, className, variant = 'cabin', eager = false, wid
   const url = imageUrl(src);
   if (!url || failed) return <ArchPlaceholder variant={variant} className={className} label={alt ?? undefined} />;
   return (
-    <div className={clsx('relative overflow-hidden bg-sand-light', className)}>
+    <div className={clsx('relative overflow-hidden bg-ink-2', className)}>
       <img
         src={url}
         alt={alt ?? ''}

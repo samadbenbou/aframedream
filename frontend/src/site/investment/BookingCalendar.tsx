@@ -42,11 +42,11 @@ export function BookingCalendar({ url }: { url: string }) {
     <div>
       {src && (
         <iframe ref={frame} src={src} title={t('investment.booking.frameTitle')} loading="lazy" style={{ height }}
-          className="w-full border border-line bg-white" />
+          className="w-full rounded-3xl border border-white/12 bg-white" />
       )}
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[13px] text-charcoal-soft">
+      <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[15px] text-mist-dim">
         {src && <span>{t('investment.booking.notShowing')}</span>}
-        <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-taupe underline decoration-sage/60 underline-offset-4 hover:text-charcoal">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-mist-dim underline decoration-white/40 underline-offset-4 hover:text-mist">
           {t('contact.bookingOpen')}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </p>

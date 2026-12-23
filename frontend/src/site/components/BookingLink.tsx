@@ -10,10 +10,10 @@ export function BookingLink({ className }: { className?: string }) {
   const url = site.contact.booking_url;
   if (!url) return null;
   return (
-    <p className={clsx('flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-charcoal-soft', className)}>
-      <CalendarClock className="h-4 w-4 shrink-0 text-taupe" aria-hidden="true" />
+    <p className={clsx('flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-mist-dim', className)}>
+      <CalendarClock className="h-4 w-4 shrink-0 text-mist-dim" aria-hidden="true" />
       <span>{t('contact.bookingPrefer')}</span>
-      <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-taupe underline decoration-sage/60 underline-offset-4 hover:text-charcoal">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-mist-dim underline decoration-white/40 underline-offset-4 hover:text-mist">
         {t('contact.bookingOpen')}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     </p>

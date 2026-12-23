@@ -8,7 +8,8 @@ import { api, ApiError } from '@/lib/api';
 import { formatDate, LOCALE_META, LOCALES, type Locale } from '@/lib/locales';
 import type { GuideRequestPayload, GuideRequestResult, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
-import { getUtm } from '../utils';
+import { usePage } from '../api';
+import { getUtm, text } from '../utils';
 import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
@@ -30,6 +31,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation('site');
   const { locale, site } = useSite();
   const uid = useId();
+  const done = usePage('guide').data?.sections?.success?.content;
   const [result, setResult] = useState<GuideRequestResult | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const countries = useMemo(() => countryOptions(locale), [locale]);
@@ -86,29 +88,29 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   if (result) {
     return (
       <SuccessPanel
-        title={t('guide.successTitle')}
-        body={result.download_url ? t('guide.successBody') : t('guide.noGuideYet')}
+        title={text(done, 'title', t('guide.successTitle'))}
+        body={result.download_url ? text(done, 'body', t('guide.successBody')) : text(done, 'unavailable', t('guide.noGuideYet'))}
         reference={result.reference}
         referenceLabel={t('forms.reference')}
       >
         {result.download_url ? (
           <div className="w-full">
             <a href={result.download_url} className="btn-primary" download>
-              <Download className="h-4 w-4" aria-hidden="true" /> {t('guide.downloadNow')}
+              <Download className="h-4 w-4" aria-hidden="true" /> {text(done, 'cta_primary', t('guide.downloadNow'))}
             </a>
             {result.guide && (
-              <p className="mt-4 flex items-center gap-2 text-[12px] text-taupe">
+              <p className="mt-4 flex items-center gap-2 text-[13px] text-mist/90">
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 {result.guide.title} · PDF {formatSize(result.guide.size)} · {LOCALE_META[result.guide.locale]?.label}
               </p>
             )}
             {result.expires_at && (
-              <p className="mt-2 flex items-start gap-2 text-[12px] leading-relaxed text-taupe">
+              <p className="mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-mist/90">
                 <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {t('guide.expires', { date: formatDate(result.expires_at, locale, { dateStyle: 'medium', timeStyle: 'short' }), count: result.max_downloads })}
               </p>
             )}
-            {result.emailed && <p className="mt-2 text-[12px] text-taupe">{t('guide.emailed')}</p>}
+            {result.emailed && <p className="mt-2 text-[13px] text-mist/90">{t('guide.emailed')}</p>}
           </div>
         ) : (
           <ContactActions whatsappMessage={t('whatsapp.investmentMessage')} />
@@ -152,17 +154,17 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       </div>
       <div className="mt-7 space-y-4">
         <div className="flex items-start gap-3">
-          <input id={id('send')} type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#716B63]" {...register('send_email')} />
-          <label htmlFor={id('send')} className="text-[13px] text-charcoal-soft">{t('guide.emailMeLink')}</label>
+          <input id={id('send')} type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-glow" {...register('send_email')} />
+          <label htmlFor={id('send')} className="text-[15px] text-mist/90">{t('guide.emailMeLink')}</label>
         </div>
         <ConsentField id={id('consent')} error={errors.consent?.message} {...register('consent')} />
       </div>
-      {formError && <p className="mt-6 border-s-2 border-[#8a3b2e] ps-3 text-[13px] text-[#8a3b2e]" role="alert">{formError}</p>}
+      {formError && <p className="mt-6 border-s-2 border-[#ffb4a2] ps-3 text-[15px] text-[#ffb4a2]" role="alert">{formError}</p>}
       <button type="submit" disabled={isSubmitting} className="btn-primary mt-8 w-full sm:w-auto">
         {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4" aria-hidden="true" />}
         {isSubmitting ? t('forms.sending') : t('guide.submit')}
       </button>
-      <p className="mt-5 text-[12px] leading-relaxed text-taupe">{t('guide.note')}</p>
+      <p className="mt-5 text-[13px] leading-relaxed text-mist/90">{t('guide.note')}</p>
     </form>
   );
 }

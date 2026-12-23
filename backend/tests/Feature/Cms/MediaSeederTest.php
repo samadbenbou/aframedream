@@ -33,8 +33,8 @@ class MediaSeederTest extends TestCase
 
         Storage::disk('public')->assertExists('media/site/aframe-cabins-waterside-dusk.webp');
         Storage::disk('public')->assertExists('media/site/team-samad-benbou.webp');
-        $this->assertSame(32, Media::count());
-        $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', PageSection::where('page', 'home')->where('key', 'hero')->first()->data['image']);
+        $this->assertSame(33, Media::count());
+        $this->assertSame('media/site/unsplash-a-frame-cabin-forest-large.webp', PageSection::where('page', 'home')->where('key', 'hero')->first()->data['image']);
         $this->assertSame('media/site/aframe-cabins-waterside-dusk.webp', Setting::get('seo.og_image'));
         $this->assertGreaterThan(0, GalleryItem::where('collection', 'investment')->count());
 
@@ -51,7 +51,7 @@ class MediaSeederTest extends TestCase
         $this->seed(MediaSeeder::class);
 
         $this->assertSame('media/2026/12/chosen.jpg', $section->fresh()->data['image']);
-        $this->assertSame(32, Media::count());
+        $this->assertSame(33, Media::count());
         $this->assertSame(13, GalleryItem::count());
     }
 

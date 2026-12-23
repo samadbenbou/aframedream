@@ -12,7 +12,7 @@ import { unitLabel } from './marketData';
  * per-mark hover tooltip; an accessible data table travels with every chart.
  */
 
-const C = { mark: '#716b63', markHover: '#302e2a', grid: '#e4ded3', axis: '#716b63', text: '#4a4741', surface: '#f7f5f0' };
+const C = { mark: '#ffb95e', markHover: '#f0f5f2', grid: '#2a3b36', axis: '#6d817a', text: '#b9c7c1', surface: '#13231f' };
 const PAD = { top: 28, right: 8, bottom: 30, left: 44 };
 
 function useWidth<T extends HTMLElement>() {
@@ -43,7 +43,7 @@ function barPath(x: number, y: number, w: number, h: number) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export function SeriesChart({ title, series, height = 280 }: { title: string; series: MarketSeriesData; height?: number }) {
+export function SeriesChart({ title, note, series, height = 280 }: { title: string; note?: string | null; series: MarketSeriesData; height?: number }) {
   const { t } = useTranslation('site');
   const { locale } = useSite();
   const [wrapRef, width] = useWidth<HTMLDivElement>();
@@ -90,11 +90,12 @@ export function SeriesChart({ title, series, height = 280 }: { title: string; se
   };
 
   return (
-    <figure className="border border-line bg-ivory p-5 sm:p-7" aria-labelledby={titleId}>
+    <figure className="glass p-5 sm:p-7" aria-labelledby={titleId}>
       <div className="flex items-baseline justify-between gap-4">
-        <figcaption id={titleId} className="text-[15px] font-semibold text-charcoal">{title}</figcaption>
-        {unit && <span className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-taupe">{unit}</span>}
+        <figcaption id={titleId} className="text-[17px] font-medium text-mist">{title}</figcaption>
+        {unit && <span className="shrink-0 text-[13px] text-mist-dim">{unit}</span>}
       </div>
+      {note && <p className="mt-1 text-[13px] leading-relaxed text-mist-dim">{note}</p>}
       <div ref={wrapRef} className="relative mt-5" dir="ltr">
         {width > 0 && (
           <svg width={geo.W} height={height} role="img" aria-label={title} className="block overflow-visible"
@@ -118,7 +119,7 @@ export function SeriesChart({ title, series, height = 280 }: { title: string; se
                   <rect x={geo.x(i) - geo.band / 2} y={PAD.top} width={geo.band} height={geo.plotH} fill="transparent" />
                   <path d={barPath(geo.x(i) - geo.barW / 2, top, geo.barW, h)} fill={hover === i ? C.markHover : C.mark} style={{ transition: 'fill .15s' }} />
                   {labelled.has(i) && hover === null && (
-                    <text x={geo.x(i)} y={top - 8} textAnchor="middle" fontSize={12} fontWeight={600} fill="#302e2a">{fmt(p.value)}</text>
+                    <text x={geo.x(i)} y={top - 8} textAnchor="middle" fontSize={12} fontWeight={600} fill="#f0f5f2">{fmt(p.value)}</text>
                   )}
                 </g>
               );
@@ -133,7 +134,7 @@ export function SeriesChart({ title, series, height = 280 }: { title: string; se
                   <circle key={p.label} cx={geo.x(i)} cy={geo.y(p.value)} r={hover === i ? 5 : 4} fill={hover === i ? C.markHover : C.mark} stroke={C.surface} strokeWidth={2} />
                 ))}
                 {[...labelled].map((i) => hover === null && points[i] && (
-                  <text key={i} x={geo.x(i)} y={geo.y(points[i].value) - 12} textAnchor="middle" fontSize={12} fontWeight={600} fill="#302e2a">{fmt(points[i].value)}</text>
+                  <text key={i} x={geo.x(i)} y={geo.y(points[i].value) - 12} textAnchor="middle" fontSize={12} fontWeight={600} fill="#f0f5f2">{fmt(points[i].value)}</text>
                 ))}
               </>
             )}
@@ -141,28 +142,28 @@ export function SeriesChart({ title, series, height = 280 }: { title: string; se
           </svg>
         )}
         {hover !== null && points[hover] && (
-          <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap bg-charcoal px-3 py-2 text-[12px] text-ivory shadow-lg"
+          <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-xl bg-ink-2 px-3 py-2 text-[13px] text-mist shadow-lg"
             style={{ left: geo.x(hover), top: geo.y(points[hover].value) - 10 }}>
-            <span className="block text-ivory/70">{points[hover].label}</span>
-            <span className="font-semibold">{fmt(points[hover].value)} {unit}</span>
+            <span className="block text-mist-dim">{points[hover].label}</span>
+            <span className="font-medium">{fmt(points[hover].value)} {unit}</span>
           </div>
         )}
         {width === 0 && <div style={{ height }} />}
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[12px] text-charcoal-soft">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-mist-dim">
         {series.source && (
           <span>{t('investment.market.source')}: {series.source_url
-            ? <a href={series.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-line underline-offset-4 hover:text-charcoal">{series.source}<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+            ? <a href={series.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-white/40 underline-offset-4 hover:text-mist">{series.source}<ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
             : series.source}</span>
         )}
         <details className="group">
-          <summary className="cursor-pointer select-none text-taupe underline decoration-line underline-offset-4 hover:text-charcoal">{t('investment.market.viewTable')}</summary>
-          <table className="mt-3 w-full min-w-48 border-collapse text-start text-[13px]">
+          <summary className="cursor-pointer select-none text-mist-dim underline decoration-white/40 underline-offset-4 hover:text-mist">{t('investment.market.viewTable')}</summary>
+          <table className="mt-3 w-full min-w-48 border-collapse text-start text-[15px]">
             <caption className="sr-only">{title}</caption>
-            <thead><tr className="border-b border-line"><th scope="col" className="py-1.5 pe-6 text-start font-medium">{t('investment.market.year')}</th><th scope="col" className="py-1.5 text-end font-medium">{unit || t('investment.market.value')}</th></tr></thead>
+            <thead><tr className="border-b border-white/12"><th scope="col" className="py-1.5 pe-6 text-start font-medium">{t('investment.market.year')}</th><th scope="col" className="py-1.5 text-end font-medium">{unit || t('investment.market.value')}</th></tr></thead>
             <tbody>
               {points.map((p) => (
-                <tr key={p.label} className="border-b border-line/70"><th scope="row" className="py-1.5 pe-6 text-start font-normal">{p.label}</th><td className="py-1.5 text-end tabular-nums">{fmt(p.value)}</td></tr>
+                <tr key={p.label} className="border-b border-white/12"><th scope="row" className="py-1.5 pe-6 text-start font-normal">{p.label}</th><td className="py-1.5 text-end tabular-nums">{fmt(p.value)}</td></tr>
               ))}
             </tbody>
           </table>

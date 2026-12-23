@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router';
 import { LOCALES, PAGE_SEGMENTS, type Locale, type PageKey, localePath } from '@/lib/locales';
 import type { Alternates } from '@/lib/types';
@@ -41,17 +41,4 @@ export function useRegisterAlternates(alternates: Alternates | null | undefined)
     return () => setAlternates(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, setAlternates]);
-}
-
-/** Reactive media query (SSR-safe default false). */
-export function useMediaQuery(query: string): boolean {
-  const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const on = () => setMatch(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [query]);
-  return match;
 }
