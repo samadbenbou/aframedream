@@ -61,9 +61,6 @@ useGLTF.preload('/models/aframe.glb');
 
    For finer choreography (rafters appearing one by one, panels craned in), name the children
    (`frame_rafter_01`…) and stagger them with `sub(t, i / n, (i + 1) / n)` exactly like `parts/Frame.tsx`.
-4. **Keep the poster in sync**: export a still of the finished model (1600×900, same camera as the last keyframe)
-   and replace the SVG in `HeroPoster.tsx` with an `<img>` (or set `hero.data.image` in the CMS, which the
-   hero uses for reduced-motion visitors).
-5. Check the mobile path: if the GLB is heavy, ship a lighter `aframe-mobile.glb` and pick it when `quality === 'low'`.
+4. Check the mobile path: if the GLB is heavy, ship a lighter `aframe-mobile.glb` and pick it when `quality === 'low'`.
 
 `@react-three/drei` is already a dependency (for `useGLTF`); nothing else needs installing.
