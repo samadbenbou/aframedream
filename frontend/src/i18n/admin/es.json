@@ -998,9 +998,9 @@
     "role_abilities": "Permisos del rol «{{role}}»",
     "role_help": {
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
-      "manager": "CRM, presupuestos, facturas, contenidos, chat, guía y ajustes, sin gestión de usuarios.",
-      "sales": "Contactos, clientes, presupuestos, facturas (lectura), chat y guía de inversión.",
-      "accountant": "Clientes, presupuestos y facturas, pagos y exportaciones.",
+      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios.",
+      "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión.",
+      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios).",
       "editor": "Contenidos del sitio, medios y guía de inversión."
     },
     "access": "Acceso",

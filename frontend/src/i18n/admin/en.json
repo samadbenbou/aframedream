@@ -998,9 +998,9 @@
     "role_abilities": "Permissions of the “{{role}}” role",
     "role_help": {
       "admin": "Full access, including users and settings.",
-      "manager": "CRM, quotations, invoices, content, chat, guides and settings — no user management.",
-      "sales": "Leads, clients, quotations, invoices (view), chat and the investment guide.",
-      "accountant": "Clients, quotations and invoices, payments and exports.",
+      "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management.",
+      "sales": "Leads, clients, quotations, invoices and suppliers (read only), chat and the investment guide.",
+      "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay).",
       "editor": "Website content, media and the investment guide."
     },
     "access": "Access",

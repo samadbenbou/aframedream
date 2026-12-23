@@ -998,9 +998,9 @@
     "role_abilities": "Droits du rôle « {{role}} »",
     "role_help": {
       "admin": "Accès complet, y compris les utilisateurs et les paramètres.",
-      "manager": "CRM, devis, factures, contenus, chat, guide et paramètres — sans gestion des utilisateurs.",
-      "sales": "Prospects, clients, devis, factures (lecture), chat et guide d’investissement.",
-      "accountant": "Clients, devis et factures, paiements et exports.",
+      "manager": "CRM, devis, factures, fournisseurs, équipe, contenus, chat, guide et paramètres — sans gestion des utilisateurs.",
+      "sales": "Prospects, clients, devis, factures et fournisseurs (lecture), chat et guide d’investissement.",
+      "accountant": "Clients (lecture), devis, factures, fournisseurs et paiements, équipe (lecture, salaires compris).",
       "editor": "Contenus du site, médiathèque et guide d’investissement."
     },
     "access": "Accès",
