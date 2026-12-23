@@ -99,10 +99,10 @@ return [
     'blog' => [
         'hero' => [
             'content' => [
-                'en' => ['eyebrow' => 'Journal', 'title' => 'Ideas on wood, water and outdoor living.', 'subtitle' => 'Guides and insights on wooden architecture, A-frame houses, pools, gardens and tourism in Morocco.', 'seo_title' => 'Journal'],
-                'fr' => ['eyebrow' => 'Journal', 'title' => 'Idées sur le bois, l’eau et la vie en extérieur.', 'subtitle' => 'Guides et réflexions sur l’architecture bois, les maisons A-Frame, les piscines, les jardins et le tourisme au Maroc.', 'seo_title' => 'Journal'],
-                'ar' => ['eyebrow' => 'المدونة', 'title' => 'أفكار حول الخشب والماء والعيش في الهواء الطلق.', 'subtitle' => 'أدلة وتأملات حول العمارة الخشبية ومنازل A-Frame والمسابح والحدائق والسياحة في المغرب.', 'seo_title' => 'المدونة'],
-                'es' => ['eyebrow' => 'Diario', 'title' => 'Ideas sobre madera, agua y vida al aire libre.', 'subtitle' => 'Guías y reflexiones sobre arquitectura de madera, casas A-Frame, piscinas, jardines y turismo en Marruecos.', 'seo_title' => 'Diario'],
+                'en' => ['eyebrow' => 'Journal', 'title' => 'Ideas on travel, wood and outdoor living.', 'subtitle' => 'Travel guides to Morocco and beyond, and insights on wooden architecture, A-frame houses, pools and gardens.', 'seo_title' => 'Blog: Morocco travel, nature stays and A-frame houses'],
+                'fr' => ['eyebrow' => 'Journal', 'title' => 'Idées de voyage, de bois et de vie en extérieur.', 'subtitle' => 'Guides de voyage au Maroc et dans le monde, et conseils sur l’architecture bois, les maisons A-Frame, les piscines et les jardins.', 'seo_title' => 'Blog : voyage au Maroc, séjours nature et maisons A-Frame'],
+                'ar' => ['eyebrow' => 'المدونة', 'title' => 'أفكار حول السفر والخشب والعيش في الهواء الطلق.', 'subtitle' => 'أدلة سفر في المغرب والعالم، ونصائح حول العمارة الخشبية ومنازل A-Frame والمسابح والحدائق.', 'seo_title' => 'المدونة: السفر في المغرب والإقامة في الطبيعة ومنازل A-Frame'],
+                'es' => ['eyebrow' => 'Diario', 'title' => 'Ideas sobre viajes, madera y vida al aire libre.', 'subtitle' => 'Guías de viaje por Marruecos y el mundo, y consejos sobre arquitectura de madera, casas A-Frame, piscinas y jardines.', 'seo_title' => 'Blog: viajes a Marruecos, naturaleza y casas A-Frame'],
             ],
         ],
     ],

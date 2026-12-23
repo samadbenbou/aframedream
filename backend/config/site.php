@@ -6,6 +6,9 @@ return [
     'default_locale' => 'fr',
     'frontend_url' => env('FRONTEND_URL', env('APP_URL')),
 
+    // Address of the static website, written into the sitemap that `content:snapshot` exports.
+    'static_url' => env('STATIC_SITE_URL', 'https://aframedream.vercel.app'),
+
     /* Localized first-level URL segments — keep in sync with frontend/src/lib/locales.ts (PAGE_SEGMENTS). */
     'routes' => [
         'home' => ['fr' => '', 'ar' => '', 'en' => '', 'es' => ''],

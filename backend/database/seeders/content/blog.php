@@ -15,12 +15,20 @@ return [
             'slug' => ['fr' => 'investissement', 'ar' => 'investment', 'en' => 'investment', 'es' => 'inversion'],
             'name' => ['fr' => 'Investissement', 'ar' => 'الاستثمار', 'en' => 'Investment', 'es' => 'Inversión'],
         ],
+        'morocco-travel' => [
+            'slug' => ['fr' => 'voyager-au-maroc', 'ar' => 'travel-in-morocco', 'en' => 'travel-in-morocco', 'es' => 'viajar-a-marruecos'],
+            'name' => ['fr' => 'Voyager au Maroc', 'ar' => 'السفر في المغرب', 'en' => 'Travel in Morocco', 'es' => 'Viajar a Marruecos'],
+        ],
+        'world-travel' => [
+            'slug' => ['fr' => 'voyages-dans-le-monde', 'ar' => 'world-travel', 'en' => 'world-travel', 'es' => 'viajes-por-el-mundo'],
+            'name' => ['fr' => 'Voyages dans le monde', 'ar' => 'السفر حول العالم', 'en' => 'World travel', 'es' => 'Viajes por el mundo'],
+        ],
     ],
 
     'posts' => [
         [
             'category' => 'architecture',
-            'days_ago' => 21,
+            'published_at' => '2026-12-01 09:00',
             'reading_minutes' => 4,
             'slug' => [
                 'fr' => 'qu-est-ce-qu-une-maison-a-frame',
@@ -55,7 +63,7 @@ return [
         ],
         [
             'category' => 'outdoor-living',
-            'days_ago' => 14,
+            'published_at' => '2026-12-08 09:00',
             'reading_minutes' => 4,
             'slug' => [
                 'fr' => 'concevoir-une-piscine-pour-le-climat-de-marrakech',
@@ -90,7 +98,7 @@ return [
         ],
         [
             'category' => 'architecture',
-            'days_ago' => 7,
+            'published_at' => '2026-12-15 09:00',
             'reading_minutes' => 5,
             'slug' => [
                 'fr' => 'construction-bois-au-maroc-confort-et-isolation',
@@ -123,5 +131,16 @@ return [
                 'es' => 'Aislamiento, ventilación, protección solar y durabilidad: cómo una casa de madera se mantiene confortable en el clima marroquí.',
             ],
         ],
+
+        // Travel articles, one file each. For the same date, the last one is shown first.
+        require __DIR__.'/posts/choose-sustainable-nature-stay.php',
+        require __DIR__.'/posts/stargazing-destinations.php',
+        require __DIR__.'/posts/climbing-mount-toubkal.php',
+        require __DIR__.'/posts/morocco-desert-agafay-zagora-merzouga.php',
+        require __DIR__.'/posts/world-cup-2030-morocco-tourism.php',
+        require __DIR__.'/posts/open-tourist-accommodation-morocco.php',
+        require __DIR__.'/posts/a-frame-houses-around-the-world.php',
+        require __DIR__.'/posts/day-trips-from-marrakech.php',
+        require __DIR__.'/posts/best-time-to-visit-morocco.php',
     ],
 ];

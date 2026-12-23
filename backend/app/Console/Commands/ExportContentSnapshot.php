@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Controllers\Web\SitemapController;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Support\Cms\CmsCache;
@@ -48,6 +49,11 @@ class ExportContentSnapshot extends Command
             File::ensureDirectoryExists(dirname("$target/$path"));
             File::put("$target/$path", Storage::disk('public')->get($path) ?? throw new RuntimeException("Missing media file: $path"));
         }
+
+        // Search engines need these on the static host too; with Laravel in front, SitemapController answers instead.
+        $base = rtrim((string) config('site.static_url'), '/');
+        File::put("$target/sitemap.xml", app(SitemapController::class)->build($base));
+        File::put("$target/robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: $base/sitemap.xml\n");
 
         $this->info(count(Locales::ALL).' languages and '.count($this->media)." images exported to $target.");
 
