@@ -18,6 +18,9 @@ class SetLocale
 
         $response = $next($request);
         $response->headers->set('Content-Language', $locale);
+        if (Locales::isValid($request->query('locale'))) {
+            return $response;   // the address alone decides the language
+        }
         $response->headers->set('Vary', trim(($response->headers->get('Vary') ? $response->headers->get('Vary').', ' : '').'Accept-Language, X-Locale', ', '));
 
         return $response;

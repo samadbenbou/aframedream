@@ -40,12 +40,27 @@ generate a domain, and set `DB_URL=${{MySQL.MYSQL_URL}}`, `ADMIN_EMAIL` and `ADM
 E-mail: set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS`. Back up the database and the volume.
 The rest of this page is the installation without containers.
 
-## Static hosting only (Vercel)
+## Vercel, with a free database
 
-Vercel serves the frontend without Laravel: `/admin`, the forms, the guide download and the live chat do not work there.
-The public pages still show their content, from the snapshot in `frontend/public/content` (written by
-`php artisan content:snapshot`, committed to Git), and `frontend/vercel.json` makes direct links work. Changes made in
-`/admin` only appear on a server that runs the backend, as below.
+`vercel.json` declares two services in one project: the built pages (`frontend/`) and the API in a container
+(`backend/Dockerfile.vercel`, `backend/docker/vercel/`). Until a database is connected, the public pages show their
+built-in content (`frontend/public/content`, written by `php artisan content:snapshot`) and nobody can sign in to `/admin`.
+
+1. Vercel, project **Settings → Build and Deployment → Root Directory**: empty (the top of the repository). While it is
+   `frontend`, only `frontend/vercel.json` applies and the site has no API.
+2. Create a TiDB Cloud Starter cluster (MySQL-compatible, region Frankfurt, next to the functions) and connect it to the
+   project with its Vercel integration, framework "General". It adds `TIDB_HOST`, `TIDB_PORT`, `TIDB_USER`, `TIDB_PASSWORD`, `TIDB_DATABASE`.
+3. **Settings → Environment Variables**, Production: `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first administrator, and
+   `APP_URL` once the site has its own domain. Optional: `MAIL_*`, `LEADS_NOTIFY_EMAILS`, `APP_KEY`.
+4. Redeploy. The first request creates the tables, the starter content and the administrator.
+
+How it differs from a server:
+- Uploaded files are stored in the database. Vercel refuses requests over 4.5 MB: large photos are resized in the browser, videos must be linked.
+- Published changes appear on the website after about 10 seconds, on the second page load (the CDN refreshes in the background).
+- E-mails are sent during the request, live chat uses polling, and a daily cron calls `/api/v1/daily-tasks`.
+- `APP_KEY` follows from the database password unless it is set: changing that password signs everyone out.
+- Preview deployments never use the live database.
+- Changing `ADMIN_PASSWORD` later has no effect; use "Forgot password" or Profile.
 
 ## 1. Server packages
 

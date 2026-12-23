@@ -5,7 +5,7 @@ import { Check, FileText, ImageIcon, ImagePlus, Trash2, Upload, X } from 'lucide
 import { api } from '@/lib/api';
 import type { Paginated } from '@/lib/types';
 import { useT } from '../core/i18n';
-import { uploadWithProgress } from '../core/upload';
+import { fitForUpload, uploadWithProgress } from '../core/upload';
 import { formatBytes, mediaUrl, useDebounced } from '../core/utils';
 import { Button, EmptyState, Modal, ProgressBar, SearchInput, Select, Spinner, useToast } from './ui';
 
@@ -39,7 +39,7 @@ export function Uploader({ folder, onUploaded, accept = 'image/*,video/mp4,video
       for (const file of Array.from(files)) {
         setQueue((q) => [...q, { name: file.name, pct: 0 }]);
         const form = new FormData();
-        form.append('file', file);
+        form.append('file', await fitForUpload(file));
         form.append('folder', folder);
         try {
           const res = await uploadWithProgress<{ data: MediaItem }>('admin/media', form, (pct) =>

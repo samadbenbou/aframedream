@@ -35,6 +35,7 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('leads', [Public\LeadController::class, 'store']);
         Route::post('investment-guide/request', [Public\InvestmentGuideController::class, 'request']);
     });
+    Route::get('daily-tasks', Public\DailyTasksController::class)->middleware('throttle:6,1');
     Route::get('investment-guide/availability', [Public\InvestmentGuideController::class, 'availability']);
     Route::get('investment-guide/download/{token}', [Public\InvestmentGuideController::class, 'download'])
         ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');

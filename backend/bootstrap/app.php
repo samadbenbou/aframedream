@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\EnsureAbility;
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\StatefulDashboardRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,12 +17,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'auth:sanctum']])
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->statefulApi();
+        $middleware->api(prepend: [StatefulDashboardRequests::class]);
         $middleware->trustProxies(at: '*');
         $middleware->alias([
-            'locale' => \App\Http\Middleware\SetLocale::class,
-            'ability' => \App\Http\Middleware\EnsureAbility::class,
-            'active' => \App\Http\Middleware\EnsureUserIsActive::class,
+            'locale' => SetLocale::class,
+            'ability' => EnsureAbility::class,
+            'active' => EnsureUserIsActive::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

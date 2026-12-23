@@ -1,5 +1,30 @@
 import { ensureCsrf, ApiError } from '@/lib/api';
+import i18n from '@/lib/i18n';
 import { readCookie } from './utils';
+
+/** Larger photos are resized first: some hosting services refuse requests over 4.5 MB, and pages load faster. */
+const PHOTO_LIMIT = 3.5 * 1024 * 1024;
+const PHOTO_SIDE = 2560;
+
+/** Returns a lighter copy of a large photo. Other files, and photos the browser cannot read, are returned as they are. */
+export async function fitForUpload(file: File): Promise<File> {
+  if (file.size <= PHOTO_LIMIT || !/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return file;
+  try {
+    const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, PHOTO_SIDE / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.86));
+    // Browsers that cannot write WebP answer with a PNG, which can be larger.
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.\w+$/, blob.type === 'image/webp' ? '.webp' : '.png'), { type: blob.type });
+  } catch {
+    return file;
+  }
+}
 
 /** Multipart upload with progress (XHR — fetch has no upload progress). */
 export async function uploadWithProgress<T>(url: string, form: FormData, onProgress?: (pct: number) => void): Promise<T> {
@@ -21,6 +46,7 @@ export async function uploadWithProgress<T>(url: string, form: FormData, onProgr
         /* ignore */
       }
       if (xhr.status >= 200 && xhr.status < 300) resolve(json as T);
+      else if (xhr.status === 413) reject(new ApiError(413, i18n.t('errors.file_too_large', { ns: 'admin' })));
       else reject(new ApiError(xhr.status, json?.message ?? xhr.statusText, json?.errors ?? {}));
     };
     xhr.onerror = () => reject(new ApiError(0, 'Network error'));
