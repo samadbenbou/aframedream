@@ -216,7 +216,7 @@ export interface DashboardData {
 export interface AppNotification { id: string; type: string; data: { title: string; body?: string; url?: string; kind?: string }; read_at: string | null; created_at: string }
 
 export interface AdminMeta {
-  roles: Role[]; abilities: Record<string, string>;
+  roles: Role[]; abilities: Record<string, string>; role_abilities: Record<Role, string[]>;
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
   supplier_categories: string[]; supplier_invoice_statuses: string[];

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Public;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +49,8 @@ Route::prefix('v1')->middleware('locale')->group(function () {
 
     /* ---------------- Authentication (Sanctum SPA) ---------------- */
     Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::post('auth/forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:login');
+    Route::post('auth/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:login');
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
@@ -202,6 +205,7 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         });
 
         // Users
+        Route::post('users/{user}/access-link', [Admin\UserController::class, 'accessLink'])->middleware('ability:users.manage');
         Route::apiResource('users', Admin\UserController::class)->except('show')->middleware('ability:users.manage');
     });
 });

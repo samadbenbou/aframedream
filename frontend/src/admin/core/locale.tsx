@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { applyDocumentLocale, DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/locales';
 import { setLanguage } from '@/lib/i18n';
+import { setApiLocale } from '@/lib/api';
 
 const KEY = 'afd.admin.locale';
 
@@ -21,6 +22,13 @@ function initial(): Locale {
 export function AdminLocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(initial);
   const [ready, setReady] = useState(false);
+
+  // During render, so that the first requests of child components already use it.
+  setApiLocale(locale);
+  useEffect(() => {
+    setApiLocale(locale);
+    return () => setApiLocale(null);
+  }, [locale]);
 
   useEffect(() => {
     let cancelled = false;

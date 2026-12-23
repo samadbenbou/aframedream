@@ -11,6 +11,8 @@ import { AdminLayout } from './components/Layout';
 import { isLocale } from '@/lib/locales';
 
 const Login = lazy(() => import('./pages/Login'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Overview = lazy(() => import('./pages/Overview'));
 const Leads = lazy(() => import('./pages/crm/Leads'));
 const LeadDetail = lazy(() => import('./pages/crm/LeadDetail'));
@@ -85,6 +87,8 @@ function Shell() {
   return (
     <Routes>
       <Route path="login" element={<Login />} />
+      <Route path="forgot-password" element={<ForgotPassword />} />
+      <Route path="reset-password" element={<ResetPassword />} />
       <Route
         path="*"
         element={

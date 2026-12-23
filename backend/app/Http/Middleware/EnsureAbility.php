@@ -14,7 +14,7 @@ class EnsureAbility
         $user = $request->user();
         foreach ($abilities as $ability) {
             if (! $user || ! $user->hasAbility($ability)) {
-                abort(403, __('You do not have permission to perform this action.'));
+                abort(403, __('afd.messages.forbidden'));
             }
         }
 

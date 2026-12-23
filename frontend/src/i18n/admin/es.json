@@ -89,7 +89,8 @@
     "to": "Hasta",
     "unknown": "Desconocido",
     "updated": "Actualizado",
-    "view_all": "Ver todo"
+    "view_all": "Ver todo",
+    "done": "Listo"
   },
   "errors": {
     "crash_title": "Esta pantalla ha tenido un problema",
@@ -111,11 +112,24 @@
     "invalid": "Correo o contraseña incorrectos.",
     "too_many": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
     "disabled": "Esta cuenta está desactivada. Contacta con un administrador.",
-    "help": "¿Has olvidado la contraseña? Pide a un administrador que la restablezca.",
     "logout": "Cerrar sesión",
     "side_eyebrow": "Espacio de gestión",
     "side_title": "Clientes, obras, contenidos e inversores, en un solo lugar.",
-    "side_text": "CRM, presupuestos y facturas, contenido del sitio en cuatro idiomas, guía de inversión y chat en vivo."
+    "side_text": "CRM, presupuestos y facturas, contenido del sitio en cuatro idiomas, guía de inversión y chat en vivo.",
+    "forgot": "¿Has olvidado la contraseña?",
+    "back_to_login": "Volver al inicio de sesión",
+    "server_unavailable": "El servidor del panel no responde. Puede que aún no esté instalado en este alojamiento.",
+    "forgot_title": "Contraseña olvidada",
+    "forgot_text": "Indica tu correo electrónico. Recibirás un enlace para elegir una nueva contraseña.",
+    "forgot_submit": "Recibir el enlace",
+    "forgot_hint": "¿No llega nada tras unos minutos? Un administrador puede enviarte un enlace.",
+    "reset_title": "Elegir una nueva contraseña",
+    "invite_title": "Te damos la bienvenida",
+    "invite_text": "Elige tu contraseña para activar tu acceso.",
+    "reset_submit": "Guardar la contraseña",
+    "reset_done": "Tu contraseña está guardada. Ya puedes iniciar sesión.",
+    "link_incomplete": "Este enlace está incompleto. Ábrelo directamente desde el mensaje recibido o solicita uno nuevo.",
+    "new_link": "Solicitar un nuevo enlace"
   },
   "header": {
     "account": "Cuenta",
@@ -982,8 +996,6 @@
     "delete_title": "¿Eliminar este usuario?",
     "delete_text": "{{name}} perderá el acceso. Los registros que creó se conservan.",
     "role_abilities": "Permisos del rol «{{role}}»",
-    "abilities_count_one": "{{count}} permiso definido en el sistema",
-    "abilities_count": "{{count}} permisos definidos en el sistema",
     "role_help": {
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
       "manager": "CRM, presupuestos, facturas, contenidos, chat, guía y ajustes, sin gestión de usuarios.",
@@ -991,7 +1003,52 @@
       "accountant": "Clientes, presupuestos y facturas, pagos y exportaciones.",
       "editor": "Contenidos del sitio, medios y guía de inversión."
     },
+    "access": "Acceso",
+    "access_invite": "La persona elige su contraseña con un enlace personal",
+    "access_password": "Yo defino la contraseña",
+    "send_link": "Crear un enlace de acceso",
+    "send_link_help": "Para quien perdió su contraseña o nunca abrió su invitación.",
+    "link_title": "Enlace de acceso para {{name}}",
+    "link_emailed": "El enlace se está enviando a {{email}}. También puedes copiarlo y compartirlo.",
+    "link_not_emailed": "El envío de correos no está configurado. Copia este enlace y envíalo tú, por WhatsApp por ejemplo.",
+    "link_expires": "Válido hasta el {{date}}, una sola vez. Quien lo abra puede elegir la contraseña.",
+    "copy_link": "Copiar el enlace",
+    "link_copied": "Enlace copiado",
+    "never_signed_in": "Nunca ha entrado",
+    "can": "Permitido",
+    "cannot": "No permitido",
     "abilities": {
+      "dashboard": {
+        "view": "Ver el panel"
+      },
+      "crm": {
+        "view": "Ver contactos, clientes y proyectos",
+        "manage": "Editar contactos, clientes y proyectos",
+        "export": "Exportar contactos"
+      },
+      "quotes": {
+        "view": "Ver presupuestos",
+        "manage": "Crear y editar presupuestos"
+      },
+      "invoices": {
+        "view": "Ver facturas y pagos",
+        "manage": "Crear facturas y registrar pagos"
+      },
+      "cms": {
+        "manage": "Editar el contenido del sitio"
+      },
+      "guides": {
+        "manage": "Gestionar la guía de inversión"
+      },
+      "chat": {
+        "use": "Responder al chat"
+      },
+      "settings": {
+        "manage": "Cambiar los ajustes"
+      },
+      "users": {
+        "manage": "Gestionar usuarios"
+      },
       "purchases": {
         "view": "Ver los proveedores y sus facturas",
         "manage": "Gestionar proveedores, sus facturas y los pagos"

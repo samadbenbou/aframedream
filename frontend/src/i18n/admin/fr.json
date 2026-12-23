@@ -89,7 +89,8 @@
     "to": "Au",
     "unknown": "Inconnu",
     "updated": "Mis à jour",
-    "view_all": "Tout voir"
+    "view_all": "Tout voir",
+    "done": "Terminé"
   },
   "errors": {
     "crash_title": "Cet écran a rencontré un problème",
@@ -111,11 +112,24 @@
     "invalid": "E-mail ou mot de passe incorrect.",
     "too_many": "Trop de tentatives. Patientez une minute puis réessayez.",
     "disabled": "Ce compte est désactivé. Contactez un administrateur.",
-    "help": "Mot de passe oublié ? Demandez à un administrateur de le réinitialiser.",
     "logout": "Se déconnecter",
     "side_eyebrow": "Espace de gestion",
     "side_title": "Clients, chantiers, contenus et investisseurs — au même endroit.",
-    "side_text": "CRM, devis et factures, contenu du site en quatre langues, guide d’investissement et chat en direct."
+    "side_text": "CRM, devis et factures, contenu du site en quatre langues, guide d’investissement et chat en direct.",
+    "forgot": "Mot de passe oublié ?",
+    "back_to_login": "Retour à la connexion",
+    "server_unavailable": "Le serveur du tableau de bord ne répond pas. Il n’est peut-être pas encore installé sur cet hébergement.",
+    "forgot_title": "Mot de passe oublié",
+    "forgot_text": "Indiquez votre adresse e-mail. Vous recevrez un lien pour choisir un nouveau mot de passe.",
+    "forgot_submit": "Recevoir le lien",
+    "forgot_hint": "Rien reçu après quelques minutes ? Un administrateur peut vous envoyer un lien.",
+    "reset_title": "Choisir un nouveau mot de passe",
+    "invite_title": "Bienvenue",
+    "invite_text": "Choisissez votre mot de passe pour activer votre accès.",
+    "reset_submit": "Enregistrer le mot de passe",
+    "reset_done": "Votre mot de passe est enregistré. Vous pouvez vous connecter.",
+    "link_incomplete": "Ce lien est incomplet. Ouvrez-le directement depuis le message reçu ou demandez-en un nouveau.",
+    "new_link": "Demander un nouveau lien"
   },
   "header": {
     "account": "Compte",
@@ -982,8 +996,6 @@
     "delete_title": "Supprimer cet utilisateur ?",
     "delete_text": "{{name}} perdra son accès. Les enregistrements créés sont conservés.",
     "role_abilities": "Droits du rôle « {{role}} »",
-    "abilities_count_one": "{{count}} droit défini dans le système",
-    "abilities_count": "{{count}} droits définis dans le système",
     "role_help": {
       "admin": "Accès complet, y compris les utilisateurs et les paramètres.",
       "manager": "CRM, devis, factures, contenus, chat, guide et paramètres — sans gestion des utilisateurs.",
@@ -991,7 +1003,52 @@
       "accountant": "Clients, devis et factures, paiements et exports.",
       "editor": "Contenus du site, médiathèque et guide d’investissement."
     },
+    "access": "Accès",
+    "access_invite": "La personne choisit son mot de passe grâce à un lien personnel",
+    "access_password": "Je définis le mot de passe",
+    "send_link": "Créer un lien d’accès",
+    "send_link_help": "Pour une personne qui a perdu son mot de passe ou n’a jamais ouvert son invitation.",
+    "link_title": "Lien d’accès pour {{name}}",
+    "link_emailed": "Le lien est envoyé à {{email}}. Vous pouvez aussi le copier et le partager vous-même.",
+    "link_not_emailed": "L’envoi d’e-mails n’est pas configuré. Copiez ce lien et envoyez-le vous-même, par WhatsApp par exemple.",
+    "link_expires": "Valable jusqu’au {{date}}, une seule fois. Toute personne qui l’ouvre peut choisir le mot de passe.",
+    "copy_link": "Copier le lien",
+    "link_copied": "Lien copié",
+    "never_signed_in": "Jamais connecté",
+    "can": "Autorisé",
+    "cannot": "Non autorisé",
     "abilities": {
+      "dashboard": {
+        "view": "Voir le tableau de bord"
+      },
+      "crm": {
+        "view": "Voir les prospects, clients et projets",
+        "manage": "Modifier les prospects, clients et projets",
+        "export": "Exporter les prospects"
+      },
+      "quotes": {
+        "view": "Voir les devis",
+        "manage": "Créer et modifier les devis"
+      },
+      "invoices": {
+        "view": "Voir les factures et paiements",
+        "manage": "Créer les factures et enregistrer les paiements"
+      },
+      "cms": {
+        "manage": "Modifier le contenu du site"
+      },
+      "guides": {
+        "manage": "Gérer le guide d’investissement"
+      },
+      "chat": {
+        "use": "Répondre au chat"
+      },
+      "settings": {
+        "manage": "Modifier les paramètres"
+      },
+      "users": {
+        "manage": "Gérer les utilisateurs"
+      },
       "purchases": {
         "view": "Voir les fournisseurs et leurs factures",
         "manage": "Gérer les fournisseurs, leurs factures et les paiements"
