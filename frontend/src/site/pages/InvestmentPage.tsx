@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, CalendarDays, Download, ExternalLink, Info, MapPin, MessageSquareText } from 'lucide-react';
 import type { CollectionItem, MarketIndicatorData, MarketSeriesData, PageData, Section } from '@/lib/types';
 import { usePage, useFaqs, useGallery } from '../api';
-import { usePath, useSite } from '../context';
+import { useCabinPath, usePath, useSite } from '../context';
 import { text, imageUrl } from '../utils';
 import { Seo } from '../components/Seo';
 import { Reveal } from '../components/Reveal';
@@ -23,13 +23,14 @@ import { BookingCalendar } from '../investment/BookingCalendar';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { CabinTour } from '../investment/tour/CabinTour';
+import { DEFAULT_SIZE } from '../investment/tour/tour';
 import { RouteMap } from '../investment/RouteMap';
 import { KpiCard } from '../investment/KpiCard';
 import { SeriesChart } from '../investment/Charts';
 import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
-const DEFAULT_ORDER = ['hero', 'who', 'overview', 'tour', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
+const DEFAULT_ORDER = ['hero', 'who', 'overview', 'tour', 'model', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -65,7 +66,7 @@ export default function InvestmentPage() {
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
-    hero: InvestHero, who: WhoSection, overview: OverviewSection, tour: TourSection, location: LocationSection, market: MarketSection,
+    hero: InvestHero, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
     disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
   };
 
@@ -187,12 +188,39 @@ function OverviewSection({ s, page }: P) {
 
 function TourSection({ s }: P) {
   const { t } = useTranslation('site');
+  const [size, setSize] = useState(DEFAULT_SIZE);
   const c = s?.content;
   return (
     <section className="scroll-mt-20 py-16 sm:py-24" id="tour">
       <div className="container-arch">
         <SectionHeading eyebrow={text(c, 'eyebrow', t('investment.tour.eyebrow'))} title={text(c, 'title', t('investment.tour.title'))} subtitle={text(c, 'subtitle', t('investment.tour.subtitle'))} />
-        <CabinTour />
+        <CabinTour size={size} onSize={setSize} />
+      </div>
+    </section>
+  );
+}
+
+function ModelSection({ s }: P) {
+  const { t } = useTranslation('site');
+  const cabin = useCabinPath();
+  const c = s?.content;
+  const items = c?.items?.length ? c.items : t('investment.model.items', { returnObjects: true }) as Array<{ title: string; text: string }>;
+  return (
+    <section className="py-16 sm:py-24" id="model">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(c, 'eyebrow', t('investment.model.eyebrow'))} title={text(c, 'title', t('investment.model.title'))} subtitle={text(c, 'subtitle')} />
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((it, i) => (
+            <Reveal as="li" key={i} delay={(i % 4) * 0.05} className="glass p-7">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-glow font-medium text-ink" aria-hidden="true">{i + 1}</span>
+              <h3 className="h4 mt-6">{it.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-mist-dim">{it.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+        <p className="mt-8 text-base text-mist-dim">
+          {t('investment.ownCabin.text')} <Link to={`${cabin}#cabin`} className="text-mist underline underline-offset-4 hover:text-glow">{t('investment.ownCabin.link')}</Link>
+        </p>
       </div>
     </section>
   );

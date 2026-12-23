@@ -567,6 +567,32 @@
       "loading": "Chargement de la vue",
       "retry": "Recharger la vue",
       "note": "Images de synthèse illustrant le concept. L’agencement, les finitions, le mobilier et l’environnement sont indicatifs et définis avec vous pour chaque projet."
+    },
+    "model": {
+      "eyebrow": "Le modèle",
+      "title": "Comment fonctionne l’investissement locatif.",
+      "items": [
+        {
+          "title": "Vous participez",
+          "text": "Vous achetez une ou plusieurs unités, vous co-investissez dans le projet ou vous apportez un terrain."
+        },
+        {
+          "title": "Nous construisons",
+          "text": "Notre équipe conçoit et construit les cabanes en bois, de 6 × 6 m à 12 × 12 m."
+        },
+        {
+          "title": "La cabane est louée",
+          "text": "Elle accueille des voyageurs, en hébergement touristique nature."
+        },
+        {
+          "title": "Tout est écrit",
+          "text": "Montants, durée et partage des revenus figurent dans l’étude d’investissement, puis dans un accord signé. Aucun rendement n’est promis."
+        }
+      ]
+    },
+    "ownCabin": {
+      "text": "Vous voulez plutôt une cabane pour vous, sur votre terrain ?",
+      "link": "Choisir ma cabane"
     }
   },
   "home": {
@@ -623,6 +649,43 @@
       "eyebrow": "Parlons-en",
       "title": "Parlez-nous de votre projet.",
       "subtitle": "Une maison, une cabane, une piscine ou un jardin : partagez votre idée, nous revenons vers vous pour organiser un premier échange."
+    },
+    "paths": {
+      "eyebrow": "Deux façons d’avancer",
+      "title": "Construire le vôtre, ou investir dans les nôtres.",
+      "items": [
+        {
+          "title": "Un A-Frame sur votre terrain",
+          "text": "Vous avez une ferme ou un terrain ? Choisissez une taille, de 6 × 6 m à 12 × 12 m, ajoutez vos options et recevez un devis."
+        },
+        {
+          "title": "Investir dans nos A-Frames locatifs",
+          "text": "Nous construisons nos propres cabanes, financées avec des investisseurs, pour les louer à des voyageurs. Visitez-les en 3D et parlez-en avec nous."
+        }
+      ],
+      "cta_primary": "Choisir ma cabane",
+      "cta_secondary": "Découvrir l’investissement"
     }
+  },
+  "cabin": {
+    "eyebrow": "Votre cabane",
+    "title": "Choisissez la taille et les options.",
+    "subtitle": "Visitez chaque taille en 3D, cochez ce qui vous intéresse, puis demandez un devis pour votre terrain.",
+    "optionsTitle": "Options",
+    "optionsHelp": "Facultatif. Vous pourrez tout changer ensuite.",
+    "options": {
+      "pool": "Piscine",
+      "solar": "Panneaux solaires",
+      "garden": "Jardin et plantations",
+      "terrace": "Terrasse extérieure"
+    },
+    "choice": "Votre choix",
+    "noOptions": "Sans option",
+    "price": "Prix sur devis, selon le terrain, les finitions et les options.",
+    "cta": "Demander le devis de cette cabane",
+    "message": "Maison A-Frame de {{size}} × {{size}} m ({{area}} m² au sol).",
+    "messageOptions": "Options : {{options}}.",
+    "invest": "Vous préférez investir dans nos cabanes locatives ?",
+    "investLink": "Voir l’investissement"
   }
 }

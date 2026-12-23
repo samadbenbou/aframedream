@@ -112,6 +112,51 @@ return [
         ],
     ],
 
+    'model' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'The model',
+                'title' => 'How the rental investment works.',
+                'items' => [
+                    ['title' => 'You take part', 'text' => 'You buy one or more units, co-invest in the project or contribute land.'],
+                    ['title' => 'We build', 'text' => 'Our team designs and builds the wooden cabins, from 6 × 6 m to 12 × 12 m.'],
+                    ['title' => 'The cabin is rented', 'text' => 'It welcomes travellers as nature tourism accommodation.'],
+                    ['title' => 'Everything is in writing', 'text' => 'Amounts, duration and income sharing are set out in the investment study, then in a signed agreement. No return is promised.'],
+                ],
+            ],
+            'fr' => [
+                'eyebrow' => 'Le modèle',
+                'title' => 'Comment fonctionne l’investissement locatif.',
+                'items' => [
+                    ['title' => 'Vous participez', 'text' => 'Vous achetez une ou plusieurs unités, vous co-investissez dans le projet ou vous apportez un terrain.'],
+                    ['title' => 'Nous construisons', 'text' => 'Notre équipe conçoit et construit les cabanes en bois, de 6 × 6 m à 12 × 12 m.'],
+                    ['title' => 'La cabane est louée', 'text' => 'Elle accueille des voyageurs, en hébergement touristique nature.'],
+                    ['title' => 'Tout est écrit', 'text' => 'Montants, durée et partage des revenus figurent dans l’étude d’investissement, puis dans un accord signé. Aucun rendement n’est promis.'],
+                ],
+            ],
+            'ar' => [
+                'eyebrow' => 'النموذج',
+                'title' => 'كيف يعمل الاستثمار في الكراء.',
+                'items' => [
+                    ['title' => 'تشارك معنا', 'text' => 'تشتري وحدة أو أكثر، أو تشارك في تمويل المشروع، أو تساهم بقطعة أرض.'],
+                    ['title' => 'نتولّى البناء', 'text' => 'يصمّم فريقنا المنازل الخشبية ويبنيها، من 6 × 6 م إلى 12 × 12 م.'],
+                    ['title' => 'يُكرى المنزل', 'text' => 'يستقبل المسافرين كإيواء سياحي في الطبيعة.'],
+                    ['title' => 'كل شيء مكتوب', 'text' => 'تُحدَّد المبالغ والمدة وتقاسم المداخيل في دراسة الاستثمار، ثم في اتفاق موقَّع. لا نعِد بأي عائد.'],
+                ],
+            ],
+            'es' => [
+                'eyebrow' => 'El modelo',
+                'title' => 'Cómo funciona la inversión en alquiler.',
+                'items' => [
+                    ['title' => 'Usted participa', 'text' => 'Compra una o varias unidades, coinvierte en el proyecto o aporta un terreno.'],
+                    ['title' => 'Nosotros construimos', 'text' => 'Nuestro equipo diseña y construye las cabañas de madera, de 6 × 6 m a 12 × 12 m.'],
+                    ['title' => 'La cabaña se alquila', 'text' => 'Recibe a viajeros como alojamiento turístico en la naturaleza.'],
+                    ['title' => 'Todo queda por escrito', 'text' => 'Importes, duración y reparto de ingresos figuran en el estudio de inversión y después en un acuerdo firmado. No se promete ninguna rentabilidad.'],
+                ],
+            ],
+        ],
+    ],
+
     'location' => [
         'data' => ['image' => null, 'map_query' => 'RN8 Marrakech Essaouira, Morocco'],
         'content' => [

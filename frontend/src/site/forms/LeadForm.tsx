@@ -25,8 +25,8 @@ const PHONE = /^[+()0-9\s.\-]{6,24}$/;
  * Lead capture form used for contact, quote request, meeting booking and investment discussion.
  * Every submission creates a CRM lead (POST /api/v1/leads).
  */
-export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocation, compact = false, onSuccess }: {
-  variant?: LeadVariant; defaultServiceId?: number | null; defaultLocation?: string; compact?: boolean; onSuccess?: (ref: string) => void;
+export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocation, defaultMessage, compact = false, onSuccess }: {
+  variant?: LeadVariant; defaultServiceId?: number | null; defaultLocation?: string; defaultMessage?: string; compact?: boolean; onSuccess?: (ref: string) => void;
 }) {
   const { t } = useTranslation('site');
   const { locale, site } = useSite();
@@ -66,7 +66,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
     resolver: zodResolver(schema),
     defaultValues: {
       full_name: '', email: '', phone: '', country: isInvestor ? '' : undefined, service_id: defaultServiceId ? String(defaultServiceId) : '',
-      project_location: defaultLocation ?? '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: '', consent: false, website: '',
+      project_location: defaultLocation ?? '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: defaultMessage ?? '', consent: false, website: '',
     },
   });
 
