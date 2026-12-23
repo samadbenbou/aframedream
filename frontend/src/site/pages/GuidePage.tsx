@@ -28,7 +28,7 @@ export default function GuidePage() {
           <Reveal className="lg:col-span-4">
             <div className="glass p-8">
               <BookOpen className="h-7 w-7 text-glow" strokeWidth={1.4} aria-hidden="true" />
-              <p className="mt-6 text-lg font-medium">{t('guide.asideTitle')}</p>
+              <h2 className="h4 mt-6">{t('guide.asideTitle')}</h2>
               <ul className="mt-6 space-y-3">
                 {(cmsList.length ? cmsList : contents.map((k) => t(`guide.contents.${k}`))).map((line, i) => (
                   <li key={i} className="flex gap-3 text-base text-mist-dim"><Check className="mt-0.5 h-4 w-4 shrink-0 text-glow" aria-hidden="true" />{line}</li>

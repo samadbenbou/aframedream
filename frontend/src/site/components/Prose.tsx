@@ -9,7 +9,7 @@ function normalize(src?: string | null) {
   if (!src) return src;
   return src
     .replace(/\r\n/g, '\n')
-    .replace(/^(#{2,3}\s.*)\n(?=\S)/gm, '$1\n\n')
+    .replace(/^(#{1,4}\s.*)\n(?=\S)/gm, '$1\n\n')
     .replace(/^((?!\s*(?:[-•]|\d+[.)])\s).+)\n(?=\s*(?:[-•]|\d+[.)])\s)/gm, '$1\n\n')
     .replace(/^(\s*(?:[-•]|\d+[.)])\s.*)\n(?=(?!\s*(?:[-•]|\d+[.)])\s)\S)/gm, '$1\n\n');
 }
@@ -20,8 +20,8 @@ export function Prose({ source, className, size = 'base' }: { source?: string | 
     <Markdown
       source={normalize(source)}
       className={clsx(
-        'prose max-w-none text-mist-dim prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-mist',
-        'prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-lg prose-strong:text-mist prose-a:text-mist-dim',
+        'prose max-w-none text-mist-dim prose-headings:font-semibold prose-headings:text-mist',
+        'prose-h2:mt-12 prose-h2:text-2xl sm:prose-h2:text-3xl prose-h3:text-xl sm:prose-h3:text-2xl prose-h4:text-lg sm:prose-h4:text-xl prose-strong:text-mist prose-a:text-mist-dim',
         'prose-li:marker:text-glow prose-blockquote:border-s-glow prose-blockquote:text-mist prose-blockquote:font-medium',
         size === 'lg' ? 'prose-lg' : 'prose-base',
         className,

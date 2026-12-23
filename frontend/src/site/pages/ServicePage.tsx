@@ -53,7 +53,7 @@ export default function ServicePage() {
           {s.benefits.length > 0 && (
             <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.08}>
               <div className="glass p-7 lg:sticky lg:top-28">
-                <p className="eyebrow">{t('services.benefits')}</p>
+                <h2 className="h4">{t('services.benefits')}</h2>
                 <ul className="mt-6 space-y-4">
                   {s.benefits.map((b, i) => (
                     <li key={i} className="flex gap-3 text-base leading-relaxed text-mist-dim">
@@ -75,7 +75,7 @@ export default function ServicePage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {s.features.map((f, i) => (
                 <Reveal key={i} delay={(i % 3) * 0.05} className="glass p-7">
-                  <h3 className=" text-lg font-medium text-mist">{f.title}</h3>
+                  <h3 className="h4">{f.title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-mist-dim">{f.text}</p>
                 </Reveal>
               ))}

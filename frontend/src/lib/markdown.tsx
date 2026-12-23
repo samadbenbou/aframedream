@@ -1,6 +1,6 @@
 /**
  * Tiny, safe Markdown renderer for CMS content (no raw HTML is ever injected).
- * Supports: ## / ### headings, paragraphs, - / 1. lists, **bold**, *italic*, [links](https://…), > quotes, line breaks.
+ * Supports: ## / ### / #### headings (a single # becomes ##: the page title is the only h1), paragraphs, - / 1. lists, **bold**, *italic*, [links](https://…), > quotes, line breaks.
  */
 import { Fragment, type ReactNode } from 'react';
 
@@ -34,7 +34,7 @@ export function Markdown({ source, className }: { source?: string | null; classN
   // Headings always form their own block, even when the next line follows without a blank line.
   const blocks = source
     .replace(/\r\n/g, '\n')
-    .replace(/^(#{2,3}\s.*)$/gm, '\n$1\n')
+    .replace(/^(#{1,4}\s.*)$/gm, '\n$1\n')
     .split(/\n{2,}/);
   return (
     <div className={className}>
@@ -42,8 +42,9 @@ export function Markdown({ source, className }: { source?: string | null; classN
         const lines = block.split('\n').filter((l) => l.trim() !== '');
         if (!lines.length) return null;
         const first = lines[0];
+        if (/^####\s/.test(first)) return <h4 key={bi}>{inline(first.replace(/^####\s/, ''), `h${bi}`)}</h4>;
         if (/^###\s/.test(first)) return <h3 key={bi}>{inline(first.replace(/^###\s/, ''), `h${bi}`)}</h3>;
-        if (/^##\s/.test(first)) return <h2 key={bi}>{inline(first.replace(/^##\s/, ''), `h${bi}`)}</h2>;
+        if (/^##?\s/.test(first)) return <h2 key={bi}>{inline(first.replace(/^##?\s/, ''), `h${bi}`)}</h2>;
         if (lines.every((l) => /^\s*[-•]\s/.test(l)))
           return <ul key={bi}>{lines.map((l, li) => <li key={li}>{inline(l.replace(/^\s*[-•]\s/, ''), `u${bi}${li}`)}</li>)}</ul>;
         if (lines.every((l) => /^\s*\d+[.)]\s/.test(l)))

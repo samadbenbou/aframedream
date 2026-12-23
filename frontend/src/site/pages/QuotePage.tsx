@@ -25,7 +25,7 @@ export default function QuotePage() {
       <section className="pb-24 pt-6 sm:pb-32">
         <div className="container-arch grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <p className="eyebrow">{t('quote.howTitle')}</p>
+            <h2 className="h3">{t('quote.howTitle')}</h2>
             <ol className="mt-6 space-y-5">
               {list.map((s, i) => (
                 <li key={i} className="flex gap-4 text-base leading-relaxed text-mist-dim">

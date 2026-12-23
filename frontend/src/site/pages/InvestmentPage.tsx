@@ -82,7 +82,7 @@ export default function InvestmentPage() {
         <Modal key={m} open={modal === m} onClose={() => setModal(null)} title={t(`investment.modals.${m}Title`)} size="lg">
           <div className="p-6 pt-14 sm:p-10">
             <p className="eyebrow">{t('nav.investment')}</p>
-            <h2 className="mt-3 text-2xl font-medium text-mist sm:text-3xl">{t(`investment.modals.${m}Title`)}</h2>
+            <h2 className="h3 mt-3">{t(`investment.modals.${m}Title`)}</h2>
             <p className="mb-8 mt-3 max-w-xl text-base leading-relaxed text-mist-dim">{t(`investment.modals.${m}Intro`)}</p>
             {m === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
             <LeadForm variant={m === 'discuss' ? 'investment' : 'meeting'} compact />
@@ -108,7 +108,7 @@ function InvestHero({ s, open }: P) {
       <div className="container-arch w-full">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{text(c, 'eyebrow', t('investment.hero.eyebrow'))}</p>
-          <h1 className="display mt-3 text-mist">{text(c, 'title', t('investment.hero.title'))}</h1>
+          <h1 className="mt-3">{text(c, 'title', t('investment.hero.title'))}</h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-mist-dim sm:text-lg">{text(c, 'subtitle', t('investment.hero.subtitle'))}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CmsLink to={s?.data?.cta_primary_link} fallback="guide" actions={actions} className="btn-primary"><Download className="h-4 w-4" aria-hidden="true" />{text(c, 'cta_primary', t('cta.downloadGuide'))}</CmsLink>
@@ -140,7 +140,7 @@ function WhoSection({ s, page }: P) {
       </div>
       {team.length > 0 && (
         <div className="container-arch mt-20">
-          <p className="eyebrow mb-8">{t('about.teamTitle')}</p>
+          <h3 className="mb-8">{t('about.teamTitle')}</h3>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <Reveal key={m.id} delay={(i % 4) * 0.05}>
@@ -174,7 +174,7 @@ function OverviewSection({ s, page }: P) {
             {items.map((it, i) => (
               <Reveal key={it.id} delay={(i % 4) * 0.04} className="glass p-7">
                 <ServiceIcon name={it.data?.icon} className="h-6 w-6 text-mist-dim" />
-                <h3 className="mt-6 text-[17px] font-medium text-mist">{it.title}</h3>
+                <h3 className="h4 mt-6">{it.title}</h3>
                 {it.body && <p className="mt-2 text-[15px] leading-relaxed text-mist-dim">{it.body}</p>}
               </Reveal>
             ))}
@@ -288,7 +288,7 @@ function Disclaimer({ s }: P) {
         <div className="glass flex gap-4 p-6 sm:p-8">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-mist-dim" aria-hidden="true" />
           <div>
-            <p className="text-[13px] font-medium text-mist">{t('investment.disclaimerTitle')}</p>
+            <h2 className="h6">{t('investment.disclaimerTitle')}</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-mist-dim">{text(s?.content, 'body', t('investment.disclaimer'))}</p>
           </div>
         </div>
@@ -307,7 +307,7 @@ function FeaturesSection({ s, page }: P) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-[13px] font-medium text-glow">{text(c, 'eyebrow', t('investment.features.eyebrow'))}</p>
-            <h2 className="mt-6 text-3xl font-medium leading-tight sm:text-5xl">{text(c, 'title', t('investment.features.title'))}</h2>
+            <h2 className="mt-6">{text(c, 'title', t('investment.features.title'))}</h2>
           </div>
           <p className="self-end text-[17px] leading-relaxed text-mist-dim lg:col-span-5 lg:col-start-8">{text(c, 'subtitle', t('investment.features.subtitle'))}</p>
         </div>
@@ -315,7 +315,7 @@ function FeaturesSection({ s, page }: P) {
           {items.map((it, i) => (
             <Reveal key={it.id} delay={(i % 3) * 0.05} className="glass p-7 sm:p-8">
               <ServiceIcon name={it.data?.icon} className="h-6 w-6 text-glow" />
-              <h3 className="mt-8 text-lg font-medium">{it.title}</h3>
+              <h3 className="h4 mt-8">{it.title}</h3>
               {it.body && <p className="mt-3 text-base leading-relaxed text-mist-dim">{it.body}</p>}
             </Reveal>
           ))}
@@ -351,7 +351,7 @@ function ProcessSection({ s, page }: P) {
           {items.map((it, i) => (
             <Reveal as="li" key={it.id} delay={(i % 3) * 0.06} className="glass p-7">
               <p className="text-[13px] font-medium text-mist-dim">{t('investment.process.step', { n: i + 1 })}</p>
-              <h3 className="mt-3 text-lg font-medium text-mist">{it.title}</h3>
+              <h3 className="h4 mt-3">{it.title}</h3>
               {it.body && <p className="mt-2 text-base leading-relaxed text-mist-dim">{it.body}</p>}
             </Reveal>
           ))}
@@ -405,7 +405,7 @@ function FinalCta({ s, open }: P) {
     <section className="px-3 pt-12 pb-5 sm:px-5">
       <PhotoPanel image="/media/site/aframe-house-autumn-forest.webp" className="mx-auto max-w-[1680px] py-20 sm:py-32">
         <Reveal className="container-arch">
-          <h2 className="display max-w-4xl">{text(c, 'title', t('investment.cta.title'))}</h2>
+          <h2 className="h1 max-w-4xl">{text(c, 'title', t('investment.cta.title'))}</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist/90">{text(c, 'body', t('investment.cta.body'))}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <CmsLink to={s?.data?.cta_primary_link} fallback="contact" actions={actions} className="btn-primary">{text(c, 'cta_primary', t('investment.cta.primary'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
