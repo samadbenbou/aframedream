@@ -29,7 +29,7 @@ class UserRequest extends FormRequest
             'locale' => ['sometimes', Rule::in(Locales::ALL)],
             'is_active' => ['sometimes', 'boolean'],
             'notify_new_leads' => ['sometimes', 'boolean'],
-            'password' => [$creating ? 'required' : 'sometimes', 'nullable', 'string', Password::min(10)->letters()->numbers()],
+            'password' => ['sometimes', 'nullable', 'string', Password::min(10)->letters()->numbers()],
         ];
     }
 }

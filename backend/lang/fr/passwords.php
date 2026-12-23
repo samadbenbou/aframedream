@@ -1,3 +1,9 @@
 <?php
 
-return require __DIR__.'/../en/passwords.php';
+return [
+    'reset' => 'Votre mot de passe a été réinitialisé.',
+    'sent' => 'Nous vous avons envoyé le lien de réinitialisation par e-mail.',
+    'throttled' => 'Veuillez patienter avant de réessayer.',
+    'token' => 'Ce lien de réinitialisation n’est plus valable.',
+    'user' => 'Aucun compte ne correspond à cette adresse e-mail.',
+];

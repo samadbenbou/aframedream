@@ -84,7 +84,8 @@
     "to": "To",
     "unknown": "Unknown",
     "updated": "Updated",
-    "view_all": "View all"
+    "view_all": "View all",
+    "done": "Done"
   },
   "errors": {
     "crash_title": "This screen ran into a problem",
@@ -106,11 +107,24 @@
     "invalid": "Incorrect email or password.",
     "too_many": "Too many attempts. Please wait a minute and try again.",
     "disabled": "This account is disabled. Contact an administrator.",
-    "help": "Forgotten password? Ask an administrator to reset it.",
     "logout": "Sign out",
     "side_eyebrow": "Management workspace",
     "side_title": "Clients, projects, content and investors — in one place.",
-    "side_text": "CRM, quotations and invoices, website content in four languages, the investment guide and live chat."
+    "side_text": "CRM, quotations and invoices, website content in four languages, the investment guide and live chat.",
+    "forgot": "Forgot your password?",
+    "back_to_login": "Back to sign in",
+    "server_unavailable": "The dashboard server is not answering. It may not be installed on this hosting yet.",
+    "forgot_title": "Forgotten password",
+    "forgot_text": "Enter your email address. You will receive a link to choose a new password.",
+    "forgot_submit": "Send me the link",
+    "forgot_hint": "Nothing after a few minutes? An administrator can send you a link.",
+    "reset_title": "Choose a new password",
+    "invite_title": "Welcome",
+    "invite_text": "Choose your password to activate your access.",
+    "reset_submit": "Save password",
+    "reset_done": "Your password is saved. You can sign in now.",
+    "link_incomplete": "This link is incomplete. Open it directly from the message you received, or ask for a new one.",
+    "new_link": "Ask for a new link"
   },
   "header": {
     "account": "Account",
@@ -974,14 +988,59 @@
     "delete_title": "Delete this user?",
     "delete_text": "{{name}} will lose access. Records they created are kept.",
     "role_abilities": "Permissions of the “{{role}}” role",
-    "abilities_count_one": "{{count}} permission defined in the system",
-    "abilities_count": "{{count}} permissions defined in the system",
     "role_help": {
       "admin": "Full access, including users and settings.",
       "manager": "CRM, quotations, invoices, content, chat, guides and settings — no user management.",
       "sales": "Leads, clients, quotations, invoices (view), chat and the investment guide.",
       "accountant": "Clients, quotations and invoices, payments and exports.",
       "editor": "Website content, media and the investment guide."
+    },
+    "access": "Access",
+    "access_invite": "They choose their own password with a personal link",
+    "access_password": "I set the password",
+    "send_link": "Create an access link",
+    "send_link_help": "For someone who lost their password or never opened their invitation.",
+    "link_title": "Access link for {{name}}",
+    "link_emailed": "The link is being sent to {{email}}. You can also copy it and share it yourself.",
+    "link_not_emailed": "Email sending is not set up. Copy this link and send it yourself, for example on WhatsApp.",
+    "link_expires": "Valid until {{date}}, one time only. Anyone who opens it can choose the password.",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "never_signed_in": "Never signed in",
+    "can": "Allowed",
+    "cannot": "Not allowed",
+    "abilities": {
+      "dashboard": {
+        "view": "View the dashboard"
+      },
+      "crm": {
+        "view": "View leads, clients and projects",
+        "manage": "Edit leads, clients and projects",
+        "export": "Export leads"
+      },
+      "quotes": {
+        "view": "View quotations",
+        "manage": "Create and edit quotations"
+      },
+      "invoices": {
+        "view": "View invoices and payments",
+        "manage": "Create invoices and record payments"
+      },
+      "cms": {
+        "manage": "Edit website content"
+      },
+      "guides": {
+        "manage": "Manage the investment guide"
+      },
+      "chat": {
+        "use": "Answer the live chat"
+      },
+      "settings": {
+        "manage": "Change settings"
+      },
+      "users": {
+        "manage": "Manage users"
+      }
     }
   },
   "profile": {

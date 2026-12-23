@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\Auth\UserResource;
+use App\Services\StaffAccessService;
 use App\Support\Locales;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -69,13 +70,14 @@ class AuthController extends Controller
         return response()->json(['data' => (new UserResource($request->user()->fresh()))->withAbilities()]);
     }
 
-    public function password(Request $request): JsonResponse
+    public function password(Request $request, StaffAccessService $access): JsonResponse
     {
         $request->validate([
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()],
         ]);
         $request->user()->forceFill(['password' => $request->input('password')])->save();
+        $access->passwordChanged($request->user(), $request);
 
         return response()->json(['data' => ['message' => __('afd.messages.password_updated', [], $request->user()->locale)]]);
     }
