@@ -26,7 +26,9 @@ dashboard and the PDFs; the public website (`frontend/src/site`) uses its own to
 | `mist` / `mist-dim` | `#F0F5F2` / `#B9C7C1` | Text, secondary text |
 | `glow` | `#FFB95E` | The only accent (a lit cabin window): main buttons, selected state, icons |
 
-* Font: **Outfit** (Latin), self-hosted. Arabic is unchanged.
+* Headings: `h1` to `h6` are styled in `index.css`. A page has one `h1` and levels never skip (SEO, screen readers).
+  To give a heading another level's size, keep the right tag and add a class: `<h3 className="h4">`.
+  In the CMS text, `##`, `###` and `####` make H2, H3 and H4; the page title is already the H1.
 * `field` is the frosted input. It blurs what is behind it, so a form always sits on a photo: wrap it in `PhotoPanel`.
   Do not put a blurred element inside another blurred element, because the inner one then has nothing to blur.
 * `glass` is a card on the page, `glass-blur` a panel over a photo, `pill` a filter button.
@@ -59,13 +61,11 @@ backgrounds and the symbol alone only where the full logo cannot fit.
 
 ## Typography
 
-* **Montserrat** (Latin) — self-hosted through `@fontsource/montserrat` (400/500/600/700). Regular for paragraphs,
-  Medium for navigation, SemiBold for headings, Bold for strong headlines.
-* **Madani Arabic** (Arabic) — licensed font, **not included**. `@font-face` declarations are ready in
-  `frontend/src/styles/index.css` and expect:
-  `frontend/public/fonts/madani-arabic/MadaniArabic-Regular.woff2`, `…-Medium.woff2`, `…-Bold.woff2`.
-  Until the files are installed, browsers use their own system Arabic font (Geeza Pro on Apple devices, Segoe UI
-  on Windows) — no other web font is substituted.
+* **Madani Arabic**, supplied by the owner, is the typeface of the whole website and dashboard, for Latin and Arabic text.
+  The web files are in `frontend/public/fonts/madani-arabic/`: weights 400, 500, 600 and 700, each split into a Latin and
+  an Arabic file. They were made from the owner's `.ttf` files with `pyftsubset` (fonttools).
+* It is a commercial font (© Namela). Do not commit the `.ttf` files: this repository is public.
+* PDFs still use Montserrat for Latin text (`backend/resources/fonts/montserrat`).
 * PDFs (mPDF) need TrueType files: place `MadaniArabic-Regular.ttf` and `MadaniArabic-Bold.ttf` in a directory and set
   `PDF_ARABIC_FONT_DIR` in `backend/.env`. PDFs then use it in every language.
   Without them, Latin text uses Montserrat and Arabic the PDF engine's bundled font. The font is commercial and this

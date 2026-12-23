@@ -31,7 +31,7 @@ export default function ServicesPage() {
             <ErrorState onRetry={() => q.refetch()} />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 0.06}><ServiceCard service={s} /></Reveal>)}
+              {services.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 0.06}><ServiceCard service={s} as="h2" /></Reveal>)}
             </div>
           )}
         </div>

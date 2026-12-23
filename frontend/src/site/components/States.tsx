@@ -22,7 +22,7 @@ export function EmptyState({ title, body, action, variant = 'cabin' }: { title: 
     <div className="grid items-center gap-10 glass p-6 sm:p-10 md:grid-cols-2">
       <ArchPlaceholder variant={variant} className="aspect-[4/3] w-full rounded-3xl" />
       <div>
-        <h3 className="text-2xl font-medium text-mist">{title}</h3>
+        <h3>{title}</h3>
         {body && <p className="mt-4 text-[17px] leading-relaxed text-mist-dim">{body}</p>}
         {action && <div className="mt-8 flex flex-wrap gap-3">{action}</div>}
       </div>

@@ -21,7 +21,7 @@ export function GuideModal({ open, onClose }: { open: boolean; onClose: () => vo
           </ul>
         </aside>
         <div className="p-6 pt-14 sm:p-10 md:col-span-3">
-          <h2 id="guide-modal-title" className="text-2xl font-medium text-mist">{t('guide.modalTitle')}</h2>
+          <h2 id="guide-modal-title" className="h3">{t('guide.modalTitle')}</h2>
           <p className="mb-8 mt-3 text-base leading-relaxed text-mist/90">{t('guide.intro')}</p>
           <GuideForm compact />
         </div>

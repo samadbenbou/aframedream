@@ -23,7 +23,7 @@ export function PageHero({ eyebrow, title, subtitle, image, imageAlt, variant = 
         {crumbs && <Breadcrumbs items={crumbs} />}
         <Reveal className="mt-6 max-w-4xl">
           {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-          <h1 className="display text-mist">{title}</h1>
+          <h1>{title}</h1>
           {subtitle && <p className={clsx('mt-5 max-w-2xl text-lg leading-relaxed', withImage ? 'text-mist' : 'text-mist-dim')}>{subtitle}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </Reveal>

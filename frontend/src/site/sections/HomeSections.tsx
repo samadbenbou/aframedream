@@ -28,7 +28,7 @@ export function IntroSection({ section }: P) {
     <section className="py-16 sm:py-24">
       <Reveal className="container-arch">
         <p className="eyebrow mb-5">{text(c, 'eyebrow', t('home.intro.eyebrow'))}</p>
-        <p className="display max-w-5xl text-mist">{text(c, 'title', t('home.intro.title'))}</p>
+        <h2 className="h1 max-w-5xl">{text(c, 'title', t('home.intro.title'))}</h2>
         {text(c, 'body') && <Prose source={text(c, 'body')} size="lg" className="mt-8 max-w-3xl" />}
       </Reveal>
     </section>
@@ -130,7 +130,7 @@ export function WhySection({ section, items }: P & { items: CollectionItem[] }) 
             {items.map((it) => (
               <div key={it.id} className="glass-blur rounded-3xl p-6 sm:p-7">
                 <ServiceIcon name={(it.data?.icon as string) ?? null} className="h-7 w-7 text-glow" />
-                <h3 className="mt-6 text-xl font-medium">{it.title}</h3>
+                <h3 className="h4 mt-6">{it.title}</h3>
                 {it.body && <p className="mt-2 text-base leading-relaxed text-mist/85">{it.body}</p>}
               </div>
             ))}
@@ -153,7 +153,7 @@ export function ApproachSection({ section, items }: P & { items: CollectionItem[
           {items.map((it, i) => (
             <Reveal as="li" key={it.id} delay={i * 0.06}>
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-glow text-lg font-medium text-ink">{i + 1}</span>
-              <h3 className="mt-5 text-xl font-medium text-mist">{it.title}</h3>
+              <h3 className="h4 mt-5">{it.title}</h3>
               {it.body && <p className="mt-2 text-base leading-relaxed text-mist-dim">{it.body}</p>}
             </Reveal>
           ))}
@@ -174,7 +174,7 @@ export function InvestmentTeaser({ section }: P) {
         <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="glass-blur max-w-2xl rounded-3xl p-6 sm:p-10">
           <p className="eyebrow">{text(c, 'eyebrow', t('home.investment.eyebrow'))}</p>
-          <h2 className="mt-3 text-3xl leading-tight font-medium tracking-tight text-balance text-mist sm:text-5xl rtl:leading-[1.35]">{text(c, 'title', t('home.investment.title'))}</h2>
+          <h2 className="mt-3">{text(c, 'title', t('home.investment.title'))}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-mist/90">{text(c, 'subtitle', text(c, 'body', t('home.investment.subtitle')))}</p>
           <p className="mt-4 flex items-center gap-2 text-[15px] text-mist/85"><MapPin className="h-4 w-4 shrink-0 text-glow" aria-hidden="true" />{t('home.investment.location')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -250,7 +250,7 @@ export function ContactCtaSection({ section }: P) {
       <PhotoPanel image="/media/site/aframe-cabins-waterside-dusk.webp" className="mx-auto max-w-[1680px] py-20 sm:py-32">
         <Reveal className="container-arch">
           <p className="eyebrow mb-3">{text(c, 'eyebrow', t('home.contact.eyebrow'))}</p>
-          <h2 className="display max-w-4xl">{text(c, 'title', t('home.contact.title'))}</h2>
+          <h2 className="h1 max-w-4xl">{text(c, 'title', t('home.contact.title'))}</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist/90">{text(c, 'subtitle', text(c, 'body', t('home.contact.subtitle')))}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <CmsLink to={section?.data?.cta_primary_link} fallback="contact" className="btn-primary">{text(c, 'cta_primary', t('cta.contactTeam'))}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></CmsLink>
