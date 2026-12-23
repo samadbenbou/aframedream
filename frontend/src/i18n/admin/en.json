@@ -35,7 +35,12 @@
     "market_data": "Market data",
     "chat": "Live chat",
     "settings": "Settings",
-    "users": "Users"
+    "users": "Users",
+    "group_purchases": "Purchases",
+    "group_team": "Team",
+    "suppliers": "Suppliers",
+    "supplier_invoices": "Supplier invoices",
+    "team": "Team"
   },
   "common": {
     "add": "Add",
@@ -142,7 +147,10 @@
       "invoices": "Invoices",
       "services": "Services",
       "posts": "Blog posts",
-      "navigation": "Go to"
+      "navigation": "Go to",
+      "suppliers": "Suppliers",
+      "supplier_invoices": "Supplier invoices",
+      "team": "Team"
     }
   },
   "dashboard": {
@@ -982,6 +990,16 @@
       "sales": "Leads, clients, quotations, invoices (view), chat and the investment guide.",
       "accountant": "Clients, quotations and invoices, payments and exports.",
       "editor": "Website content, media and the investment guide."
+    },
+    "abilities": {
+      "purchases": {
+        "view": "View suppliers and supplier invoices",
+        "manage": "Manage suppliers, their invoices and payments"
+      },
+      "team": {
+        "view": "View staff records, including pay",
+        "manage": "Manage staff records"
+      }
     }
   },
   "profile": {
@@ -1116,6 +1134,155 @@
     "chat_status": {
       "open": "Open",
       "closed": "Closed"
+    },
+    "supplier_category": {
+      "wood": "Wood",
+      "materials": "Building materials",
+      "pool": "Pools",
+      "solar": "Solar",
+      "plants": "Plants",
+      "equipment": "Equipment",
+      "subcontractor": "Subcontractor",
+      "transport": "Transport",
+      "services": "Services",
+      "other": "Other"
+    },
+    "supplier_invoice_status": {
+      "unpaid": "Unpaid",
+      "partially_paid": "Partially paid",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "team_department": {
+      "management": "Management",
+      "design": "Design",
+      "construction": "Wooden construction",
+      "pools": "Pools",
+      "solar": "Solar",
+      "landscaping": "Planting and gardens",
+      "sales": "Sales",
+      "finance": "Finance",
+      "hospitality": "Hospitality",
+      "other": "Other"
+    },
+    "contract_type": {
+      "permanent": "Permanent",
+      "fixed_term": "Fixed term",
+      "daily": "Day worker",
+      "freelance": "Freelance",
+      "intern": "Intern"
+    },
+    "team_status": {
+      "active": "Active",
+      "on_leave": "On leave",
+      "left": "Left"
+    },
+    "pay_period": {
+      "month": "month",
+      "day": "day",
+      "hour": "hour"
+    }
+  },
+  "suppliers": {
+    "subtitle": "The companies that supply your materials and services.",
+    "new": "New supplier",
+    "edit": "Edit supplier",
+    "created": "Supplier created",
+    "search": "Name, contact, phone, ICE…",
+    "all_categories": "All categories",
+    "active": "Active",
+    "inactive": "Inactive",
+    "active_hint": "Active supplier (offered on new invoices)",
+    "empty": "No suppliers",
+    "empty_text": "Add your suppliers of wood, pools, solar panels, plants…",
+    "terms_hint": "Used to work out invoice due dates",
+    "terms_error": "Enter a number of days from 0 to 365.",
+    "delete_title": "Delete this supplier?",
+    "delete_text": "Only suppliers without invoices can be deleted.",
+    "fields": {
+      "name": "Company name",
+      "contact_name": "Contact person",
+      "category": "Category",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "city": "City",
+      "address": "Address",
+      "ice": "ICE",
+      "tax_id": "Tax ID (IF)",
+      "bank_name": "Bank",
+      "bank_rib": "Bank account (RIB)",
+      "payment_terms_days": "Payment terms (days)",
+      "notes": "Internal notes"
+    }
+  },
+  "purchases": {
+    "subtitle": "Invoices received from your suppliers, and what is left to pay.",
+    "new": "New supplier invoice",
+    "search": "Invoice number, supplier, subject…",
+    "empty": "No supplier invoices",
+    "empty_text": "Record the invoices you receive to follow your costs and due dates.",
+    "all_suppliers": "All suppliers",
+    "choose_supplier": "Choose a supplier…",
+    "to_pay": "To pay",
+    "number_hint": "The number printed on the invoice you received",
+    "subject_placeholder": "e.g. Framing timber, pool pump",
+    "project_hint": "To know what each project costs",
+    "due_hint": "Leave empty to use the supplier’s payment terms",
+    "custom_vat": "Custom amount",
+    "after_save_hint": "You can attach the invoice and record payments once it is saved.",
+    "attachment": "Original invoice",
+    "add_file": "Attach a PDF or photo",
+    "replace_file": "Replace file",
+    "payments": "Payments made",
+    "cancel": "Cancel invoice",
+    "cancel_title": "Cancel this supplier invoice?",
+    "cancel_text": "It stays in the records but no longer counts in the amounts to pay.",
+    "fields": {
+      "supplier": "Supplier",
+      "supplier_number": "Invoice number",
+      "tax_total": "VAT amount"
+    },
+    "totals": {
+      "invoiced": "Total purchases",
+      "paid": "Paid",
+      "balance": "Left to pay",
+      "overdue": "Overdue"
+    }
+  },
+  "team": {
+    "subtitle": "The people who work for the company. Dashboard access is managed under Users.",
+    "new": "New team member",
+    "search": "Name, job, phone…",
+    "all_departments": "All departments",
+    "empty": "No team members",
+    "empty_text": "Add your carpenters, site managers, sales staff…",
+    "job_placeholder": "e.g. Carpenter",
+    "no_account": "No account",
+    "user_hint": "Optional, if this person signs in to the dashboard",
+    "delete_title": "Delete this person?",
+    "delete_text": "If the person has left the company, set the status to “Left” instead.",
+    "fields": {
+      "full_name": "Full name",
+      "job_title": "Job title",
+      "department": "Department",
+      "status": "Status",
+      "phone": "Phone",
+      "email": "Email",
+      "city": "City",
+      "address": "Address",
+      "emergency_contact": "Emergency contact",
+      "contract_type": "Contract",
+      "pay_amount": "Pay (MAD)",
+      "pay_period": "Per",
+      "hire_date": "Start date",
+      "end_date": "End date",
+      "national_id": "National ID or passport",
+      "cnss_number": "CNSS number",
+      "user_id": "Dashboard account",
+      "projects": "Projects",
+      "notes": "Internal notes"
     }
   }
 }

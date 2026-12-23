@@ -19,6 +19,7 @@ import {
   Badge, Button, Card, CardHeader, Dl, ErrorState, Field, Input, Modal, PageHeader, Select, Skeleton, Textarea, useConfirm, useToast,
 } from '../../components/ui';
 import { RowActions } from '../../components/TranslatableFields';
+import { PaymentDialog } from '../../components/PaymentDialog';
 import { StatusBadge } from '../../components/StatusBadge';
 import { ClientForm } from '../crm/ClientForm';
 import { useClientOptions } from '../crm/ClientProjects';
@@ -427,7 +428,7 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
 
       <ClientForm compact open={clientModal} onClose={() => setClientModal(false)} onSaved={(c) => { clients.refetch(); up({ client_id: String(c.id), locale: c.locale }); }} />
       {d && <SendDialog open={sendOpen} onClose={() => setSendOpen(false)} base={base} id={d.id} email={d.client?.email ?? ''} onSent={() => { invalidate(); doc.refetch(); setForm(null); }} />}
-      {inv && <PaymentDialog open={payOpen} onClose={() => setPayOpen(false)} invoice={inv} onSaved={() => { invalidate(); doc.refetch(); setForm(null); }} />}
+      {inv && <PaymentDialog open={payOpen} onClose={() => setPayOpen(false)} url={`admin/invoices/${inv.id}/payments`} currency={inv.currency} balance={inv.balance_due} onSaved={() => { invalidate(); doc.refetch(); setForm(null); }} />}
     </div>
   );
 }
@@ -450,35 +451,6 @@ function SendDialog({ open, onClose, base, id, email, onSent }: { open: boolean;
       <div className="space-y-4">
         <Field label={t('documents.send_to')} error={errors.email?.[0]}><Input type="email" dir="ltr" value={to} onChange={(e) => setTo(e.target.value)} /></Field>
         <Field label={t('documents.send_message')} hint={t('documents.send_message_hint')}><Textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value)} /></Field>
-      </div>
-    </Modal>
-  );
-}
-
-function PaymentDialog({ open, onClose, invoice, onSaved }: { open: boolean; onClose: () => void; invoice: Invoice; onSaved: () => void }) {
-  const { t } = useT();
-  const label = useEnumLabel();
-  const meta = useMeta().data;
-  const toast = useToast();
-  const [form, setForm] = useState({ amount: '', method: 'bank_transfer', paid_at: todayIso(), reference: '', notes: '' });
-  const [errors, setErrors] = useState<Record<string, string[]>>({});
-  useEffect(() => { if (open) { setForm({ amount: invoice.balance_due, method: 'bank_transfer', paid_at: todayIso(), reference: '', notes: '' }); setErrors({}); } }, [open, invoice.balance_due]);
-  const save = useMutation({
-    mutationFn: () => api.post(`admin/invoices/${invoice.id}/payments`, { ...form, amount: toNumber(form.amount) }),
-    onSuccess: () => { toast(t('invoices.payment_recorded')); onSaved(); onClose(); },
-    onError: (e) => (e instanceof ApiError && e.status === 422 ? setErrors(e.errors) : toast((e as Error).message, 'error')),
-  });
-  return (
-    <Modal open={open} onClose={onClose} title={t('invoices.record_payment')}
-      footer={<><Button onClick={onClose}>{t('common.cancel')}</Button><Button variant="primary" loading={save.isPending} onClick={() => save.mutate()}>{t('common.save')}</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={`${t('invoices.amount')} (${invoice.currency})`} required error={errors.amount?.[0]} hint={t('invoices.balance_hint', { amount: invoice.balance_due })}>
-          <Input type="number" min={0.01} step="0.01" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
-        </Field>
-        <Field label={t('invoices.method')}><Select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>{(meta?.payment_methods ?? ['bank_transfer', 'cash', 'cheque', 'card', 'other']).map((m) => <option key={m} value={m}>{label('payment_method', m)}</option>)}</Select></Field>
-        <Field label={t('invoices.paid_on')} error={errors.paid_at?.[0]}><Input type="date" value={form.paid_at} onChange={(e) => setForm({ ...form, paid_at: e.target.value })} /></Field>
-        <Field label={t('invoices.reference')}><Input dir="ltr" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} /></Field>
-        <Field label={t('documents.notes')} className="sm:col-span-2"><Textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></Field>
       </div>
     </Modal>
   );

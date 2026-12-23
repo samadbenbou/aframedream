@@ -17,6 +17,8 @@ aframedream/
 | CMS | `services`, `projects` (portfolio), `blog_posts`, `blog_categories`, `faqs`, `gallery_items`, `page_sections` (ordered blocks per page), `collection_items` (editorial lists incl. tourism market data), `media`, `settings` |
 | CRM | `leads` (+ `lead_activities` timeline), `clients`, `client_projects`; every public form creates a lead with source, language, consent timestamp and privacy-policy version |
 | ERP | `quotations` / `invoices` with line items, server-side totals and VAT breakdown, gap-free yearly numbering (`document_sequences`, row lock), `payments` driving invoice status |
+| Purchasing | `suppliers`, `supplier_invoices` (amounts HT + VAT, original file on the private disk, optional `client_project_id` for project costs), `supplier_payments` driving the status; `overdue` is derived from `due_date`, never stored |
+| Team | `team_members`: staff records, most without a login; optional unique `user_id` links a dashboard account; `client_project_team_member` assigns people to projects |
 | Documents | mPDF A4 templates (FR/EN/ES LTR, AR RTL with Arabic shaping) + print-ready HTML; investment-guide brochure generated from CMS content (`php artisan guides:generate`) |
 | Investment guide | private-disk PDFs per language; download only through a one-time-issued, hashed, expiring, count-limited token created after a valid form submission |
 | Live chat | `conversations` / `messages`; Laravel Reverb WebSockets (`chat.{token}` public-by-secret channel for the visitor, private `admin.chat` for staff); polling fallback |

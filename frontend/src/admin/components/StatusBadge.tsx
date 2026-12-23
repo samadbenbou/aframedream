@@ -5,6 +5,8 @@ const TONES: Record<string, Record<string, Tone>> = {
   lead_status: { new: 'info', contacted: 'sand', qualified: 'sage', proposal: 'taupe', negotiation: 'warning', won: 'success', lost: 'danger' },
   quotation_status: { draft: 'neutral', sent: 'info', accepted: 'success', rejected: 'danger', expired: 'warning', converted: 'sage' },
   invoice_status: { draft: 'neutral', issued: 'info', partially_paid: 'warning', paid: 'success', overdue: 'danger', cancelled: 'neutral' },
+  supplier_invoice_status: { unpaid: 'info', partially_paid: 'warning', paid: 'success', overdue: 'danger', cancelled: 'neutral' },
+  team_status: { active: 'success', on_leave: 'warning', left: 'neutral' },
   project_status: { planning: 'sand', in_progress: 'info', on_hold: 'warning', completed: 'success', cancelled: 'neutral' },
   content_status: { draft: 'neutral', published: 'success', archived: 'sand' },
   lead_type: { client: 'taupe', investor: 'sage' },

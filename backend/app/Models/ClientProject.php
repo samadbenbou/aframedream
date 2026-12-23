@@ -39,6 +39,16 @@ class ClientProject extends Model
         return $this->belongsTo(User::class, 'manager_id');
     }
 
+    public function supplierInvoices()
+    {
+        return $this->hasMany(SupplierInvoice::class);
+    }
+
+    public function teamMembers()
+    {
+        return $this->belongsToMany(TeamMember::class);
+    }
+
     public function quotations()
     {
         return $this->hasMany(Quotation::class);

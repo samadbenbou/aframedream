@@ -9,6 +9,9 @@ use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Quotation;
 use App\Models\Service;
+use App\Models\Supplier;
+use App\Models\SupplierInvoice;
+use App\Models\TeamMember;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -20,7 +23,7 @@ class SearchController extends Controller
         $q = trim((string) $request->query('q', ''));
         $user = $request->user();
         $l = $user->locale ?: 'fr';
-        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'services' => [], 'posts' => []];
+        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'services' => [], 'posts' => []];
         if (mb_strlen($q) < 2) {
             return response()->json(['data' => $empty]);
         }
@@ -48,6 +51,22 @@ class SearchController extends Controller
                 ->orWhereHas('client', fn ($c) => $c->where('name', 'like', $like)->orWhere('company_name', 'like', $like)))
                 ->latest()->limit(5)->get()
                 ->map(fn ($x) => ['id' => $x->id, 'type' => 'invoice', 'title' => $x->number ?? ('#'.$x->id), 'subtitle' => $x->client?->display_name.' · '.$x->total.' '.$x->currency, 'url' => '/admin/invoices/'.$x->id])->all();
+        }
+        if ($user->hasAbility('purchases.view')) {
+            $out['suppliers'] = Supplier::query()->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('contact_name', 'like', $like)
+                ->orWhere('email', 'like', $like)->orWhere('reference', 'like', $like)->orWhere('phone', 'like', $like))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'supplier', 'title' => $x->name, 'subtitle' => $x->reference.($x->city ? ' · '.$x->city : ''), 'url' => '/admin/suppliers/'.$x->id])->all();
+            $out['supplier_invoices'] = SupplierInvoice::query()->with('supplier')->where(fn ($w) => $w->where('reference', 'like', $like)
+                ->orWhere('supplier_number', 'like', $like)->orWhere('subject', 'like', $like))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'supplier_invoice', 'title' => $x->supplier_number, 'subtitle' => $x->supplier?->name.' · '.$x->total.' '.$x->currency, 'url' => '/admin/supplier-invoices?open='.$x->id])->all();
+        }
+        if ($user->hasAbility('team.view')) {
+            $out['team'] = TeamMember::query()->where(fn ($w) => $w->where('full_name', 'like', $like)->orWhere('job_title', 'like', $like)
+                ->orWhere('phone', 'like', $like)->orWhere('reference', 'like', $like))
+                ->orderBy('full_name')->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'team_member', 'title' => $x->full_name, 'subtitle' => $x->reference.($x->job_title ? ' · '.$x->job_title : ''), 'url' => '/admin/team?search='.urlencode($x->reference)])->all();
         }
         if ($user->hasAbility('cms.manage')) {
             $out['services'] = Service::query()->where('title', 'like', $like)->limit(5)->get()

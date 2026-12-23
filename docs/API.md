@@ -179,6 +179,17 @@ Response `201`:
 `LineItem = { id, description, details, quantity, unit, unit_price, discount_percent, tax_rate, line_total }`
 `Payment = { id, amount, method, paid_at, reference, notes, recorded_by: {id,name}|null }`
 
+### Suppliers & supplier invoices (`purchases.view` / `purchases.manage`)
+* `GET/POST /admin/suppliers`, `GET/PUT/DELETE /admin/suppliers/{id}` (`?search=&category=&active=0|1`). Show adds `invoices` and a top-level `totals`. A supplier with invoices cannot be deleted. `bank_name` and `bank_rib` are only returned with `purchases.manage`.
+* `GET /admin/supplier-invoices?search=&status=open|overdue|unpaid|partially_paid|paid|cancelled&supplier_id=&client_project_id=&date_from=&date_to=` → paginated, plus `totals: [{currency, invoiced, paid, balance, overdue}]` for the filtered list (cancelled excluded, one row per currency)
+* `POST /admin/supplier-invoices`, `GET/PUT …/{id}` `{supplier_id, supplier_number, client_project_id?, subject?, currency, issue_date, due_date?, subtotal, tax_total, notes?}` — `total` is computed; `due_date` defaults to the supplier's payment terms; `supplier_number` is unique per supplier
+* `POST …/{id}/cancel` (refused once a payment exists); `POST …/{id}/attachment` multipart `{file}` (PDF, JPG, PNG, WebP ≤ 15 MB); `GET …/{id}/attachment`
+* `POST …/{id}/payments` `{amount, method, paid_at, reference?, notes?}`; `DELETE /admin/supplier-payments/{id}`
+
+### Team (`team.view` / `team.manage`)
+* `GET /admin/team-members?search=&department=&status=&contract_type=&client_project_id=`; `POST`; `PUT|DELETE /admin/team-members/{id}`
+`TeamMember = { id, reference, full_name, job_title, department, contract_type, status, email, phone, city, address, national_id, cnss_number, hire_date, end_date, pay_amount, pay_period, emergency_contact, notes, user: {id, name, role}|null, projects: [{id, name, status}] }` — write `user_id` and `project_ids`.
+
 ### CMS (admin) — raw translations
 Admin CMS endpoints return translatable fields as objects `{fr, ar, en, es}` plus `published_locales: string[]`, `status`,
 and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title present).

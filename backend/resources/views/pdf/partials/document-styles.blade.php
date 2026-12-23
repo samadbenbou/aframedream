@@ -1,5 +1,5 @@
 {{-- Shared A4 document styles (compatible with mPDF and browsers). --}}
-body { font-family: {!! $rtl ? ($forPdf ? $arabicFont : "'Madani Arabic', Tahoma, 'Segoe UI', sans-serif") : ($forPdf ? 'montserrat' : "Montserrat, 'Helvetica Neue', Arial, sans-serif") !!}; font-size: 9pt; color: #302E2A; line-height: 1.45; }
+body { font-family: {!! $rtl ? ($forPdf ? $arabicFont : "'Madani Arabic', Tahoma, 'Segoe UI', sans-serif") : ($forPdf ? \App\Services\Pdf\MpdfFactory::latinFont() : "'Madani Arabic', Montserrat, 'Helvetica Neue', Arial, sans-serif") !!}; font-size: 9pt; color: #302E2A; line-height: 1.45; }
 table { border-collapse: collapse; width: 100%; }
 td, th { vertical-align: top; }
 .muted { color: #716B63; }

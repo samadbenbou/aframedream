@@ -13,6 +13,9 @@ use App\Models\Payment;
 use App\Models\Quotation;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\Supplier;
+use App\Models\SupplierInvoice;
+use App\Models\TeamMember;
 use App\Models\User;
 use App\Services\Countries;
 use App\Services\OptionLabels;
@@ -35,6 +38,12 @@ class MetaController extends Controller
             'quotation_statuses' => Quotation::STATUSES,
             'invoice_statuses' => Invoice::STATUSES,
             'payment_methods' => Payment::METHODS,
+            'supplier_categories' => Supplier::CATEGORIES,
+            'supplier_invoice_statuses' => SupplierInvoice::STATUSES,
+            'team' => [
+                'departments' => TeamMember::DEPARTMENTS, 'contract_types' => TeamMember::CONTRACT_TYPES,
+                'statuses' => TeamMember::STATUSES, 'pay_periods' => TeamMember::PAY_PERIODS,
+            ],
             'units' => DocumentRequest::UNITS,
             'tax_rates' => [0, 7, 10, 14, 20],
             'currencies' => DocumentRequest::CURRENCIES,

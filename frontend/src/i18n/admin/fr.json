@@ -35,7 +35,12 @@
     "market_data": "Données du marché",
     "chat": "Chat en direct",
     "settings": "Paramètres",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "group_purchases": "Achats",
+    "group_team": "Équipe",
+    "suppliers": "Fournisseurs",
+    "supplier_invoices": "Factures fournisseurs",
+    "team": "Équipe"
   },
   "common": {
     "add": "Ajouter",
@@ -142,7 +147,10 @@
       "invoices": "Factures",
       "services": "Services",
       "posts": "Articles",
-      "navigation": "Aller à"
+      "navigation": "Aller à",
+      "suppliers": "Fournisseurs",
+      "supplier_invoices": "Factures fournisseurs",
+      "team": "Équipe"
     }
   },
   "dashboard": {
@@ -982,6 +990,16 @@
       "sales": "Prospects, clients, devis, factures (lecture), chat et guide d’investissement.",
       "accountant": "Clients, devis et factures, paiements et exports.",
       "editor": "Contenus du site, médiathèque et guide d’investissement."
+    },
+    "abilities": {
+      "purchases": {
+        "view": "Voir les fournisseurs et leurs factures",
+        "manage": "Gérer les fournisseurs, leurs factures et les paiements"
+      },
+      "team": {
+        "view": "Voir les fiches de l’équipe, salaires compris",
+        "manage": "Gérer les fiches de l’équipe"
+      }
     }
   },
   "profile": {
@@ -1116,6 +1134,155 @@
     "chat_status": {
       "open": "Ouverte",
       "closed": "Fermée"
+    },
+    "supplier_category": {
+      "wood": "Bois",
+      "materials": "Matériaux",
+      "pool": "Piscine",
+      "solar": "Solaire",
+      "plants": "Plantes",
+      "equipment": "Équipement",
+      "subcontractor": "Sous-traitant",
+      "transport": "Transport",
+      "services": "Services",
+      "other": "Autre"
+    },
+    "supplier_invoice_status": {
+      "unpaid": "À payer",
+      "partially_paid": "Partiellement payée",
+      "paid": "Payée",
+      "overdue": "En retard",
+      "cancelled": "Annulée"
+    },
+    "team_department": {
+      "management": "Direction",
+      "design": "Conception",
+      "construction": "Construction bois",
+      "pools": "Piscines",
+      "solar": "Solaire",
+      "landscaping": "Plantation et jardins",
+      "sales": "Commercial",
+      "finance": "Finance",
+      "hospitality": "Hébergement",
+      "other": "Autre"
+    },
+    "contract_type": {
+      "permanent": "CDI",
+      "fixed_term": "CDD",
+      "daily": "Journalier",
+      "freelance": "Indépendant",
+      "intern": "Stagiaire"
+    },
+    "team_status": {
+      "active": "Actif",
+      "on_leave": "En congé",
+      "left": "Parti"
+    },
+    "pay_period": {
+      "month": "mois",
+      "day": "jour",
+      "hour": "heure"
+    }
+  },
+  "suppliers": {
+    "subtitle": "Les entreprises qui vous fournissent matériaux et services.",
+    "new": "Nouveau fournisseur",
+    "edit": "Modifier le fournisseur",
+    "created": "Fournisseur créé",
+    "search": "Nom, contact, téléphone, ICE…",
+    "all_categories": "Toutes les catégories",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "active_hint": "Fournisseur actif (proposé pour les nouvelles factures)",
+    "empty": "Aucun fournisseur",
+    "empty_text": "Ajoutez vos fournisseurs de bois, piscines, panneaux solaires, plantes…",
+    "terms_hint": "Sert à calculer l’échéance des factures",
+    "terms_error": "Saisissez un nombre de jours entre 0 et 365.",
+    "delete_title": "Supprimer ce fournisseur ?",
+    "delete_text": "Seuls les fournisseurs sans facture peuvent être supprimés.",
+    "fields": {
+      "name": "Nom ou raison sociale",
+      "contact_name": "Personne de contact",
+      "category": "Catégorie",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "city": "Ville",
+      "address": "Adresse",
+      "ice": "ICE",
+      "tax_id": "Identifiant fiscal (IF)",
+      "bank_name": "Banque",
+      "bank_rib": "RIB",
+      "payment_terms_days": "Délai de paiement (jours)",
+      "notes": "Notes internes"
+    }
+  },
+  "purchases": {
+    "subtitle": "Les factures reçues de vos fournisseurs et ce qu’il reste à payer.",
+    "new": "Nouvelle facture fournisseur",
+    "search": "N° de facture, fournisseur, objet…",
+    "empty": "Aucune facture fournisseur",
+    "empty_text": "Enregistrez les factures reçues pour suivre vos dépenses et vos échéances.",
+    "all_suppliers": "Tous les fournisseurs",
+    "choose_supplier": "Choisir un fournisseur…",
+    "to_pay": "À payer",
+    "number_hint": "Le numéro imprimé sur la facture reçue",
+    "subject_placeholder": "ex. Bois de charpente, pompe de piscine",
+    "project_hint": "Pour savoir combien coûte chaque chantier",
+    "due_hint": "Laissez vide pour utiliser le délai du fournisseur",
+    "custom_vat": "Montant libre",
+    "after_save_hint": "Vous pourrez joindre la facture et enregistrer les paiements après l’enregistrement.",
+    "attachment": "Facture d’origine",
+    "add_file": "Joindre un PDF ou une photo",
+    "replace_file": "Remplacer le fichier",
+    "payments": "Paiements effectués",
+    "cancel": "Annuler la facture",
+    "cancel_title": "Annuler cette facture fournisseur ?",
+    "cancel_text": "Elle reste dans les registres mais ne compte plus dans les montants à payer.",
+    "fields": {
+      "supplier": "Fournisseur",
+      "supplier_number": "N° de facture",
+      "tax_total": "Montant TVA"
+    },
+    "totals": {
+      "invoiced": "Total des achats",
+      "paid": "Payé",
+      "balance": "Reste à payer",
+      "overdue": "En retard"
+    }
+  },
+  "team": {
+    "subtitle": "Les personnes qui travaillent pour l’entreprise. Les accès au tableau de bord se gèrent dans Utilisateurs.",
+    "new": "Nouveau membre",
+    "search": "Nom, fonction, téléphone…",
+    "all_departments": "Tous les services",
+    "empty": "Aucun membre",
+    "empty_text": "Ajoutez vos charpentiers, chefs de chantier, commerciaux…",
+    "job_placeholder": "ex. Charpentier",
+    "no_account": "Pas de compte",
+    "user_hint": "Facultatif, si cette personne se connecte au tableau de bord",
+    "delete_title": "Supprimer cette personne ?",
+    "delete_text": "Si la personne a quitté l’entreprise, choisissez plutôt le statut « Parti ».",
+    "fields": {
+      "full_name": "Nom complet",
+      "job_title": "Fonction",
+      "department": "Service",
+      "status": "Statut",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "city": "Ville",
+      "address": "Adresse",
+      "emergency_contact": "Contact d’urgence",
+      "contract_type": "Contrat",
+      "pay_amount": "Salaire (MAD)",
+      "pay_period": "Par",
+      "hire_date": "Date d’embauche",
+      "end_date": "Date de fin",
+      "national_id": "CIN ou passeport",
+      "cnss_number": "N° CNSS",
+      "user_id": "Compte du tableau de bord",
+      "projects": "Chantiers",
+      "notes": "Notes internes"
     }
   }
 }
