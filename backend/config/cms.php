@@ -29,7 +29,7 @@ return [
         'about' => ['hero', 'story', 'mission', 'values', 'team', 'contact_cta'],
         'services' => ['hero', 'contact_cta'],
         'projects' => ['hero', 'contact_cta'],
-        'investment' => ['hero', 'who', 'overview', 'location', 'market', 'features', 'gallery', 'process', 'booking', 'faq', 'cta', 'disclaimer'],
+        'investment' => ['hero', 'who', 'overview', 'tour', 'location', 'market', 'features', 'gallery', 'process', 'booking', 'faq', 'cta', 'disclaimer'],
         'blog' => ['hero'],
         'contact' => ['hero', 'details'],
         'quote' => ['hero'],

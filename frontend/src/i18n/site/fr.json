@@ -543,6 +543,30 @@
       "subtitle": "Choisissez directement le créneau qui vous convient dans notre agenda. Nous répondons à vos questions sur le projet et les modalités de participation.",
       "frameTitle": "Agenda de rendez-vous",
       "notShowing": "L’agenda ne s’affiche pas ?"
+    },
+    "tour": {
+      "eyebrow": "Visite virtuelle",
+      "title": "Entrez dans votre futur A-Frame.",
+      "subtitle": "Faites le tour de la maison et parcourez ses pièces à 360°, puis comparez les tailles de 6 × 6 m à 12 × 12 m.",
+      "views": {
+        "garden": "Jardin",
+        "pool": "Piscine",
+        "living": "Salon",
+        "kitchen": "Cuisine",
+        "mezzanine": "Chambre en mezzanine"
+      },
+      "canvas": "Vue à 360° : {{view}}, maison de {{size}} × {{size}} m. Utilisez les flèches du clavier pour regarder autour de vous.",
+      "sizeLabel": "Taille de la maison",
+      "viewLabel": "Point de vue",
+      "footprint": "{{area}} m² au sol",
+      "hint": "Glissez pour regarder autour",
+      "full": "Plein écran",
+      "exitFull": "Quitter le plein écran",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "loading": "Chargement de la vue",
+      "retry": "Recharger la vue",
+      "note": "Images de synthèse illustrant le concept. L’agencement, les finitions, le mobilier et l’environnement sont indicatifs et définis avec vous pour chaque projet."
     }
   },
   "home": {

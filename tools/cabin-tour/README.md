@@ -1,0 +1,20 @@
+# Cabin tour
+
+Generates the 360° images of the "Virtual visit" section on the investment page. The cabin is one parametric model
+(`scene.py`) built in four footprints: 6 × 6, 8 × 8, 10 × 10 and 12 × 12 m. Every material is procedural, so there are
+no third-party textures or models to license. Heights, layout and furniture are a design concept, not construction plans.
+
+```bash
+pip install bpy==4.5.18 pillow            # Blender as a Python module, needs Python 3.11
+python render.py --size 8 --view living --width 1024 --samples 32                 # quick look, written to out/
+python render.py --out ../../frontend/public/media/tour                           # all 20 views (about 2 h on 4 cores)
+python render.py --index                                                          # only tour.json (viewpoint positions)
+```
+
+* `scene.py`: dimensions and viewpoints (`SPECS`), cabin, furniture, garden, sky
+* `geometry.py`, `materials.py`: mesh and shader helpers
+* `render.py`: cameras, exposure, export to `frontend/public/media/tour` and `frontend/src/site/investment/tour/tour.json`
+
+To use renders or 360° photos of a real cabin instead, replace `<size>-<viewpoint>.webp` (4096 × 2048) and
+`<size>-<viewpoint>-2k.webp` (2048 × 1024) and keep the names. The centre of each image must look from the front
+gable towards the back of the house.

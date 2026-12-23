@@ -543,6 +543,30 @@
       "subtitle": "Elija directamente en nuestra agenda el horario que le convenga. Responderemos a sus preguntas sobre el proyecto y las formas de participar.",
       "frameTitle": "Agenda de citas",
       "notShowing": "¿No se muestra la agenda?"
+    },
+    "tour": {
+      "eyebrow": "Visita virtual",
+      "title": "Entre en su futura A-Frame.",
+      "subtitle": "Recorra la casa por fuera y por dentro en 360° y compare los tamaños, de 6 × 6 m a 12 × 12 m.",
+      "views": {
+        "garden": "Jardín",
+        "pool": "Piscina",
+        "living": "Salón",
+        "kitchen": "Cocina",
+        "mezzanine": "Dormitorio en altillo"
+      },
+      "canvas": "Vista de 360°: {{view}}, casa de {{size}} × {{size}} m. Use las flechas del teclado para mirar alrededor.",
+      "sizeLabel": "Tamaño de la casa",
+      "viewLabel": "Punto de vista",
+      "footprint": "{{area}} m² de planta",
+      "hint": "Arrastre para mirar alrededor",
+      "full": "Pantalla completa",
+      "exitFull": "Salir de pantalla completa",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "loading": "Cargando la vista",
+      "retry": "Volver a cargar la vista",
+      "note": "Imágenes generadas por ordenador para ilustrar el concepto. La distribución, los acabados, el mobiliario y el entorno son orientativos y se definen con usted en cada proyecto."
     }
   },
   "home": {

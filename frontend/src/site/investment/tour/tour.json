@@ -1,0 +1,250 @@
+[
+ {
+  "size": 6,
+  "views": {
+   "garden": {
+    "at": [
+     -4.2,
+     1.65,
+     8.8
+    ],
+    "links": [
+     "pool",
+     "living"
+    ]
+   },
+   "pool": {
+    "at": [
+     6.1,
+     1.65,
+     7.9
+    ],
+    "links": [
+     "garden",
+     "living"
+    ]
+   },
+   "living": {
+    "at": [
+     -0.54,
+     2.07,
+     1.26
+    ],
+    "links": [
+     "garden",
+     "pool",
+     "kitchen",
+     "mezzanine"
+    ]
+   },
+   "kitchen": {
+    "at": [
+     -0.38,
+     2.1,
+     -0.4
+    ],
+    "links": [
+     "living",
+     "mezzanine"
+    ]
+   },
+   "mezzanine": {
+    "at": [
+     -0.18,
+     4.25,
+     -0.95
+    ],
+    "links": [
+     "living",
+     "kitchen"
+    ]
+   }
+  }
+ },
+ {
+  "size": 8,
+  "views": {
+   "garden": {
+    "at": [
+     -5.2,
+     1.65,
+     10.8
+    ],
+    "links": [
+     "pool",
+     "living"
+    ]
+   },
+   "pool": {
+    "at": [
+     7.3,
+     1.65,
+     9.5
+    ],
+    "links": [
+     "garden",
+     "living"
+    ]
+   },
+   "living": {
+    "at": [
+     -0.72,
+     2.07,
+     1.68
+    ],
+    "links": [
+     "garden",
+     "pool",
+     "kitchen",
+     "mezzanine"
+    ]
+   },
+   "kitchen": {
+    "at": [
+     -0.63,
+     2.1,
+     -0.25
+    ],
+    "links": [
+     "living",
+     "mezzanine"
+    ]
+   },
+   "mezzanine": {
+    "at": [
+     -0.24,
+     4.65,
+     -1.15
+    ],
+    "links": [
+     "living",
+     "kitchen"
+    ]
+   }
+  }
+ },
+ {
+  "size": 10,
+  "views": {
+   "garden": {
+    "at": [
+     -6.2,
+     1.65,
+     12.8
+    ],
+    "links": [
+     "pool",
+     "living"
+    ]
+   },
+   "pool": {
+    "at": [
+     8.6,
+     1.65,
+     11.1
+    ],
+    "links": [
+     "garden",
+     "living"
+    ]
+   },
+   "living": {
+    "at": [
+     -0.9,
+     2.07,
+     2.1
+    ],
+    "links": [
+     "garden",
+     "pool",
+     "kitchen",
+     "mezzanine"
+    ]
+   },
+   "kitchen": {
+    "at": [
+     -1.01,
+     2.1,
+     -0.35
+    ],
+    "links": [
+     "living",
+     "mezzanine"
+    ]
+   },
+   "mezzanine": {
+    "at": [
+     -0.3,
+     4.75,
+     -1.25
+    ],
+    "links": [
+     "living",
+     "kitchen"
+    ]
+   }
+  }
+ },
+ {
+  "size": 12,
+  "views": {
+   "garden": {
+    "at": [
+     -7.2,
+     1.65,
+     14.8
+    ],
+    "links": [
+     "pool",
+     "living"
+    ]
+   },
+   "pool": {
+    "at": [
+     9.9,
+     1.65,
+     12.7
+    ],
+    "links": [
+     "garden",
+     "living"
+    ]
+   },
+   "living": {
+    "at": [
+     -1.08,
+     2.07,
+     2.52
+    ],
+    "links": [
+     "garden",
+     "pool",
+     "kitchen",
+     "mezzanine"
+    ]
+   },
+   "kitchen": {
+    "at": [
+     -0.97,
+     2.1,
+     -0.45
+    ],
+    "links": [
+     "living",
+     "mezzanine"
+    ]
+   },
+   "mezzanine": {
+    "at": [
+     -0.36,
+     4.8,
+     -1.35
+    ],
+    "links": [
+     "living",
+     "kitchen"
+    ]
+   }
+  }
+ }
+]
