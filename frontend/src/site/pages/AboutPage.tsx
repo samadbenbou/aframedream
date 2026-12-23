@@ -79,7 +79,7 @@ export default function AboutPage() {
               {values.map((v) => (
                 <div key={v.id} className="glass p-7">
                   {v.data && <ServiceIcon name={(v.data.icon as string) ?? null} className="mb-6 h-6 w-6 text-mist-dim" />}
-                  <h3 className="text-lg font-medium">{v.title}</h3>
+                  <h3 className="h4">{v.title}</h3>
                   {v.body && <p className="mt-3 text-base leading-relaxed text-mist-dim">{v.body}</p>}
                 </div>
               ))}
@@ -96,7 +96,7 @@ export default function AboutPage() {
               {team.map((m, i) => (
                 <Reveal key={m.id} delay={i * 0.05}>
                   <Img src={m.data?.image as string | undefined} alt={m.title} variant="interior" className="aspect-[4/5] w-full rounded-3xl" />
-                  <h3 className="mt-5 text-lg font-medium">{m.title}</h3>
+                  <h3 className="h4 mt-5">{m.title}</h3>
                   {m.body && <p className="mt-2 text-base leading-relaxed text-mist-dim">{m.body}</p>}
                 </Reveal>
               ))}

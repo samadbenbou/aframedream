@@ -38,7 +38,7 @@ export function HomeHero({ section }: { section?: Section }) {
       </div>
       <div className="container-arch">
         <p className="mb-4 hidden text-base sm:block font-medium text-mist sm:text-lg">{text(c, 'eyebrow', t('hero.eyebrow'))}</p>
-        <h1 id="hero-title" className="max-w-5xl text-[clamp(2.9rem,8.6vw,7.5rem)] leading-[0.98] font-medium tracking-[-0.03em] text-balance text-mist rtl:leading-[1.25]">{text(c, 'title', t('hero.title'))}</h1>
+        <h1 id="hero-title" className="max-w-5xl text-[clamp(2.9rem,8.6vw,7.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] rtl:tracking-normal text-balance text-mist rtl:leading-[1.25]">{text(c, 'title', t('hero.title'))}</h1>
         <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-lg text-lg leading-relaxed text-mist">{text(c, 'subtitle', t('hero.subtitle'))}</p>
           <div className="flex flex-wrap gap-3">

@@ -51,7 +51,7 @@ export default function ProjectsPage() {
               action={<><Link to={path('quote')} className="btn-primary">{t('cta.requestQuote')}</Link><Link to={path('investment')} className="btn-outline">{t('cta.discoverInvestment')}</Link></>} />
           ) : (
             <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-              {visible.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 0.06}><ProjectCard project={p} /></Reveal>)}
+              {visible.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 0.06}><ProjectCard project={p} as="h2" /></Reveal>)}
             </div>
           )}
         </div>

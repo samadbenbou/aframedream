@@ -121,7 +121,7 @@ export function BuildSequence({ section }: { section?: Section }) {
             <div className="glass-blur w-full max-w-md rounded-3xl p-6 sm:p-8">
               <AnimatePresence mode="wait">
                 <motion.div key={current.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>
-                  <h2 className="text-2xl font-medium text-mist sm:text-3xl">{cmsStages?.[stage]?.title || t(`hero.stages.${current.key}.title`)}</h2>
+                  <h2 className="h3">{cmsStages?.[stage]?.title || t(`hero.stages.${current.key}.title`)}</h2>
                   <p className="mt-2 min-h-[3.25em] text-base leading-relaxed text-mist/90">{cmsStages?.[stage]?.text || t(`hero.stages.${current.key}.text`)}</p>
                 </motion.div>
               </AnimatePresence>

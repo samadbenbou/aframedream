@@ -41,7 +41,7 @@ export default function PostPage() {
   return (
     <>
       <Seo title={p.seo?.title || p.title} description={p.seo?.description || p.excerpt} image={p.seo?.image || p.cover_image} type="article" jsonLd={jsonLd} />
-      <article className="bg-white/[0.06] pb-24 pt-32 sm:pt-40">
+      <article className="pb-24 pt-32 sm:pt-40">
         <header className="container-arch max-w-4xl">
           <Breadcrumbs items={[{ label: t('nav.blog'), to: path('blog') }, { label: p.title }]} />
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-mist-dim">
@@ -49,7 +49,7 @@ export default function PostPage() {
             {p.published_at && <time dateTime={p.published_at}>{formatDate(p.published_at, locale, { dateStyle: 'long' })}</time>}
             <span>{t('common.minutesRead', { count: p.reading_minutes })}</span>
           </div>
-          <h1 className="mt-6 text-4xl font-medium leading-[1.1] tracking-tight text-mist sm:text-5xl lg:text-6xl">{p.title}</h1>
+          <h1 className="mt-6">{p.title}</h1>
           {p.excerpt && <p className="mt-6 text-lg leading-relaxed text-mist-dim">{p.excerpt}</p>}
           {p.author && <p className="mt-6 text-[15px] text-mist-dim">{t('blog.by', { author: p.author })}</p>}
         </header>

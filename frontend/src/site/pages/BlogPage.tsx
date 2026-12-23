@@ -56,7 +56,7 @@ export default function BlogPage() {
             <EmptyState title={t('blog.emptyTitle')} body={t('blog.emptyBody')} variant="landscape" />
           ) : (
             <div className={clsx('grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3', q.isPlaceholderData && 'opacity-60')}>
-              {posts.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 0.05}><PostCard post={p} /></Reveal>)}
+              {posts.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 0.05}><PostCard post={p} as="h2" /></Reveal>)}
             </div>
           )}
           {meta && meta.last_page > 1 && <div className="mt-16"><Pagination page={meta.current_page} last={meta.last_page} onChange={(p) => update({ page: p })} /></div>}

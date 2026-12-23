@@ -15,7 +15,7 @@ export default function NotFoundPage() {
         <div className="container-arch grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow">404</p>
-            <h1 className="mt-6 text-4xl font-medium leading-tight text-mist sm:text-6xl">{t('notFound.title')}</h1>
+            <h1 className="mt-6">{t('notFound.title')}</h1>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-mist-dim">{t('notFound.body')}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to={path('home')} className="btn-primary">{t('notFound.home')}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>

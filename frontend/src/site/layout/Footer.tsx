@@ -33,7 +33,7 @@ export function Footer() {
           </div>
 
           <nav className="md:col-span-4 lg:col-span-3" aria-label={t('footer.services')}>
-            <h2 className="text-[15px] font-medium text-glow">{t('footer.services')}</h2>
+            <h2 className="h6 text-glow">{t('footer.services')}</h2>
             <ul className="mt-6 space-y-3">
               {site.navigation.services.map((s) => (
                 <li key={s.id}><Link to={path('services', s.slug)} className="text-base text-mist-dim transition-colors hover:text-mist">{s.title}</Link></li>
@@ -43,7 +43,7 @@ export function Footer() {
           </nav>
 
           <nav className="md:col-span-4 lg:col-span-2" aria-label={t('footer.company')}>
-            <h2 className="text-[15px] font-medium text-glow">{t('footer.company')}</h2>
+            <h2 className="h6 text-glow">{t('footer.company')}</h2>
             <ul className="mt-6 space-y-3 text-base">
               {(['about', 'projects', 'investment', 'blog', 'contact', 'quote', 'guide'] as const).map((k) => (
                 <li key={k}><Link to={path(k)} className="text-mist-dim transition-colors hover:text-mist">{t(`footer.links.${k}`)}</Link></li>
@@ -52,7 +52,7 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-4 lg:col-span-3">
-            <h2 className="text-[15px] font-medium text-glow">{t('footer.contact')}</h2>
+            <h2 className="h6 text-glow">{t('footer.contact')}</h2>
             <ul className="mt-6 space-y-4 text-base text-mist-dim">
               <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-glow" aria-hidden="true" />
                 {site.contact.map_url ? <a href={site.contact.map_url} target="_blank" rel="noopener noreferrer" className="hover:text-mist">{site.contact.address}</a> : site.contact.address}

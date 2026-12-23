@@ -16,7 +16,7 @@ export function SuccessPanel({ title, body, reference, referenceLabel, children 
       className="glass-blur rounded-3xl p-8 sm:p-10"
     >
       <CircleCheck className="h-9 w-9 text-glow" strokeWidth={1.3} aria-hidden="true" />
-      <h3 className="mt-6 text-2xl font-medium text-mist">{title}</h3>
+      <h3 className="mt-6">{title}</h3>
       {body && <p className="mt-3 text-[17px] leading-relaxed text-mist-dim">{body}</p>}
       {reference && (
         <p className="mt-6 text-[15px] text-mist-dim">

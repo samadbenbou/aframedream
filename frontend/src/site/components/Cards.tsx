@@ -9,6 +9,9 @@ import { usePath, useSite } from '../context';
 import { Img } from './Img';
 import { ServiceIcon } from './ServiceIcon';
 
+/** h3 inside a titled section; h2 on a list page, where the cards come directly under the h1. */
+type CardHeading = 'h2' | 'h3';
+
 const SERVICE_VARIANTS: Record<string, ArchVariant> = {
   trees: 'landscape', sprout: 'landscape', leaf: 'landscape', waves: 'pool', droplets: 'pool', home: 'cabin', house: 'cabin', tent: 'cabin',
   hammer: 'structure', layers: 'structure', ruler: 'structure', armchair: 'deck', lamp: 'deck', sun: 'deck', fence: 'deck',
@@ -16,7 +19,7 @@ const SERVICE_VARIANTS: Record<string, ArchVariant> = {
 export const serviceVariant = (s: Pick<ServiceSummary, 'icon' | 'id'>): ArchVariant => SERVICE_VARIANTS[(s.icon ?? '').toLowerCase()] ?? variantFor(s.id);
 
 /** Photo card; the name sits on a frosted strip at the bottom of the photo. */
-export function ServiceCard({ service, className }: { service: ServiceSummary; className?: string }) {
+export function ServiceCard({ service, className, as: Heading = 'h3' }: { service: ServiceSummary; className?: string; as?: CardHeading }) {
   const path = usePath();
   return (
     <Link to={path('services', service.slug)} className={clsx('group relative isolate flex h-[26rem] items-end overflow-hidden rounded-3xl p-3', className)}>
@@ -24,7 +27,7 @@ export function ServiceCard({ service, className }: { service: ServiceSummary; c
       <div className="glass-blur flex w-full items-start gap-4 rounded-2xl p-5">
         <ServiceIcon name={service.icon} className="mt-1 h-5 w-5 shrink-0 text-glow" />
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl leading-snug font-medium text-mist">{service.title}</h3>
+          <Heading className="h4">{service.title}</Heading>
           {service.excerpt && <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-mist/85">{service.excerpt}</p>}
         </div>
         <ArrowUpRight className="flip-rtl mt-1 h-5 w-5 shrink-0 text-mist transition-colors group-hover:text-glow" aria-hidden="true" />
@@ -33,14 +36,14 @@ export function ServiceCard({ service, className }: { service: ServiceSummary; c
   );
 }
 
-export function ProjectCard({ project, large = false }: { project: ProjectSummary; large?: boolean }) {
+export function ProjectCard({ project, large = false, as: Heading = 'h3' }: { project: ProjectSummary; large?: boolean; as?: CardHeading }) {
   const path = usePath();
   return (
     <Link to={path('projects', project.slug)} className="group block">
       <Img src={project.cover_image} alt={project.title} variant={variantFor(project.id, 'cabin')} className={large ? 'aspect-[16/10] w-full rounded-3xl' : 'aspect-[4/3] w-full rounded-3xl'} />
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-lg font-medium text-mist transition-colors group-hover:text-glow">{project.title}</h3>
+          <Heading className="h4 transition-colors group-hover:text-glow">{project.title}</Heading>
           <p className="mt-1 text-[15px] text-mist-dim">{[project.location, project.year].filter(Boolean).join(' · ')}</p>
         </div>
         <ArrowUpRight className="flip-rtl mt-1 h-5 w-5 shrink-0 text-mist-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -59,7 +62,7 @@ export function FeaturedProject({ project }: { project: ProjectSummary }) {
       <Img src={project.cover_image} alt={project.title} variant={variantFor(project.id, 'cabin')} className="aspect-[16/10] w-full rounded-3xl lg:col-span-7" />
       <div className="lg:col-span-5">
         {project.service && <p className="eyebrow">{project.service.title}</p>}
-        <h3 className="mt-4 text-2xl font-medium leading-snug text-mist transition-colors group-hover:text-glow sm:text-3xl">{project.title}</h3>
+        <h3 className="mt-4 transition-colors group-hover:text-glow">{project.title}</h3>
         <p className="mt-3 text-[15px] text-mist-dim">{[project.location, project.year].filter(Boolean).join(' · ')}</p>
         {project.summary && <p className="mt-5 text-[17px] leading-relaxed text-mist-dim">{project.summary}</p>}
         <span className="btn-outline mt-8">
@@ -70,7 +73,7 @@ export function FeaturedProject({ project }: { project: ProjectSummary }) {
   );
 }
 
-export function PostCard({ post }: { post: PostSummary }) {
+export function PostCard({ post, as: Heading = 'h3' }: { post: PostSummary; as?: CardHeading }) {
   const path = usePath();
   const { locale } = useSite();
   const { t } = useTranslation('site');
@@ -82,7 +85,7 @@ export function PostCard({ post }: { post: PostSummary }) {
         {post.published_at && <time dateTime={post.published_at}>{formatDate(post.published_at, locale)}</time>}
         <span>{t('common.minutesRead', { count: post.reading_minutes })}</span>
       </div>
-      <h3 className="mt-3 text-lg font-medium leading-snug text-mist transition-colors group-hover:text-glow">{post.title}</h3>
+      <Heading className="h4 mt-3 transition-colors group-hover:text-glow">{post.title}</Heading>
       {post.excerpt && <p className="mt-3 line-clamp-3 text-base leading-relaxed text-mist-dim">{post.excerpt}</p>}
     </Link>
   );

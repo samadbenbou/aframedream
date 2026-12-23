@@ -40,7 +40,7 @@ export default function ContactPage() {
           <Reveal className="lg:col-span-4">
             {text(details, 'title') && (
               <div className="mb-10">
-                <h2 className="text-xl font-medium text-mist">{text(details, 'title')}</h2>
+                <h2 className="h3">{text(details, 'title')}</h2>
                 <Prose source={text(details, 'body')} className="mt-3 text-base" />
               </div>
             )}
@@ -74,7 +74,7 @@ export default function ContactPage() {
                   </button>
                 ))}
               </div>
-              <h2 className="text-2xl font-medium text-mist">{mode === 'contact' ? t('contact.formTitle') : text(details, 'meeting_title', t('contact.tabMeeting'))}</h2>
+              <h2 className="h3">{mode === 'contact' ? t('contact.formTitle') : text(details, 'meeting_title', t('contact.tabMeeting'))}</h2>
               <p className="mt-2 mb-8 text-base text-mist/90">{mode === 'contact' ? t('contact.formSubtitle') : text(details, 'meeting_body', t('contact.meetingSubtitle'))}</p>
               {mode === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
               <LeadForm key={mode} variant={mode} />
