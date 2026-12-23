@@ -130,7 +130,9 @@
     "reset_submit": "Save password",
     "reset_done": "Your password is saved. You can sign in now.",
     "link_incomplete": "This link is incomplete. Open it directly from the message you received, or ask for a new one.",
-    "new_link": "Ask for a new link"
+    "new_link": "Ask for a new link",
+    "show_password": "Show password",
+    "hide_password": "Hide password"
   },
   "header": {
     "account": "Account",

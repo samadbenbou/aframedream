@@ -9,7 +9,7 @@ import { isLocale } from '@/lib/locales';
 import { ME_KEY } from '../core/auth';
 import { useT } from '../core/i18n';
 import { useAdminLocale } from '../core/locale';
-import { Button, Field, Input } from '../components/ui';
+import { Button, Field, Input, PasswordInput } from '../components/ui';
 import { AUTH_LINK, AuthShell, Notice, useAuthError } from '../components/AuthShell';
 
 /** Opened from an invitation or a "forgot password" e-mail. The link's details are after the #, which browsers never send to servers. */
@@ -64,10 +64,10 @@ export default function ResetPassword() {
           <div className="mt-7 space-y-4">
             <Field label={t('auth.email')} htmlFor="email"><Input id="email" type="email" autoComplete="username" dir="ltr" value={email} readOnly /></Field>
             <Field label={t('users.new_password')} hint={t('users.password_hint')} error={formState.errors.password?.message} htmlFor="password">
-              <Input id="password" type="password" autoComplete="new-password" dir="ltr" {...register('password')} invalid={!!formState.errors.password} />
+              <PasswordInput id="password" autoComplete="new-password" {...register('password')} invalid={!!formState.errors.password} />
             </Field>
             <Field label={t('profile.confirm_password')} error={formState.errors.password_confirmation?.message} htmlFor="password-confirmation">
-              <Input id="password-confirmation" type="password" autoComplete="new-password" dir="ltr" {...register('password_confirmation')} invalid={!!formState.errors.password_confirmation} />
+              <PasswordInput id="password-confirmation" autoComplete="new-password" {...register('password_confirmation')} invalid={!!formState.errors.password_confirmation} />
             </Field>
           </div>
           <Button type="submit" variant="primary" className="mt-7 w-full" loading={formState.isSubmitting}>{t('auth.reset_submit')}</Button>

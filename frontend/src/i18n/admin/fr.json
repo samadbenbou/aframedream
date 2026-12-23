@@ -130,7 +130,9 @@
     "reset_submit": "Enregistrer le mot de passe",
     "reset_done": "Votre mot de passe est enregistré. Vous pouvez vous connecter.",
     "link_incomplete": "Ce lien est incomplet. Ouvrez-le directement depuis le message reçu ou demandez-en un nouveau.",
-    "new_link": "Demander un nouveau lien"
+    "new_link": "Demander un nouveau lien",
+    "show_password": "Afficher le mot de passe",
+    "hide_password": "Masquer le mot de passe"
   },
   "header": {
     "account": "Compte",
