@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { usePage } from '../api';
 import { useSite } from '../context';
 import { Seo } from '../components/Seo';
-import { HeroExperience } from '../three/HeroExperience';
+import { BuildSequence } from '../three/BuildSequence';
+import { HomeHero } from '../sections/HomeHero';
 import {
   AboutSection, ApproachSection, BlogSection, ContactCtaSection, FaqSection, GallerySection, IntroSection,
   InvestmentTeaser, ProjectsSection, ServicesSection, WhySection,
@@ -19,8 +20,6 @@ export default function HomePage() {
   // When the CMS is reachable its order wins; otherwise render the default structure with built-in copy.
   const order = page ? page.order : DEFAULT_ORDER;
   const col = (g: string) => page?.collections?.[g] ?? [];
-  let n = 0;
-  const idx = () => String(++n).padStart(2, '0');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -41,17 +40,17 @@ export default function HomePage() {
       {order.map((key) => {
         const section = page?.sections?.[key];
         switch (key) {
-          case 'hero': return <HeroExperience key={key} section={section} />;
-          case 'intro': return <IntroSection key={key} section={section} />;
-          case 'about': return <AboutSection key={key} section={section} index={idx()} />;
-          case 'services': return <ServicesSection key={key} section={section} index={idx()} />;
-          case 'projects': return <ProjectsSection key={key} section={section} index={idx()} />;
-          case 'why': return <WhySection key={key} section={section} items={col('why_choose')} index={idx()} />;
-          case 'approach': return <ApproachSection key={key} section={section} items={col('approach_steps')} index={idx()} />;
-          case 'investment': return <InvestmentTeaser key={key} section={section} index={idx()} />;
-          case 'gallery': return <GallerySection key={key} section={section} index={idx()} />;
-          case 'blog': return <BlogSection key={key} section={section} index={idx()} />;
-          case 'faq': return <FaqSection key={key} section={section} index={idx()} />;
+          case 'hero': return <HomeHero key={key} section={section} />;
+          case 'intro': return <Fragment key={key}><IntroSection section={section} /><BuildSequence section={page?.sections?.hero} /></Fragment>;
+          case 'about': return <AboutSection key={key} section={section} />;
+          case 'services': return <ServicesSection key={key} section={section} />;
+          case 'projects': return <ProjectsSection key={key} section={section} />;
+          case 'why': return <WhySection key={key} section={section} items={col('why_choose')} />;
+          case 'approach': return <ApproachSection key={key} section={section} items={col('approach_steps')} />;
+          case 'investment': return <InvestmentTeaser key={key} section={section} />;
+          case 'gallery': return <GallerySection key={key} section={section} />;
+          case 'blog': return <BlogSection key={key} section={section} />;
+          case 'faq': return <FaqSection key={key} section={section} />;
           case 'contact_cta': return <ContactCtaSection key={key} section={section} />;
           default: return <Fragment key={key} />;
         }

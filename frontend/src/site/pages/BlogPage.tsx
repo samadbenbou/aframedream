@@ -36,13 +36,13 @@ export default function BlogPage() {
     <>
       <Seo title={cms?.seo?.title || text(hero, 'title', t('nav.blog'))} description={cms?.seo?.description || text(hero, 'subtitle', t('blog.subtitle'))} />
       <PageHero eyebrow={text(hero, 'eyebrow', t('nav.blog'))} title={text(hero, 'title', t('blog.title'))} subtitle={text(hero, 'subtitle', t('blog.subtitle'))} crumbs={[{ label: t('nav.blog') }]} compact />
-      <section className="bg-ivory pb-24 pt-4 sm:pb-32">
+      <section className="pb-24 pt-4 sm:pb-32">
         <div className="container-arch">
           {cats.length > 0 && (
-            <nav aria-label={t('blog.categories')} className="mb-12 flex flex-wrap gap-2 border-b border-line pb-6">
+            <nav aria-label={t('blog.categories')} className="mb-12 flex flex-wrap gap-2 border-b border-white/12 pb-6">
               {[{ slug: null as string | null, name: t('common.all') }, ...cats.map((c) => ({ slug: c.slug as string | null, name: c.name }))].map((c) => (
                 <button key={c.slug ?? 'all'} type="button" onClick={() => update({ category: c.slug })} aria-pressed={category === c.slug}
-                  className={clsx('border px-4 py-2 text-[12px] font-medium transition-colors', category === c.slug ? 'border-charcoal bg-charcoal text-ivory' : 'border-line text-charcoal hover:border-charcoal')}>
+                  className="pill">
                   {c.name}
                 </button>
               ))}

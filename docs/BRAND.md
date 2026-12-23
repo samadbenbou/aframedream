@@ -15,6 +15,24 @@ The official A-FRAME DREAM identity (logo + Brand Guidelines PDF) is the referen
 Derived tints (same hues) are defined in `frontend/src/styles/index.css` (`taupe-dark`, `sage-light`, `sand-light`, `line`, `night*` for the admin dark mode).
 PDF documents use the same palette (`backend/resources/views/pdf`).
 
+## Public website look (December 2026)
+
+The owner asked for a new, modern template with a glass blur effect on the inputs. The palette above now applies to the
+dashboard and the PDFs; the public website (`frontend/src/site`) uses its own tokens from `index.css`:
+
+| Token | HEX | Usage |
+|---|---|---|
+| `ink` / `ink-2` | `#0B1614` / `#13231F` | Page background, raised surfaces, text on the accent |
+| `mist` / `mist-dim` | `#F0F5F2` / `#B9C7C1` | Text, secondary text |
+| `glow` | `#FFB95E` | The only accent (a lit cabin window): main buttons, selected state, icons |
+
+* Font: **Outfit** (Latin), self-hosted. Arabic is unchanged.
+* `field` is the frosted input. It blurs what is behind it, so a form always sits on a photo: wrap it in `PhotoPanel`.
+  Do not put a blurred element inside another blurred element, because the inner one then has nothing to blur.
+* `glass` is a card on the page, `glass-blur` a panel over a photo, `pill` a filter button.
+* `SiteApp` puts the class `site` on `<html>`; base styles are scoped to it, so the dashboard keeps its own look.
+* The website uses the white logo everywhere, because the whole site is dark.
+
 ## Logo
 
 The official logo is the owner's artwork, taken from the A-FRAME DREAM reference site

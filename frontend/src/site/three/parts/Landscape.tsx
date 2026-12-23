@@ -37,7 +37,7 @@ export function Landscape({ store, mats, quality }: { store: ProgressStore; mats
   useLayoutEffect(() => {
     const m = shrubs.current;
     if (!m) return;
-    const palette = ['#9c9a7c', '#b0ae8f', '#8b896d', '#a39ea6', '#a7a586'].map((c) => new THREE.Color(c));
+    const palette = ['#4f7355', '#5d8262', '#456a4d', '#7a6f86', '#66875f'].map((c) => new THREE.Color(c));
     shrubPts.forEach((_, i) => m.setColorAt(i, palette[i % palette.length]));
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
   }, [shrubPts]);

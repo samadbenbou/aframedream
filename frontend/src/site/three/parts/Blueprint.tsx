@@ -30,7 +30,7 @@ export function Blueprint({ store }: { store: ProgressStore }) {
     seg([-0.6, BASE_Y + 2.3, z], [0.6, BASE_Y + 2.3, z]);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-    const m = new THREE.LineDashedMaterial({ color: '#4a4741', dashSize: 0.32, gapSize: 0.2, transparent: true, opacity: 0.55, depthWrite: false });
+    const m = new THREE.LineDashedMaterial({ color: '#d9e5df', dashSize: 0.32, gapSize: 0.2, transparent: true, opacity: 0.55, depthWrite: false });
     return { geometry: g, material: m };
   }, []);
 

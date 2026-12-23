@@ -8,7 +8,7 @@ import type { Quality } from './dimensions';
 const DAY = new THREE.Color('#fff1dc');
 const GOLDEN = new THREE.Color('#ffcf9e');
 
-/** Restrained, warm late-afternoon light. The sun warms slightly as the house is completed. */
+/** Dusk light. The sun sinks and warms as the house is completed, so its lit windows stand out. */
 export function Lights({ store, quality }: { store: ProgressStore; quality: Quality }) {
   const sun = useRef<THREE.DirectionalLight>(null);
   const hemi = useRef<THREE.HemisphereLight>(null);
@@ -17,19 +17,19 @@ export function Lights({ store, quality }: { store: ProgressStore; quality: Qual
     const k = easeInOut(stageT(store.get(), 'complete'));
     if (sun.current) {
       sun.current.color.copy(DAY).lerp(GOLDEN, k);
-      sun.current.intensity = 2.6 - 0.55 * k;
+      sun.current.intensity = 2.2 - 0.9 * k;
     }
-    if (hemi.current) hemi.current.intensity = 1.25 - 0.3 * k;
+    if (hemi.current) hemi.current.intensity = 1.1 - 0.35 * k;
   });
 
   const high = quality === 'high';
   return (
     <>
-      <hemisphereLight ref={hemi} args={['#fbf4e8', '#b9ad96', 1.25]} />
+      <hemisphereLight ref={hemi} args={['#bcd3da', '#3c4d44', 1.1]} />
       <directionalLight
         ref={sun}
         position={[11, 15, 9]}
-        intensity={2.6}
+        intensity={2.2}
         color="#fff1dc"
         castShadow={high}
         shadow-mapSize={[2048, 2048]}
@@ -42,7 +42,7 @@ export function Lights({ store, quality }: { store: ProgressStore; quality: Qual
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
       />
-      <directionalLight position={[-12, 6, -8]} intensity={0.35} color="#e8e4dc" />
+      <directionalLight position={[-12, 6, -8]} intensity={0.5} color="#9fc0cf" />
     </>
   );
 }

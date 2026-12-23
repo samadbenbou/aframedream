@@ -16,8 +16,8 @@ export function SocialLinks({ className, tone = 'dark' }: { className?: string; 
       {items.map(({ key, url, Icon, label }) => (
         <li key={key}>
           <a href={url!} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${site.social.handle}`}
-            className={clsx('inline-flex h-10 w-10 items-center justify-center border transition-colors',
-              tone === 'light' ? 'border-ivory/20 text-ivory/80 hover:border-ivory hover:text-ivory' : 'border-line text-charcoal hover:border-charcoal')}>
+            className={clsx('inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors',
+              tone === 'light' ? 'border-white/25 text-mist-dim hover:border-white/25 hover:text-mist' : 'border-white/12 text-mist hover:border-white/50')}>
             <Icon className="h-4 w-4" />
           </a>
         </li>

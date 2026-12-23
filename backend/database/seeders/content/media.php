@@ -110,6 +110,10 @@ return [
             'file' => 'unsplash-a-frame-cabin-forest.webp', 'folder' => 'services',
             'alt' => ['fr' => 'Cabane A-Frame illuminée dans une forêt', 'ar' => 'كوخ A-Frame مضاء وسط الغابة', 'en' => 'A-frame cabin with lights in a forest', 'es' => 'Cabaña A-Frame iluminada en un bosque'],
         ],
+        'u_aframe_forest_large' => [ // images.unsplash.com/photo-1601918774946-25832a4be0d6 (2400 px, full-width home photo)
+            'file' => 'unsplash-a-frame-cabin-forest-large.webp', 'folder' => 'pages',
+            'alt' => ['fr' => 'Cabane A-Frame illuminée dans une forêt', 'ar' => 'كوخ A-Frame مضاء وسط الغابة', 'en' => 'A-frame cabin with lights in a forest', 'es' => 'Cabaña A-Frame iluminada en un bosque'],
+        ],
         'u_aframe_facade' => [ // images.unsplash.com/photo-1525113990976-399835c43838
             'file' => 'unsplash-a-frame-cabin-facade.webp', 'folder' => 'services',
             'alt' => ['fr' => 'Façade d’une cabane A-Frame sous les arbres', 'ar' => 'واجهة كوخ A-Frame تحت الأشجار', 'en' => 'Front of an A-frame cabin under the trees', 'es' => 'Fachada de una cabaña A-Frame bajo los árboles'],
@@ -186,7 +190,7 @@ return [
 
     // page => section => file key (only filled while the section's image is empty)
     'sections' => [
-        'home' => ['hero' => 'waterside', 'about' => 'interior', 'investment' => 'lakeside'],
+        'home' => ['hero' => 'u_aframe_forest_large', 'about' => 'interior', 'investment' => 'lakeside'],
         'investment' => ['hero' => 'waterside'],
         'about' => ['hero' => 'forest_path', 'mission' => 'golden_hour'],
     ],

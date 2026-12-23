@@ -51,7 +51,7 @@ export function Modal({ open, onClose, title, children, size = 'md', labelledBy 
           className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.25 }}
         >
-          <div className="absolute inset-0 bg-charcoal/55 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-ink/75" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={ref}
             role="dialog"
@@ -60,8 +60,8 @@ export function Modal({ open, onClose, title, children, size = 'md', labelledBy 
             aria-labelledby={labelledBy}
             tabIndex={-1}
             className={clsx(
-              'relative z-10 max-h-[92svh] w-full overflow-y-auto bg-ivory shadow-[0_30px_80px_-30px_rgba(48,46,42,0.5)] outline-none',
-              size === 'md' && 'sm:max-w-xl', size === 'lg' && 'sm:max-w-3xl', size === 'full' && 'h-full max-h-none sm:max-w-6xl bg-charcoal',
+              'relative isolate z-10 flex w-full flex-col overflow-hidden rounded-t-[2rem] bg-ink-2 text-mist shadow-2xl outline-none sm:rounded-[2rem]',
+              size === 'md' && 'sm:max-w-xl', size === 'lg' && 'sm:max-w-3xl', size === 'full' ? 'h-full sm:max-w-6xl' : 'max-h-[92svh] border border-white/18',
             )}
             initial={{ y: reduce ? 0 : 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: reduce ? 0 : 16, opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -70,12 +70,18 @@ export function Modal({ open, onClose, title, children, size = 'md', labelledBy 
               type="button"
               data-close
               onClick={onClose}
-              className={clsx('absolute end-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center transition-colors', size === 'full' ? 'text-ivory hover:bg-ivory/10' : 'text-charcoal hover:bg-sand-light')}
+              className="absolute end-3 top-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full text-mist transition-colors hover:bg-white/15"
               aria-label={t('common.close')}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
-            {children}
+            {size !== 'full' && (
+              <>
+                <img src="/media/site/unsplash-a-frame-cabin-forest.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+                <div className="absolute inset-0 -z-10 bg-ink/65" aria-hidden="true" />
+              </>
+            )}
+            <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
           </motion.div>
         </motion.div>
       )}
