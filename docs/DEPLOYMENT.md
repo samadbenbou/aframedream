@@ -13,6 +13,33 @@ nginx ─┬─ /assets, /brand, /fonts …  → frontend/dist (static, long cac
 MySQL 8 · queue worker (supervisor) · Reverb (supervisor) · scheduler (cron)
 ```
 
+## Quickest way: containers
+
+The `Dockerfile` holds the whole site (pages, API, `/admin`, queue worker, scheduler). On every start it migrates the
+database; on the first start it also creates the starter content and the administrator. Live chat uses polling, since
+Reverb is not started. Keep two things: the MySQL database and the volume at `/app/backend/storage/app` (uploads, PDFs
+and, when `APP_KEY` is not set, the encryption key). Run a single copy of the web container.
+
+**On a server (VPS) with Docker**, 4 GB of memory recommended because the image is built there. Point the domain to it first.
+
+```bash
+git clone https://github.com/samadbenbou/aframedream && cd aframedream
+cat > .env <<EOF
+DOMAIN=aframedream.ma
+DB_PASSWORD=$(openssl rand -hex 24)
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=<at least 10 characters>
+EOF
+docker compose up -d --build      # HTTPS certificates are automatic
+```
+Update: `git pull && docker compose up -d --build`.
+
+**On Railway**: new project from this repository, add a MySQL database, add a volume at `/app/backend/storage/app`,
+generate a domain, and set `DB_URL=${{MySQL.MYSQL_URL}}`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Each merge to `main` is deployed.
+
+E-mail: set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS`. Back up the database and the volume.
+The rest of this page is the installation without containers.
+
 ## Static hosting only (Vercel)
 
 Vercel serves the frontend without Laravel: `/admin`, the forms, the guide download and the live chat do not work there.
