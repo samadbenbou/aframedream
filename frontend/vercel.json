@@ -1,6 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "services": {
+    "web": {
+      "root": ".",
+      "framework": "vite",
+      "rewrites": [
+        { "source": "/((?!assets/|content/|media/|brand/).*)", "destination": "/index.html" }
+      ]
+    },
+    "api": {
+      "root": "../backend",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
   "rewrites": [
-    { "source": "/((?!api/|storage/|sanctum/|broadcasting/|assets/|content/|media/|brand/).*)", "destination": "/index.html" }
-  ]
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/sanctum/(.*)", "destination": { "service": "api" } },
+    { "source": "/storage/(.*)", "destination": { "service": "api" } },
+    { "source": "/broadcasting/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ],
+  "crons": [{ "path": "/api/v1/daily-tasks", "schedule": "10 1 * * *" }]
 }

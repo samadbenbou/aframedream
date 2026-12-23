@@ -4,6 +4,8 @@ return [
     'name' => 'A-FRAME DREAM',
     'locales' => ['fr', 'ar', 'en', 'es'],
     'default_locale' => 'fr',
+    // How long a CDN may keep public content before it looks for a newer version (0: never keeps it).
+    'cdn_cache_seconds' => env('CDN_CACHE_SECONDS', 0),
     'frontend_url' => env('FRONTEND_URL', env('APP_URL')),
 
     // Address of the static website, written into the sitemap that `content:snapshot` exports.

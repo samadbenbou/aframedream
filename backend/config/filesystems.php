@@ -31,7 +31,8 @@ return [
     'disks' => [
 
         'local' => [
-            'driver' => 'local',
+            'driver' => env('FILES_STORE', 'local'),   // "database" where the server's disk is not kept
+            'name' => 'local',
             'root' => storage_path('app/private'),
             'serve' => true,
             'throw' => false,
@@ -39,7 +40,8 @@ return [
         ],
 
         'public' => [
-            'driver' => 'local',
+            'driver' => env('FILES_STORE', 'local'),
+            'name' => 'public',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',

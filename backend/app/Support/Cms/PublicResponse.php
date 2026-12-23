@@ -14,6 +14,10 @@ final class PublicResponse
             $response->headers->set('Cache-Control', 'private, no-store');
         } else {
             $response->headers->set('Cache-Control', 'public, no-cache');
+            if ($seconds = (int) config('site.cdn_cache_seconds')) {
+                // Read by the CDN only: it answers at once from its copy and refreshes it in the background.
+                $response->headers->set('CDN-Cache-Control', "max-age=$seconds, stale-while-revalidate=2592000");
+            }
             $response->setEtag(md5((string) $response->getContent()));
             $response->isNotModified(request());
         }

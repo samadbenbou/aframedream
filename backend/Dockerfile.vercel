@@ -1,0 +1,30 @@
+# The API and the server side of /admin on Vercel (frontend/vercel.json). Vercel serves the pages itself, keeps no files
+# and stops idle copies, so uploads, sessions and cache are in the database and e-mails are sent during the request.
+# See docs/DEPLOYMENT.md.
+FROM ubuntu:24.04
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ca-certificates nginx unzip \
+        php8.3-cli php8.3-fpm php8.3-bcmath php8.3-curl php8.3-gd php8.3-intl php8.3-mbstring php8.3-mysql php8.3-xml php8.3-zip \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app/backend
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
+COPY . .
+
+ENV APP_NAME="A-FRAME DREAM" APP_ENV=production APP_DEBUG=false APP_LOCALE=fr APP_FALLBACK_LOCALE=fr \
+    LOG_CHANNEL=stderr LOG_LEVEL=warning DB_CONNECTION=mysql SESSION_LIFETIME=480 SESSION_ENCRYPT=true \
+    SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync FILES_STORE=database CDN_CACHE_SECONDS=10 \
+    MAIL_FROM_NAME="A-FRAME DREAM"
+RUN mkdir -p storage/app storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer dump-autoload --no-dev --optimize --no-interaction \
+    && php artisan route:cache && php artisan view:cache && php artisan event:cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && cp docker/php.ini /etc/php/8.3/fpm/conf.d/99-aframedream.ini \
+    && cp docker/php.ini /etc/php/8.3/cli/conf.d/99-aframedream.ini \
+    && cp docker/php-fpm.conf /etc/php/8.3/fpm/pool.d/www.conf
+
+EXPOSE 80
+CMD ["bash", "docker/vercel/start.sh"]

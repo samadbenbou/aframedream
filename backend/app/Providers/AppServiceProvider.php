@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
+use App\Support\DatabaseFilesystemAdapter;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
+use League\Flysystem\Filesystem;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,6 +22,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::preventLazyLoading(! $this->app->isProduction());
+
+        Storage::extend('database', function ($app, array $config) {
+            $adapter = new DatabaseFilesystemAdapter($app['db']->connection(), $config['name'], $config['url'] ?? null);
+
+            return new FilesystemAdapter(new Filesystem($adapter, $config), $adapter, $config);
+        });
 
         // Public forms: per IP and per e-mail address
         RateLimiter::for('public-forms', function (Request $request) {
