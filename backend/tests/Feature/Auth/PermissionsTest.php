@@ -14,18 +14,18 @@ class PermissionsTest extends TestCase
     public static function matrix(): array
     {
         return [
-            'dashboard' => ['GET', '/api/v1/admin/dashboard', ['admin', 'manager', 'sales', 'accountant', 'editor']],
-            'leads list' => ['GET', '/api/v1/admin/leads', ['admin', 'manager', 'sales', 'accountant']],
-            'leads export' => ['GET', '/api/v1/admin/leads/export', ['admin', 'manager', 'sales']],
-            'clients list' => ['GET', '/api/v1/admin/clients', ['admin', 'manager', 'sales', 'accountant']],
+            'dashboard' => ['GET', '/api/v1/admin/dashboard', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
+            'leads list' => ['GET', '/api/v1/admin/leads', ['admin', 'manager', 'sales', 'marketing', 'accountant']],
+            'leads export' => ['GET', '/api/v1/admin/leads/export', ['admin', 'manager', 'sales', 'marketing']],
+            'clients list' => ['GET', '/api/v1/admin/clients', ['admin', 'manager', 'sales', 'marketing', 'accountant']],
             'quotations list' => ['GET', '/api/v1/admin/quotations', ['admin', 'manager', 'sales', 'accountant']],
             'invoices list' => ['GET', '/api/v1/admin/invoices', ['admin', 'manager', 'sales', 'accountant']],
             'suppliers list' => ['GET', '/api/v1/admin/suppliers', ['admin', 'manager', 'sales', 'accountant']],
             'supplier invoices list' => ['GET', '/api/v1/admin/supplier-invoices', ['admin', 'manager', 'sales', 'accountant']],
             'team list' => ['GET', '/api/v1/admin/team-members', ['admin', 'manager', 'accountant']],
-            'guides' => ['GET', '/api/v1/admin/investment-guides', ['admin', 'manager', 'sales', 'editor']],
-            'guide stats' => ['GET', '/api/v1/admin/investment-guides-stats', ['admin', 'manager', 'sales', 'editor']],
-            'conversations' => ['GET', '/api/v1/admin/conversations', ['admin', 'manager', 'sales']],
+            'guides' => ['GET', '/api/v1/admin/investment-guides', ['admin', 'manager', 'sales', 'marketing', 'editor']],
+            'guide stats' => ['GET', '/api/v1/admin/investment-guides-stats', ['admin', 'manager', 'sales', 'marketing', 'editor']],
+            'conversations' => ['GET', '/api/v1/admin/conversations', ['admin', 'manager', 'sales', 'marketing']],
             'users' => ['GET', '/api/v1/admin/users', ['admin']],
         ];
     }
@@ -33,7 +33,7 @@ class PermissionsTest extends TestCase
     /** @dataProvider matrix */
     public function test_role_matrix(string $method, string $uri, array $allowed): void
     {
-        foreach (['admin', 'manager', 'sales', 'accountant', 'editor'] as $role) {
+        foreach (['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor'] as $role) {
             $this->actingAs($this->staff($role));
             $status = $this->json($method, $uri)->baseResponse->getStatusCode();
             if (in_array($role, $allowed, true)) {
@@ -56,6 +56,13 @@ class PermissionsTest extends TestCase
         $client = $this->client();
         $this->postJson('/api/v1/admin/clients', ['name' => 'X', 'type' => 'individual'])->assertForbidden();
         $this->postJson('/api/v1/admin/invoices', $this->documentPayload($client))->assertCreated();
+    }
+
+    public function test_marketing_writes_content_but_cannot_change_clients(): void
+    {
+        $this->signIn('marketing');
+        $this->getJson('/api/v1/admin/faqs')->assertOk();
+        $this->postJson('/api/v1/admin/clients', ['name' => 'X', 'type' => 'individual'])->assertForbidden();
     }
 
     public function test_sales_cannot_convert_a_quotation_to_an_invoice(): void

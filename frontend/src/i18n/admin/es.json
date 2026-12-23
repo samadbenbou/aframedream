@@ -1003,6 +1003,7 @@
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
       "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios.",
       "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión.",
+      "marketing": "Contenidos del sitio, blog, medios, guía de inversión, chat, contactos y clientes (lectura y exportación).",
       "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios).",
       "editor": "Contenidos del sitio, medios y guía de inversión."
     },
@@ -1169,8 +1170,9 @@
       "admin": "Administrador",
       "manager": "Responsable",
       "sales": "Comercial",
+      "marketing": "Marketing",
       "accountant": "Contable",
-      "editor": "Editor"
+      "editor": "Redactor de contenidos"
     },
     "content_status": {
       "draft": "Borrador",

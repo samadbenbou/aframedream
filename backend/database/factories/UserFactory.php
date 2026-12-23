@@ -37,7 +37,7 @@ class UserFactory extends Factory
         ];
     }
 
-    /** Staff member with the given role (admin, manager, sales, accountant, editor). */
+    /** Staff member with the given role (admin, manager, sales, marketing, accountant, editor). */
     public function role(string $role): static
     {
         return $this->state(fn () => ['role' => $role]);

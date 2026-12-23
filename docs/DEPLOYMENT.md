@@ -48,11 +48,11 @@ built-in content (`frontend/public/content`, written by `php artisan content:sna
 
 1. Vercel, project **Settings → Build and Deployment → Root Directory**: empty (the top of the repository). While it is
    `frontend`, only `frontend/vercel.json` applies and the site has no API.
-2. Create a TiDB Cloud Starter cluster (MySQL-compatible, region Frankfurt, next to the functions) and connect it to the
+2. Create a TiDB Cloud Starter cluster (MySQL-compatible) and connect it to the
    project with its Vercel integration, framework "General". It adds `TIDB_HOST`, `TIDB_PORT`, `TIDB_USER`, `TIDB_PASSWORD`, `TIDB_DATABASE`.
 3. **Settings → Environment Variables**, Production: `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first administrator, and
    `APP_URL` once the site has its own domain. Optional: `MAIL_*`, `LEADS_NOTIFY_EMAILS`, `APP_KEY`.
-4. Redeploy. The first request creates the tables, the starter content and the administrator.
+4. Redeploy. The first request creates the tables, the starter content and the administrator (about a minute; other visitors see the built-in content meanwhile).
 
 Checking the installation: open `/api/v1/site` on the site.
 
@@ -60,7 +60,11 @@ Checking the installation: open `/api/v1/site` on the site.
 |---|---|
 | Vercel's "The page could not be found" | The API is not deployed: the Root Directory is still `frontend`, or the project was not redeployed |
 | `{"error":"no database"}` | The API runs, but the `TIDB_*` variables are missing (this is normal on previews) |
+| `The site is being prepared` for more than two minutes | The database refuses the setup: the reason is in the project's runtime logs |
 | Contact details and settings in JSON | Everything runs |
+
+The functions must run next to the database, because each page needs several queries: `regions` in `vercel.json` is
+`hnd1` (Tokyo), where the current cluster is. Change it when the database moves (`fra1` for Frankfurt).
 
 How it differs from a server:
 - Uploaded files are stored in the database. Vercel refuses requests over 4.5 MB: large photos are resized in the browser, videos must be linked.

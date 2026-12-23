@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    public const ROLES = ['admin', 'manager', 'sales', 'accountant', 'editor'];
+    public const ROLES = ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor'];
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'phone', 'job_title', 'locale', 'theme',

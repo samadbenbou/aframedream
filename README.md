@@ -61,6 +61,7 @@ CI runs both on every push (`.github/workflows/ci.yml`).
 | admin | everything, including users |
 | manager | everything except users |
 | sales | CRM, quotations, invoices (read), suppliers (read, without bank details), live chat, guides |
+| marketing | website content, blog, media, leads and clients (read, export), live chat, guides |
 | accountant | CRM (read), quotations, invoices & payments, suppliers & supplier invoices, team (read) |
 | editor | website content, media, investment guides |
 

@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Cms;
 
+use App\Console\Commands\InstallStarterContent;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -31,5 +33,21 @@ class InstallStarterContentTest extends TestCase
         $this->artisan('app:install --migrate')->assertSuccessful();
         $this->assertDatabaseCount('investment_guides', 4);
         $this->artisan('app:install --migrate')->doesntExpectOutputToContain('Already installed')->assertSuccessful();
+    }
+
+    public function test_the_first_request_prepares_the_database(): void
+    {
+        $ready = storage_path('framework/database-ready');
+        @unlink($ready);
+        config(['site.prepare_on_request' => true]);
+        Process::fake(['*' => Process::sequence()->push(Process::result(exitCode: InstallStarterContent::BUSY))->push(Process::result())]);
+        try {
+            $this->getJson('/api/v1/faqs')->assertStatus(503)->assertHeader('Retry-After', '30');
+            $this->getJson('/api/v1/faqs')->assertOk();
+            $this->getJson('/api/v1/faqs')->assertOk();
+            Process::assertRanTimes(fn () => true, 2);
+        } finally {
+            @unlink($ready);
+        }
     }
 }

@@ -1,4 +1,4 @@
-# The API and the server side of /admin on Vercel (frontend/vercel.json). Vercel serves the pages itself, keeps no files
+# The API and the server side of /admin on Vercel (vercel.json). Vercel serves the pages itself, keeps no files
 # and stops idle copies, so uploads, sessions and cache are in the database and e-mails are sent during the request.
 # See docs/DEPLOYMENT.md.
 FROM ubuntu:24.04
@@ -16,7 +16,7 @@ COPY . .
 
 ENV APP_NAME="A-FRAME DREAM" APP_ENV=production APP_DEBUG=false APP_LOCALE=fr APP_FALLBACK_LOCALE=fr \
     LOG_CHANNEL=stderr LOG_LEVEL=warning DB_CONNECTION=mysql SESSION_LIFETIME=480 SESSION_ENCRYPT=true \
-    SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync FILES_STORE=database CDN_CACHE_SECONDS=10 \
+    SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync FILES_STORE=database CDN_CACHE_SECONDS=10 PREPARE_ON_REQUEST=true \
     MAIL_FROM_NAME="A-FRAME DREAM"
 RUN mkdir -p storage/app storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && composer dump-autoload --no-dev --optimize --no-interaction \
