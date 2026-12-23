@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   BarChart3, BookOpen, Briefcase, Building2, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers,
-  LayoutDashboard, LayoutTemplate, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download,
+  LayoutDashboard, LayoutTemplate, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, HardHat, ReceiptText, Truck,
 } from 'lucide-react';
 
 export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat'; end?: boolean }
@@ -23,6 +23,17 @@ export const NAV: NavGroup[] = [
       { key: 'quotations', to: '/admin/quotations', icon: FileSpreadsheet, ability: 'quotes.view' },
       { key: 'invoices', to: '/admin/invoices', icon: Receipt, ability: 'invoices.view' },
     ],
+  },
+  {
+    key: 'purchases',
+    items: [
+      { key: 'suppliers', to: '/admin/suppliers', icon: Truck, ability: 'purchases.view' },
+      { key: 'supplier_invoices', to: '/admin/supplier-invoices', icon: ReceiptText, ability: 'purchases.view' },
+    ],
+  },
+  {
+    key: 'team',
+    items: [{ key: 'team', to: '/admin/team', icon: HardHat, ability: 'team.view' }],
   },
   {
     key: 'content',
@@ -64,7 +75,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
   blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
   media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', settings: 'nav.settings',
-  users: 'nav.users', profile: 'nav.profile', new: 'common.new',
+  suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
 };
 
 export { FileText };

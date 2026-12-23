@@ -127,6 +127,34 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::delete('payments/{payment}', [Admin\PaymentController::class, 'destroy']);
         });
 
+        // ERP — suppliers and the invoices they send
+        Route::middleware('ability:purchases.view')->group(function () {
+            Route::get('suppliers', [Admin\SupplierController::class, 'index']);
+            Route::get('suppliers/{supplier}', [Admin\SupplierController::class, 'show']);
+            Route::get('supplier-invoices', [Admin\SupplierInvoiceController::class, 'index']);
+            Route::get('supplier-invoices/{supplierInvoice}', [Admin\SupplierInvoiceController::class, 'show']);
+            Route::get('supplier-invoices/{supplierInvoice}/attachment', [Admin\SupplierInvoiceController::class, 'attachment']);
+        });
+        Route::middleware('ability:purchases.manage')->group(function () {
+            Route::post('suppliers', [Admin\SupplierController::class, 'store']);
+            Route::put('suppliers/{supplier}', [Admin\SupplierController::class, 'update']);
+            Route::delete('suppliers/{supplier}', [Admin\SupplierController::class, 'destroy']);
+            Route::post('supplier-invoices', [Admin\SupplierInvoiceController::class, 'store']);
+            Route::put('supplier-invoices/{supplierInvoice}', [Admin\SupplierInvoiceController::class, 'update']);
+            Route::post('supplier-invoices/{supplierInvoice}/cancel', [Admin\SupplierInvoiceController::class, 'cancel']);
+            Route::post('supplier-invoices/{supplierInvoice}/attachment', [Admin\SupplierInvoiceController::class, 'attach']);
+            Route::post('supplier-invoices/{supplierInvoice}/payments', [Admin\SupplierInvoiceController::class, 'pay']);
+            Route::delete('supplier-payments/{supplierPayment}', [Admin\SupplierInvoiceController::class, 'destroyPayment']);
+        });
+
+        // Team (staff records; login accounts are "users" below)
+        Route::get('team-members', [Admin\TeamMemberController::class, 'index'])->middleware('ability:team.view');
+        Route::middleware('ability:team.manage')->group(function () {
+            Route::post('team-members', [Admin\TeamMemberController::class, 'store']);
+            Route::put('team-members/{teamMember}', [Admin\TeamMemberController::class, 'update']);
+            Route::delete('team-members/{teamMember}', [Admin\TeamMemberController::class, 'destroy']);
+        });
+
         // CMS
         Route::middleware('ability:cms.manage')->group(function () {
             Route::apiResource('services', Admin\ServiceController::class);

@@ -1,7 +1,7 @@
 @php
     $s = fn (string $key) => $sections[$key]['content'] ?? [];
     $hero = $s('hero');
-    $font = $rtl ? $arabicFont : 'montserrat';
+    $font = $rtl ? $arabicFont : \App\Services\Pdf\MpdfFactory::latinFont();
     $ls = $rtl ? '0' : '1.8pt';
     $upper = $rtl ? 'none' : 'uppercase';
     $num = 0;

@@ -228,7 +228,8 @@ export function Th({ children, className, onClick, sorted }: { children?: ReactN
     <th
       scope="col"
       className={clsx(
-        'border-b border-line bg-ivory/60 px-4 py-2.5 text-start text-[11px] font-semibold uppercase tracking-[0.08em] text-taupe dark:border-night-3 dark:bg-night/40 dark:text-ivory/55',
+        'border-b border-line bg-ivory/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-taupe dark:border-night-3 dark:bg-night/40 dark:text-ivory/55',
+        !className?.includes('text-end') && 'text-start',
         onClick && 'cursor-pointer select-none hover:text-charcoal dark:hover:text-ivory',
         className,
       )}

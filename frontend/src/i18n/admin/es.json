@@ -35,7 +35,12 @@
     "market_data": "Datos de mercado",
     "chat": "Chat en vivo",
     "settings": "Ajustes",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "group_purchases": "Compras",
+    "group_team": "Equipo",
+    "suppliers": "Proveedores",
+    "supplier_invoices": "Facturas de proveedores",
+    "team": "Equipo"
   },
   "common": {
     "add": "Añadir",
@@ -156,7 +161,10 @@
       "invoices": "Facturas",
       "services": "Servicios",
       "posts": "Artículos",
-      "navigation": "Ir a"
+      "navigation": "Ir a",
+      "suppliers": "Proveedores",
+      "supplier_invoices": "Facturas de proveedores",
+      "team": "Equipo"
     }
   },
   "dashboard": {
@@ -990,9 +998,9 @@
     "role_abilities": "Permisos del rol «{{role}}»",
     "role_help": {
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
-      "manager": "CRM, presupuestos, facturas, contenidos, chat, guía y ajustes, sin gestión de usuarios.",
-      "sales": "Contactos, clientes, presupuestos, facturas (lectura), chat y guía de inversión.",
-      "accountant": "Clientes, presupuestos y facturas, pagos y exportaciones.",
+      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios.",
+      "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión.",
+      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios).",
       "editor": "Contenidos del sitio, medios y guía de inversión."
     },
     "access": "Acceso",
@@ -1040,6 +1048,14 @@
       },
       "users": {
         "manage": "Gestionar usuarios"
+      },
+      "purchases": {
+        "view": "Ver los proveedores y sus facturas",
+        "manage": "Gestionar proveedores, sus facturas y los pagos"
+      },
+      "team": {
+        "view": "Ver las fichas del equipo, incluidos los salarios",
+        "manage": "Gestionar las fichas del equipo"
       }
     }
   },
@@ -1175,6 +1191,155 @@
     "chat_status": {
       "open": "Abierta",
       "closed": "Cerrada"
+    },
+    "supplier_category": {
+      "wood": "Madera",
+      "materials": "Materiales",
+      "pool": "Piscinas",
+      "solar": "Solar",
+      "plants": "Plantas",
+      "equipment": "Equipos",
+      "subcontractor": "Subcontratista",
+      "transport": "Transporte",
+      "services": "Servicios",
+      "other": "Otro"
+    },
+    "supplier_invoice_status": {
+      "unpaid": "Pendiente",
+      "partially_paid": "Pagada parcialmente",
+      "paid": "Pagada",
+      "overdue": "Vencida",
+      "cancelled": "Anulada"
+    },
+    "team_department": {
+      "management": "Dirección",
+      "design": "Diseño",
+      "construction": "Construcción en madera",
+      "pools": "Piscinas",
+      "solar": "Solar",
+      "landscaping": "Plantación y jardines",
+      "sales": "Comercial",
+      "finance": "Finanzas",
+      "hospitality": "Hospedaje",
+      "other": "Otro"
+    },
+    "contract_type": {
+      "permanent": "Indefinido",
+      "fixed_term": "Temporal",
+      "daily": "Jornalero",
+      "freelance": "Autónomo",
+      "intern": "Prácticas"
+    },
+    "team_status": {
+      "active": "Activo",
+      "on_leave": "De permiso",
+      "left": "Baja"
+    },
+    "pay_period": {
+      "month": "mes",
+      "day": "día",
+      "hour": "hora"
+    }
+  },
+  "suppliers": {
+    "subtitle": "Las empresas que le suministran materiales y servicios.",
+    "new": "Nuevo proveedor",
+    "edit": "Editar proveedor",
+    "created": "Proveedor creado",
+    "search": "Nombre, contacto, teléfono, ICE…",
+    "all_categories": "Todas las categorías",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "active_hint": "Proveedor activo (disponible para nuevas facturas)",
+    "empty": "Ningún proveedor",
+    "empty_text": "Añada sus proveedores de madera, piscinas, paneles solares, plantas…",
+    "terms_hint": "Se usa para calcular el vencimiento de las facturas",
+    "terms_error": "Introduzca un número de días entre 0 y 365.",
+    "delete_title": "¿Eliminar este proveedor?",
+    "delete_text": "Solo se pueden eliminar proveedores sin facturas.",
+    "fields": {
+      "name": "Nombre o razón social",
+      "contact_name": "Persona de contacto",
+      "category": "Categoría",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "country": "País",
+      "city": "Ciudad",
+      "address": "Dirección",
+      "ice": "ICE",
+      "tax_id": "Identificación fiscal (IF)",
+      "bank_name": "Banco",
+      "bank_rib": "Cuenta bancaria (RIB)",
+      "payment_terms_days": "Plazo de pago (días)",
+      "notes": "Notas internas"
+    }
+  },
+  "purchases": {
+    "subtitle": "Facturas recibidas de sus proveedores y lo que queda por pagar.",
+    "new": "Nueva factura de proveedor",
+    "search": "N.º de factura, proveedor, asunto…",
+    "empty": "Ninguna factura de proveedor",
+    "empty_text": "Registre las facturas recibidas para seguir sus gastos y vencimientos.",
+    "all_suppliers": "Todos los proveedores",
+    "choose_supplier": "Elegir un proveedor…",
+    "to_pay": "Por pagar",
+    "number_hint": "El número impreso en la factura recibida",
+    "subject_placeholder": "p. ej. Madera estructural, bomba de piscina",
+    "project_hint": "Para saber cuánto cuesta cada obra",
+    "due_hint": "Déjelo vacío para usar el plazo del proveedor",
+    "custom_vat": "Importe libre",
+    "after_save_hint": "Podrá adjuntar la factura y registrar los pagos después de guardar.",
+    "attachment": "Factura original",
+    "add_file": "Adjuntar un PDF o una foto",
+    "replace_file": "Reemplazar archivo",
+    "payments": "Pagos realizados",
+    "cancel": "Anular factura",
+    "cancel_title": "¿Anular esta factura de proveedor?",
+    "cancel_text": "Permanece en los registros, pero ya no cuenta en los importes por pagar.",
+    "fields": {
+      "supplier": "Proveedor",
+      "supplier_number": "N.º de factura",
+      "tax_total": "Importe del IVA"
+    },
+    "totals": {
+      "invoiced": "Total de compras",
+      "paid": "Pagado",
+      "balance": "Pendiente de pago",
+      "overdue": "Vencido"
+    }
+  },
+  "team": {
+    "subtitle": "Las personas que trabajan para la empresa. El acceso al panel se gestiona en Usuarios.",
+    "new": "Nuevo miembro",
+    "search": "Nombre, puesto, teléfono…",
+    "all_departments": "Todos los departamentos",
+    "empty": "Ningún miembro",
+    "empty_text": "Añada sus carpinteros, jefes de obra, comerciales…",
+    "job_placeholder": "p. ej. Carpintero",
+    "no_account": "Sin cuenta",
+    "user_hint": "Opcional, si esta persona accede al panel",
+    "delete_title": "¿Eliminar a esta persona?",
+    "delete_text": "Si la persona ha dejado la empresa, elija mejor el estado «Baja».",
+    "fields": {
+      "full_name": "Nombre completo",
+      "job_title": "Puesto",
+      "department": "Departamento",
+      "status": "Estado",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
+      "city": "Ciudad",
+      "address": "Dirección",
+      "emergency_contact": "Contacto de emergencia",
+      "contract_type": "Contrato",
+      "pay_amount": "Salario (MAD)",
+      "pay_period": "Por",
+      "hire_date": "Fecha de contratación",
+      "end_date": "Fecha de fin",
+      "national_id": "Documento de identidad o pasaporte",
+      "cnss_number": "N.º CNSS",
+      "user_id": "Cuenta del panel",
+      "projects": "Obras",
+      "notes": "Notas internas"
     }
   }
 }

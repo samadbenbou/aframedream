@@ -21,6 +21,10 @@ const ClientDetail = lazy(() => import('./pages/crm/ClientDetail'));
 const ClientProjects = lazy(() => import('./pages/crm/ClientProjects'));
 const Documents = lazy(() => import('./pages/erp/Documents'));
 const DocumentEditor = lazy(() => import('./pages/erp/DocumentEditor'));
+const Suppliers = lazy(() => import('./pages/purchases/Suppliers'));
+const SupplierDetail = lazy(() => import('./pages/purchases/SupplierDetail'));
+const SupplierInvoices = lazy(() => import('./pages/purchases/SupplierInvoices'));
+const Team = lazy(() => import('./pages/team/Team'));
 const CmsPages = lazy(() => import('./pages/cms/Pages'));
 const PageEditor = lazy(() => import('./pages/cms/PageEditor'));
 const EntityList = lazy(() => import('./pages/cms/EntityList'));
@@ -104,6 +108,10 @@ function Shell() {
                 <Route path="invoices" element={<Guard ability="invoices.view"><Documents kind="invoice" /></Guard>} />
                 <Route path="invoices/new" element={<Guard ability="invoices.manage"><DocumentEditor kind="invoice" /></Guard>} />
                 <Route path="invoices/:id" element={<Guard ability="invoices.view"><DocumentEditor kind="invoice" /></Guard>} />
+                <Route path="suppliers" element={<Guard ability="purchases.view"><Suppliers /></Guard>} />
+                <Route path="suppliers/:id" element={<Guard ability="purchases.view"><SupplierDetail /></Guard>} />
+                <Route path="supplier-invoices" element={<Guard ability="purchases.view"><SupplierInvoices /></Guard>} />
+                <Route path="team" element={<Guard ability="team.view"><Team /></Guard>} />
                 <Route path="content/pages" element={<Guard ability="cms.manage"><CmsPages /></Guard>} />
                 <Route path="content/pages/:page" element={<Guard ability="cms.manage"><PageEditor /></Guard>} />
                 <Route path="content/services" element={<Guard ability="cms.manage"><EntityList type="services" /></Guard>} />

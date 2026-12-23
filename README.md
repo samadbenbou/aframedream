@@ -7,7 +7,7 @@ outdoor living, with a dedicated investment landing page for the A-frame nature-
 | | |
 |---|---|
 | Public website | FR · AR (RTL) · EN · ES — scroll-driven 3D A-frame construction hero, services, projects, investment page with official tourism data, blog, contact / quote / meeting forms, investment-guide download, live chat |
-| Admin (`/admin`) | CRM (leads, clients, client projects), ERP (quotations, invoices, payments, A4 PDFs), CMS (pages, services, projects, blog, FAQ, gallery, collections, media), investment guides & statistics, live chat inbox, settings, users — light/dark mode, 4 languages |
+| Admin (`/admin`) | CRM (leads, clients, client projects), ERP (quotations, invoices, payments, A4 PDFs), purchasing (suppliers, supplier invoices, payments made), team (staff records), CMS (pages, services, projects, blog, FAQ, gallery, collections, media), investment guides & statistics, live chat inbox, settings, users — light/dark mode, 4 languages |
 | Stack | Laravel 12 · PHP 8.3 · MySQL 8 · Sanctum · Reverb · mPDF — React 19 · TypeScript · Vite · Tailwind v4 · TanStack Query · React Hook Form + Zod · Framer Motion · GSAP ScrollTrigger · Three.js / React Three Fiber |
 
 ```
@@ -60,8 +60,8 @@ CI runs both on every push (`.github/workflows/ci.yml`).
 |---|---|
 | admin | everything, including users |
 | manager | everything except users |
-| sales | CRM, quotations, invoices (read), live chat, guides |
-| accountant | CRM (read), quotations, invoices & payments |
+| sales | CRM, quotations, invoices (read), suppliers (read, without bank details), live chat, guides |
+| accountant | CRM (read), quotations, invoices & payments, suppliers & supplier invoices, team (read) |
 | editor | website content, media, investment guides |
 
 Defined in `backend/config/permissions.php`.

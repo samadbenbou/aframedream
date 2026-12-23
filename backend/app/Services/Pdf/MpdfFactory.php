@@ -8,9 +8,9 @@ use Mpdf\Mpdf;
 
 /**
  * Configured mPDF instances (A4, brand fonts).
- * - Latin: Montserrat (OFL, resources/fonts/montserrat) — the official brand typeface.
- * - Arabic: the licensed Madani Arabic TTFs when config('site.pdf.arabic_font_dir') contains them,
- *   otherwise mPDF's bundled "XB Riyaz" (full Arabic shaping, OTL). Script runs are routed automatically
+ * - Every language: the licensed Madani Arabic TTFs (they include Latin) when config('site.pdf.arabic_font_dir') has them.
+ * - Without them, Latin uses Montserrat (OFL, resources/fonts/montserrat) and Arabic uses
+ *   mPDF's bundled "XB Riyaz" (full Arabic shaping, OTL). Script runs are then routed automatically
  *   (autoScriptToLang + autoLangToFont), so mixed Arabic / Latin text renders correctly.
  */
 class MpdfFactory
@@ -18,6 +18,11 @@ class MpdfFactory
     public static function arabicFont(): string
     {
         return self::madaniDir() ? 'madani' : 'xbriyaz';
+    }
+
+    public static function latinFont(): string
+    {
+        return self::madaniDir() ? 'madani' : 'montserrat';
     }
 
     private static function madaniDir(): ?string
@@ -60,9 +65,10 @@ class MpdfFactory
             'margin_footer' => 9,
             'fontDir' => $fontDirs,
             'fontdata' => $fontData,
-            'default_font' => $rtl ? self::arabicFont() : 'montserrat',
+            'default_font' => $rtl ? self::arabicFont() : self::latinFont(),
             'autoScriptToLang' => true,
-            'autoLangToFont' => true,
+            // mPDF would send Arabic runs to XB Riyaz; Madani covers both scripts, so no routing is needed with it.
+            'autoLangToFont' => $madani === null,
             'useSubstitutions' => true,
             'tempDir' => $tmp,
             'img_dpi' => 150,
@@ -70,10 +76,6 @@ class MpdfFactory
 
         if ($rtl) {
             $mpdf->SetDirectionality('rtl');
-        }
-        // Map Arabic script runs to the configured Arabic font even inside Latin documents
-        if (self::madaniDir()) {
-            $mpdf->fontdata['madani'] ??= $fontData['madani'];
         }
         $mpdf->SetCreator('A-FRAME DREAM');
         $mpdf->SetAuthor('A-FRAME DREAM');

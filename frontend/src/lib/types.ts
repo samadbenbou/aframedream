@@ -169,6 +169,25 @@ export type QuotationSummary = Pick<Quotation, 'id' | 'number' | 'status' | 'iss
 export type InvoiceSummary = Pick<Invoice, 'id' | 'number' | 'status' | 'issue_date' | 'total' | 'amount_paid' | 'balance_due' | 'currency'> & { client?: { id: number; display_name: string } };
 export interface Payment { id: number; amount: string; method: string; paid_at: string; reference: string | null; notes: string | null; recorded_by: { id: number; name: string } | null }
 
+export interface Supplier {
+  id: number; reference: string; name: string; contact_name: string | null; category: string; email: string | null; phone: string | null;
+  country: string | null; city: string | null; address: string | null; ice: string | null; tax_id: string | null;
+  bank_name?: string | null; bank_rib?: string | null; // only sent to people who can pay suppliers
+  payment_terms_days: number; notes: string | null; is_active: boolean; created_at: string; invoices_count?: number; invoices?: SupplierInvoice[];
+}
+export interface SupplierInvoice {
+  id: number; reference: string; supplier_number: string; supplier?: { id: number; name: string }; client_project?: { id: number; name: string } | null;
+  subject: string | null; currency: string; status: 'unpaid' | 'partially_paid' | 'paid' | 'overdue' | 'cancelled'; issue_date: string; due_date: string | null;
+  subtotal: string; tax_total: string; total: string; amount_paid: string; balance_due: string; notes: string | null; attachment_name: string | null; payments?: Payment[];
+}
+export interface PurchaseTotals { currency: string; invoiced: string; paid: string; balance: string; overdue: string }
+export interface TeamMember {
+  id: number; reference: string; full_name: string; job_title: string | null; department: string; contract_type: string; status: 'active' | 'on_leave' | 'left';
+  email: string | null; phone: string | null; city: string | null; address: string | null; national_id: string | null; cnss_number: string | null;
+  hire_date: string | null; end_date: string | null; pay_amount: string | null; pay_period: string; emergency_contact: string | null; notes: string | null;
+  user?: { id: number; name: string; role: Role } | null; projects?: Array<{ id: number; name: string; status: ClientProjectStatus }>;
+}
+
 export interface AdminConversation {
   id: number; visitor_name: string | null; visitor_email: string | null; visitor_phone?: string | null; locale: Locale; status: 'open' | 'closed';
   unread_for_staff: number; last_message_at: string | null; latest_message: ChatMessage | null;
@@ -200,6 +219,8 @@ export interface AdminMeta {
   roles: Role[]; abilities: Record<string, string>; role_abilities: Record<Role, string[]>;
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
+  supplier_categories: string[]; supplier_invoice_statuses: string[];
+  team: { departments: string[]; contract_types: string[]; statuses: string[]; pay_periods: string[] };
   payment_methods: string[]; units: string[]; tax_rates: number[]; currencies: string[];
   faq_contexts: string[]; gallery_categories: string[];
   collections: Record<string, { label: string; data: string[] }>; pages: Record<string, string[]>;

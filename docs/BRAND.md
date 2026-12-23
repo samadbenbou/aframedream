@@ -67,7 +67,9 @@ backgrounds and the symbol alone only where the full logo cannot fit.
 * It is a commercial font (© Namela). Do not commit the `.ttf` files: this repository is public.
 * PDFs still use Montserrat for Latin text (`backend/resources/fonts/montserrat`).
 * PDFs (mPDF) need TrueType files: place `MadaniArabic-Regular.ttf` and `MadaniArabic-Bold.ttf` in a directory and set
-  `PDF_ARABIC_FONT_DIR` in `backend/.env`. Without them, the PDF engine uses its bundled Arabic-capable font.
+  `PDF_ARABIC_FONT_DIR` in `backend/.env`. PDFs then use it in every language.
+  Without them, Latin text uses Montserrat and Arabic the PDF engine's bundled font. The font is commercial and this
+  repository is public: never commit the files.
 
 Arabic text is never letter-spaced or upper-cased (CSS guards in `index.css`), and every Arabic page sets
 `<html lang="ar" dir="rtl">`.
