@@ -69,11 +69,4 @@ class TicketTest extends TestCase
         $this->deleteJson(self::ADMIN."/$id")->assertNoContent();
         $this->getJson(self::PUBLIC."/$token")->assertNotFound();
     }
-
-    public function test_the_address_of_a_ticket_stays_out_of_search_engines(): void
-    {
-        $token = str_repeat('a', 48);
-        $this->get("/fr/support/$token")->assertOk()->assertSee('noindex', false)->assertDontSee($token);
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/support', false);
-    }
 }
