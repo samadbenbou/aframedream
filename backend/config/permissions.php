@@ -8,6 +8,8 @@
 return [
     'abilities' => [
         'dashboard.view' => 'View dashboard overview',
+        'planning.use' => 'Use the shared calendar and own tasks',
+        'planning.manage' => 'See and edit the tasks and shared events of everyone',
         'crm.view' => 'View leads, clients and client projects',
         'crm.manage' => 'Create / edit / delete leads, clients and client projects',
         'crm.export' => 'Export leads to CSV',
@@ -29,13 +31,13 @@ return [
     'roles' => [
         'admin' => ['*'],
         'manager' => [
-            'dashboard.view', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view',
+            'dashboard.view', 'planning.use', 'planning.manage', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view',
             'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view', 'team.manage',
             'cms.manage', 'guides.manage', 'chat.use', 'settings.manage',
         ],
-        'sales' => ['dashboard.view', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view', 'purchases.view', 'chat.use', 'guides.manage'],
-        'marketing' => ['dashboard.view', 'crm.view', 'crm.export', 'cms.manage', 'guides.manage', 'chat.use'],
-        'accountant' => ['dashboard.view', 'crm.view', 'quotes.view', 'quotes.manage', 'invoices.view', 'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view'],
-        'editor' => ['dashboard.view', 'cms.manage', 'guides.manage'],
+        'sales' => ['dashboard.view', 'planning.use', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view', 'purchases.view', 'chat.use', 'guides.manage'],
+        'marketing' => ['dashboard.view', 'planning.use', 'crm.view', 'crm.export', 'cms.manage', 'guides.manage', 'chat.use'],
+        'accountant' => ['dashboard.view', 'planning.use', 'crm.view', 'quotes.view', 'quotes.manage', 'invoices.view', 'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view'],
+        'editor' => ['dashboard.view', 'planning.use', 'cms.manage', 'guides.manage'],
     ],
 ];

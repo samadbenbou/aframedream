@@ -106,6 +106,18 @@ return [
         'visitor' => 'Visitor',
     ],
 
+    'planning' => [
+        'event_invited' => 'Invitation: :title',
+        'event_moved' => 'Event changed: :title',
+        'event_cancelled' => 'Event cancelled: :title',
+        'event_reminder' => 'Reminder: :title',
+        'task_assigned' => 'New task: :title',
+        'task_done' => 'Task finished: :title',
+        'task_due' => 'Task due today: :title',
+        'due' => 'Due :date',
+        'all_day' => 'all day',
+    ],
+
     'guide' => [
         'kicker' => 'Investment guide',
         'title' => 'A-frame wooden houses — nature tourism accommodation in Morocco',

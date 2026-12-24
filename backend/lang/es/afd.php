@@ -106,6 +106,18 @@ return [
         'visitor' => 'Visitante',
     ],
 
+    'planning' => [
+        'event_invited' => 'Invitación: :title',
+        'event_moved' => 'Evento modificado: :title',
+        'event_cancelled' => 'Evento cancelado: :title',
+        'event_reminder' => 'Recordatorio: :title',
+        'task_assigned' => 'Nueva tarea: :title',
+        'task_done' => 'Tarea terminada: :title',
+        'task_due' => 'Tarea para hoy: :title',
+        'due' => 'Vence el :date',
+        'all_day' => 'todo el día',
+    ],
+
     'guide' => [
         'kicker' => 'Guía de inversión',
         'title' => 'Casas A-Frame de madera — alojamiento turístico de naturaleza en Marruecos',

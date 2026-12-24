@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
@@ -37,18 +37,25 @@ export function NotificationsMenu() {
     getAdminEcho().then((echo) => {
       if (!echo || stop) return;
       channel = `App.Models.User.${user.id}`;
-      echo.private(channel).notification((n: { title?: string; data?: { title?: string } }) => {
+      echo.private(channel).notification(() => {
         qc.invalidateQueries({ queryKey: ['admin', 'notifications'] });
         qc.invalidateQueries({ queryKey: ['admin', 'dashboard'] });
-        const title = n.title ?? n.data?.title;
-        if (title) toast(title, 'info');
       });
     });
     return () => {
       stop = true;
       if (channel) getAdminEcho().then((echo) => echo?.leave(channel!));
     };
-  }, [user, qc, toast]);
+  }, [user, qc]);
+
+  // Show what arrived since the last look, with or without a realtime connection.
+  const seen = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!q.data) return;
+    const known = seen.current;
+    if (known) q.data.data.filter((n) => !n.read_at && !known.has(n.id)).slice(0, 3).forEach((n) => toast(n.data.title, 'info'));
+    seen.current = new Set(q.data.data.map((n) => n.id));
+  }, [q.data, toast]);
 
   const readOne = useMutation({
     mutationFn: (id: string) => api.post(`admin/notifications/${id}/read`),

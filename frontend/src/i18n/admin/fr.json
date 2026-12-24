@@ -40,7 +40,10 @@
     "group_team": "Équipe",
     "suppliers": "Fournisseurs",
     "supplier_invoices": "Factures fournisseurs",
-    "team": "Équipe"
+    "team": "Équipe",
+    "group_planning": "Organisation",
+    "calendar": "Calendrier",
+    "tasks": "Tâches"
   },
   "common": {
     "add": "Ajouter",
@@ -167,7 +170,9 @@
       "navigation": "Aller à",
       "suppliers": "Fournisseurs",
       "supplier_invoices": "Factures fournisseurs",
-      "team": "Équipe"
+      "team": "Équipe",
+      "tasks": "Tâches",
+      "events": "Événements"
     }
   },
   "dashboard": {
@@ -1062,6 +1067,10 @@
       "team": {
         "view": "Voir les fiches de l’équipe, salaires compris",
         "manage": "Gérer les fiches de l’équipe"
+      },
+      "planning": {
+        "use": "Utiliser le calendrier partagé et ses tâches",
+        "manage": "Voir et modifier les tâches et événements partagés de tous"
       }
     }
   },
@@ -1246,6 +1255,28 @@
       "month": "mois",
       "day": "jour",
       "hour": "heure"
+    },
+    "event_type": {
+      "meeting": "Rendez-vous",
+      "site_visit": "Visite de chantier",
+      "call": "Appel",
+      "delivery": "Livraison",
+      "other": "Autre",
+      "task": "Tâche",
+      "lead_meeting": "Rendez-vous demandé par un prospect",
+      "invoice_due": "Facture client à encaisser",
+      "supplier_due": "Facture fournisseur à payer"
+    },
+    "task_status": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminées"
+    },
+    "task_priority": {
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute",
+      "urgent": "Urgente"
     }
   },
   "suppliers": {
@@ -1347,6 +1378,92 @@
       "user_id": "Compte du tableau de bord",
       "projects": "Chantiers",
       "notes": "Notes internes"
+    }
+  },
+  "planning": {
+    "calendar_sub": "Rendez-vous, visites, tâches et échéances de l’équipe.",
+    "tasks_sub": "Les tâches que vous avez créées ou reçues.",
+    "tasks_sub_all": "Les tâches de toute l’équipe.",
+    "new_event": "Nouvel événement",
+    "new_task": "Nouvelle tâche",
+    "event_placeholder": "ex. Visite du terrain à Tafetacht",
+    "task_placeholder": "ex. Commander le bois",
+    "today": "Aujourd’hui",
+    "view": "Affichage",
+    "views": {
+      "month": "Mois",
+      "week": "Semaine",
+      "list": "Liste"
+    },
+    "only_mine": "Seulement les miens",
+    "show": {
+      "event": "Événements",
+      "task": "Tâches",
+      "date": "Échéances et demandes de rendez-vous"
+    },
+    "more": "+ {{n}} autres",
+    "nothing": "Rien ce jour-là.",
+    "nothing_list": "Rien dans les {{n}} prochains jours.",
+    "all_day": "Toute la journée",
+    "end_before_start": "La fin est avant le début.",
+    "private": "Privé",
+    "private_hint": "Seuls vous et les participants voient cet événement.",
+    "shared_hint": "Toute l’équipe voit cet événement.",
+    "organiser": "Créé par {{name}}",
+    "created_by": "Créée par {{name}}, {{date}}",
+    "delete_event": "Supprimer cet événement ?",
+    "delete_event_text": "Les participants seront prévenus dans leurs notifications.",
+    "delete_task": "Supprimer cette tâche ?",
+    "status_only": "Cette tâche a été créée par {{name}}. Vous pouvez changer son statut.",
+    "nobody": "Personne",
+    "everyone": "Tout le monde",
+    "assigned_to_me": "Mes tâches",
+    "all_priorities": "Toutes les priorités",
+    "only_overdue": "En retard",
+    "overdue": "en retard",
+    "search_tasks": "Chercher une tâche…",
+    "start": "Commencer",
+    "finish": "Terminer",
+    "reopen": "Rouvrir",
+    "empty": {
+      "todo": "Aucune tâche à faire",
+      "in_progress": "Aucune tâche en cours",
+      "done": "Aucune tâche terminée"
+    },
+    "my_events": "Mes 7 prochains jours",
+    "my_tasks": "Mes tâches",
+    "no_events": "Aucun événement prévu.",
+    "no_open_task": "Aucune tâche ouverte.",
+    "no_date": "Sans échéance",
+    "loading": "Chargement…",
+    "reminder": {
+      "none": "Aucun rappel",
+      "at_start": "Au début",
+      "same_day": "Le jour même",
+      "minutes": "{{n}} min avant",
+      "hours": "{{n}} h avant",
+      "days": "{{n}} j avant",
+      "weeks": "{{n}} sem. avant",
+      "hint": "Les participants le voient dans les notifications du tableau de bord, tant qu’il est ouvert."
+    },
+    "fields": {
+      "title": "Titre",
+      "type": "Type",
+      "from": "Début",
+      "from_time": "Heure de début",
+      "to": "Fin",
+      "to_time": "Heure de fin",
+      "location": "Lieu",
+      "participants": "Participants",
+      "reminder": "Rappel",
+      "client": "Client",
+      "project": "Chantier",
+      "lead": "Prospect",
+      "description": "Description",
+      "status": "Statut",
+      "priority": "Priorité",
+      "due_date": "Échéance",
+      "assigned_to": "Responsable"
     }
   }
 }

@@ -4,6 +4,8 @@ return [
     'name' => 'A-FRAME DREAM',
     'locales' => ['fr', 'ar', 'en', 'es'],
     'default_locale' => 'fr',
+    // Where the company works: decides what "today" is and how times are written in notifications.
+    'timezone' => 'Africa/Casablanca',
     // How long a CDN may keep public content before it looks for a newer version (0: never keeps it).
     'cdn_cache_seconds' => env('CDN_CACHE_SECONDS', 0),
     // Prepare the database during the first request instead of before the start (see PrepareDatabase).

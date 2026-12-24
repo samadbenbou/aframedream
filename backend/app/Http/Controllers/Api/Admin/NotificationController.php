@@ -3,14 +3,16 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\PlanningNotifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, PlanningNotifier $planning): JsonResponse
     {
         $user = $request->user();
+        $planning->remind($user);
         $items = $user->notifications()->when($request->boolean('unread'), fn ($q) => $q->whereNull('read_at'))
             ->latest()->limit(min(100, (int) $request->query('limit', 30)))->get()
             ->map(fn ($n) => [

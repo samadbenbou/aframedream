@@ -14,6 +14,8 @@ const Login = lazy(() => import('./pages/Login'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Overview = lazy(() => import('./pages/Overview'));
+const Calendar = lazy(() => import('./pages/planning/Calendar'));
+const Tasks = lazy(() => import('./pages/planning/Tasks'));
 const Leads = lazy(() => import('./pages/crm/Leads'));
 const LeadDetail = lazy(() => import('./pages/crm/LeadDetail'));
 const Clients = lazy(() => import('./pages/crm/Clients'));
@@ -97,6 +99,8 @@ function Shell() {
             <AdminLayout>
               <Routes>
                 <Route index element={<Guard ability="dashboard.view"><Overview /></Guard>} />
+                <Route path="calendar" element={<Guard ability="planning.use"><Calendar /></Guard>} />
+                <Route path="tasks" element={<Guard ability="planning.use"><Tasks /></Guard>} />
                 <Route path="leads" element={<Guard ability="crm.view"><Leads /></Guard>} />
                 <Route path="leads/:id" element={<Guard ability="crm.view"><LeadDetail /></Guard>} />
                 <Route path="clients" element={<Guard ability="crm.view"><Clients /></Guard>} />

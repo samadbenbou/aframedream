@@ -40,7 +40,10 @@
     "group_team": "Team",
     "suppliers": "Suppliers",
     "supplier_invoices": "Supplier invoices",
-    "team": "Team"
+    "team": "Team",
+    "group_planning": "Planning",
+    "calendar": "Calendar",
+    "tasks": "Tasks"
   },
   "common": {
     "add": "Add",
@@ -167,7 +170,9 @@
       "navigation": "Go to",
       "suppliers": "Suppliers",
       "supplier_invoices": "Supplier invoices",
-      "team": "Team"
+      "team": "Team",
+      "tasks": "Tasks",
+      "events": "Events"
     }
   },
   "dashboard": {
@@ -1062,6 +1067,10 @@
       "team": {
         "view": "View staff records, including pay",
         "manage": "Manage staff records"
+      },
+      "planning": {
+        "use": "Use the shared calendar and own tasks",
+        "manage": "See and edit everyone’s tasks and shared events"
       }
     }
   },
@@ -1246,6 +1255,28 @@
       "month": "month",
       "day": "day",
       "hour": "hour"
+    },
+    "event_type": {
+      "meeting": "Meeting",
+      "site_visit": "Site visit",
+      "call": "Call",
+      "delivery": "Delivery",
+      "other": "Other",
+      "task": "Task",
+      "lead_meeting": "Meeting requested by a lead",
+      "invoice_due": "Client invoice due",
+      "supplier_due": "Supplier invoice to pay"
+    },
+    "task_status": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "task_priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
     }
   },
   "suppliers": {
@@ -1347,6 +1378,92 @@
       "user_id": "Dashboard account",
       "projects": "Projects",
       "notes": "Internal notes"
+    }
+  },
+  "planning": {
+    "calendar_sub": "The team’s meetings, visits, tasks and due dates.",
+    "tasks_sub": "The tasks you created or received.",
+    "tasks_sub_all": "The tasks of the whole team.",
+    "new_event": "New event",
+    "new_task": "New task",
+    "event_placeholder": "e.g. Land visit in Tafetacht",
+    "task_placeholder": "e.g. Order the wood",
+    "today": "Today",
+    "view": "View",
+    "views": {
+      "month": "Month",
+      "week": "Week",
+      "list": "List"
+    },
+    "only_mine": "Only mine",
+    "show": {
+      "event": "Events",
+      "task": "Tasks",
+      "date": "Due dates and meeting requests"
+    },
+    "more": "+ {{n}} more",
+    "nothing": "Nothing on this day.",
+    "nothing_list": "Nothing in these {{n}} days.",
+    "all_day": "All day",
+    "end_before_start": "The end is before the start.",
+    "private": "Private",
+    "private_hint": "Only you and the participants see this event.",
+    "shared_hint": "The whole team sees this event.",
+    "organiser": "Created by {{name}}",
+    "created_by": "Created by {{name}}, {{date}}",
+    "delete_event": "Delete this event?",
+    "delete_event_text": "The participants will be told in their notifications.",
+    "delete_task": "Delete this task?",
+    "status_only": "This task was created by {{name}}. You can change its status.",
+    "nobody": "Nobody",
+    "everyone": "Everyone",
+    "assigned_to_me": "My tasks",
+    "all_priorities": "All priorities",
+    "only_overdue": "Overdue",
+    "overdue": "overdue",
+    "search_tasks": "Search tasks…",
+    "start": "Start",
+    "finish": "Finish",
+    "reopen": "Reopen",
+    "empty": {
+      "todo": "Nothing to do",
+      "in_progress": "Nothing in progress",
+      "done": "Nothing finished yet"
+    },
+    "my_events": "My next 7 days",
+    "my_tasks": "My tasks",
+    "no_events": "No events planned.",
+    "no_open_task": "No open tasks.",
+    "no_date": "No due date",
+    "loading": "Loading…",
+    "reminder": {
+      "none": "No reminder",
+      "at_start": "When it starts",
+      "same_day": "On the day",
+      "minutes": "{{n}} min before",
+      "hours": "{{n}} h before",
+      "days": "{{n}} d before",
+      "weeks": "{{n}} wk before",
+      "hint": "Participants see it in the dashboard’s notifications while the dashboard is open."
+    },
+    "fields": {
+      "title": "Title",
+      "type": "Type",
+      "from": "Start",
+      "from_time": "Start time",
+      "to": "End",
+      "to_time": "End time",
+      "location": "Location",
+      "participants": "Participants",
+      "reminder": "Reminder",
+      "client": "Client",
+      "project": "Project",
+      "lead": "Lead",
+      "description": "Description",
+      "status": "Status",
+      "priority": "Priority",
+      "due_date": "Due date",
+      "assigned_to": "Assigned to"
     }
   }
 }

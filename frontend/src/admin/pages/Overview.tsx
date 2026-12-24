@@ -13,6 +13,7 @@ import { useAdminLocale } from '../core/locale';
 import { compactMoney, money, monthLabel, num, relativeTime } from '../core/format';
 import { Card, CardHeader, EmptyState, ErrorState, PageHeader, Select, Skeleton } from '../components/ui';
 import { StatusBadge } from '../components/StatusBadge';
+import { MyDay } from './planning/MyDay';
 import { AreaSeries, Bars, Donut, HBars } from '../components/LazyCharts';
 
 function Kpi({ label, value, icon, to, hint, title, tone = 'default' }: { label: string; value: ReactNode; icon: ReactNode; to?: string; hint?: ReactNode; title?: string; tone?: 'default' | 'accent' }) {
@@ -92,6 +93,8 @@ export default function Overview() {
             <Kpi label={t('dashboard.kpi.outstanding')} value={compactMoney(Number(k!.outstanding_amount), cur, locale)} title={money(k!.outstanding_amount, cur, locale)} icon={<Banknote className="h-[18px] w-[18px]" />} to="/admin/invoices?status=issued" />
             <Kpi label={t('dashboard.kpi.active_projects')} value={num(k!.active_projects, locale)} icon={<HardHat className="h-[18px] w-[18px]" />} to="/admin/client-projects" />
           </section>
+
+          {can('planning.use') && <MyDay />}
 
           <div className="mt-6 grid gap-5 xl:grid-cols-3">
             <div className="xl:col-span-2">

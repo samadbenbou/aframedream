@@ -190,6 +190,13 @@ Response `201`:
 * `GET /admin/team-members?search=&department=&status=&contract_type=&client_project_id=`; `POST`; `PUT|DELETE /admin/team-members/{id}`
 `TeamMember = { id, reference, full_name, job_title, department, contract_type, status, email, phone, city, address, national_id, cnss_number, hire_date, end_date, pay_amount, pay_period, emergency_contact, notes, user: {id, name, role}|null, projects: [{id, name, status}] }` — write `user_id` and `project_ids`.
 
+### Calendar and tasks (`planning.use`; `planning.manage` also sees and edits everyone's tasks and shared events)
+* `GET /admin/calendar?from=&to=&mine=` (100 days at most) → `{data: {events: [CalendarEvent], tasks: [Task], dates: [{kind: lead_meeting|invoice_due|supplier_due, id, at, title, url}]}}`. `dates` holds only what the reader's role may see. Timed records up to a day outside the period are included, because the reader's time zone is not known.
+* `POST /admin/calendar-events`; `GET|PUT|DELETE /admin/calendar-events/{id}`. Send the whole event: `{title, type, all_day, starts_at, ends_at, location?, description?, is_private?, reminder_minutes?, participant_ids?, client_id?, lead_id?, client_project_id?}`. Times carry their offset; all-day events use `YYYY-MM-DD`, last day included. The creator is the only participant when `participant_ids` is missing. Private events are visible to their creator and participants only, whatever the role.
+* `GET /admin/tasks?search=&status=todo|in_progress|done|open&assigned_to=me|none|{id}&priority=&overdue=1&client_id=&lead_id=&client_project_id=`; `POST`; `GET|PUT|DELETE /admin/tasks/{id}`. People see the tasks they created or received; the person who received a task can change only its `status`.
+* Both carry `can_edit`. `client`, `lead` and `client_project` are only sent to, and only accepted from, people with `crm.view`.
+* Event reminders are created when a participant's dashboard asks for its notifications (every minute while open). `tasks:notify-due` announces the tasks due today, once a day.
+
 ### CMS (admin) — raw translations
 Admin CMS endpoints return translatable fields as objects `{fr, ar, en, es}` plus `published_locales: string[]`, `status`,
 and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title present).

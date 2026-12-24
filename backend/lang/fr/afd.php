@@ -106,6 +106,18 @@ return [
         'visitor' => 'Visiteur',
     ],
 
+    'planning' => [
+        'event_invited' => 'Invitation : :title',
+        'event_moved' => 'Événement modifié : :title',
+        'event_cancelled' => 'Événement annulé : :title',
+        'event_reminder' => 'Rappel : :title',
+        'task_assigned' => 'Nouvelle tâche : :title',
+        'task_done' => 'Tâche terminée : :title',
+        'task_due' => 'Tâche à terminer aujourd’hui : :title',
+        'due' => 'Échéance : :date',
+        'all_day' => 'toute la journée',
+    ],
+
     'guide' => [
         'kicker' => 'Guide d’investissement',
         'title' => 'Maisons A-Frame en bois — hébergement touristique nature au Maroc',

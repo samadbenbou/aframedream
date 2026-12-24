@@ -188,6 +188,23 @@ export interface TeamMember {
   user?: { id: number; name: string; role: Role } | null; projects?: Array<{ id: number; name: string; status: ClientProjectStatus }>;
 }
 
+export type TaskStatus = 'todo' | 'in_progress' | 'done';
+/** Links are only sent to people who may open the CRM. */
+export interface CrmLinks { client?: { id: number; display_name: string } | null; lead?: { id: number; name: string } | null; client_project?: { id: number; name: string } | null }
+export interface Task extends CrmLinks {
+  id: number; title: string; description: string | null; status: TaskStatus; priority: 'low' | 'normal' | 'high' | 'urgent'; due_date: string | null; is_overdue: boolean;
+  completed_at: string | null; assigned_to: { id: number; name: string } | null; created_by: { id: number; name: string } | null; created_at: string; can_edit: boolean;
+}
+export interface CalendarEvent extends CrmLinks {
+  id: number; title: string; type: string; all_day: boolean;
+  /** ISO time, or YYYY-MM-DD for an all-day event (last day included). */
+  starts_at: string; ends_at: string;
+  location: string | null; description: string | null; is_private: boolean; reminder_minutes: number | null;
+  participants: Array<{ id: number; name: string }>; created_by: { id: number; name: string } | null; can_edit: boolean;
+}
+export interface CalendarDate { kind: 'lead_meeting' | 'invoice_due' | 'supplier_due'; id: number; at: string; title: string; url: string }
+export interface CalendarData { events: CalendarEvent[]; tasks: Task[]; dates: CalendarDate[] }
+
 export interface AdminConversation {
   id: number; visitor_name: string | null; visitor_email: string | null; visitor_phone?: string | null; locale: Locale; status: 'open' | 'closed';
   unread_for_staff: number; last_message_at: string | null; latest_message: ChatMessage | null;
@@ -218,6 +235,7 @@ export interface AppNotification { id: string; type: string; data: { title: stri
 export interface AdminMeta {
   roles: Role[]; abilities: Record<string, string>; role_abilities: Record<Role, string[]>;
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
+  planning: { event_types: string[]; task_statuses: TaskStatus[]; priorities: string[] };
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
   supplier_categories: string[]; supplier_invoice_statuses: string[];
   team: { departments: string[]; contract_types: string[]; statuses: string[]; pay_periods: string[] };

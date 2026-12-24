@@ -17,6 +17,7 @@ import { whatsappLink } from '../../core/utils';
 import { Button, Card, CardHeader, Dl, ErrorState, Field, Input, Modal, PageHeader, Select, Skeleton, Textarea, buttonClass, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { WhatsAppIcon } from '@/components/icons/Social';
+import { LinkedTasks } from '../planning/LinkedTasks';
 import { LeadForm } from './LeadForm';
 
 const ACTIVITY_TYPES = ['note', 'call', 'email', 'meeting', 'whatsapp'] as const;
@@ -104,6 +105,8 @@ export default function LeadDetail() {
               <div className="mt-5 rounded-md border border-line bg-ivory/60 p-4 text-[13.5px] leading-relaxed whitespace-pre-wrap dark:border-night-3 dark:bg-night/40" dir="auto">{lead.message}</div>
             )}
           </Card>
+
+          <LinkedTasks field="lead_id" id={lead.id} />
 
           <Card>
             <CardHeader title={t('leads.sections.activity')} subtitle={t('leads.activity_sub')} />
