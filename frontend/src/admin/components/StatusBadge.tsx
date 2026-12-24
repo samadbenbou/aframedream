@@ -9,6 +9,7 @@ const TONES: Record<string, Record<string, Tone>> = {
   team_status: { active: 'success', on_leave: 'warning', left: 'neutral' },
   project_status: { planning: 'sand', in_progress: 'info', on_hold: 'warning', completed: 'success', cancelled: 'neutral' },
   content_status: { draft: 'neutral', published: 'success', archived: 'sand' },
+  task_priority: { low: 'neutral', normal: 'sand', high: 'warning', urgent: 'danger' },
   lead_type: { client: 'taupe', investor: 'sage' },
   chat_status: { open: 'success', closed: 'neutral' },
 };

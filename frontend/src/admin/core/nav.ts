@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BarChart3, BookOpen, Briefcase, Building2, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers,
-  LayoutDashboard, LayoutTemplate, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, HardHat, ReceiptText, Truck,
+  BarChart3, BookOpen, Briefcase, Building2, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers,
+  LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, HardHat, ReceiptText, Truck,
 } from 'lucide-react';
 
 export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat'; end?: boolean }
@@ -9,6 +9,13 @@ export interface NavGroup { key: string; items: NavItem[] }
 
 export const NAV: NavGroup[] = [
   { key: 'main', items: [{ key: 'overview', to: '/admin', icon: LayoutDashboard, ability: 'dashboard.view', end: true }] },
+  {
+    key: 'planning',
+    items: [
+      { key: 'calendar', to: '/admin/calendar', icon: CalendarDays, ability: 'planning.use' },
+      { key: 'tasks', to: '/admin/tasks', icon: ListChecks, ability: 'planning.use' },
+    ],
+  },
   {
     key: 'crm',
     items: [
@@ -71,7 +78,7 @@ export const NAV: NavGroup[] = [
 
 /** Segment → nav label key (for breadcrumbs). */
 export const SEGMENT_LABELS: Record<string, string> = {
-  leads: 'nav.leads', clients: 'nav.clients', 'client-projects': 'nav.client_projects', quotations: 'nav.quotations',
+  calendar: 'nav.calendar', tasks: 'nav.tasks', leads: 'nav.leads', clients: 'nav.clients', 'client-projects': 'nav.client_projects', quotations: 'nav.quotations',
   invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
   blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
   media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', settings: 'nav.settings',

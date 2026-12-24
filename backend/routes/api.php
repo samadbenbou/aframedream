@@ -69,6 +69,16 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('notifications/read-all', [Admin\NotificationController::class, 'readAll']);
         Route::post('notifications/{id}/read', [Admin\NotificationController::class, 'read']);
 
+        // Calendar and tasks (who may open or edit each record is decided in the controllers)
+        Route::middleware('ability:planning.use')->group(function () {
+            Route::get('calendar', [Admin\CalendarController::class, 'index']);
+            Route::get('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'show']);
+            Route::post('calendar-events', [Admin\CalendarController::class, 'store']);
+            Route::put('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'update']);
+            Route::delete('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'destroy']);
+            Route::apiResource('tasks', Admin\TaskController::class);
+        });
+
         // CRM
         Route::middleware('ability:crm.view')->group(function () {
             Route::get('leads/export', [Admin\LeadController::class, 'export'])->middleware('ability:crm.export');

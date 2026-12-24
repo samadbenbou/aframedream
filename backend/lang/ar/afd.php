@@ -106,6 +106,18 @@ return [
         'visitor' => 'زائر',
     ],
 
+    'planning' => [
+        'event_invited' => 'دعوة: :title',
+        'event_moved' => 'تم تعديل الموعد: :title',
+        'event_cancelled' => 'تم إلغاء الموعد: :title',
+        'event_reminder' => 'تذكير: :title',
+        'task_assigned' => 'مهمة جديدة: :title',
+        'task_done' => 'اكتملت المهمة: :title',
+        'task_due' => 'مهمة مستحقة اليوم: :title',
+        'due' => 'تاريخ الاستحقاق: :date',
+        'all_day' => 'طوال اليوم',
+    ],
+
     'guide' => [
         'kicker' => 'دليل الاستثمار',
         'title' => 'منازل خشبية على شكل A-Frame — إيواء سياحي في قلب الطبيعة بالمغرب',

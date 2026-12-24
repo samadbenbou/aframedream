@@ -16,6 +16,7 @@ class DailyTasksController extends Controller
     {
         Artisan::call('invoices:mark-overdue');
         Artisan::call('guides:prune-links');
+        Artisan::call('tasks:notify-due');
 
         return response()->json(['data' => ['ok' => true]]);
     }

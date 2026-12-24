@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Models\CalendarEvent;
 use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Lead;
@@ -11,6 +12,7 @@ use App\Models\Quotation;
 use App\Models\Service;
 use App\Models\Supplier;
 use App\Models\SupplierInvoice;
+use App\Models\Task;
 use App\Models\TeamMember;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,7 +25,7 @@ class SearchController extends Controller
         $q = trim((string) $request->query('q', ''));
         $user = $request->user();
         $l = $user->locale ?: 'fr';
-        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'services' => [], 'posts' => []];
+        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'tasks' => [], 'events' => [], 'services' => [], 'posts' => []];
         if (mb_strlen($q) < 2) {
             return response()->json(['data' => $empty]);
         }
@@ -67,6 +69,13 @@ class SearchController extends Controller
                 ->orWhere('phone', 'like', $like)->orWhere('reference', 'like', $like))
                 ->orderBy('full_name')->limit(5)->get()
                 ->map(fn ($x) => ['id' => $x->id, 'type' => 'team_member', 'title' => $x->full_name, 'subtitle' => $x->reference.($x->job_title ? ' · '.$x->job_title : ''), 'url' => '/admin/team?search='.urlencode($x->reference)])->all();
+        }
+        if ($user->hasAbility('planning.use')) {
+            $out['tasks'] = Task::query()->visibleTo($user)->where('title', 'like', $like)->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'task', 'title' => $x->title, 'subtitle' => $x->due_date?->toDateString(), 'url' => '/admin/tasks?open='.$x->id])->all();
+            $out['events'] = CalendarEvent::query()->visibleTo($user)->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('location', 'like', $like))
+                ->orderByDesc('starts_at')->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'event', 'title' => $x->title, 'subtitle' => $x->starts_at->toDateString().($x->location ? ' · '.$x->location : ''), 'url' => '/admin/calendar?open='.$x->id])->all();
         }
         if ($user->hasAbility('cms.manage')) {
             $out['services'] = Service::query()->where('title', 'like', $like)->limit(5)->get()
