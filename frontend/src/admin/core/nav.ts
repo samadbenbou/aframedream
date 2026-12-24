@@ -1,10 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BarChart3, BookOpen, Briefcase, Building2, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers,
+  BarChart3, BookOpen, Briefcase, Building2, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers, LifeBuoy, Mail,
   LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, HardHat, ReceiptText, Truck,
 } from 'lucide-react';
 
-export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat'; end?: boolean }
+export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat' | 'messages' | 'tickets'; end?: boolean }
 export interface NavGroup { key: string; items: NavItem[] }
 
 export const NAV: NavGroup[] = [
@@ -65,7 +65,11 @@ export const NAV: NavGroup[] = [
   },
   {
     key: 'communication',
-    items: [{ key: 'chat', to: '/admin/chat', icon: MessagesSquare, ability: 'chat.use', badge: 'chat' }],
+    items: [
+      { key: 'messages', to: '/admin/messages', icon: Mail, ability: 'messages.use', badge: 'messages' },
+      { key: 'tickets', to: '/admin/tickets', icon: LifeBuoy, ability: 'tickets.manage', badge: 'tickets' },
+      { key: 'chat', to: '/admin/chat', icon: MessagesSquare, ability: 'chat.use', badge: 'chat' },
+    ],
   },
   {
     key: 'system',
@@ -81,7 +85,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   calendar: 'nav.calendar', tasks: 'nav.tasks', leads: 'nav.leads', clients: 'nav.clients', 'client-projects': 'nav.client_projects', quotations: 'nav.quotations',
   invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
   blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
-  media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', settings: 'nav.settings',
+  media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', messages: 'nav.messages', tickets: 'nav.tickets', settings: 'nav.settings',
   suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
 };
 

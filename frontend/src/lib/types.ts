@@ -188,6 +188,18 @@ export interface TeamMember {
   user?: { id: number; name: string; role: Role } | null; projects?: Array<{ id: number; name: string; status: ClientProjectStatus }>;
 }
 
+export interface StaffMessage { id: number; body: string | null; deleted: boolean; mine: boolean; author: string | null; created_at: string }
+export interface StaffThread {
+  id: number; is_group: boolean; title: string; name: string | null; members: Array<{ id: number; name: string }>; can_edit: boolean; unread: number;
+  last_message_at: string | null; latest_message: StaffMessage | null; messages?: StaffMessage[]; has_older?: boolean;
+}
+export interface Ticket {
+  id: number; reference: string; subject: string; category: string; priority: string; status: string; source: 'staff' | 'website';
+  name: string; email: string | null; phone: string | null; locale: Locale; client: { id: number; display_name: string } | null;
+  client_project?: { id: number; name: string } | null; assigned_to: { id: number; name: string } | null; last_message_at: string | null; resolved_at: string | null; created_at: string;
+  public_path?: string; messages?: Array<{ id: number; from_client: boolean; is_internal: boolean; body: string; author: string | null; created_at: string }>;
+}
+export interface PublicTicket { reference: string; subject: string; category: string; status: string; created_at: string; messages: Array<{ id: number; mine: boolean; body: string; created_at: string }> }
 export type TaskStatus = 'todo' | 'in_progress' | 'done';
 /** Links are only sent to people who may open the CRM. */
 export interface CrmLinks { client?: { id: number; display_name: string } | null; lead?: { id: number; name: string } | null; client_project?: { id: number; name: string } | null }
@@ -235,6 +247,7 @@ export interface AppNotification { id: string; type: string; data: { title: stri
 export interface AdminMeta {
   roles: Role[]; abilities: Record<string, string>; role_abilities: Record<Role, string[]>;
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
+  ticket: { categories: string[]; statuses: string[] };
   planning: { event_types: string[]; task_statuses: TaskStatus[]; priorities: string[] };
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
   supplier_categories: string[]; supplier_invoice_statuses: string[];

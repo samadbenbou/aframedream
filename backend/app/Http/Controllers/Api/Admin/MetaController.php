@@ -18,6 +18,7 @@ use App\Models\Supplier;
 use App\Models\SupplierInvoice;
 use App\Models\Task;
 use App\Models\TeamMember;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Services\Countries;
 use App\Services\OptionLabels;
@@ -37,6 +38,7 @@ class MetaController extends Controller
             'role_abilities' => config('permissions.roles'),
             'lead' => ['types' => Lead::TYPES, 'sources' => Lead::SOURCES, 'statuses' => Lead::STATUSES],
             'planning' => ['event_types' => CalendarEvent::TYPES, 'task_statuses' => Task::STATUSES, 'priorities' => Task::PRIORITIES],
+            'ticket' => ['categories' => Ticket::CATEGORIES, 'statuses' => Ticket::STATUSES],
             'client_project_statuses' => ClientProject::STATUSES,
             'quotation_statuses' => Quotation::STATUSES,
             'invoice_statuses' => Invoice::STATUSES,

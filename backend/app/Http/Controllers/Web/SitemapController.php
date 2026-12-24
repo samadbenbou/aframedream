@@ -11,7 +11,7 @@ use App\Support\Locales;
 
 class SitemapController extends Controller
 {
-    private const STATIC_PAGES = ['home' => '1.0', 'services' => '0.9', 'investment' => '0.9', 'about' => '0.7', 'projects' => '0.7', 'blog' => '0.6', 'contact' => '0.7', 'quote' => '0.5', 'guide' => '0.5', 'privacy' => '0.2'];
+    private const STATIC_PAGES = ['home' => '1.0', 'services' => '0.9', 'investment' => '0.9', 'about' => '0.7', 'projects' => '0.7', 'blog' => '0.6', 'contact' => '0.7', 'quote' => '0.5', 'guide' => '0.5', 'support' => '0.4', 'privacy' => '0.2'];
 
     public function sitemap()
     {

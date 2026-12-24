@@ -325,6 +325,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://aframedream.vercel.app/fr/support</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aframedream.vercel.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aframedream.vercel.app/ar/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aframedream.vercel.app/en/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aframedream.vercel.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aframedream.vercel.app/fr/support"/>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://aframedream.vercel.app/ar/support</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aframedream.vercel.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aframedream.vercel.app/ar/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aframedream.vercel.app/en/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aframedream.vercel.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aframedream.vercel.app/fr/support"/>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://aframedream.vercel.app/en/support</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aframedream.vercel.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aframedream.vercel.app/ar/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aframedream.vercel.app/en/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aframedream.vercel.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aframedream.vercel.app/fr/support"/>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://aframedream.vercel.app/es/support</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aframedream.vercel.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aframedream.vercel.app/ar/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aframedream.vercel.app/en/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aframedream.vercel.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aframedream.vercel.app/fr/support"/>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://aframedream.vercel.app/fr/politique-de-confidentialite</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://aframedream.vercel.app/fr/politique-de-confidentialite"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://aframedream.vercel.app/ar/privacy-policy"/>

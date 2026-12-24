@@ -27,6 +27,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const QuotePage = lazy(() => import('./pages/QuotePage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const SupportPage = lazy(() => import('./pages/SupportPage'));
+const TicketPage = lazy(() => import('./pages/TicketPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
@@ -114,6 +116,8 @@ export default function SiteApp() {
               <Route path={seg('quote')} element={<QuotePage />} />
               <Route path={seg('guide')} element={<GuidePage />} />
               <Route path={seg('privacy')} element={<PrivacyPage />} />
+              <Route path={seg('support')} element={<SupportPage />} />
+              <Route path={`${seg('support')}/:slug`} element={<TicketPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

@@ -252,7 +252,8 @@
       "blog": "Blog",
       "contact": "Contact",
       "quote": "Request a quote",
-      "guide": "Investment guide"
+      "guide": "Investment guide",
+      "support": "Client support"
     },
     "description": "Thoughtfully designed wooden spaces, inspired by nature and built for living.",
     "legalNote": "Market data shown on this website are official national statistics and do not prejudge the results of any particular investment."
@@ -687,5 +688,44 @@
     "messageOptions": "Options: {{options}}.",
     "invest": "Would you rather invest in our rental cabins?",
     "investLink": "See the investment"
+  },
+  "support": {
+    "title": "Client support",
+    "subtitle": "A question or a problem with your cabin, pool or installations? Write to us here.",
+    "formTitle": "Send a request",
+    "formSubtitle": "You will get a personal page to read our replies and write back.",
+    "category": "Type of request",
+    "categories": {
+      "question": "Question",
+      "defect": "Defect or warranty",
+      "maintenance": "Maintenance",
+      "billing": "Billing",
+      "other": "Other"
+    },
+    "subject": "Subject",
+    "messagePlaceholder": "Describe the situation: where, since when…",
+    "submit": "Send request",
+    "sent": "Thank you, your request is registered.",
+    "sentBody": "Our replies will appear on your page. Keep its link: we do not send an email.",
+    "openTicket": "Open my page",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "keepLink": "Keep this link to come back here. Share it only with people you trust.",
+    "urgent": "Is it urgent?",
+    "urgentBody": "Call us or write to us on WhatsApp.",
+    "status": {
+      "open": "Received",
+      "in_progress": "In progress",
+      "waiting": "Waiting for your reply",
+      "resolved": "Resolved"
+    },
+    "you": "You",
+    "reply": "Your message",
+    "send": "Send",
+    "reopenHint": "Writing a message reopens the request.",
+    "noMessage": "No messages yet.",
+    "notFound": "Request not found",
+    "notFoundBody": "Check that the link is complete, or send a new request.",
+    "newTicket": "New request"
   }
 }

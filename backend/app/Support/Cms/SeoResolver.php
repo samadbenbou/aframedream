@@ -62,6 +62,13 @@ final class SeoResolver
                 break;
             }
         }
+        if ($page === 'support' && $slug !== null && count($segments) === 3) {
+            // A client's own ticket: its address is a secret, so nothing here repeats it.
+            $result['noindex'] = true;
+            $result['canonical'] = $base.'/'.$locale.'/'.$segment;
+
+            return $result;
+        }
         if ($page === null || count($segments) > 3 || ($slug !== null && ! in_array($page, ['services', 'projects', 'blog'], true))) {
             $result['status'] = 404;
             $result['noindex'] = true;

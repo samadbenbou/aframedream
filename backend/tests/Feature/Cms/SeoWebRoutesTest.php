@@ -87,4 +87,11 @@ class SeoWebRoutesTest extends TestCase
         $robots = $this->get('/robots.txt')->assertOk()->getContent();
         $this->assertStringContainsString('User-agent: *', $robots);
     }
+
+    public function test_the_address_of_a_ticket_stays_out_of_search_engines(): void
+    {
+        $token = str_repeat('a', 48);
+        $this->get("/fr/support/$token")->assertOk()->assertSee('noindex', false)->assertDontSee($token);
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/support', false);
+    }
 }

@@ -14,6 +14,7 @@ import { whatsappLink } from '../../core/utils';
 import { Button, Card, CardHeader, Dl, ErrorState, PageHeader, ProgressBar, Skeleton, buttonClass, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { WhatsAppIcon } from '@/components/icons/Social';
+import { ClientTickets } from '../tickets/ClientTickets';
 import { LinkedTasks } from '../planning/LinkedTasks';
 import { ClientForm } from './ClientForm';
 
@@ -82,6 +83,7 @@ export default function ClientDetail() {
         </Card>
         <div className="space-y-5">
           <LinkedTasks field="client_id" id={c.id} />
+          <ClientTickets id={c.id} />
           <Card>
             <CardHeader title={t('nav.client_projects')} actions={can('crm.manage') && <Link className="text-[12.5px] text-taupe hover:underline" to={`/admin/client-projects?client_id=${c.id}&new=1`}>{t('common.add')}</Link>} />
             {!c.projects?.length ? <p className="text-[13px] text-taupe">{t('projects_erp.empty')}</p> : (

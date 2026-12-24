@@ -23,6 +23,8 @@ return [
         'team.manage' => 'Create / edit / delete staff records',
         'cms.manage' => 'Manage website content (pages, services, projects, blog, FAQ, gallery, media)',
         'guides.manage' => 'Manage investment guide PDFs and view download statistics',
+        'messages.use' => 'Exchange private messages with colleagues',
+        'tickets.manage' => 'Answer and manage support tickets',
         'chat.use' => 'Answer live-chat conversations',
         'settings.manage' => 'Edit company, contact, social and document settings',
         'users.manage' => 'Manage staff accounts and roles',
@@ -31,13 +33,13 @@ return [
     'roles' => [
         'admin' => ['*'],
         'manager' => [
-            'dashboard.view', 'planning.use', 'planning.manage', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view',
+            'dashboard.view', 'planning.use', 'planning.manage', 'messages.use', 'tickets.manage', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view',
             'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view', 'team.manage',
             'cms.manage', 'guides.manage', 'chat.use', 'settings.manage',
         ],
-        'sales' => ['dashboard.view', 'planning.use', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view', 'purchases.view', 'chat.use', 'guides.manage'],
-        'marketing' => ['dashboard.view', 'planning.use', 'crm.view', 'crm.export', 'cms.manage', 'guides.manage', 'chat.use'],
-        'accountant' => ['dashboard.view', 'planning.use', 'crm.view', 'quotes.view', 'quotes.manage', 'invoices.view', 'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view'],
-        'editor' => ['dashboard.view', 'planning.use', 'cms.manage', 'guides.manage'],
+        'sales' => ['dashboard.view', 'planning.use', 'messages.use', 'tickets.manage', 'crm.view', 'crm.manage', 'crm.export', 'quotes.view', 'quotes.manage', 'invoices.view', 'purchases.view', 'chat.use', 'guides.manage'],
+        'marketing' => ['dashboard.view', 'planning.use', 'messages.use', 'crm.view', 'crm.export', 'cms.manage', 'guides.manage', 'chat.use'],
+        'accountant' => ['dashboard.view', 'planning.use', 'messages.use', 'crm.view', 'quotes.view', 'quotes.manage', 'invoices.view', 'invoices.manage', 'purchases.view', 'purchases.manage', 'team.view'],
+        'editor' => ['dashboard.view', 'planning.use', 'messages.use', 'cms.manage', 'guides.manage'],
     ],
 ];

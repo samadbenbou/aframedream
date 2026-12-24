@@ -45,7 +45,7 @@ export function Footer() {
           <nav className="md:col-span-4 lg:col-span-2" aria-label={t('footer.company')}>
             <h2 className="h6 text-glow">{t('footer.company')}</h2>
             <ul className="mt-6 space-y-3 text-base">
-              {(['about', 'projects', 'investment', 'blog', 'contact', 'quote', 'guide'] as const).map((k) => (
+              {(['about', 'projects', 'investment', 'blog', 'contact', 'support', 'quote', 'guide'] as const).map((k) => (
                 <li key={k}><Link to={path(k)} className="text-mist-dim transition-colors hover:text-mist">{t(`footer.links.${k}`)}</Link></li>
               ))}
             </ul>

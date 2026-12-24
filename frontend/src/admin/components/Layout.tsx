@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import type { AdminConversation, Paginated } from '@/lib/types';
 import { useAuth } from '../core/auth';
 import { useT } from '../core/i18n';
+import { useBadges, useMessageAlert } from '../core/badges';
 import { NAV, SEGMENT_LABELS } from '../core/nav';
 import { useBreadcrumbCtx } from '../core/breadcrumbs';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -34,7 +35,7 @@ export function useUnreadChats() {
 function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const { t } = useT();
   const { can } = useAuth();
-  const unread = useUnreadChats().data ?? 0;
+  const counts = { chat: useUnreadChats().data ?? 0, messages: 0, tickets: 0, ...useBadges().data };
   return (
     <nav aria-label={t('nav.main')} className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">
       {NAV.map((group) => {
@@ -49,7 +50,7 @@ function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
             <ul className="space-y-0.5">
               {items.map((item) => {
                 const Icon = item.icon;
-                const badge = item.badge === 'chat' && unread > 0 ? unread : null;
+                const badge = item.badge && counts[item.badge] > 0 ? counts[item.badge] : null;
                 return (
                   <li key={item.key}>
                     <NavLink
@@ -137,6 +138,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, [collapsed]);
+  useMessageAlert();
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

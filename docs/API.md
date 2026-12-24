@@ -104,6 +104,10 @@ Response `201`:
 ### `GET /investment-guide/availability` → `{data: {available: bool, locales: ["fr","en"]}}`
 ### `GET /investment-guide/download/{token}` → streams the PDF (`Content-Disposition: attachment`). 410 if expired or exhausted, 404 if unknown.
 
+### Support tickets (client)
+* `POST /support/tickets` `{full_name, email, phone?, category: question|defect|maintenance|billing|other, subject, message, consent: true, privacy_version, website: ""}` → `201 {data: {reference, token}}`
+* `GET /support/tickets/{token}` → `{data: {reference, subject, category, status, created_at, messages: [{id, mine, body, created_at}]}}`, without internal notes; `POST …/messages` `{body}` answers and reopens the ticket. The token is the only key: the website shows the ticket at `/{locale}/support/{token}`.
+
 ### Live chat (visitor)
 * `POST /chat/conversations` `{ name?, email?, phone?, locale, message, page_url?, website: "" }` → `201 {data: {token, conversation: ChatConversation, messages: [ChatMessage]}}`
 * `GET /chat/conversations/{token}` → `{data: {conversation, messages}}`
@@ -196,6 +200,18 @@ Response `201`:
 * `GET /admin/tasks?search=&status=todo|in_progress|done|open&assigned_to=me|none|{id}&priority=&overdue=1&client_id=&lead_id=&client_project_id=`; `POST`; `GET|PUT|DELETE /admin/tasks/{id}`. People see the tasks they created or received; the person who received a task can change only its `status`.
 * Both carry `can_edit`. `client`, `lead` and `client_project` are only sent to, and only accepted from, people with `crm.view`.
 * Event reminders are created when a participant's dashboard asks for its notifications (every minute while open). `tasks:notify-due` announces the tasks due today, once a day.
+
+### Messages between staff (`messages.use`)
+Only the members of a conversation can open it, whatever their role; for everyone else it answers 404. There is no socket on the live site: the dashboard polls.
+* `GET /admin/badges` (any signed-in user) → `{data: {messages, tickets}}`: unread messages and tickets to answer
+* `GET /admin/staff-threads`; `POST` `{user_ids, name?}` — one person and no name returns the existing conversation of that pair, or creates it; otherwise a group
+* `GET /admin/staff-threads/{id}?limit=` → conversation, `messages` (oldest first), `has_older`; `PUT` `{user_ids, name?}` (its author, groups only); `POST …/leave` (groups only)
+* `POST …/{id}/messages` `{body}`; `POST …/{id}/read` `{message_id}` marks everything up to that message as read; `DELETE /admin/staff-messages/{id}` empties one's own message for everyone
+
+### Support tickets (`tickets.manage`)
+* `GET /admin/tickets?search=&status=active|open|in_progress|waiting|resolved&category=&priority=&assigned_to=me|none|{id}&client_id=`; `POST` `{subject, name, message, email?, phone?, locale?, category?, priority?, assigned_to?, client_id?, client_project_id?}` (`message` is kept as an internal note); `GET|PUT|DELETE /admin/tickets/{id}`
+* `POST …/{id}/messages` `{body, is_internal?}` — a reply sets the status to `waiting` and assigns an unassigned ticket to its author; an internal note changes nothing and is never sent to the client's page
+* `public_path` is the client's page. Whoever has it can read and answer the ticket. No e-mail is sent.
 
 ### CMS (admin) — raw translations
 Admin CMS endpoints return translatable fields as objects `{fr, ar, en, es}` plus `published_locales: string[]`, `status`,

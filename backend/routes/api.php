@@ -40,6 +40,13 @@ Route::prefix('v1')->middleware('locale')->group(function () {
     Route::get('investment-guide/download/{token}', [Public\InvestmentGuideController::class, 'download'])
         ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');
 
+    // Support tickets of clients (the token is the key to one ticket)
+    Route::post('support/tickets', [Public\SupportController::class, 'store'])->middleware('throttle:public-forms');
+    Route::middleware('throttle:chat')->where(['token' => '[A-Za-z0-9]{48}'])->group(function () {
+        Route::get('support/tickets/{token}', [Public\SupportController::class, 'show']);
+        Route::post('support/tickets/{token}/messages', [Public\SupportController::class, 'reply']);
+    });
+
     // Visitor live chat
     Route::middleware('throttle:chat')->group(function () {
         Route::post('chat/conversations', [Public\ChatController::class, 'start']);
@@ -77,6 +84,25 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::put('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'update']);
             Route::delete('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'destroy']);
             Route::apiResource('tasks', Admin\TaskController::class);
+        });
+
+        // Messages between staff (members only, checked in the controller)
+        Route::get('badges', [Admin\StaffMessageController::class, 'badges']);
+        Route::middleware('ability:messages.use')->group(function () {
+            Route::get('staff-threads', [Admin\StaffMessageController::class, 'index']);
+            Route::post('staff-threads', [Admin\StaffMessageController::class, 'store']);
+            Route::get('staff-threads/{staffThread}', [Admin\StaffMessageController::class, 'show']);
+            Route::put('staff-threads/{staffThread}', [Admin\StaffMessageController::class, 'update']);
+            Route::post('staff-threads/{staffThread}/leave', [Admin\StaffMessageController::class, 'leave']);
+            Route::post('staff-threads/{staffThread}/messages', [Admin\StaffMessageController::class, 'send']);
+            Route::post('staff-threads/{staffThread}/read', [Admin\StaffMessageController::class, 'read']);
+            Route::delete('staff-messages/{staffMessage}', [Admin\StaffMessageController::class, 'destroyMessage']);
+        });
+
+        // Support tickets
+        Route::middleware('ability:tickets.manage')->group(function () {
+            Route::apiResource('tickets', Admin\TicketController::class);
+            Route::post('tickets/{ticket}/messages', [Admin\TicketController::class, 'reply']);
         });
 
         // CRM

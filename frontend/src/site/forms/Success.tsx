@@ -1,13 +1,20 @@
 import { CircleCheck } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export function SuccessPanel({ title, body, reference, referenceLabel, children }: {
   title: string; body?: string | null; reference?: string | null; referenceLabel?: string; children?: ReactNode;
 }) {
   const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
+  // It takes the place of a longer form, which can leave a phone showing the footer.
+  useEffect(() => {
+    const top = box.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0 || top > window.innerHeight) box.current?.scrollIntoView({ block: 'center' });
+  }, []);
   return (
     <motion.div
+      ref={box}
       role="status"
       aria-live="polite"
       initial={reduce ? false : { opacity: 0, y: 12 }}
