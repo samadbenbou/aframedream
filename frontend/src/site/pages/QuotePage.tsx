@@ -8,6 +8,7 @@ import { PageHero } from '../components/PageHero';
 import { PhotoPanel } from '../components/PhotoPanel';
 import { Reveal } from '../components/Reveal';
 import { ContactActions } from '../components/ContactActions';
+import { cabinMessage } from '../sections/cabin';
 import { LeadForm } from '../forms/LeadForm';
 
 export default function QuotePage() {
@@ -37,7 +38,7 @@ export default function QuotePage() {
             <div className="mt-10 border-t border-white/12 pt-8"><p className="mb-4 text-[15px] text-mist-dim">{t('quote.preferTalk')}</p><ContactActions /></div>
           </Reveal>
           <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.06}>
-            <PhotoPanel className="p-5 sm:p-10"><LeadForm variant="quote" defaultServiceId={serviceId} defaultLocation={params.get('location') ?? undefined} /></PhotoPanel>
+            <PhotoPanel className="p-5 sm:p-10"><LeadForm variant="quote" defaultServiceId={serviceId} defaultLocation={params.get('location') ?? undefined} defaultMessage={cabinMessage(params, t)} /></PhotoPanel>
           </Reveal>
         </div>
       </section>

@@ -31,3 +31,14 @@ export function usePath() {
   const { locale } = useSite();
   return (page: PageKey, slug?: string | null) => localePath(locale, page, slug);
 }
+
+/** English slug of the A-frame service, the same in every language of the API answer. */
+const CABIN_SERVICE = 'a-frame-houses-cabins';
+export const isCabinService = (s: { alternates: Alternates }) => s.alternates.en === CABIN_SERVICE;
+
+/** Page where a visitor chooses a cabin for their own land. */
+export function useCabinPath() {
+  const { site } = useSite();
+  const path = usePath();
+  return path('services', site.navigation.services.find(isCabinService)?.slug);
+}

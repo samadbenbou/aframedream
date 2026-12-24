@@ -5,9 +5,8 @@ import { PanoramaViewer } from './PanoramaViewer';
 import { SIZES, VIEWS, type ViewKey } from './tour';
 
 /** Walk through the A-frame, outside and inside, in each footprint. */
-export function CabinTour() {
+export function CabinTour({ size, onSize }: { size: number; onSize: (size: number) => void }) {
   const { t } = useTranslation('site');
-  const [size, setSize] = useState(8);
   const [view, setView] = useState<ViewKey>('garden');
   const tabs = useRef<HTMLDivElement>(null);
   // On a phone the row of viewpoints is wider than the screen: keep the current one in sight.
@@ -20,7 +19,7 @@ export function CabinTour() {
     <div>
       <div role="group" aria-label={t('investment.tour.sizeLabel')} className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {SIZES.map((s) => (
-          <button key={s} type="button" aria-pressed={s === size} onClick={() => setSize(s)}
+          <button key={s} type="button" aria-pressed={s === size} onClick={() => onSize(s)}
             className={clsx('rounded-2xl border px-4 py-4 sm:px-5 text-start transition-colors', s === size ? 'border-glow bg-glow text-ink' : 'border-white/12 bg-white/[0.06] text-mist hover:bg-white/14')}>
             <span dir="ltr" className="block text-xl font-medium">{s} × {s} m</span>
             <span className={clsx('text-sm sm:text-[15px]', s === size ? 'text-ink/80' : 'text-mist-dim')}>{t('investment.tour.footprint', { area: s * s })}</span>

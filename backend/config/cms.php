@@ -25,11 +25,11 @@ return [
     ],
 
     'pages' => [
-        'home' => ['hero', 'intro', 'about', 'services', 'projects', 'why', 'approach', 'investment', 'gallery', 'blog', 'faq', 'contact_cta'],
+        'home' => ['hero', 'paths', 'intro', 'about', 'services', 'projects', 'why', 'approach', 'investment', 'gallery', 'blog', 'faq', 'contact_cta'],
         'about' => ['hero', 'story', 'mission', 'values', 'team', 'contact_cta'],
         'services' => ['hero', 'contact_cta'],
         'projects' => ['hero', 'contact_cta'],
-        'investment' => ['hero', 'who', 'overview', 'tour', 'location', 'market', 'features', 'gallery', 'process', 'booking', 'faq', 'cta', 'disclaimer'],
+        'investment' => ['hero', 'who', 'overview', 'tour', 'model', 'location', 'market', 'features', 'gallery', 'process', 'booking', 'faq', 'cta', 'disclaimer'],
         'blog' => ['hero'],
         'contact' => ['hero', 'details'],
         'quote' => ['hero'],

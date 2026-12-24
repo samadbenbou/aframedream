@@ -567,6 +567,32 @@
       "loading": "Cargando la vista",
       "retry": "Volver a cargar la vista",
       "note": "Imágenes generadas por ordenador para ilustrar el concepto. La distribución, los acabados, el mobiliario y el entorno son orientativos y se definen con usted en cada proyecto."
+    },
+    "model": {
+      "eyebrow": "El modelo",
+      "title": "Cómo funciona la inversión en alquiler.",
+      "items": [
+        {
+          "title": "Usted participa",
+          "text": "Compra una o varias unidades, coinvierte en el proyecto o aporta un terreno."
+        },
+        {
+          "title": "Nosotros construimos",
+          "text": "Nuestro equipo diseña y construye las cabañas de madera, de 6 × 6 m a 12 × 12 m."
+        },
+        {
+          "title": "La cabaña se alquila",
+          "text": "Recibe a viajeros como alojamiento turístico en la naturaleza."
+        },
+        {
+          "title": "Todo queda por escrito",
+          "text": "Importes, duración y reparto de ingresos figuran en el estudio de inversión y después en un acuerdo firmado. No se promete ninguna rentabilidad."
+        }
+      ]
+    },
+    "ownCabin": {
+      "text": "¿Prefiere una cabaña para usted, en su terreno?",
+      "link": "Elegir mi cabaña"
     }
   },
   "home": {
@@ -623,6 +649,43 @@
       "eyebrow": "Hablemos",
       "title": "Cuéntenos su proyecto.",
       "subtitle": "Una casa, una cabaña, una piscina o un jardín: comparta su idea y le responderemos para organizar una primera conversación."
+    },
+    "paths": {
+      "eyebrow": "Dos maneras de avanzar",
+      "title": "Construya la suya o invierta en las nuestras.",
+      "items": [
+        {
+          "title": "Una A-Frame en su terreno",
+          "text": "¿Tiene una finca o un terreno? Elija un tamaño, de 6 × 6 m a 12 × 12 m, añada sus opciones y reciba un presupuesto."
+        },
+        {
+          "title": "Invertir en nuestras A-Frame de alquiler",
+          "text": "Construimos nuestras propias cabañas, financiadas con inversores, para alquilarlas a viajeros. Visítelas en 3D y hable con nosotros."
+        }
+      ],
+      "cta_primary": "Elegir mi cabaña",
+      "cta_secondary": "Descubrir la inversión"
     }
+  },
+  "cabin": {
+    "eyebrow": "Su cabaña",
+    "title": "Elija el tamaño y las opciones.",
+    "subtitle": "Visite cada tamaño en 3D, marque lo que le interese y solicite un presupuesto para su terreno.",
+    "optionsTitle": "Opciones",
+    "optionsHelp": "Opcional. Podrá cambiarlo todo después.",
+    "options": {
+      "pool": "Piscina",
+      "solar": "Paneles solares",
+      "garden": "Jardín y plantación",
+      "terrace": "Terraza exterior"
+    },
+    "choice": "Su elección",
+    "noOptions": "Sin opciones",
+    "price": "Precio según presupuesto, en función del terreno, los acabados y las opciones.",
+    "cta": "Solicitar presupuesto de esta cabaña",
+    "message": "Casa A-Frame de {{size}} × {{size}} m ({{area}} m² en planta).",
+    "messageOptions": "Opciones: {{options}}.",
+    "invest": "¿Prefiere invertir en nuestras cabañas de alquiler?",
+    "investLink": "Ver la inversión"
   }
 }

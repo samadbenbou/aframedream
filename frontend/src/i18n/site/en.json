@@ -567,6 +567,32 @@
       "loading": "Loading the view",
       "retry": "Load the view again",
       "note": "Computer-generated concept images. Layout, finishes, furniture and surroundings are indicative and are defined with you for each project."
+    },
+    "model": {
+      "eyebrow": "The model",
+      "title": "How the rental investment works.",
+      "items": [
+        {
+          "title": "You take part",
+          "text": "You buy one or more units, co-invest in the project or contribute land."
+        },
+        {
+          "title": "We build",
+          "text": "Our team designs and builds the wooden cabins, from 6 × 6 m to 12 × 12 m."
+        },
+        {
+          "title": "The cabin is rented",
+          "text": "It welcomes travellers as nature tourism accommodation."
+        },
+        {
+          "title": "Everything is in writing",
+          "text": "Amounts, duration and income sharing are set out in the investment study, then in a signed agreement. No return is promised."
+        }
+      ]
+    },
+    "ownCabin": {
+      "text": "Would you rather have a cabin of your own, on your land?",
+      "link": "Choose my cabin"
     }
   },
   "home": {
@@ -623,6 +649,43 @@
       "eyebrow": "Let’s talk",
       "title": "Tell us about your project.",
       "subtitle": "A house, a cabin, a pool or a garden: share your idea and we will get back to you to arrange a first conversation."
+    },
+    "paths": {
+      "eyebrow": "Two ways forward",
+      "title": "Build your own, or invest in ours.",
+      "items": [
+        {
+          "title": "An A-frame on your land",
+          "text": "Do you have a farm or a plot? Choose a size from 6 × 6 m to 12 × 12 m, add your options and get a quote."
+        },
+        {
+          "title": "Invest in our rental A-frames",
+          "text": "We build our own cabins, funded with investors, to rent them to travellers. Visit them in 3D and talk it through with us."
+        }
+      ],
+      "cta_primary": "Choose my cabin",
+      "cta_secondary": "Discover the investment"
     }
+  },
+  "cabin": {
+    "eyebrow": "Your cabin",
+    "title": "Choose the size and the options.",
+    "subtitle": "Visit each size in 3D, tick what interests you, then request a quote for your land.",
+    "optionsTitle": "Options",
+    "optionsHelp": "Optional. You can change everything later.",
+    "options": {
+      "pool": "Swimming pool",
+      "solar": "Solar panels",
+      "garden": "Garden and planting",
+      "terrace": "Outdoor terrace"
+    },
+    "choice": "Your choice",
+    "noOptions": "No options",
+    "price": "Price on quotation, depending on the land, finishes and options.",
+    "cta": "Request a quote for this cabin",
+    "message": "A-frame house, {{size}} × {{size}} m ({{area}} m² footprint).",
+    "messageOptions": "Options: {{options}}.",
+    "invest": "Would you rather invest in our rental cabins?",
+    "investLink": "See the investment"
   }
 }

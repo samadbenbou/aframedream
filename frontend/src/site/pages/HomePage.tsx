@@ -7,10 +7,10 @@ import { BuildSequence } from '../three/BuildSequence';
 import { HomeHero } from '../sections/HomeHero';
 import {
   AboutSection, ApproachSection, BlogSection, ContactCtaSection, FaqSection, GallerySection, IntroSection,
-  InvestmentTeaser, ProjectsSection, ServicesSection, WhySection,
+  InvestmentTeaser, PathsSection, ProjectsSection, ServicesSection, WhySection,
 } from '../sections/HomeSections';
 
-const DEFAULT_ORDER = ['hero', 'intro', 'about', 'services', 'projects', 'why', 'approach', 'investment', 'gallery', 'blog', 'faq', 'contact_cta'];
+const DEFAULT_ORDER = ['hero', 'paths', 'intro', 'about', 'services', 'projects', 'why', 'approach', 'investment', 'gallery', 'blog', 'faq', 'contact_cta'];
 
 export default function HomePage() {
   const { t } = useTranslation('site');
@@ -41,6 +41,7 @@ export default function HomePage() {
         const section = page?.sections?.[key];
         switch (key) {
           case 'hero': return <HomeHero key={key} section={section} />;
+          case 'paths': return <PathsSection key={key} section={section} />;
           case 'intro': return <Fragment key={key}><IntroSection section={section} /><BuildSequence section={page?.sections?.hero} /></Fragment>;
           case 'about': return <AboutSection key={key} section={section} />;
           case 'services': return <ServicesSection key={key} section={section} />;

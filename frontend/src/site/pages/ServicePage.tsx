@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, FileText } from 'lucide-react';
 import type { GalleryItem } from '@/lib/types';
 import { useService } from '../api';
-import { usePath } from '../context';
+import { isCabinService, usePath } from '../context';
 import { useRegisterAlternates } from '../hooks';
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
@@ -16,6 +16,7 @@ import { Gallery } from '../components/Gallery';
 import { ContactActions } from '../components/ContactActions';
 import { ProjectCard, ServiceCard, serviceVariant } from '../components/Cards';
 import { ErrorState } from '../components/States';
+import { CabinChooser } from '../sections/CabinChooser';
 import { LeadForm } from '../forms/LeadForm';
 import { Skeleton } from '@/components/ui/Skeleton';
 import NotFoundPage from './NotFoundPage';
@@ -40,9 +41,13 @@ export default function ServicePage() {
       <Seo title={s.seo?.title || s.title} description={s.seo?.description || s.excerpt} image={s.seo?.image || s.hero_image} />
       <PageHero eyebrow={t('nav.services')} title={s.title} subtitle={s.subtitle || s.excerpt} image={s.hero_image} imageAlt={s.title} variant={serviceVariant(s)}
         crumbs={[{ label: t('nav.services'), to: path('services') }, { label: s.title }]}>
-        <Link to={`${path('quote')}?service=${s.id}`} className="btn-primary">{t('cta.requestQuote')}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
+        {isCabinService(s)
+          ? <a href="#cabin" className="btn-primary">{t('investment.ownCabin.link')}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></a>
+          : <Link to={`${path('quote')}?service=${s.id}`} className="btn-primary">{t('cta.requestQuote')}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>}
         <ContactActions whatsappMessage={t('whatsapp.serviceMessage', { service: s.title })} />
       </PageHero>
+
+      {isCabinService(s) && <CabinChooser serviceId={s.id} />}
 
       <section className="py-14 sm:py-20">
         <div className="container-arch grid gap-14 lg:grid-cols-12">

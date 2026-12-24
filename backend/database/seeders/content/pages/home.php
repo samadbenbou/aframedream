@@ -104,6 +104,51 @@ return [
         ],
     ],
 
+    'paths' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Two ways forward',
+                'title' => 'Build your own, or invest in ours.',
+                'items' => [
+                    ['title' => 'An A-frame on your land', 'text' => 'Do you have a farm or a plot? Choose a size from 6 × 6 m to 12 × 12 m, add your options and get a quote.'],
+                    ['title' => 'Invest in our rental A-frames', 'text' => 'We build our own cabins, funded with investors, to rent them to travellers. Visit them in 3D and talk it through with us.'],
+                ],
+                'cta_primary' => 'Choose my cabin',
+                'cta_secondary' => 'Discover the investment',
+            ],
+            'fr' => [
+                'eyebrow' => 'Deux façons d’avancer',
+                'title' => 'Construire le vôtre, ou investir dans les nôtres.',
+                'items' => [
+                    ['title' => 'Un A-Frame sur votre terrain', 'text' => 'Vous avez une ferme ou un terrain ? Choisissez une taille, de 6 × 6 m à 12 × 12 m, ajoutez vos options et recevez un devis.'],
+                    ['title' => 'Investir dans nos A-Frames locatifs', 'text' => 'Nous construisons nos propres cabanes, financées avec des investisseurs, pour les louer à des voyageurs. Visitez-les en 3D et parlez-en avec nous.'],
+                ],
+                'cta_primary' => 'Choisir ma cabane',
+                'cta_secondary' => 'Découvrir l’investissement',
+            ],
+            'ar' => [
+                'eyebrow' => 'طريقتان للبدء',
+                'title' => 'ابنِ منزلك الخاص، أو استثمر في منازلنا.',
+                'items' => [
+                    ['title' => 'منزل A-Frame على أرضك', 'text' => 'لديك ضيعة أو قطعة أرض؟ اختر المقاس، من 6 × 6 م إلى 12 × 12 م، وأضف الخيارات التي تريدها واحصل على عرض أسعار.'],
+                    ['title' => 'استثمر في منازلنا المعدّة للكراء', 'text' => 'نبني منازلنا الخاصة بتمويل مشترك مع مستثمرين لكرائها للمسافرين. زُرها بتقنية ثلاثية الأبعاد وتحدّث معنا.'],
+                ],
+                'cta_primary' => 'اختيار منزلي',
+                'cta_secondary' => 'اكتشاف الاستثمار',
+            ],
+            'es' => [
+                'eyebrow' => 'Dos maneras de avanzar',
+                'title' => 'Construya la suya o invierta en las nuestras.',
+                'items' => [
+                    ['title' => 'Una A-Frame en su terreno', 'text' => '¿Tiene una finca o un terreno? Elija un tamaño, de 6 × 6 m a 12 × 12 m, añada sus opciones y reciba un presupuesto.'],
+                    ['title' => 'Invertir en nuestras A-Frame de alquiler', 'text' => 'Construimos nuestras propias cabañas, financiadas con inversores, para alquilarlas a viajeros. Visítelas en 3D y hable con nosotros.'],
+                ],
+                'cta_primary' => 'Elegir mi cabaña',
+                'cta_secondary' => 'Descubrir la inversión',
+            ],
+        ],
+    ],
+
     'intro' => [
         'content' => [
             'en' => [

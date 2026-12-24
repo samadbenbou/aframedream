@@ -759,7 +759,9 @@
       "success": "Success message",
       "content": "Content",
       "brand": "Brand",
-      "newsletter": "Newsletter"
+      "newsletter": "Newsletter",
+      "paths": "Two offers: build or invest",
+      "model": "Rental investment model"
     }
   },
   "media": {

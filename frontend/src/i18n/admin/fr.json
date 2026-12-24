@@ -759,7 +759,9 @@
       "success": "Message de confirmation",
       "content": "Contenu",
       "brand": "Marque",
-      "newsletter": "Newsletter"
+      "newsletter": "Newsletter",
+      "paths": "Deux offres : construire ou investir",
+      "model": "Modèle d’investissement locatif"
     }
   },
   "media": {

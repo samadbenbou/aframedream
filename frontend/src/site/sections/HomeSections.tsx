@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import type { CollectionItem, Section } from '@/lib/types';
-import { usePath, useSite } from '../context';
+import { useCabinPath, usePath, useSite } from '../context';
 import { imageUrl, text } from '../utils';
 import { Reveal } from '../components/Reveal';
 import { CmsLink } from '../components/CmsLink';
@@ -31,6 +31,39 @@ export function IntroSection({ section }: P) {
         <h2 className="h1 max-w-5xl">{text(c, 'title', t('home.intro.title'))}</h2>
         {text(c, 'body') && <Prose source={text(c, 'body')} size="lg" className="mt-8 max-w-3xl" />}
       </Reveal>
+    </section>
+  );
+}
+
+/** The two offers: a cabin on the visitor's own land, or a share in the company's rental cabins. */
+export function PathsSection({ section }: P) {
+  const { t } = useTranslation('site');
+  const path = usePath();
+  const cabin = useCabinPath();
+  const c = section?.content;
+  const own = c?.items?.length ? c.items : t('home.paths.items', { returnObjects: true }) as Array<{ title: string; text: string }>;
+  const cards = [
+    { to: `${cabin}#cabin`, image: '/media/site/aframe-house-golden-hour.webp', label: text(c, 'cta_primary', t('home.paths.cta_primary')), button: 'btn-primary' },
+    { to: path('investment'), image: '/media/site/aframe-cabins-waterside-dusk.webp', label: text(c, 'cta_secondary', t('home.paths.cta_secondary')), button: 'btn-light' },
+  ];
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(c, 'eyebrow', t('home.paths.eyebrow'))} title={text(c, 'title', t('home.paths.title'))} />
+        <div className="grid gap-5 lg:grid-cols-2">
+          {cards.map((card, i) => (
+            <Reveal key={card.to} delay={i * 0.06} className="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-[2rem] border border-white/15 p-6 sm:min-h-[32rem] sm:p-9">
+              <img src={card.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/70 to-ink/10" aria-hidden="true" />
+              <div className="max-w-lg">
+                <h3>{own[i]?.title}</h3>
+                <p className="mt-4 text-[17px] leading-relaxed text-mist">{own[i]?.text}</p>
+                <Link to={card.to} className={clsx(card.button, 'mt-7')}>{card.label}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></Link>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

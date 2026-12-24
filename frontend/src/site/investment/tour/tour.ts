@@ -11,6 +11,7 @@ interface Cabin { size: number; views: Record<ViewKey, Viewpoint> }
 /** Written by tools/cabin-tour/render.py together with the images in public/media/tour. */
 export const CABINS = data as Cabin[];
 export const SIZES = CABINS.map((c) => c.size);
+export const DEFAULT_SIZE = 8;
 
 const cabin = (size: number) => CABINS.find((c) => c.size === size) ?? CABINS[0];
 

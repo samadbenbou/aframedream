@@ -759,7 +759,9 @@
       "success": "Mensaje de confirmación",
       "content": "Contenido",
       "brand": "Marca",
-      "newsletter": "Boletín"
+      "newsletter": "Boletín",
+      "paths": "Dos ofertas: construir o invertir",
+      "model": "Modelo de inversión en alquiler"
     }
   },
   "media": {
