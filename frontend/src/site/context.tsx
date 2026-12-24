@@ -34,11 +34,15 @@ export function usePath() {
 
 /** English slug of the A-frame service, the same in every language of the API answer. */
 const CABIN_SERVICE = 'a-frame-houses-cabins';
+/** Used for a click that comes before the list of services has loaded. */
+const CABIN_SLUGS: Record<Locale, string> = {
+  fr: 'maisons-et-cabanes-a-frame', ar: CABIN_SERVICE, en: CABIN_SERVICE, es: 'casas-y-cabanas-a-frame',
+};
 export const isCabinService = (s: { alternates: Alternates }) => s.alternates.en === CABIN_SERVICE;
 
 /** Page where a visitor chooses a cabin for their own land. */
 export function useCabinPath() {
-  const { site } = useSite();
+  const { locale, site } = useSite();
   const path = usePath();
-  return path('services', site.navigation.services.find(isCabinService)?.slug);
+  return path('services', site.navigation.services.find(isCabinService)?.slug ?? CABIN_SLUGS[locale]);
 }
