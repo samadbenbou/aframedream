@@ -252,7 +252,8 @@
       "blog": "Blog",
       "contact": "Contacto",
       "quote": "Solicitar presupuesto",
-      "guide": "Guía de inversión"
+      "guide": "Guía de inversión",
+      "support": "Soporte al cliente"
     },
     "description": "Espacios de madera diseñados con cuidado, inspirados en la naturaleza y construidos para ser vividos.",
     "legalNote": "Los datos de mercado que se muestran en este sitio son estadísticas oficiales nacionales y no prejuzgan los resultados de ninguna inversión concreta."
@@ -687,5 +688,44 @@
     "messageOptions": "Opciones: {{options}}.",
     "invest": "¿Prefiere invertir en nuestras cabañas de alquiler?",
     "investLink": "Ver la inversión"
+  },
+  "support": {
+    "title": "Soporte al cliente",
+    "subtitle": "¿Una pregunta o un problema con su cabaña, su piscina o sus instalaciones? Escríbanos aquí.",
+    "formTitle": "Enviar una solicitud",
+    "formSubtitle": "Recibirá una página personal para leer nuestras respuestas y escribirnos.",
+    "category": "Tipo de solicitud",
+    "categories": {
+      "question": "Pregunta",
+      "defect": "Defecto o garantía",
+      "maintenance": "Mantenimiento",
+      "billing": "Facturación",
+      "other": "Otro"
+    },
+    "subject": "Asunto",
+    "messagePlaceholder": "Describa la situación: dónde, desde cuándo…",
+    "submit": "Enviar solicitud",
+    "sent": "Gracias, su solicitud está registrada.",
+    "sentBody": "Nuestras respuestas aparecerán en su página. Guarde el enlace: no enviamos correos.",
+    "openTicket": "Abrir mi página",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "keepLink": "Guarde este enlace para volver aquí. Compártalo solo con personas de confianza.",
+    "urgent": "¿Es urgente?",
+    "urgentBody": "Llámenos o escríbanos por WhatsApp.",
+    "status": {
+      "open": "Recibido",
+      "in_progress": "En curso",
+      "waiting": "Esperamos su respuesta",
+      "resolved": "Resuelto"
+    },
+    "you": "Usted",
+    "reply": "Su mensaje",
+    "send": "Enviar",
+    "reopenHint": "Escribir un mensaje reabre la solicitud.",
+    "noMessage": "Todavía no hay mensajes.",
+    "notFound": "Solicitud no encontrada",
+    "notFoundBody": "Compruebe que el enlace esté completo o envíe una nueva solicitud.",
+    "newTicket": "Nueva solicitud"
   }
 }

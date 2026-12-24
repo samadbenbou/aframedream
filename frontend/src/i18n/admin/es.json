@@ -43,7 +43,9 @@
     "team": "Equipo",
     "group_planning": "Organización",
     "calendar": "Calendario",
-    "tasks": "Tareas"
+    "tasks": "Tareas",
+    "messages": "Mensajes",
+    "tickets": "Soporte"
   },
   "common": {
     "add": "Añadir",
@@ -172,7 +174,8 @@
       "supplier_invoices": "Facturas de proveedores",
       "team": "Equipo",
       "tasks": "Tareas",
-      "events": "Eventos"
+      "events": "Eventos",
+      "tickets": "Tickets"
     }
   },
   "dashboard": {
@@ -1071,6 +1074,12 @@
       "planning": {
         "use": "Usar el calendario compartido y sus tareas",
         "manage": "Ver y editar las tareas y eventos compartidos de todos"
+      },
+      "messages": {
+        "use": "Intercambiar mensajes privados con los compañeros"
+      },
+      "tickets": {
+        "manage": "Responder y gestionar los tickets de soporte"
       }
     }
   },
@@ -1277,6 +1286,19 @@
       "normal": "Normal",
       "high": "Alta",
       "urgent": "Urgente"
+    },
+    "ticket_status": {
+      "open": "Por responder",
+      "in_progress": "En curso",
+      "waiting": "Esperando al cliente",
+      "resolved": "Resuelto"
+    },
+    "ticket_category": {
+      "question": "Pregunta",
+      "defect": "Defecto o garantía",
+      "maintenance": "Mantenimiento",
+      "billing": "Facturación",
+      "other": "Otro"
     }
   },
   "suppliers": {
@@ -1464,6 +1486,79 @@
       "priority": "Prioridad",
       "due_date": "Fecha límite",
       "assigned_to": "Responsable"
+    }
+  },
+  "messages": {
+    "new": "Nuevo",
+    "search": "Buscar conversaciones…",
+    "empty": "Sin conversaciones",
+    "empty_text": "Escriba a un compañero o cree un grupo.",
+    "nothing_yet": "Sin mensajes todavía",
+    "deleted": "Mensaje eliminado",
+    "older": "Mensajes anteriores",
+    "private_hint": "Solo los miembros de esta conversación pueden leerla.",
+    "placeholder": "Escriba un mensaje…",
+    "delete": "Eliminar el mensaje",
+    "delete_title": "¿Eliminar este mensaje para todos?",
+    "edit_group": "Editar el grupo",
+    "leave": "Salir del grupo",
+    "leave_title": "¿Salir de este grupo?",
+    "leave_text": "Ya no podrá leer sus mensajes.",
+    "new_help": "Elija una persona para una conversación privada, o varias para un grupo.",
+    "group_name": "Nombre del grupo",
+    "group_placeholder": "p. ej. Obra de Esauira",
+    "search_people": "Buscar un compañero…",
+    "no_people": "No se encontró a nadie. Un administrador puede invitar a compañeros desde Usuarios.",
+    "open": "Abrir",
+    "new_toast": "Nuevo mensaje de un compañero"
+  },
+  "tickets": {
+    "subtitle": "Preguntas y problemas de los clientes, desde el sitio o por teléfono.",
+    "new": "Nuevo ticket",
+    "search": "Asunto, referencia, cliente…",
+    "active": "Sin resolver",
+    "mine": "Mis tickets",
+    "all_categories": "Todas las categorías",
+    "empty": "Sin tickets",
+    "empty_text": "Aquí aparecen las solicitudes enviadas desde la página de soporte del sitio.",
+    "none": "Sin tickets.",
+    "last_message": "Último mensaje",
+    "created": "Ticket {{reference}} creado",
+    "not_a_client": "Aún no es cliente",
+    "message_hint": "Se guarda como nota interna, que el cliente no ve.",
+    "source": {
+      "staff": "Creado por el equipo",
+      "website": "Enviado desde el sitio"
+    },
+    "reply": "Respuesta",
+    "note": "Nota interna",
+    "reply_hint": "El cliente la lee en su página. No se envía ningún correo.",
+    "note_hint": "Visible solo para el equipo.",
+    "reply_placeholder": "Escriba una respuesta al cliente…",
+    "note_placeholder": "Escriba una nota para el equipo…",
+    "follow_up": "Seguimiento",
+    "client_record": "Ficha del cliente",
+    "open_client": "Abrir la ficha del cliente",
+    "client_page": "Página del cliente",
+    "client_page_help": "Envíe este enlace al cliente: allí lee sus respuestas y puede escribir. Quien tenga el enlace ve este ticket.",
+    "send_whatsapp": "Enviar por WhatsApp",
+    "copy_link": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "open_page": "Ver la página",
+    "delete_title": "¿Eliminar este ticket?",
+    "delete_text": "El cliente ya no podrá abrir su página.",
+    "fields": {
+      "subject": "Asunto",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "client": "Cliente",
+      "message": "Solicitud del cliente",
+      "category": "Categoría",
+      "priority": "Prioridad",
+      "status": "Estado",
+      "assigned_to": "Asignado a",
+      "locale": "Idioma del cliente"
     }
   }
 }

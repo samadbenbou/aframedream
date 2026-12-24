@@ -106,6 +106,12 @@ return [
         'visitor' => 'Visitante',
     ],
 
+    'support' => [
+        'ticket_new' => 'Nuevo ticket de soporte de :name',
+        'ticket_reply' => ':name ha respondido a un ticket',
+        'ticket_assigned' => 'Ticket asignado a usted: :name',
+    ],
+
     'planning' => [
         'event_invited' => 'Invitación: :title',
         'event_moved' => 'Evento modificado: :title',

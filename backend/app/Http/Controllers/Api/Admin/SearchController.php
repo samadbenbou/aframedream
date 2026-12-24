@@ -14,6 +14,7 @@ use App\Models\Supplier;
 use App\Models\SupplierInvoice;
 use App\Models\Task;
 use App\Models\TeamMember;
+use App\Models\Ticket;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,7 @@ class SearchController extends Controller
         $q = trim((string) $request->query('q', ''));
         $user = $request->user();
         $l = $user->locale ?: 'fr';
-        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'tasks' => [], 'events' => [], 'services' => [], 'posts' => []];
+        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'tasks' => [], 'events' => [], 'tickets' => [], 'services' => [], 'posts' => []];
         if (mb_strlen($q) < 2) {
             return response()->json(['data' => $empty]);
         }
@@ -76,6 +77,11 @@ class SearchController extends Controller
             $out['events'] = CalendarEvent::query()->visibleTo($user)->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('location', 'like', $like))
                 ->orderByDesc('starts_at')->limit(5)->get()
                 ->map(fn ($x) => ['id' => $x->id, 'type' => 'event', 'title' => $x->title, 'subtitle' => $x->starts_at->toDateString().($x->location ? ' · '.$x->location : ''), 'url' => '/admin/calendar?open='.$x->id])->all();
+        }
+        if ($user->hasAbility('tickets.manage')) {
+            $out['tickets'] = Ticket::query()->where(fn ($w) => $w->where('reference', 'like', $like)->orWhere('subject', 'like', $like)->orWhere('name', 'like', $like)->orWhere('email', 'like', $like))
+                ->latest()->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'ticket', 'title' => $x->subject, 'subtitle' => $x->reference.' · '.$x->name, 'url' => '/admin/tickets/'.$x->id])->all();
         }
         if ($user->hasAbility('cms.manage')) {
             $out['services'] = Service::query()->where('title', 'like', $like)->limit(5)->get()

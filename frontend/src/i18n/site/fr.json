@@ -252,7 +252,8 @@
       "blog": "Blog",
       "contact": "Contact",
       "quote": "Demander un devis",
-      "guide": "Guide investisseur"
+      "guide": "Guide investisseur",
+      "support": "Assistance clients"
     },
     "description": "Des espaces en bois pensés avec soin, inspirés par la nature et construits pour être vécus.",
     "legalNote": "Les données de marché présentées sur ce site sont des statistiques officielles nationales et ne préjugent pas des résultats d’un investissement particulier."
@@ -687,5 +688,44 @@
     "messageOptions": "Options : {{options}}.",
     "invest": "Vous préférez investir dans nos cabanes locatives ?",
     "investLink": "Voir l’investissement"
+  },
+  "support": {
+    "title": "Assistance clients",
+    "subtitle": "Une question ou un problème avec votre cabane, votre piscine ou vos installations ? Écrivez-nous ici.",
+    "formTitle": "Envoyer une demande",
+    "formSubtitle": "Vous recevrez une page personnelle pour lire nos réponses et nous écrire.",
+    "category": "Type de demande",
+    "categories": {
+      "question": "Question",
+      "defect": "Défaut ou garantie",
+      "maintenance": "Entretien",
+      "billing": "Facturation",
+      "other": "Autre"
+    },
+    "subject": "Sujet",
+    "messagePlaceholder": "Décrivez la situation : où, depuis quand…",
+    "submit": "Envoyer la demande",
+    "sent": "Merci, votre demande est enregistrée.",
+    "sentBody": "Nos réponses apparaîtront sur votre page. Gardez son lien : nous n’envoyons pas d’e-mail.",
+    "openTicket": "Ouvrir ma page",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "keepLink": "Gardez ce lien pour revenir ici. Ne le partagez qu’avec des personnes de confiance.",
+    "urgent": "C’est urgent ?",
+    "urgentBody": "Appelez-nous ou écrivez-nous sur WhatsApp.",
+    "status": {
+      "open": "Reçu",
+      "in_progress": "En cours de traitement",
+      "waiting": "Nous attendons votre réponse",
+      "resolved": "Résolu"
+    },
+    "you": "Vous",
+    "reply": "Votre message",
+    "send": "Envoyer",
+    "reopenHint": "Écrire un message rouvre la demande.",
+    "noMessage": "Aucun message pour le moment.",
+    "notFound": "Demande introuvable",
+    "notFoundBody": "Vérifiez que le lien est complet, ou envoyez une nouvelle demande.",
+    "newTicket": "Nouvelle demande"
   }
 }

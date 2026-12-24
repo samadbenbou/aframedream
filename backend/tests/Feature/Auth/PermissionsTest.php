@@ -17,6 +17,8 @@ class PermissionsTest extends TestCase
             'dashboard' => ['GET', '/api/v1/admin/dashboard', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
             'calendar' => ['GET', '/api/v1/admin/calendar?from=2026-12-01&to=2026-12-31', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
             'tasks' => ['GET', '/api/v1/admin/tasks', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
+            'staff threads' => ['GET', '/api/v1/admin/staff-threads', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
+            'tickets' => ['GET', '/api/v1/admin/tickets', ['admin', 'manager', 'sales']],
             'leads list' => ['GET', '/api/v1/admin/leads', ['admin', 'manager', 'sales', 'marketing', 'accountant']],
             'leads export' => ['GET', '/api/v1/admin/leads/export', ['admin', 'manager', 'sales', 'marketing']],
             'clients list' => ['GET', '/api/v1/admin/clients', ['admin', 'manager', 'sales', 'marketing', 'accountant']],

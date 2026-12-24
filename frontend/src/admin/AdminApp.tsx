@@ -15,6 +15,9 @@ const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Overview = lazy(() => import('./pages/Overview'));
 const Calendar = lazy(() => import('./pages/planning/Calendar'));
+const Messages = lazy(() => import('./pages/messages/Messages'));
+const Tickets = lazy(() => import('./pages/tickets/Tickets'));
+const TicketDetail = lazy(() => import('./pages/tickets/TicketDetail'));
 const Tasks = lazy(() => import('./pages/planning/Tasks'));
 const Leads = lazy(() => import('./pages/crm/Leads'));
 const LeadDetail = lazy(() => import('./pages/crm/LeadDetail'));
@@ -101,6 +104,10 @@ function Shell() {
                 <Route index element={<Guard ability="dashboard.view"><Overview /></Guard>} />
                 <Route path="calendar" element={<Guard ability="planning.use"><Calendar /></Guard>} />
                 <Route path="tasks" element={<Guard ability="planning.use"><Tasks /></Guard>} />
+                <Route path="messages" element={<Guard ability="messages.use"><Messages /></Guard>} />
+                <Route path="messages/:id" element={<Guard ability="messages.use"><Messages /></Guard>} />
+                <Route path="tickets" element={<Guard ability="tickets.manage"><Tickets /></Guard>} />
+                <Route path="tickets/:id" element={<Guard ability="tickets.manage"><TicketDetail /></Guard>} />
                 <Route path="leads" element={<Guard ability="crm.view"><Leads /></Guard>} />
                 <Route path="leads/:id" element={<Guard ability="crm.view"><LeadDetail /></Guard>} />
                 <Route path="clients" element={<Guard ability="crm.view"><Clients /></Guard>} />

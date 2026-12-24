@@ -43,7 +43,9 @@
     "team": "Team",
     "group_planning": "Planning",
     "calendar": "Calendar",
-    "tasks": "Tasks"
+    "tasks": "Tasks",
+    "messages": "Messages",
+    "tickets": "Support"
   },
   "common": {
     "add": "Add",
@@ -172,7 +174,8 @@
       "supplier_invoices": "Supplier invoices",
       "team": "Team",
       "tasks": "Tasks",
-      "events": "Events"
+      "events": "Events",
+      "tickets": "Tickets"
     }
   },
   "dashboard": {
@@ -1071,6 +1074,12 @@
       "planning": {
         "use": "Use the shared calendar and own tasks",
         "manage": "See and edit everyone’s tasks and shared events"
+      },
+      "messages": {
+        "use": "Exchange private messages with colleagues"
+      },
+      "tickets": {
+        "manage": "Answer and manage support tickets"
       }
     }
   },
@@ -1277,6 +1286,19 @@
       "normal": "Normal",
       "high": "High",
       "urgent": "Urgent"
+    },
+    "ticket_status": {
+      "open": "To answer",
+      "in_progress": "In progress",
+      "waiting": "Waiting for client",
+      "resolved": "Resolved"
+    },
+    "ticket_category": {
+      "question": "Question",
+      "defect": "Defect or warranty",
+      "maintenance": "Maintenance",
+      "billing": "Billing",
+      "other": "Other"
     }
   },
   "suppliers": {
@@ -1464,6 +1486,79 @@
       "priority": "Priority",
       "due_date": "Due date",
       "assigned_to": "Assigned to"
+    }
+  },
+  "messages": {
+    "new": "New",
+    "search": "Search conversations…",
+    "empty": "No conversations",
+    "empty_text": "Write to a colleague or create a group.",
+    "nothing_yet": "No messages yet",
+    "deleted": "Message deleted",
+    "older": "Older messages",
+    "private_hint": "Only the members of this conversation can read it.",
+    "placeholder": "Write a message…",
+    "delete": "Delete message",
+    "delete_title": "Delete this message for everyone?",
+    "edit_group": "Edit group",
+    "leave": "Leave group",
+    "leave_title": "Leave this group?",
+    "leave_text": "You will no longer be able to read its messages.",
+    "new_help": "Choose one person for a private conversation, or several for a group.",
+    "group_name": "Group name",
+    "group_placeholder": "e.g. Essaouira site",
+    "search_people": "Search colleagues…",
+    "no_people": "Nobody found. An administrator can invite colleagues from Users.",
+    "open": "Open",
+    "new_toast": "New message from a colleague"
+  },
+  "tickets": {
+    "subtitle": "Clients’ questions and problems, from the website or the phone.",
+    "new": "New ticket",
+    "search": "Subject, reference, client…",
+    "active": "Not resolved",
+    "mine": "My tickets",
+    "all_categories": "All categories",
+    "empty": "No tickets",
+    "empty_text": "Requests sent from the website’s support page appear here.",
+    "none": "No tickets.",
+    "last_message": "Last message",
+    "created": "Ticket {{reference}} created",
+    "not_a_client": "Not a client yet",
+    "message_hint": "Saved as an internal note, which the client does not see.",
+    "source": {
+      "staff": "Opened by staff",
+      "website": "Sent from the website"
+    },
+    "reply": "Reply",
+    "note": "Internal note",
+    "reply_hint": "The client reads it on their page. No e-mail is sent.",
+    "note_hint": "Visible to staff only.",
+    "reply_placeholder": "Write a reply to the client…",
+    "note_placeholder": "Write a note for the team…",
+    "follow_up": "Follow-up",
+    "client_record": "Client record",
+    "open_client": "Open client record",
+    "client_page": "Client’s page",
+    "client_page_help": "Send this link to the client: they read your replies there and can write back. Anyone with the link sees this ticket.",
+    "send_whatsapp": "Send by WhatsApp",
+    "copy_link": "Copy link",
+    "copied": "Link copied",
+    "open_page": "View page",
+    "delete_title": "Delete this ticket?",
+    "delete_text": "The client will no longer be able to open their page.",
+    "fields": {
+      "subject": "Subject",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "client": "Client",
+      "message": "Client’s request",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "assigned_to": "Assigned to",
+      "locale": "Client’s language"
     }
   }
 }

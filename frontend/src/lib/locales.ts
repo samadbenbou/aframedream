@@ -24,6 +24,7 @@ export const PAGE_SEGMENTS = {
   contact: { fr: 'contact', ar: 'contact', en: 'contact', es: 'contacto' },
   quote: { fr: 'demande-de-devis', ar: 'request-a-quote', en: 'request-a-quote', es: 'solicitar-presupuesto' },
   privacy: { fr: 'politique-de-confidentialite', ar: 'privacy-policy', en: 'privacy-policy', es: 'politica-de-privacidad' },
+  support: { fr: 'support', ar: 'support', en: 'support', es: 'support' },
   guide: { fr: 'guide-investissement', ar: 'investment-guide', en: 'investment-guide', es: 'guia-de-inversion' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
