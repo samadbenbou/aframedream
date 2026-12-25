@@ -250,7 +250,7 @@ export interface PublicCard { full_name: string; job_title: string | null; phone
 
 export interface StaffMessage { id: number; body: string | null; deleted: boolean; mine: boolean; author: string | null; created_at: string }
 export interface StaffThread {
-  id: number; is_group: boolean; title: string; name: string | null; members: Array<{ id: number; name: string }>; can_edit: boolean; unread: number;
+  id: number; is_group: boolean; title: string; photo_url: string | null; name: string | null; members: Array<{ id: number; name: string }>; can_edit: boolean; unread: number;
   last_message_at: string | null; latest_message: StaffMessage | null; messages?: StaffMessage[]; has_older?: boolean;
 }
 export interface Ticket {
@@ -327,7 +327,7 @@ export interface AdminMeta {
   payment_methods: string[]; units: string[]; tax_rates: number[]; currencies: string[];
   faq_contexts: string[]; gallery_categories: string[];
   collections: Record<string, { label: string; data: string[] }>; pages: Record<string, string[]>;
-  countries: Array<{ code: string; name: string }>; services: Array<{ id: number; title: string }>; users: Array<{ id: number; name: string; role: Role }>;
+  countries: Array<{ code: string; name: string }>; services: Array<{ id: number; title: string }>; users: Array<{ id: number; name: string; role: Role; avatar_url: string | null }>;
   budget_options: Option[]; contact_budget_options: Option[]; investment_interests: Option[];
   defaults: { currency: string; tax_rate: number; quote_validity_days: number; payment_terms_days: number };
 }

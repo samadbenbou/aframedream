@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasReference;
+use App\Services\ProfilePhoto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -29,6 +30,11 @@ class TeamMember extends Model
     protected $hidden = ['card_token', 'photo_path'];
 
     protected $casts = ['hire_date' => 'date', 'end_date' => 'date', 'pay_amount' => 'decimal:2', 'leave_days_per_year' => 'float', 'card_phone' => 'boolean', 'card_email' => 'boolean'];
+
+    protected static function booted(): void
+    {
+        static::saved(fn (self $m) => ($m->wasRecentlyCreated || $m->wasChanged('user_id')) && ProfilePhoto::adopt($m));
+    }
 
     public function user()
     {

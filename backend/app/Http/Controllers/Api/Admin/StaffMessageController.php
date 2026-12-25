@@ -34,7 +34,7 @@ class StaffMessageController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $threads = StaffThread::query()->of($user)->withUnread($user)->with(['members', 'latestMessage.user'])
+        $threads = StaffThread::query()->of($user)->withUnread($user)->with(['members.teamMember', 'latestMessage.user'])
             // An empty direct conversation is shown only to the person who opened it.
             ->where(fn ($w) => $w->whereNotNull('last_message_at')->orWhereNull('direct_key')->orWhere('created_by', $user->id))
             ->orderByRaw('COALESCE(last_message_at, created_at) DESC')->limit(200)->get();
@@ -153,7 +153,7 @@ class StaffMessageController extends Controller
 
     private function load(StaffThread $thread, User $user): StaffThread
     {
-        return StaffThread::query()->withUnread($user)->with(['members', 'latestMessage.user'])->findOrFail($thread->id);
+        return StaffThread::query()->withUnread($user)->with(['members.teamMember', 'latestMessage.user'])->findOrFail($thread->id);
     }
 
     private function thread(StaffThread $t, User $user): array
@@ -165,6 +165,7 @@ class StaffMessageController extends Controller
             'is_group' => $t->direct_key === null,
             'title' => $t->name ?: ($others->pluck('name')->join(', ') ?: '—'),
             'name' => $t->name,
+            'photo_url' => $t->direct_key !== null ? $others->first()?->avatar_url : null,
             'members' => $t->members->map(fn (User $u) => ['id' => $u->id, 'name' => $u->name])->values()->all(),
             'can_edit' => $t->direct_key === null && $t->created_by === $user->id,
             'unread' => (int) $t->unread_count,

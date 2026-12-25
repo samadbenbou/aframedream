@@ -6,6 +6,7 @@ import { useAuth } from '../core/auth';
 import { useT, useEnumLabel } from '../core/i18n';
 import { useAdminLocale } from '../core/locale';
 import { useTheme, type ThemePref } from '../core/theme';
+import { initialsOf } from './Avatar';
 import { Dropdown, MenuItem } from './Dropdown';
 
 const iconBtn = 'inline-flex h-9 w-9 items-center justify-center rounded-md text-charcoal-soft hover:bg-ivory dark:text-ivory/75 dark:hover:bg-night-3';
@@ -75,12 +76,11 @@ export function UserMenu() {
   const th = useChooseTheme();
   if (!user) return null;
   const pill = (on: boolean) => `inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-md border text-[11.5px] font-semibold ${on ? 'border-taupe bg-taupe text-ivory dark:border-sage dark:bg-sage dark:text-charcoal' : 'border-line text-charcoal-soft hover:border-taupe/50 dark:border-night-3 dark:text-ivory/70'}`;
-  const initials = user.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
   return (
     <Dropdown label={t('header.account')} width="w-60" trigger={({ toggle, open }) => (
       <button type="button" onClick={toggle} className="ms-1 inline-flex items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-sand dark:hover:ring-night-3" aria-haspopup="menu" aria-expanded={open} aria-label={t('header.account')}>
         {user.avatar_url ? <img src={user.avatar_url} alt="" className="h-8 w-8 rounded-full object-cover" /> : (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-taupe text-[12px] font-semibold text-ivory dark:bg-sage dark:text-charcoal">{initials}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-taupe text-[12px] font-semibold text-ivory dark:bg-sage dark:text-charcoal">{initialsOf(user.name)}</span>
         )}
       </button>
     )}>

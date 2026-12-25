@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\Auth\UserResource;
+use App\Services\ProfilePhoto;
 use App\Services\StaffAccessService;
 use App\Support\Locales;
 use Illuminate\Http\JsonResponse;
@@ -66,6 +67,21 @@ class AuthController extends Controller
             'notify_new_leads' => ['sometimes', 'boolean'],
         ]);
         $request->user()->fill($data)->save();
+
+        return response()->json(['data' => (new UserResource($request->user()->fresh()))->withAbilities()]);
+    }
+
+    public function storePhoto(Request $request): JsonResponse
+    {
+        $request->validate(['photo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096']]);
+        ProfilePhoto::set($request->user(), (string) $request->file('photo')->get());
+
+        return response()->json(['data' => (new UserResource($request->user()->fresh()))->withAbilities()]);
+    }
+
+    public function destroyPhoto(Request $request): JsonResponse
+    {
+        ProfilePhoto::remove($request->user());
 
         return response()->json(['data' => (new UserResource($request->user()->fresh()))->withAbilities()]);
     }

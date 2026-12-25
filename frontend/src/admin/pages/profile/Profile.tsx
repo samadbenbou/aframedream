@@ -12,6 +12,7 @@ import { useAdminLocale } from '../../core/locale';
 import { RoleAbilities } from '../../components/RoleAbilities';
 import { useTheme, type ThemePref } from '../../core/theme';
 import { dateTime } from '../../core/format';
+import { MyPhoto } from './MyPhoto';
 import { ThisDevice } from './ThisDevice';
 import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PasswordInput, PageHeader, Select, useToast } from '../../components/ui';
 
@@ -75,6 +76,7 @@ export default function Profile() {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
           <CardHeader title={t('profile.details')} />
+          <MyPhoto />
           <form className="space-y-4" onSubmit={form.handleSubmit((v) => save.mutate(v))} noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t('users.name')} required error={err.name?.message} htmlFor="p-name"><Input id="p-name" autoComplete="name" {...form.register('name')} invalid={!!err.name} /></Field>

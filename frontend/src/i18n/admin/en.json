@@ -1127,7 +1127,8 @@
     "confirm_password": "Confirm the new password",
     "change_password": "Change password",
     "password_updated": "Password updated",
-    "saved": "Profile saved"
+    "saved": "Profile saved",
+    "photo_help": "Your colleagues see it. The same photo is used in your staff record and on your business card."
   },
   "validation": {
     "required": "This field is required.",

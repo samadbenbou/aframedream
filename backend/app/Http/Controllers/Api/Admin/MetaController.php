@@ -68,7 +68,8 @@ class MetaController extends Controller
             'locales' => config('site.locales'),
             'countries' => Countries::list($l),
             'services' => Service::query()->orderBy('sort_order')->get()->map(fn (Service $s) => ['id' => $s->id, 'title' => $s->tr('title', $l, true)])->values(),
-            'users' => User::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'role']),
+            'users' => User::query()->where('is_active', true)->orderBy('name')->with('teamMember')->get(['id', 'name', 'role', 'avatar_path'])
+                ->map(fn (User $u) => ['id' => $u->id, 'name' => $u->name, 'role' => $u->role, 'avatar_url' => $u->avatar_url]),
             'budget_options' => OptionLabels::options('budget_options', $l),
             'contact_budget_options' => OptionLabels::options('contact_budget_options', $l),
             'investment_interests' => OptionLabels::options('investment_interests', $l),

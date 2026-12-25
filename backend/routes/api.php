@@ -86,6 +86,8 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
         Route::put('auth/me', [AuthController::class, 'update']);
+        Route::post('auth/me/photo', [AuthController::class, 'storePhoto']);
+        Route::delete('auth/me/photo', [AuthController::class, 'destroyPhoto']);
         Route::put('auth/password', [AuthController::class, 'password']);
     });
 
@@ -93,6 +95,7 @@ Route::prefix('v1')->middleware('locale')->group(function () {
     Route::prefix('admin')->middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('meta', [Admin\MetaController::class, 'show']);   // enums, roles, options for forms
         Route::get('dashboard', [Admin\DashboardController::class, 'show'])->middleware('ability:dashboard.view');
+        Route::get('users/{user}/photo', [Admin\UserController::class, 'photo'])->whereNumber('user');
         Route::get('search', [Admin\SearchController::class, 'search']);
 
         Route::get('push', [Admin\PushController::class, 'index']);

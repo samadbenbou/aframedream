@@ -1127,7 +1127,8 @@
     "confirm_password": "Confirmer le nouveau mot de passe",
     "change_password": "Changer le mot de passe",
     "password_updated": "Mot de passe mis à jour",
-    "saved": "Profil enregistré"
+    "saved": "Profil enregistré",
+    "photo_help": "Visible par vos collègues. La même photo sert dans votre fiche d’équipe et sur votre carte de visite."
   },
   "validation": {
     "required": "Ce champ est obligatoire.",
