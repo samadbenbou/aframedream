@@ -284,6 +284,13 @@ and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title presen
 * `GET /admin/settings` → `{data: {key: {value, group, is_translatable}}}`; `PUT /admin/settings` `{settings: {key: value}}`
 Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, referrals.reward, seo.default_title (tr), seo.default_description (tr), seo.og_image`
 
+### Assistant
+* `GET /assistant/key` (public) → `{data: {public_key}}`: public half of the Ed25519 key that signs requests to the Worker (`workers/assistant`). The private half is kept, encrypted with `APP_KEY`, in the setting `assistant.keys`.
+* `POST /admin/assistant` `{messages: [{role: user|assistant, content}] ≤ 12}` → `{data: {reply, action}}`. `action` is null or one of `{type: event, title, starts_at, ends_at, kind, location}`, `{type: task, title, due_date, priority}`, `{type: quote, subject, items: [{description, details, quantity, unit, unit_price}]}`, `{type: open, url}`. Nothing is saved: the dashboard opens a filled form.
+* `POST /admin/assistant/lines` `{description, locale}` → `{data: {items}}` (abilities `quotes.manage` or `invoices.manage`)
+* `POST /admin/assistant/transcribe` multipart `{audio: WAV ≤ 3 MB}` → `{data: {text}}`
+* The model only receives what the person may open, without phone numbers or e-mail addresses. Limits in `config/assistant.php` (429); 503 with a message when the free allowance of the day is used up or the service does not answer. `meta.assistant` tells whether it is turned on.
+
 ### Investment guides
 * `GET /admin/investment-guides` → `{data: [{id, locale, title, version, original_name, size, is_active, download_count, links_issued, uploaded_by, created_at}]}`
 * `POST /admin/investment-guides` multipart `{file (PDF ≤ 50 MB), locale, title, version, is_active}`; `PUT …/{id}` `{title, version, is_active, locale}`; `POST …/{id}/replace` multipart `{file, version?}`; `DELETE …/{id}`; `GET …/{id}/file` (admin preview)

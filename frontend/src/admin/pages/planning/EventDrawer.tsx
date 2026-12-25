@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
-import type { CalendarEvent, Wrapped } from '@/lib/types';
+import type { AssistantEvent, CalendarEvent, Wrapped } from '@/lib/types';
 import { useAuth } from '../../core/auth';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
@@ -20,8 +20,8 @@ const REMINDERS = [0, 10, 30, 60, 120, 1440, 10080];
 const DAY_REMINDERS = [0, 1440, 2880, 10080];
 const at = (day: string, time: string) => new Date(`${day}T${time || '00:00'}`);
 
-/** start: day and optional time of a new event. */
-export function EventDrawer({ event, start, onClose }: { event: CalendarEvent | 'new' | null; start?: { day: string; time?: string }; onClose: () => void }) {
+/** start: day and optional time of a new event. draft: a new event that the assistant prepared. */
+export function EventDrawer({ event, start, draft, onClose }: { event: CalendarEvent | 'new' | null; start?: { day: string; time?: string }; draft?: AssistantEvent; onClose: () => void }) {
   const { t } = useT();
   const label = useEnumLabel();
   const { user, can } = useAuth();
@@ -38,13 +38,13 @@ export function EventDrawer({ event, start, onClose }: { event: CalendarEvent | 
   useEffect(() => {
     setErrors({});
     if (!event) return setForm(null);
-    const from = current ? (current.all_day ? toDate(current.starts_at) : new Date(current.starts_at)) : at(start?.day ?? dayOf(new Date()), start?.time ?? '10:00');
-    const to = current ? (current.all_day ? toDate(current.ends_at) : new Date(current.ends_at)) : new Date(from.getTime() + 3_600_000);
+    const from = current ? (current.all_day ? toDate(current.starts_at) : new Date(current.starts_at)) : draft ? new Date(draft.starts_at) : at(start?.day ?? dayOf(new Date()), start?.time ?? '10:00');
+    const to = current ? (current.all_day ? toDate(current.ends_at) : new Date(current.ends_at)) : draft ? new Date(draft.ends_at) : new Date(from.getTime() + 3_600_000);
     const timed = !current?.all_day;
     setForm({
-      title: current?.title ?? '', type: current?.type ?? 'meeting', all_day: !timed,
+      title: current?.title ?? draft?.title ?? '', type: current?.type ?? draft?.kind ?? 'meeting', all_day: !timed,
       from: dayOf(from), from_time: timed ? timeOf(from) : '10:00', to: dayOf(to), to_time: timed ? timeOf(to) : '11:00',
-      location: current?.location ?? '', description: current?.description ?? '', is_private: current?.is_private ?? false,
+      location: current?.location ?? draft?.location ?? '', description: current?.description ?? '', is_private: current?.is_private ?? false,
       reminder: String(current ? current.reminder_minutes ?? '' : 30), participants: current ? current.participants.map((p) => p.id) : user ? [user.id] : [],
       ...toLinkForm(current, params),
     });

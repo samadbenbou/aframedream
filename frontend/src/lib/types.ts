@@ -302,6 +302,12 @@ export interface DashboardData {
   recent_conversations: AdminConversation[];
 }
 
+/** Forms that the assistant filled in; the person checks and saves them. */
+export interface AssistantEvent { type: 'event'; title: string; starts_at: string; ends_at: string; kind: string; location: string | null }
+export interface AssistantTask { type: 'task'; title: string; due_date: string | null; priority: string }
+export type AssistantItem = Pick<LineItem, 'description' | 'details' | 'quantity' | 'unit' | 'unit_price'>;
+export type AssistantAction = AssistantEvent | AssistantTask | { type: 'quote'; subject: string | null; items: AssistantItem[] } | { type: 'open'; url: string };
+
 export interface PushDevice { id: number; device: string; hash: string; created_at: string }
 export interface AppNotification { id: string; type: string; data: { title: string; body?: string; url?: string; kind?: string }; read_at: string | null; created_at: string }
 
@@ -317,6 +323,7 @@ export interface AdminMeta {
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
   supplier_categories: string[]; supplier_invoice_statuses: string[];
   team: { departments: string[]; contract_types: string[]; statuses: string[]; pay_periods: string[] };
+  assistant: boolean;
   payment_methods: string[]; units: string[]; tax_rates: number[]; currencies: string[];
   faq_contexts: string[]; gallery_categories: string[];
   collections: Record<string, { label: string; data: string[] }>; pages: Record<string, string[]>;

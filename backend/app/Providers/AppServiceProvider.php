@@ -54,6 +54,15 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('chat', fn (Request $request) => Limit::perMinute(40)->by('chat:'.$request->ip()));
 
+        RateLimiter::for('assistant', fn (Request $request) => array_map(
+            fn (Limit $limit) => $limit->response(fn ($request, array $headers) => response()->json(['message' => __('afd.assistant.limit')], 429, $headers)),
+            [
+                Limit::perMinute(config('assistant.per_minute'))->by('ai:'.$request->user()?->id),
+                Limit::perDay(config('assistant.per_day'))->by('ai-day:'.$request->user()?->id),
+                Limit::perDay(config('assistant.per_day_everyone'))->by('ai-day'),
+            ],
+        ));
+
         RateLimiter::for('login', function (Request $request) {
             return [
                 Limit::perMinute(5)->by('login:'.strtolower((string) $request->input('email')).'|'.$request->ip()),

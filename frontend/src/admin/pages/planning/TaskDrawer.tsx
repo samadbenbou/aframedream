@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
-import type { Task, Wrapped } from '@/lib/types';
+import type { AssistantTask, Task, Wrapped } from '@/lib/types';
 import { useAuth } from '../../core/auth';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useAdminLocale } from '../../core/locale';
@@ -15,7 +15,7 @@ import { CrmLinkFields, linkBody, toLinkForm, type LinkForm } from './CrmLinkFie
 type Form = LinkForm & { title: string; description: string; status: string; priority: string; due_date: string; assigned_to: string };
 
 /** Create or edit a task. The person who received it can only change its status. */
-export function TaskDrawer({ task, dueDate, onClose }: { task: Task | 'new' | null; dueDate?: string; onClose: () => void }) {
+export function TaskDrawer({ task, dueDate, draft, onClose }: { task: Task | 'new' | null; dueDate?: string; draft?: AssistantTask; onClose: () => void }) {
   const { t } = useT();
   const label = useEnumLabel();
   const { locale } = useAdminLocale();
@@ -33,8 +33,8 @@ export function TaskDrawer({ task, dueDate, onClose }: { task: Task | 'new' | nu
   useEffect(() => {
     setErrors({});
     setForm(!task ? null : {
-      title: current?.title ?? '', description: current?.description ?? '', status: current?.status ?? 'todo', priority: current?.priority ?? 'normal',
-      due_date: current?.due_date ?? dueDate ?? '', assigned_to: String(current ? current.assigned_to?.id ?? '' : user?.id ?? ''), ...toLinkForm(current, params),
+      title: current?.title ?? draft?.title ?? '', description: current?.description ?? '', status: current?.status ?? 'todo', priority: current?.priority ?? draft?.priority ?? 'normal',
+      due_date: current?.due_date ?? draft?.due_date ?? dueDate ?? '', assigned_to: String(current ? current.assigned_to?.id ?? '' : user?.id ?? ''), ...toLinkForm(current, params),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [task]);

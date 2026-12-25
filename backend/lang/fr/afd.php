@@ -116,6 +116,11 @@ return [
     ],
 
     'push' => ['test' => 'Les notifications arrivent bien sur cet appareil.'],
+    'assistant' => [
+        'unavailable' => 'L’assistant ne répond pas pour le moment. Réessayez dans un instant.',
+        'allowance' => 'L’assistant a atteint sa limite gratuite du jour. Il revient demain.',
+        'limit' => 'Trop de demandes à l’assistant. Réessayez plus tard.',
+    ],
     'booking' => [
         'event' => 'Rendez-vous : :name',
         'taken' => 'Cet horaire vient d’être pris. Choisissez-en un autre.',

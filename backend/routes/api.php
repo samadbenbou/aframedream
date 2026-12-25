@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Public;
+use App\Services\Assistant\AssistantKeys;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,6 +37,8 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('investment-guide/request', [Public\InvestmentGuideController::class, 'request']);
     });
     Route::get('daily-tasks', Public\DailyTasksController::class)->middleware('throttle:6,1');
+    // Public half of the key with which this server signs its requests to the assistant's Worker
+    Route::get('assistant/key', fn (AssistantKeys $keys) => response()->json(['data' => ['public_key' => $keys->publicKey()]]))->middleware('throttle:60,1');
     Route::get('investment-guide/availability', [Public\InvestmentGuideController::class, 'availability']);
     Route::get('investment-guide/download/{token}', [Public\InvestmentGuideController::class, 'download'])
         ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');
@@ -97,6 +100,11 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('push/forget', [Admin\PushController::class, 'forget']);
         Route::post('push/test', [Admin\PushController::class, 'test'])->middleware('throttle:6,1');
         Route::delete('push/{id}', [Admin\PushController::class, 'destroy'])->whereNumber('id');
+        Route::prefix('assistant')->middleware('throttle:assistant')->group(function () {
+            Route::post('/', [Admin\AssistantController::class, 'ask']);
+            Route::post('lines', [Admin\AssistantController::class, 'lines']);
+            Route::post('transcribe', [Admin\AssistantController::class, 'transcribe']);
+        });
         Route::get('notifications', [Admin\NotificationController::class, 'index']);
         Route::post('notifications/read-all', [Admin\NotificationController::class, 'readAll']);
         Route::post('notifications/{id}/read', [Admin\NotificationController::class, 'read']);

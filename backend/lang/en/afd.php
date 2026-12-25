@@ -116,6 +116,11 @@ return [
     ],
 
     'push' => ['test' => 'Notifications reach this device.'],
+    'assistant' => [
+        'unavailable' => 'The assistant is not answering right now. Try again in a moment.',
+        'allowance' => 'The assistant has reached its free limit for today. It is back tomorrow.',
+        'limit' => 'Too many requests to the assistant. Try again later.',
+    ],
     'booking' => [
         'event' => 'Appointment: :name',
         'taken' => 'That time has just been taken. Please choose another.',
