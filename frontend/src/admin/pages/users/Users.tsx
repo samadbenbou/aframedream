@@ -14,6 +14,7 @@ import { useMeta } from '../../core/meta';
 import { dateTime, relativeTime } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
 import { RoleAbilities } from '../../components/RoleAbilities';
+import { Avatar } from '../../components/Avatar';
 import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PasswordInput, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
 
 type UserRow = AuthUser & { is_active: boolean; created_at: string };
@@ -55,7 +56,7 @@ export default function Users() {
                   <Tr key={u.id} onClick={() => setEditing(u)}>
                     <Td>
                       <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-[11.5px] font-semibold text-charcoal dark:bg-night-3 dark:text-ivory/80">{u.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase()}</span>
+                        <Avatar name={u.name} url={u.avatar_url} className="h-8 w-8 text-[11.5px]" />
                         <div className="min-w-0">
                           <p className="truncate font-medium">{u.name}{u.id === me?.id && <span className="ms-1.5 text-[11px] text-taupe">({t('users.you')})</span>}</p>
                           <p className="truncate text-[11.5px] text-taupe" dir="ltr">{u.email}</p>

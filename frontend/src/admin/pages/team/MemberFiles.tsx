@@ -10,13 +10,11 @@ import { useMeta } from '../../core/meta';
 import { date } from '../../core/format';
 import { todayIso } from '../../core/utils';
 import { fitForUpload, squarePhoto } from '../../core/upload';
+import { Avatar } from '../../components/Avatar';
 import { Badge, Button, Card, CardHeader, Field, Input, Select, Toggle, buttonClass, useConfirm, useToast } from '../../components/ui';
 
 export function MemberPhoto({ member, className = 'h-10 w-10 text-[12px]' }: { member: Pick<TeamMember, 'full_name' | 'photo_url'>; className?: string }) {
-  const initials = member.full_name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
-  return member.photo_url
-    ? <img src={member.photo_url} alt="" className={`shrink-0 rounded-full object-cover ${className}`} />
-    : <span className={`flex shrink-0 items-center justify-center rounded-full bg-sand font-semibold text-charcoal dark:bg-night-3 dark:text-ivory/80 ${className}`} aria-hidden>{initials}</span>;
+  return <Avatar name={member.full_name} url={member.photo_url} className={className} />;
 }
 
 /** Photo, business card and documents of someone already saved. Each change is saved at once. */

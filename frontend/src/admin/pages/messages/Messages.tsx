@@ -13,6 +13,7 @@ import { relativeTime } from '../../core/format';
 import { BADGES_KEY } from '../../core/badges';
 import { useBreadcrumbLabel } from '../../core/breadcrumbs';
 import { Button, Checkbox, EmptyState, ErrorState, Field, Input, Modal, SearchInput, Skeleton, useConfirm, useToast } from '../../components/ui';
+import { Avatar } from '../../components/Avatar';
 import { Bubble, Composer, DayLine, sameDay } from '../../components/Conversation';
 
 const LIST = ['admin', 'staff-threads', 'list'];
@@ -50,7 +51,7 @@ export default function Messages() {
                 <li key={c.id}>
                   <Link to={`/admin/messages/${c.id}`} aria-current={c.id === activeId}
                     className={clsx('flex gap-3 border-b border-line/70 px-3 py-3 transition-colors dark:border-night-3/70', c.id === activeId ? 'bg-ivory dark:bg-night-3' : 'hover:bg-ivory/60 dark:hover:bg-night-3/50')}>
-                    <Avatar thread={c} />
+                    <ThreadAvatar thread={c} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
                         <span className={clsx('truncate text-[13.5px]', c.unread ? 'font-semibold' : 'font-medium')} dir="auto">{c.title}</span>
@@ -81,9 +82,8 @@ export default function Messages() {
   );
 }
 
-function Avatar({ thread }: { thread: StaffThread }) {
-  const initials = thread.title.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
-  return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-[12px] font-semibold text-charcoal dark:bg-night-3 dark:text-ivory/80" aria-hidden>{thread.is_group ? <Users className="h-4 w-4" /> : initials}</span>;
+function ThreadAvatar({ thread }: { thread: StaffThread }) {
+  return <Avatar name={thread.title} url={thread.photo_url}>{thread.is_group ? <Users className="h-4 w-4" /> : undefined}</Avatar>;
 }
 
 function Thread({ id }: { id: number }) {
@@ -130,7 +130,7 @@ function Thread({ id }: { id: number }) {
     <>
       <header className="flex items-center gap-3 border-b border-line px-4 py-3 dark:border-night-3">
         <Link to="/admin/messages" className="rounded p-1 text-taupe hover:bg-ivory lg:hidden dark:hover:bg-night-3" aria-label={t('common.back')}><ArrowLeft className="flip-rtl h-4 w-4" /></Link>
-        <Avatar thread={c} />
+        <ThreadAvatar thread={c} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14.5px] font-semibold" dir="auto">{c.title}</p>
           {c.is_group && <p className="truncate text-[12px] text-taupe dark:text-ivory/55">{c.members.map((m) => m.name).join(', ')}</p>}
@@ -179,7 +179,7 @@ function PeopleModal({ thread, onClose, onSaved }: { thread?: StaffThread; onClo
   const [name, setName] = useState(thread?.name ?? '');
   const [search, setSearch] = useState('');
   // Members whose account was switched off are no longer in the list of users.
-  const people = [...(meta?.users ?? []), ...(thread?.members ?? []).filter((m) => !meta?.users.some((u) => u.id === m.id))]
+  const people = [...(meta?.users ?? []), ...(thread?.members ?? []).filter((m) => !meta?.users.some((u) => u.id === m.id)).map((m) => ({ ...m, avatar_url: null }))]
     .filter((u) => u.id !== user?.id && u.name.toLowerCase().includes(search.trim().toLowerCase()));
   const group = !!thread || chosen.length > 1;
   const save = useMutation({
@@ -199,7 +199,7 @@ function PeopleModal({ thread, onClose, onSaved }: { thread?: StaffThread; onClo
         <SearchInput value={search} onChange={setSearch} placeholder={t('messages.search_people')} />
         {!people.length ? <p className="py-4 text-center text-[13px] text-taupe dark:text-ivory/55">{t('messages.no_people')}</p> : (
           <ul className="max-h-64 space-y-2.5 overflow-y-auto">
-            {people.map((u) => <li key={u.id}><Checkbox label={u.name} checked={chosen.includes(u.id)} onChange={(on) => setChosen((l) => (on ? [...l, u.id] : l.filter((x) => x !== u.id)))} /></li>)}
+            {people.map((u) => <li key={u.id} className="flex items-center gap-2.5"><Avatar name={u.name} url={u.avatar_url} className="h-7 w-7 text-[10.5px]" /><Checkbox label={u.name} checked={chosen.includes(u.id)} onChange={(on) => setChosen((l) => (on ? [...l, u.id] : l.filter((x) => x !== u.id)))} /></li>)}
           </ul>
         )}
       </div>

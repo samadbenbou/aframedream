@@ -1127,7 +1127,8 @@
     "confirm_password": "Confirma la nueva contraseña",
     "change_password": "Cambiar contraseña",
     "password_updated": "Contraseña actualizada",
-    "saved": "Perfil guardado"
+    "saved": "Perfil guardado",
+    "photo_help": "La ven sus compañeros. La misma foto se usa en su ficha del equipo y en su tarjeta de visita."
   },
   "validation": {
     "required": "Este campo es obligatorio.",

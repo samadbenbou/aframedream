@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\UserRequest;
 use App\Http\Resources\Auth\UserResource;
 use App\Models\User;
+use App\Services\ProfilePhoto;
 use App\Services\StaffAccessService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -19,7 +21,7 @@ class UserController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
-        $q = User::query()->orderByDesc('is_active')->orderBy('name');
+        $q = User::query()->with('teamMember')->orderByDesc('is_active')->orderBy('name');
         if ($search = trim((string) $request->query('search', ''))) {
             $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $search).'%';
             $q->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like));
@@ -29,6 +31,15 @@ class UserController extends Controller
         }
 
         return UserResource::collection($q->paginate(min(100, max(5, (int) $request->query('per_page', 50))))->withQueryString());
+    }
+
+    /** Colleagues see each other's photo. */
+    public function photo(User $user): Response
+    {
+        $path = ProfilePhoto::path($user);
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return TeamFileController::image($path, 'private, max-age=86400');
     }
 
     /** Without a password, the person receives a personal link to choose one. */

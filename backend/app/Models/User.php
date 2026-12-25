@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Services\ProfilePhoto;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -20,8 +20,6 @@ class User extends Authenticatable
     ];
 
     protected $hidden = ['password', 'remember_token'];
-
-    protected $appends = ['avatar_url'];
 
     protected function casts(): array
     {
@@ -54,7 +52,14 @@ class User extends Authenticatable
 
     public function getAvatarUrlAttribute(): ?string
     {
-        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
+        $path = ProfilePhoto::path($this);
+
+        return $path ? "/api/v1/admin/users/{$this->id}/photo?v=".substr(md5($path), 0, 8) : null;
+    }
+
+    public function teamMember()
+    {
+        return $this->hasOne(TeamMember::class);
     }
 
     public function pushSubscriptions()
