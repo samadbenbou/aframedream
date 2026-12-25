@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, FileSpreadsheet, Mail, Pencil, Phone, Receipt, Trash2 } from 'lucide-react';
+import { ArrowLeft, Download, FileSpreadsheet, Mail, Pencil, Phone, Receipt, Trash2 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { LOCALE_META } from '@/lib/locales';
 import type { Client, Wrapped } from '@/lib/types';
@@ -18,6 +18,7 @@ import { ClientTickets } from '../tickets/ClientTickets';
 import { ClientContracts } from '../contracts/ClientContracts';
 import { LinkedTasks } from '../planning/LinkedTasks';
 import { ClientForm } from './ClientForm';
+import { ClientQrButton, ClientReferrals } from './ClientCodes';
 
 export default function ClientDetail() {
   const { id } = useParams();
@@ -38,6 +39,7 @@ export default function ClientDetail() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['admin', 'clients'] }); toast(t('common.deleted')); navigate('/admin/clients'); },
     onError: (e) => toast((e as Error).message, 'error'),
   });
+  const sheet = useMutation({ mutationFn: () => api.download(`admin/clients/${id}/pdf`, undefined, `${c?.reference}.pdf`), onError: (e) => toast((e as Error).message, 'error') });
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   if (!c) return <Skeleton className="h-72" />;
   const cur = c.quotations?.[0]?.currency ?? c.invoices?.[0]?.currency ?? 'MAD';
@@ -53,6 +55,8 @@ export default function ClientDetail() {
             {c.email && <a href={`mailto:${c.email}`} className={buttonClass('secondary')}><Mail className="h-4 w-4" />{t('leads.actions.email')}</a>}
             {c.phone && <a href={`tel:${c.phone.replace(/\s/g, '')}`} className={buttonClass('secondary')}><Phone className="h-4 w-4" />{t('leads.actions.call')}</a>}
             {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary')}><WhatsAppIcon className="h-4 w-4" />WhatsApp</a>}
+            <ClientQrButton client={c} />
+            <Button icon={<Download className="h-4 w-4" />} loading={sheet.isPending} onClick={() => sheet.mutate()}>{t('clients.sheet')}</Button>
             {can('quotes.manage') && <Link to={`/admin/quotations/new?client_id=${c.id}`} className={buttonClass('primary')}><FileSpreadsheet className="h-4 w-4" />{t('quotations.new')}</Link>}
             {can('crm.manage') && <Button icon={<Pencil className="h-4 w-4" />} onClick={() => setEdit(true)}>{t('common.edit')}</Button>}
           </>
@@ -83,6 +87,7 @@ export default function ClientDetail() {
           )}
         </Card>
         <div className="space-y-5">
+          <ClientReferrals client={c} onChanged={() => q.refetch()} />
           <LinkedTasks field="client_id" id={c.id} />
           <ClientTickets id={c.id} />
           <ClientContracts id={c.id} />

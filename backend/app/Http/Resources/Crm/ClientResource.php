@@ -38,6 +38,7 @@ class ClientResource extends JsonResource
             'tax_id' => $this->tax_id,
             'locale' => $this->locale,
             'notes' => $this->notes,
+            'referral_code' => $this->referral_code,
             'source_lead_id' => $this->source_lead_id,
             'created_at' => $this->created_at?->toIso8601String(),
             'projects_count' => $this->whenCounted('projects'),

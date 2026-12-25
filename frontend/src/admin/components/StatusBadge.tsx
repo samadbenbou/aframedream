@@ -12,6 +12,8 @@ const TONES: Record<string, Record<string, Tone>> = {
   ticket_status: { open: 'info', in_progress: 'warning', waiting: 'sand', resolved: 'success' },
   leave_status: { pending: 'warning', approved: 'success', refused: 'danger', cancelled: 'neutral' },
   expense_status: { pending: 'warning', approved: 'info', refused: 'danger', reimbursed: 'success' },
+  coupon_status: { active: 'success', planned: 'info', ended: 'neutral', used_up: 'sand', off: 'neutral' },
+  referral_status: { pending: 'sand', earned: 'warning', paid: 'success', cancelled: 'neutral' },
   contract_status: { draft: 'neutral', sent: 'info', signed: 'success', declined: 'danger', cancelled: 'neutral' },
   task_priority: { low: 'neutral', normal: 'sand', high: 'warning', urgent: 'danger' },
   lead_type: { client: 'taupe', investor: 'sage' },

@@ -29,6 +29,11 @@ class Client extends Model
         return $this->hasMany(Lead::class);
     }
 
+    public function referrals()
+    {
+        return $this->hasMany(Referral::class);
+    }
+
     public function projects()
     {
         return $this->hasMany(ClientProject::class);

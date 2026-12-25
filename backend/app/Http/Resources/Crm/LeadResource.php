@@ -6,6 +6,7 @@ use App\Http\Resources\Chat\ConversationResource;
 use App\Http\Resources\Erp\QuotationSummaryResource;
 use App\Models\Lead;
 use App\Services\OptionLabels;
+use App\Services\ReferralService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -44,6 +45,7 @@ class LeadResource extends JsonResource
             'page_url' => $this->page_url,
             'utm' => $this->utm,
             'meta' => $this->meta,
+            'code' => $this->when($this->relationLoaded('activities'), fn () => ReferralService::describe($this->meta['code'] ?? null)),
             'last_contacted_at' => $this->last_contacted_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),

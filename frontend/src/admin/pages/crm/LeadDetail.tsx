@@ -65,8 +65,9 @@ export default function LeadDetail() {
   if (!lead) return <div className="space-y-4"><Skeleton className="h-10 w-1/3" /><Skeleton className="h-64" /></div>;
 
   const wa = whatsappLink(lead.phone);
+  const coupon = lead.code?.kind === 'coupon' ? `&coupon=${encodeURIComponent(lead.code.code)}` : '';
   const createQuote = () => {
-    if (lead.client_id) navigate(`/admin/quotations/new?client_id=${lead.client_id}&lead_id=${lead.id}`);
+    if (lead.client_id) navigate(`/admin/quotations/new?client_id=${lead.client_id}&lead_id=${lead.id}${coupon}`);
     else setConvertOpen(true);
   };
 
@@ -100,6 +101,7 @@ export default function LeadDetail() {
               [t('leads.fields.budget'), lead.budget_label ?? lead.budget_range],
               ...(lead.type === 'investor' ? [[t('leads.fields.investment_interest'), lead.investment_interest] as [string, string | null]] : []),
               [t('leads.fields.preferred_meeting_at'), lead.preferred_meeting_at ? dateTime(lead.preferred_meeting_at, locale) : null],
+              ...(lead.code ? [[t('leads.fields.code'), <span key="code"><bdi className="font-mono text-[12.5px]">{lead.code.code}</bdi> · {lead.code.client ? <Link className="hover:underline" to={`/admin/clients/${lead.code.client.id}`}>{t('leads.sent_by', { name: lead.code.client.display_name })}</Link> : t(`leads.code_kind.${lead.code.kind}`)}</span>] as [string, ReactNode]] : []),
             ]} />
             {lead.message && (
               <div className="mt-5 rounded-md border border-line bg-ivory/60 p-4 text-[13.5px] leading-relaxed whitespace-pre-wrap dark:border-night-3 dark:bg-night/40" dir="auto">{lead.message}</div>
@@ -231,7 +233,7 @@ export default function LeadDetail() {
       </div>
 
       <LeadForm open={editOpen} onClose={() => setEditOpen(false)} lead={lead} onSaved={() => q.refetch()} />
-      <ConvertDialog open={convertOpen} onClose={() => setConvertOpen(false)} lead={lead} onDone={(c) => { q.refetch(); navigate(`/admin/quotations/new?client_id=${c.id}&lead_id=${lead.id}`); }} />
+      <ConvertDialog open={convertOpen} onClose={() => setConvertOpen(false)} lead={lead} onDone={(c) => { q.refetch(); navigate(`/admin/quotations/new?client_id=${c.id}&lead_id=${lead.id}${coupon}`); }} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '@/lib/api';
 import { LOCALES, LOCALE_META } from '@/lib/locales';
 import type { Client, Wrapped } from '@/lib/types';
+import type { CardFields } from './readCard';
 import { useT } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
 import { Button, Drawer, Field, Input, Modal, Select, Textarea, useToast } from '../../components/ui';
@@ -27,7 +28,7 @@ const schema = z.object({
 type V = z.infer<typeof schema>;
 
 /** Client create/edit form. `compact` renders inside a modal (quick-create from the document editor). */
-export function ClientForm({ open, onClose, client, onSaved, compact }: { open: boolean; onClose: () => void; client?: Client | null; onSaved?: (c: Client) => void; compact?: boolean }) {
+export function ClientForm({ open, onClose, client, onSaved, compact, prefill }: { open: boolean; onClose: () => void; client?: Client | null; onSaved?: (c: Client) => void; compact?: boolean; prefill?: CardFields | null }) {
   const { t } = useT();
   const meta = useMeta().data;
   const toast = useToast();
@@ -35,11 +36,11 @@ export function ClientForm({ open, onClose, client, onSaved, compact }: { open: 
   const { register, handleSubmit, reset, watch, setError, formState } = useForm<V>({ resolver: zodResolver(schema) });
   useEffect(() => {
     if (open) reset({
-      type: client?.type ?? 'individual', name: client?.name ?? '', company_name: client?.company_name ?? '', email: client?.email ?? '',
-      phone: client?.phone ?? '', country: client?.country ?? 'MA', city: client?.city ?? '', address: client?.address ?? '', ice: client?.ice ?? '',
+      type: client?.type ?? (prefill?.company_name ? 'company' : 'individual'), name: client?.name ?? prefill?.name ?? '', company_name: client?.company_name ?? prefill?.company_name ?? '', email: client?.email ?? prefill?.email ?? '',
+      phone: client?.phone ?? prefill?.phone ?? '', country: client?.country ?? 'MA', city: client?.city ?? prefill?.city ?? '', address: client?.address ?? prefill?.address ?? '', ice: client?.ice ?? prefill?.ice ?? '',
       tax_id: client?.tax_id ?? '', locale: client?.locale ?? 'fr', notes: client?.notes ?? '',
     });
-  }, [open, client, reset]);
+  }, [open, client, prefill, reset]);
   const type = watch('type');
   const save = useMutation({
     mutationFn: (v: V) => (client ? api.put<Wrapped<Client>>(`admin/clients/${client.id}`, v) : api.post<Wrapped<Client>>('admin/clients', v)),

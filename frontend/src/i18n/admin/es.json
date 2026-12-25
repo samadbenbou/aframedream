@@ -50,7 +50,10 @@
     "my_space": "Mi espacio",
     "contracts": "Contratos",
     "expenses": "Gastos",
-    "accounting": "Contabilidad"
+    "accounting": "Contabilidad",
+    "appointments": "Citas",
+    "coupons": "Códigos de descuento",
+    "referrals": "Recomendaciones"
   },
   "common": {
     "add": "Añadir",
@@ -314,7 +317,14 @@
       "privacy_version": "Versión de la política de privacidad",
       "page_url": "Página",
       "utm": "Campaña (UTM)",
-      "last_contacted_at": "Último contacto"
+      "last_contacted_at": "Último contacto",
+      "code": "Código indicado"
+    },
+    "sent_by": "enviado por {{name}}",
+    "code_kind": {
+      "coupon": "código de descuento",
+      "referral": "recomendación",
+      "unknown": "código desconocido"
     }
   },
   "clients": {
@@ -352,7 +362,10 @@
       "tax_id": "Identificador fiscal (IF)",
       "locale": "Idioma",
       "notes": "Notas internas"
-    }
+    },
+    "qr": "QR",
+    "qr_help": "Un compañero escanea este código para abrir la ficha en su teléfono. Debe haber iniciado sesión en el panel.",
+    "sheet": "Ficha PDF"
   },
   "projects_erp": {
     "subtitle": "Las obras realizadas para los clientes.",
@@ -979,7 +992,8 @@
       "seo_default_title": "Título por defecto",
       "seo_default_description": "Descripción por defecto",
       "seo_og_image": "Imagen para compartir",
-      "privacy_version": "Versión de la política de privacidad"
+      "privacy_version": "Versión de la política de privacidad",
+      "referrals_reward": "Recompensa por recomendación (MAD)"
     },
     "hints": {
       "contact_whatsapp": "Solo dígitos, con el prefijo del país (p. ej. 212604537295)",
@@ -1382,6 +1396,25 @@
       "salaries": "Salarios",
       "social": "Cargas sociales (CNSS…)",
       "other": "Otro"
+    },
+    "booking_place": {
+      "phone": "Por teléfono",
+      "video": "Videollamada",
+      "office": "En la oficina",
+      "site": "En el terreno del cliente"
+    },
+    "coupon_status": {
+      "active": "Activo",
+      "planned": "Próximo",
+      "ended": "Terminado",
+      "used_up": "Agotado",
+      "off": "Desactivado"
+    },
+    "referral_status": {
+      "pending": "Pendiente",
+      "earned": "Recompensa pendiente",
+      "paid": "Recompensado",
+      "cancelled": "Descartado"
     }
   },
   "suppliers": {
@@ -1860,5 +1893,117 @@
     "projects_help": "Facturas y costes vinculados a un proyecto, sin IVA.",
     "no_project": "Vincule facturas y gastos a un proyecto para ver su margen.",
     "disclaimer": "Estas cifras ayudan a seguir la actividad. No sustituyen la declaración de IVA ni el trabajo de su contable."
+  },
+  "scan": {
+    "button": "Escanear",
+    "title": "Escanear un cliente",
+    "help": "Muestre un código QR o haga una foto de una tarjeta de visita.",
+    "camera": "Imagen de la cámara",
+    "no_camera": "La cámara no está disponible. Permítala en el navegador o elija una foto.",
+    "reading": "Leyendo la tarjeta…",
+    "shoot": "Fotografiar la tarjeta",
+    "photo": "Elegir una foto",
+    "script": "Escritura de la tarjeta",
+    "latin": "Francés, inglés, español",
+    "arabic": "Árabe",
+    "nothing": "No se lee nada. Repita la foto de cerca y con buena luz.",
+    "failed": "No se pudo leer esta imagen.",
+    "other_code": "Este código QR no contiene ningún contacto.",
+    "known": "Ya está entre sus clientes:",
+    "check": "Compruebe cada línea antes de guardar: la lectura puede fallar.",
+    "again": "Repetir",
+    "create": "Crear el cliente"
+  },
+  "booking": {
+    "subtitle": "Reservadas por los visitantes en el sitio.",
+    "see_page": "Ver la página",
+    "settings": "Ajustes",
+    "tabs": {
+      "upcoming": "Próximas",
+      "past": "Pasadas",
+      "cancelled": "Canceladas"
+    },
+    "search": "Nombre, correo, teléfono, referencia…",
+    "empty": "Sin citas",
+    "empty_text": "Abra la reserva de citas en los ajustes para recibirlas.",
+    "with": "con {{name}}",
+    "cancelled_by": {
+      "client": "Cancelada por el cliente",
+      "staff": "Cancelada por el equipo"
+    },
+    "send": "Enviar el enlace",
+    "propose": "Proponer otra",
+    "change": "Calendario",
+    "lead": "Solicitud",
+    "enabled": "Reserva de citas abierta",
+    "enabled_help": "Los visitantes eligen un hueco libre en el calendario de las personas siguientes.",
+    "hosts": "Quién recibe a los visitantes",
+    "hosts_help": "Se ofrece una hora si una de ellas está libre. Se descuentan los eventos del calendario y las vacaciones aprobadas.",
+    "hosts_required": "Elija al menos una persona activa.",
+    "places": "Cómo reunirse",
+    "places_required": "Elija al menos una forma.",
+    "video_link": "Enlace de videollamada",
+    "video_help": "El mismo para todas las citas, por ejemplo una sala de Google Meet. Sin enlace, lo envía usted.",
+    "duration": "Duración",
+    "minutes": "{{n}} min",
+    "notice": "Antelación mínima (horas)",
+    "horizon": "Días por adelantado",
+    "hours": "Horario, hora de Marruecos",
+    "hours_error": "Compruebe el horario: el final debe ser posterior al inicio, sin solapamientos.",
+    "closed_day": "Cerrado",
+    "from": "desde",
+    "to": "hasta",
+    "add_hours": "Añadir",
+    "closed": "Días de cierre",
+    "closed_help": "Festivos y cierres excepcionales."
+  },
+  "coupons": {
+    "subtitle": "Descuentos que sus clientes piden con un código.",
+    "new": "Nuevo código",
+    "search": "Buscar un código…",
+    "empty": "Sin códigos de descuento",
+    "empty_text": "Cree un código y añádalo a un presupuesto.",
+    "code": "Código de descuento",
+    "code_hint": "Letras, cifras y guiones.",
+    "discount": "Descuento",
+    "valid": "Validez",
+    "uses": "Usos",
+    "from": "desde el {{date}}",
+    "until": "hasta el {{date}}",
+    "always": "Sin límite de fecha",
+    "type": "Tipo",
+    "percent": "Porcentaje",
+    "amount": "Importe sin IVA",
+    "starts": "Inicio",
+    "ends": "Fin",
+    "max_uses": "Máximo de usos",
+    "max_uses_hint": "Vacío: sin límite.",
+    "client": "Reservado a",
+    "everyone": "Todos los clientes",
+    "label": "Nota interna",
+    "label_hint": "El cliente no la ve.",
+    "active": "Código utilizable",
+    "delete_title": "¿Eliminar este código?",
+    "apply": "Aplicar",
+    "remove": "Quitar el código"
+  },
+  "referrals": {
+    "subtitle": "Solicitudes que llegaron con el código de un cliente.",
+    "owed": "Recompensas por pagar",
+    "search": "Cliente o solicitud…",
+    "empty": "Sin recomendaciones",
+    "empty_text": "Cree un código de recomendación desde la ficha de un cliente y envíele su enlace.",
+    "by": "Enviado por",
+    "no_reward": "Sin recompensa",
+    "reward": "Recompensa",
+    "pay": "Marcar como pagada",
+    "pay_title": "Recompensa de {{name}}",
+    "add_expense": "Añadir también a los gastos",
+    "set_aside": "Descartar esta recomendación",
+    "card_help": "Quien venga con este código cuenta como enviado por este cliente.",
+    "make_code": "Crear un código de recomendación",
+    "qr": "Código QR del enlace de recomendación",
+    "copy_link": "Copiar el enlace",
+    "send": "Enviar"
   }
 }

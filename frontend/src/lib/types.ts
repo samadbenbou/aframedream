@@ -23,7 +23,7 @@ export interface SiteData {
   company: { name: string; tagline: string | null; description: string | null };
   contact: {
     email: string; phone: string; phone_display: string; whatsapp: string; whatsapp_url: string;
-    address: string; map_url: string | null; opening_hours: string | null; booking_url: string | null;
+    address: string; map_url: string | null; opening_hours: string | null; booking_url: string | null; booking_open?: boolean;
   };
   social: { handle: string; instagram: string | null; youtube: string | null; facebook: string | null; tiktok: string | null };
   navigation: { services: ServiceSummary[] };
@@ -97,12 +97,12 @@ export interface LeadPayload {
   source: LeadSource; full_name: string; email: string; phone?: string; country?: string; city?: string;
   service_id?: number | null; project_location?: string; budget_range?: string; investment_interest?: string;
   message?: string; preferred_meeting_at?: string; locale: Locale; consent: boolean; privacy_version: string;
-  page_url?: string; utm?: Record<string, string>; website?: string;
+  page_url?: string; utm?: Record<string, string>; code?: string; website?: string;
 }
 export interface GuideRequestPayload {
   full_name: string; email: string; phone: string; country: string; locale: Locale; budget_range?: string;
   investment_interest?: string; message?: string; consent: boolean; privacy_version: string; send_email?: boolean;
-  page_url?: string; utm?: Record<string, string>; website?: string;
+  page_url?: string; utm?: Record<string, string>; code?: string; website?: string;
 }
 export interface GuideRequestResult {
   reference: string; download_url: string | null; expires_at: string | null; max_downloads: number;
@@ -128,6 +128,7 @@ export interface Lead {
   investment_interest: string | null; message: string | null; preferred_meeting_at: string | null;
   assigned_to: { id: number; name: string } | null; client_id: number | null; consent_at: string | null; privacy_version: string | null;
   page_url: string | null; utm: Record<string, string> | null; meta: Record<string, unknown> | null; last_contacted_at: string | null;
+  code?: { code: string; kind: 'coupon' | 'referral' | 'unknown'; client: { id: number; display_name: string } | null } | null;
   created_at: string; updated_at: string;
   activities?: LeadActivity[]; guide_downloads?: GuideDownloadRow[]; quotations?: QuotationSummary[]; conversations?: AdminConversation[];
 }
@@ -137,7 +138,7 @@ export interface GuideDownloadRow { id: number; locale: Locale; expires_at: stri
 export interface Client {
   id: number; reference: string; type: 'individual' | 'company'; name: string; company_name: string | null; display_name: string;
   email: string | null; phone: string | null; country: string | null; city: string | null; address: string | null; ice: string | null;
-  tax_id: string | null; locale: Locale; notes: string | null; created_at: string;
+  tax_id: string | null; locale: Locale; notes: string | null; referral_code: string | null; created_at: string;
   projects?: ClientProject[]; quotations?: QuotationSummary[]; invoices?: InvoiceSummary[]; leads?: Lead[];
   stats?: { quoted: string; invoiced: string; paid: string; balance: string };
 }
@@ -157,6 +158,7 @@ export type InvoiceStatus = 'draft' | 'issued' | 'partially_paid' | 'paid' | 'ov
 interface DocBase {
   id: number; number: string | null; locale: Locale; currency: string; client: Client; client_project: { id: number; name: string } | null;
   issue_date: string; subject: string | null; notes: string | null; terms: string | null; items: LineItem[];
+  coupon: { code: string; type: CouponType; value: string; discount: string } | null;
   subtotal: string; discount_total: string; tax_total: string; total: string; tax_breakdown: Array<{ rate: number; base: number; tax: number }>;
   created_by: { id: number; name: string } | null; created_at: string;
 }
@@ -197,6 +199,27 @@ export interface LeaveBalance { year: number; allowance: number; taken: number; 
 export interface MySpaceData {
   member: { full_name: string; job_title: string | null; reference: string; hire_date: string | null; card_path: string | null };
   balance: LeaveBalance; leaves: LeaveRequest[]; documents: TeamDocument[]; expenses: Expense[];
+}
+export type CouponType = 'percent' | 'amount';
+export interface Coupon {
+  id: number; code: string; label: string | null; type: CouponType; value: string; currency: string | null; starts_on: string | null; ends_on: string | null; max_uses: number | null; uses: number;
+  is_active: boolean; status: 'active' | 'planned' | 'ended' | 'used_up' | 'off'; client: { id: number; display_name: string } | null;
+}
+export interface Referral {
+  id: number; status: 'pending' | 'earned' | 'paid' | 'cancelled'; reward: string | null; currency: string; paid_on: string | null; paid_method: string | null; expense_id: number | null; notes: string | null;
+  client: { id: number; display_name: string } | null; lead: { id: number; full_name: string; status: LeadStatus } | null; created_at: string;
+}
+export type BookingPlace = 'phone' | 'video' | 'office' | 'site';
+export interface Appointment {
+  id: number; reference: string; status: 'booked' | 'cancelled'; cancelled_by: 'client' | 'staff' | null; place: BookingPlace; starts_at: string; ends_at: string; full_name: string; email: string; phone: string;
+  message: string | null; locale: Locale; host: { id: number; name: string } | null; lead_id: number | null; calendar_event_id: number | null; url: string;
+}
+export interface BookingConfig {
+  enabled: boolean; duration: number; notice_hours: number; horizon_days: number; places: string[]; video_link: string | null; hours: Record<string, Array<[string, string]>>; closed: string[]; host_ids: number[];
+}
+export interface BookingDays { open: boolean; duration: number; places: BookingPlace[]; timezone: string; days: Record<string, string[]> }
+export interface PublicAppointment {
+  reference: string; status: 'booked' | 'cancelled'; place: BookingPlace; starts_at: string; ends_at: string; where: string; video_link: string | null; with: string | null; can_change: boolean;
 }
 export interface Expense {
   id: number; reference: string; spent_on: string; category: string; label: string; merchant: string | null; currency: string; total: string; tax_total: string; method: string;

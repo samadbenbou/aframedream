@@ -6,6 +6,7 @@ use App\Http\Resources\Public\ServiceSummaryResource;
 use App\Models\CollectionItem;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Services\BookingService;
 use App\Support\Cms\CmsCache;
 use App\Support\Cms\ImageUrl;
 use App\Support\Cms\PublicResponse;
@@ -56,6 +57,7 @@ class SiteController extends PublicController
                 'map_url' => $s('contact.map_url') ?: 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Gueliz, Marrakech 40000, Morocco'),
                 'opening_hours' => $tr('contact.opening_hours'),
                 'booking_url' => $s('contact.booking_url') ?: null,
+                'booking_open' => BookingService::isOpen(),
             ],
             'social' => [
                 'handle' => $s('social.handle', '@aframedreamma'),

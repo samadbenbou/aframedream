@@ -33,6 +33,7 @@ class InvoiceResource extends JsonResource
             'payments' => PaymentResource::collection($this->whenLoaded('payments')),
             'subtotal' => $this->subtotal,
             'discount_total' => $this->discount_total,
+            'coupon' => $this->coupon_code ? ['code' => $this->coupon_code, 'type' => $this->coupon_type, 'value' => $this->coupon_value, 'discount' => $this->coupon_discount] : null,
             'tax_total' => $this->tax_total,
             'total' => $this->total,
             'amount_paid' => $this->amount_paid,

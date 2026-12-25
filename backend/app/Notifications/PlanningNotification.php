@@ -30,7 +30,7 @@ class PlanningNotification extends Notification
             'kind' => $isEvent ? 'event' : 'task',
             'title' => __('afd.planning.'.$this->key, ['title' => $this->subject->title], $l),
             'body' => $isEvent ? $this->eventBody($l) : $this->taskBody($l),
-            'url' => $this->key === 'event_cancelled' ? $url : $url.'?open='.$this->subject->id,
+            'url' => in_array($this->key, ['event_cancelled', 'visitor_cancelled'], true) ? $url : $url.'?open='.$this->subject->id,
         ];
     }
 

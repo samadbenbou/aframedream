@@ -19,6 +19,7 @@ export function fallbackSite(locale: Locale): SiteData {
       map_url: 'https://maps.google.com/?q=Gueliz%2C%20Marrakech%2040000%2C%20Morocco',
       opening_hours: null,
       booking_url: 'https://calendly.com/myaframedream/a-frame-investing',
+      booking_open: false,
     },
     social: { handle: BRAND.social.handle, instagram: BRAND.social.instagram, youtube: null, facebook: null, tiktok: BRAND.social.tiktok },
     navigation: { services: [] },

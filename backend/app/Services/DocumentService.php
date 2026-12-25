@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 /** Persistence rules for quotations and invoices (header + line items + server-side totals). */
 class DocumentService
 {
+    public function __construct(private CouponService $coupons) {}
+
     public const EDITABLE_QUOTATION = ['draft', 'sent'];
 
     public function saveQuotation(?Quotation $quotation, array $data, User $user): Quotation
@@ -33,6 +35,9 @@ class DocumentService
                 'notes' => $data['notes'] ?? null,
                 'terms' => $data['terms'] ?? null,
             ]);
+            if (array_key_exists('coupon_code', $data)) {
+                $this->coupons->apply($quotation, $data['coupon_code'], $user);
+            }
             $quotation->save();
             $this->replaceItems($quotation, $data['items']);
             $quotation->recalculateTotals()->save();
@@ -59,6 +64,9 @@ class DocumentService
                 'notes' => $data['notes'] ?? null,
                 'terms' => $data['terms'] ?? null,
             ]);
+            if (array_key_exists('coupon_code', $data)) {
+                $this->coupons->apply($invoice, $data['coupon_code'], $user);
+            }
             $invoice->save();
             $this->replaceItems($invoice, $data['items']);
             $invoice->recalculateTotals()->save();
@@ -108,6 +116,7 @@ class DocumentService
                 'notes' => $quotation->notes,
                 'created_by' => $user->id,
             ]);
+            $invoice->forceFill($quotation->only(['coupon_id', 'coupon_code', 'coupon_type', 'coupon_value']));
             $this->replaceItems($invoice, $quotation->items->map(fn ($i) => $i->only([
                 'description', 'details', 'quantity', 'unit', 'unit_price', 'discount_percent', 'tax_rate',
             ]))->all());

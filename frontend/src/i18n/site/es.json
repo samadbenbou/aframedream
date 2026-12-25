@@ -191,7 +191,8 @@
       "tooMany": "Demasiados intentos. Vuelva a intentarlo en unos minutos.",
       "generic": "Se ha producido un error. Inténtelo de nuevo o contáctenos por WhatsApp."
     },
-    "sendWhatsApp": "Enviar este mensaje por WhatsApp"
+    "sendWhatsApp": "Enviar este mensaje por WhatsApp",
+    "code": "Código de descuento o de recomendación"
   },
   "guide": {
     "eyebrow": "Guía de inversión",
@@ -253,7 +254,8 @@
       "contact": "Contacto",
       "quote": "Solicitar presupuesto",
       "guide": "Guía de inversión",
-      "support": "Soporte al cliente"
+      "support": "Soporte al cliente",
+      "booking": "Reservar una cita"
     },
     "description": "Espacios de madera diseñados con cuidado, inspirados en la naturaleza y construidos para ser vividos.",
     "legalNote": "Los datos de mercado que se muestran en este sitio son estadísticas oficiales nacionales y no prejuzgan los resultados de ninguna inversión concreta."
@@ -766,5 +768,48 @@
     "qr": "Código QR de esta tarjeta",
     "notFound": "Esta tarjeta ya no está disponible",
     "notFoundBody": "Aún puede contactar con A-FRAME DREAM."
+  },
+  "booking": {
+    "title": "Reservar una cita",
+    "subtitle": "Elija el momento que le convenga para hablar de su proyecto.",
+    "when": "¿Cuándo?",
+    "day": "Día",
+    "time": "Hora",
+    "how": "¿Cómo?",
+    "you": "Sus datos",
+    "timezone": "Las horas son las de Marruecos.",
+    "places": {
+      "phone": "Por teléfono",
+      "video": "Videollamada",
+      "office": "En nuestra oficina",
+      "site": "En su terreno"
+    },
+    "subject": "¿De qué le gustaría hablar?",
+    "subjectPlaceholder": "Su terreno, su presupuesto, sus preguntas…",
+    "submit": "Confirmar la cita",
+    "chooseTime": "Elija una hora.",
+    "done": "Su cita está reservada",
+    "keepLink": "Guarde el enlace de abajo: permite cambiar o cancelar la cita. No se envía ningún correo.",
+    "open": "Ver mi cita",
+    "duration": "{{n}} minutos, gratis",
+    "aside": "¿Ninguna hora le conviene? Escríbanos o llámenos.",
+    "closed": "La reserva en línea no está abierta",
+    "full": "No hay horas libres por el momento",
+    "closedBody": "Contáctenos y encontraremos un momento juntos.",
+    "yours": "Su cita",
+    "cancelled": "Cita cancelada",
+    "notFound": "Cita no encontrada",
+    "with": "Con",
+    "join": "Unirse a la videollamada",
+    "linkLater": "Le enviaremos el enlace.",
+    "addToCalendar": "Añadir a mi calendario",
+    "move": "Cambiar",
+    "cancel": "Cancelar",
+    "another": "Reservar otra cita",
+    "newTime": "Elija un nuevo momento",
+    "confirmMove": "Confirmar el cambio",
+    "back": "Volver",
+    "cancelTitle": "¿Cancelar esta cita?",
+    "confirmCancel": "Sí, cancelar"
   }
 }

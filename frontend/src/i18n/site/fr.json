@@ -191,7 +191,8 @@
       "tooMany": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
       "generic": "Une erreur est survenue. Réessayez ou contactez-nous par WhatsApp."
     },
-    "sendWhatsApp": "Envoyer ce message par WhatsApp"
+    "sendWhatsApp": "Envoyer ce message par WhatsApp",
+    "code": "Code promo ou de parrainage"
   },
   "guide": {
     "eyebrow": "Guide investisseur",
@@ -253,7 +254,8 @@
       "contact": "Contact",
       "quote": "Demander un devis",
       "guide": "Guide investisseur",
-      "support": "Assistance clients"
+      "support": "Assistance clients",
+      "booking": "Prendre rendez-vous"
     },
     "description": "Des espaces en bois pensés avec soin, inspirés par la nature et construits pour être vécus.",
     "legalNote": "Les données de marché présentées sur ce site sont des statistiques officielles nationales et ne préjugent pas des résultats d’un investissement particulier."
@@ -766,5 +768,48 @@
     "qr": "Code QR de cette carte",
     "notFound": "Cette carte n’est plus disponible",
     "notFoundBody": "Vous pouvez toujours contacter A-FRAME DREAM."
+  },
+  "booking": {
+    "title": "Prendre rendez-vous",
+    "subtitle": "Choisissez le moment qui vous convient pour parler de votre projet.",
+    "when": "Quand ?",
+    "day": "Jour",
+    "time": "Heure",
+    "how": "Comment ?",
+    "you": "Vos coordonnées",
+    "timezone": "Les heures sont celles du Maroc.",
+    "places": {
+      "phone": "Par téléphone",
+      "video": "En visio",
+      "office": "À notre bureau",
+      "site": "Sur votre terrain"
+    },
+    "subject": "De quoi souhaitez-vous parler ?",
+    "subjectPlaceholder": "Votre terrain, votre budget, vos questions…",
+    "submit": "Confirmer le rendez-vous",
+    "chooseTime": "Choisissez une heure.",
+    "done": "Votre rendez-vous est pris",
+    "keepLink": "Gardez le lien ci-dessous : il permet de déplacer ou d’annuler le rendez-vous. Aucun e-mail n’est envoyé.",
+    "open": "Voir mon rendez-vous",
+    "duration": "{{n}} minutes, gratuit",
+    "aside": "Aucun horaire ne convient ? Écrivez-nous ou appelez-nous.",
+    "closed": "La réservation en ligne n’est pas ouverte",
+    "full": "Aucun créneau libre pour le moment",
+    "closedBody": "Contactez-nous : nous trouverons un moment ensemble.",
+    "yours": "Votre rendez-vous",
+    "cancelled": "Rendez-vous annulé",
+    "notFound": "Rendez-vous introuvable",
+    "with": "Avec",
+    "join": "Rejoindre la visio",
+    "linkLater": "Nous vous enverrons le lien.",
+    "addToCalendar": "Ajouter à mon agenda",
+    "move": "Déplacer",
+    "cancel": "Annuler",
+    "another": "Prendre un autre rendez-vous",
+    "newTime": "Choisissez un nouveau moment",
+    "confirmMove": "Confirmer le changement",
+    "back": "Retour",
+    "cancelTitle": "Annuler ce rendez-vous ?",
+    "confirmCancel": "Oui, annuler"
   }
 }

@@ -26,6 +26,7 @@ export const PAGE_SEGMENTS = {
   privacy: { fr: 'politique-de-confidentialite', ar: 'privacy-policy', en: 'privacy-policy', es: 'politica-de-privacidad' },
   support: { fr: 'support', ar: 'support', en: 'support', es: 'support' },
   card: { fr: 'card', ar: 'card', en: 'card', es: 'card' },
+  booking: { fr: 'rendez-vous', ar: 'booking', en: 'booking', es: 'reservar-cita' },
   signature: { fr: 'signature', ar: 'signature', en: 'signature', es: 'signature' },
   guide: { fr: 'guide-investissement', ar: 'investment-guide', en: 'investment-guide', es: 'guia-de-inversion' },
 } as const satisfies Record<string, Record<Locale, string>>;

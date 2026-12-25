@@ -9,7 +9,7 @@ import { formatDate, LOCALE_META, LOCALES, type Locale } from '@/lib/locales';
 import type { GuideRequestPayload, GuideRequestResult, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
 import { usePage } from '../api';
-import { getUtm, text } from '../utils';
+import { getCode, getUtm, text } from '../utils';
 import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
@@ -65,7 +65,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       full_name: v.full_name, email: v.email, phone: v.phone, country: v.country, locale: v.locale as Locale,
       budget_range: v.budget_range || undefined, investment_interest: v.investment_interest || undefined, message: v.message || undefined,
       consent: v.consent, privacy_version: site.forms.privacy_version, send_email: !!v.send_email,
-      page_url: window.location.href.slice(0, 480), utm: getUtm(), website: v.website ?? '',
+      page_url: window.location.href.slice(0, 480), utm: getUtm(), code: getCode() || undefined, website: v.website ?? '',
     };
     try {
       const res = await api.post<Wrapped<GuideRequestResult>>('investment-guide/request', payload, locale);

@@ -50,7 +50,10 @@
     "my_space": "My space",
     "contracts": "Contracts",
     "expenses": "Expenses",
-    "accounting": "Accounting"
+    "accounting": "Accounting",
+    "appointments": "Appointments",
+    "coupons": "Promo codes",
+    "referrals": "Referrals"
   },
   "common": {
     "add": "Add",
@@ -314,7 +317,14 @@
       "privacy_version": "Privacy policy version",
       "page_url": "Page",
       "utm": "Campaign (UTM)",
-      "last_contacted_at": "Last contacted"
+      "last_contacted_at": "Last contacted",
+      "code": "Code given"
+    },
+    "sent_by": "sent by {{name}}",
+    "code_kind": {
+      "coupon": "promo code",
+      "referral": "referral",
+      "unknown": "unknown code"
     }
   },
   "clients": {
@@ -352,7 +362,10 @@
       "tax_id": "Tax ID (IF)",
       "locale": "Language",
       "notes": "Internal notes"
-    }
+    },
+    "qr": "QR",
+    "qr_help": "A colleague scans this code to open the client on their phone. They must be signed in to the dashboard.",
+    "sheet": "PDF sheet"
   },
   "projects_erp": {
     "subtitle": "Construction projects carried out for clients.",
@@ -979,7 +992,8 @@
       "seo_default_title": "Default title",
       "seo_default_description": "Default description",
       "seo_og_image": "Social sharing image",
-      "privacy_version": "Privacy policy version"
+      "privacy_version": "Privacy policy version",
+      "referrals_reward": "Referral reward (MAD)"
     },
     "hints": {
       "contact_whatsapp": "Digits only, with country code (e.g. 212604537295)",
@@ -1382,6 +1396,25 @@
       "salaries": "Salaries",
       "social": "Social contributions (CNSS…)",
       "other": "Other"
+    },
+    "booking_place": {
+      "phone": "By phone",
+      "video": "Video call",
+      "office": "At the office",
+      "site": "On the client’s land"
+    },
+    "coupon_status": {
+      "active": "Active",
+      "planned": "Upcoming",
+      "ended": "Ended",
+      "used_up": "Used up",
+      "off": "Off"
+    },
+    "referral_status": {
+      "pending": "Pending",
+      "earned": "Reward owed",
+      "paid": "Rewarded",
+      "cancelled": "Set aside"
     }
   },
   "suppliers": {
@@ -1860,5 +1893,117 @@
     "projects_help": "Invoices and costs linked to a project, excl. VAT.",
     "no_project": "Link invoices and expenses to a project to see its margin.",
     "disclaimer": "These figures help you follow the business. They do not replace the VAT return or your accountant’s work."
+  },
+  "scan": {
+    "button": "Scan",
+    "title": "Scan a client",
+    "help": "Show a QR code, or take a photo of a business card.",
+    "camera": "Camera view",
+    "no_camera": "The camera is not available. Allow it in your browser, or choose a photo.",
+    "reading": "Reading the card…",
+    "shoot": "Photograph the card",
+    "photo": "Choose a photo",
+    "script": "Writing on the card",
+    "latin": "French, English, Spanish",
+    "arabic": "Arabic",
+    "nothing": "Nothing readable. Take the photo again, close up and well lit.",
+    "failed": "This image could not be read.",
+    "other_code": "This QR code holds no contact.",
+    "known": "Already one of your clients:",
+    "check": "Check each line before saving: reading can make mistakes.",
+    "again": "Start again",
+    "create": "Create client"
+  },
+  "booking": {
+    "subtitle": "Booked by visitors on the website.",
+    "see_page": "View page",
+    "settings": "Settings",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "search": "Name, e-mail, phone, reference…",
+    "empty": "No appointments",
+    "empty_text": "Open booking in the settings to receive some.",
+    "with": "with {{name}}",
+    "cancelled_by": {
+      "client": "Cancelled by client",
+      "staff": "Cancelled by staff"
+    },
+    "send": "Send link",
+    "propose": "Offer another",
+    "change": "Calendar",
+    "lead": "Lead",
+    "enabled": "Booking open",
+    "enabled_help": "Visitors choose a free time in the calendar of the people below.",
+    "hosts": "Who meets visitors",
+    "hosts_help": "A time is offered as soon as one of them is free. Calendar events and approved leave are taken out.",
+    "hosts_required": "Choose at least one active person.",
+    "places": "How to meet",
+    "places_required": "Choose at least one way.",
+    "video_link": "Video call link",
+    "video_help": "The same for every appointment, for example a Google Meet room. Without one, you send it yourself.",
+    "duration": "Length",
+    "minutes": "{{n}} min",
+    "notice": "Minimum notice (hours)",
+    "horizon": "Days ahead",
+    "hours": "Hours, Morocco time",
+    "hours_error": "Check the hours: the end must come after the start, without overlaps.",
+    "closed_day": "Closed",
+    "from": "from",
+    "to": "to",
+    "add_hours": "Add",
+    "closed": "Closed days",
+    "closed_help": "Public holidays and exceptional closures."
+  },
+  "coupons": {
+    "subtitle": "Discounts your clients claim with a code.",
+    "new": "New code",
+    "search": "Search codes…",
+    "empty": "No promo codes",
+    "empty_text": "Create a code, then add it to a quotation.",
+    "code": "Promo code",
+    "code_hint": "Letters, digits and hyphens.",
+    "discount": "Discount",
+    "valid": "Validity",
+    "uses": "Uses",
+    "from": "from {{date}}",
+    "until": "until {{date}}",
+    "always": "No date limit",
+    "type": "Type",
+    "percent": "Percentage",
+    "amount": "Amount before tax",
+    "starts": "Start",
+    "ends": "End",
+    "max_uses": "Maximum uses",
+    "max_uses_hint": "Empty: no limit.",
+    "client": "Reserved for",
+    "everyone": "All clients",
+    "label": "Internal note",
+    "label_hint": "The client does not see it.",
+    "active": "Code can be used",
+    "delete_title": "Delete this code?",
+    "apply": "Apply",
+    "remove": "Remove promo code"
+  },
+  "referrals": {
+    "subtitle": "Requests that came with a client’s code.",
+    "owed": "Rewards to pay",
+    "search": "Client or request…",
+    "empty": "No referrals",
+    "empty_text": "Create a referral code from a client’s page, then send them their link.",
+    "by": "Sent by",
+    "no_reward": "No reward",
+    "reward": "Reward",
+    "pay": "Mark as paid",
+    "pay_title": "Reward for {{name}}",
+    "add_expense": "Also add to expenses",
+    "set_aside": "Set this referral aside",
+    "card_help": "Anyone who comes with this code counts as sent by this client.",
+    "make_code": "Create a referral code",
+    "qr": "QR code of the referral link",
+    "copy_link": "Copy link",
+    "send": "Send"
   }
 }

@@ -31,6 +31,7 @@ class DocumentRequest extends FormRequest
             'issue_date' => ['required', 'date'],
             'valid_until' => [$isInvoice ? 'prohibited' : 'nullable', 'date', 'after_or_equal:issue_date'],
             'due_date' => [$isInvoice ? 'nullable' : 'prohibited', 'date', 'after_or_equal:issue_date'],
+            'coupon_code' => ['sometimes', 'nullable', 'string', 'max:40'],
             'subject' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:5000'],
             'terms' => ['nullable', 'string', 'max:5000'],
