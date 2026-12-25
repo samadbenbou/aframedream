@@ -24,13 +24,13 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         output: {
           // Heavy libraries get their own chunks, without pulling shared deps (React scheduler etc.) into them,
-          // so the site shell never downloads three.js or recharts unless a page actually needs them.
+          // so the site shell never downloads three.js unless a page actually needs it.
+          // recharts must not have a group: split from its own dependencies, it starts before them and the dashboard crashes in the built version only.
           codeSplitting: {
             includeDependenciesRecursively: false,
             groups: [
               { name: 'three', test: /node_modules[\\/](three|@react-three)[\\/]/ },
               { name: 'gsap', test: /node_modules[\\/]gsap[\\/]/ },
-              { name: 'charts', test: /node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
               { name: 'realtime', test: /node_modules[\\/](laravel-echo|pusher-js)[\\/]/ },
             ],
           },
