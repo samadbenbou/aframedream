@@ -115,6 +115,7 @@ return [
         'closed' => 'Un gasto reembolsado o rechazado ya no puede cambiar.',
     ],
 
+    'push' => ['test' => 'Las notificaciones llegan a este dispositivo.'],
     'booking' => [
         'event' => 'Cita: :name',
         'taken' => 'Esa hora se acaba de reservar. Elija otra.',

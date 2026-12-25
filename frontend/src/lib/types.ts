@@ -302,6 +302,7 @@ export interface DashboardData {
   recent_conversations: AdminConversation[];
 }
 
+export interface PushDevice { id: number; device: string; hash: string; created_at: string }
 export interface AppNotification { id: string; type: string; data: { title: string; body?: string; url?: string; kind?: string }; read_at: string | null; created_at: string }
 
 export interface AdminMeta {

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { AuthProvider, useAuth } from './core/auth';
 import { AdminLocaleProvider, useAdminLocale } from './core/locale';
+import { linkManifest } from './core/device';
 import { ThemeProvider, useTheme } from './core/theme';
 import { BreadcrumbProvider } from './core/breadcrumbs';
 import { useT } from './core/i18n';
@@ -94,6 +95,7 @@ function NotFound() {
 function Shell() {
   const { ready } = useAdminLocale();
   const { t } = useT();
+  useEffect(linkManifest, []);
   useEffect(() => {
     document.title = `${t('app.title')} — A-FRAME DREAM`;
   }, [t, ready]);

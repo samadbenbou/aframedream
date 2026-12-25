@@ -92,6 +92,11 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::get('dashboard', [Admin\DashboardController::class, 'show'])->middleware('ability:dashboard.view');
         Route::get('search', [Admin\SearchController::class, 'search']);
 
+        Route::get('push', [Admin\PushController::class, 'index']);
+        Route::post('push', [Admin\PushController::class, 'store']);
+        Route::post('push/forget', [Admin\PushController::class, 'forget']);
+        Route::post('push/test', [Admin\PushController::class, 'test'])->middleware('throttle:6,1');
+        Route::delete('push/{id}', [Admin\PushController::class, 'destroy'])->whereNumber('id');
         Route::get('notifications', [Admin\NotificationController::class, 'index']);
         Route::post('notifications/read-all', [Admin\NotificationController::class, 'readAll']);
         Route::post('notifications/{id}/read', [Admin\NotificationController::class, 'read']);

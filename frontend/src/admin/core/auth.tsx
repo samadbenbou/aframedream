@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError, ensureCsrf } from '@/lib/api';
 import type { AuthUser, Wrapped } from '@/lib/types';
+import { forgetDevice } from './device';
 
 interface AuthCtx {
   user: AuthUser | null;
@@ -59,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    await forgetDevice();
     try {
       await api.post('auth/logout');
     } catch {

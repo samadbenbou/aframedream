@@ -229,6 +229,12 @@ Response `201`:
 * Both carry `can_edit`. `client`, `lead` and `client_project` are only sent to, and only accepted from, people with `crm.view`.
 * Event reminders are created when a participant's dashboard asks for its notifications (every minute while open). `tasks:notify-due` announces the tasks due today, once a day.
 
+### Notifications on phones and computers (any signed-in user)
+* `GET /admin/push` → `{data: {public_key, devices: [{id, device, hash, created_at}]}}`; `POST` `{endpoint, keys: {p256dh, auth}}` (the browser's own subscription; only the push services of Google, Mozilla, Microsoft and Apple are accepted); `POST …/forget` `{endpoint}`; `DELETE …/{id}`; `POST …/test` → `{sent}`.
+* Everything that appears in `GET /admin/notifications` is also pushed, plus messages between staff. The key pair is made on first use and kept, encrypted with `APP_KEY`, in the setting `push.keys`: changing `APP_KEY` signs every device off.
+* Event reminders go out when the site or the dashboard receives a visit, at most once a minute. With no visit at all, they wait for the next one.
+* The dashboard is installable: `/admin.webmanifest` and `/admin-sw.js`. Nothing is kept offline.
+
 ### Messages between staff (`messages.use`)
 Only the members of a conversation can open it, whatever their role; for everyone else it answers 404. There is no socket on the live site: the dashboard polls.
 * `GET /admin/badges` (any signed-in user) → `{data: {messages, tickets}}`: unread messages and tickets to answer

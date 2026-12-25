@@ -2,11 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Services\Push\PushOutbox;
 use App\Support\DatabaseFilesystemAdapter;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Events\NotificationSent;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
@@ -16,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->scoped(PushOutbox::class);
     }
 
     public function boot(): void
@@ -28,6 +33,15 @@ class AppServiceProvider extends ServiceProvider
 
             return new FilesystemAdapter(new Filesystem($adapter, $config), $adapter, $config);
         });
+
+        // Whatever appears in the bell of the dashboard also goes to the person's phone.
+        Event::listen(function (NotificationSent $e) {
+            if ($e->channel === 'database' && $e->notifiable instanceof User) {
+                $data = $e->notification->toArray($e->notifiable);
+                app(PushOutbox::class)->add($e->notifiable->id, ['title' => $data['title'], 'body' => $data['body'] ?? null, 'url' => $data['url'] ?? null, 'tag' => $e->notification->id]);
+            }
+        });
+        Event::listen(fn (CommandFinished $e) => app(PushOutbox::class)->flush());
 
         // Public forms: per IP and per e-mail address
         RateLimiter::for('public-forms', function (Request $request) {

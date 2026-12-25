@@ -2005,5 +2005,26 @@
     "qr": "QR code of the referral link",
     "copy_link": "Copy link",
     "send": "Send"
+  },
+  "device": {
+    "title": "This device",
+    "subtitle": "Leads, appointments, tasks and messages, even when the dashboard is closed.",
+    "turn_on": "Get notifications here",
+    "turn_off": "Stop on this device",
+    "test": "Try it",
+    "test_sent": "Notification sent. It arrives within seconds.",
+    "unsupported": "This browser cannot receive notifications.",
+    "install-first": "On iPhone and iPad, install the app first, then open it from the Home Screen.",
+    "blocked": "Notifications from this site are blocked. Allow them in the browser settings, then come back here.",
+    "this_one": "this device",
+    "since": "Since {{date}}",
+    "failed": "Could not turn on: {{reason}}",
+    "app": "App",
+    "install": "Install the app",
+    "installed": "You are using the installed app.",
+    "install_help": "Adds an icon and opens the dashboard in its own window.",
+    "install_menu": "In the Chrome or Edge menu, choose “Install” or “Add to Home screen”. In Safari on Mac: File, then “Add to Dock”.",
+    "install_apple": "In Safari, tap Share, then “Add to Home Screen”.",
+    "lost": "This device is no longer recognised. Turn notifications on again."
   }
 }

@@ -7,6 +7,7 @@ use App\Models\CollectionItem;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Services\BookingService;
+use App\Services\PlanningNotifier;
 use App\Support\Cms\CmsCache;
 use App\Support\Cms\ImageUrl;
 use App\Support\Cms\PublicResponse;
@@ -15,8 +16,9 @@ use Illuminate\Http\Request;
 
 class SiteController extends PublicController
 {
-    public function show(Request $request)
+    public function show(Request $request, PlanningNotifier $planning)
     {
+        $planning->remindEveryone(); // the hosting plan has no frequent scheduled task: visits keep reminders going
         $locale = $this->locale($request);
         $preview = $this->preview($request);
 

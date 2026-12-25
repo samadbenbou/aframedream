@@ -12,6 +12,7 @@ import { useAdminLocale } from '../../core/locale';
 import { RoleAbilities } from '../../components/RoleAbilities';
 import { useTheme, type ThemePref } from '../../core/theme';
 import { dateTime } from '../../core/format';
+import { ThisDevice } from './ThisDevice';
 import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PasswordInput, PageHeader, Select, useToast } from '../../components/ui';
 
 export default function Profile() {
@@ -90,6 +91,7 @@ export default function Profile() {
           </form>
         </Card>
         <div className="space-y-5">
+          <ThisDevice />
           <Card>
             <CardHeader title={t('profile.account')} />
             <Dl items={[[t('users.role'), enumLabel('role', user.role)], [t('users.last_login'), dateTime(user.last_login_at, locale)]]} />

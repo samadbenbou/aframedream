@@ -13,6 +13,7 @@ class NotificationController extends Controller
     {
         $user = $request->user();
         $planning->remind($user);
+        $planning->remindEveryone();
         $items = $user->notifications()->when($request->boolean('unread'), fn ($q) => $q->whereNull('read_at'))
             ->latest()->limit(min(100, (int) $request->query('limit', 30)))->get()
             ->map(fn ($n) => [

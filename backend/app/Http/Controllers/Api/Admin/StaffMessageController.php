@@ -7,6 +7,7 @@ use App\Models\StaffMessage;
 use App\Models\StaffThread;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\Push\PushOutbox;
 use App\Services\Sanitizer;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -104,13 +105,16 @@ class StaffMessageController extends Controller
         return response()->noContent();
     }
 
-    public function send(Request $request, StaffThread $staffThread): JsonResponse
+    public function send(Request $request, StaffThread $staffThread, PushOutbox $outbox): JsonResponse
     {
         $user = $this->member($request, $staffThread);
         $body = Sanitizer::text($request->validate(['body' => ['required', 'string', 'max:5000']])['body'], 5000, true);
         abort_if($body === null, 422);
         $message = $staffThread->messages()->create(['user_id' => $user->id, 'body' => $body]);
         DB::table('staff_threads')->where('id', $staffThread->id)->update(['last_message_at' => $message->created_at->format('Y-m-d H:i:s.u')]);
+        foreach ($staffThread->members()->where('users.id', '!=', $user->id)->pluck('users.id') as $id) {
+            $outbox->add($id, ['title' => $user->name.($staffThread->name ? ' · '.$staffThread->name : ''), 'body' => $body, 'url' => '/admin/messages/'.$staffThread->id, 'tag' => 'thread-'.$staffThread->id]);
+        }
 
         return response()->json(['data' => $this->message($message->setRelation('user', $user), $user)], 201);
     }

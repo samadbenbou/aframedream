@@ -6,6 +6,7 @@ use App\Models\CalendarEvent;
 use App\Models\Task;
 use App\Models\User;
 use App\Notifications\PlanningNotification;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /** Tells staff about the events and tasks that concern them. Nobody is told about their own action. */
@@ -44,6 +45,21 @@ class PlanningNotifier
                 $user->notify(new PlanningNotification('event_reminder', $event));
             }
         }
+    }
+
+    /**
+     * The same for everybody else, for the phones of people whose dashboard is closed.
+     * Called by the traffic of the site and the dashboard, at most once a minute.
+     */
+    public function remindEveryone(): void
+    {
+        if (! Cache::add('planning.reminders', 1, 60)) {
+            return;
+        }
+        User::query()->where('is_active', true)->whereHas('pushSubscriptions')
+            ->whereIn('id', DB::table('calendar_event_user')->whereNull('reminded_at')
+                ->whereIn('calendar_event_id', CalendarEvent::query()->whereBetween('remind_at', [now()->subDay(), now()])->select('id'))->select('user_id'))
+            ->limit(50)->get()->each(fn (User $u) => $this->remind($u));
     }
 
     /** Tell people, once per task, that it has to be finished today. Returns the number of tasks announced. */
