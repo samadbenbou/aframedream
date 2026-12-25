@@ -116,6 +116,11 @@ return [
     ],
 
     'push' => ['test' => 'Las notificaciones llegan a este dispositivo.'],
+    'assistant' => [
+        'unavailable' => 'El asistente no responde en este momento. Inténtelo de nuevo enseguida.',
+        'allowance' => 'El asistente ha alcanzado su límite gratuito de hoy. Vuelve mañana.',
+        'limit' => 'Demasiadas solicitudes al asistente. Inténtelo más tarde.',
+    ],
     'booking' => [
         'event' => 'Cita: :name',
         'taken' => 'Esa hora se acaba de reservar. Elija otra.',

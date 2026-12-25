@@ -7,12 +7,13 @@ outdoor living, with a dedicated investment landing page for the A-frame nature-
 | | |
 |---|---|
 | Public website | FR · AR (RTL) · EN · ES — scroll-driven 3D A-frame construction hero, services, projects, investment page with official tourism data, blog, contact / quote / meeting forms, investment-guide download, live chat |
-| Admin (`/admin`) | calendar and tasks, appointments booked on the website, messages between staff, support tickets, CRM (leads, clients with QR code, PDF sheet and business card scan, client projects, referrals), ERP (quotations, invoices, payments, promo codes, A4 PDFs), purchasing (suppliers, supplier invoices, payments made), expenses and staff refunds, accounting with a CSV journal, team (staff records, photos, documents, leave, business cards with QR), contracts signed online, CMS (pages, services, projects, blog, FAQ, gallery, collections, media), investment guides & statistics, live chat inbox, settings, users, notifications on phones and computers, installable as an app — light/dark mode, 4 languages |
+| Admin (`/admin`) | calendar and tasks, appointments booked on the website, messages between staff, support tickets, CRM (leads, clients with QR code, PDF sheet and business card scan, client projects, referrals), ERP (quotations, invoices, payments, promo codes, A4 PDFs), purchasing (suppliers, supplier invoices, payments made), expenses and staff refunds, accounting with a CSV journal, team (staff records, photos, documents, leave, business cards with QR), contracts signed online, CMS (pages, services, projects, blog, FAQ, gallery, collections, media), investment guides & statistics, live chat inbox, settings, users, notifications on phones and computers, installable as an app, assistant by text and voice (Darija, French, Arabic, English, Spanish) — light/dark mode, 4 languages |
 | Stack | Laravel 12 · PHP 8.3 · MySQL 8 · Sanctum · Reverb · mPDF — React 19 · TypeScript · Vite · Tailwind v4 · TanStack Query · React Hook Form + Zod · Framer Motion · GSAP ScrollTrigger · Three.js / React Three Fiber |
 
 ```
 backend/    Laravel API, auth, CMS, CRM, ERP, PDFs, chat, SEO server        → backend/README.md
 frontend/   React SPA: public site (src/site) + dashboard (src/admin)
+workers/    assistant: Cloudflare Worker with the free AI models      → workers/assistant/README.md
 deploy/     nginx, supervisor, cron, deploy.sh
 docs/       API.md (contract) · ARCHITECTURE.md · BRAND.md · DEPLOYMENT.md
 ```

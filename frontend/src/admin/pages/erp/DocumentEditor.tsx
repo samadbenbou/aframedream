@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import {
@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { LOCALES, LOCALE_META, type Locale } from '@/lib/locales';
-import type { ClientProject, Invoice, LineItem, Paginated, Quotation, Wrapped } from '@/lib/types';
+import type { AssistantItem, ClientProject, Invoice, LineItem, Paginated, Quotation, Wrapped } from '@/lib/types';
 import { useAuth } from '../../core/auth';
 import { useBreadcrumbLabel } from '../../core/breadcrumbs';
 import { useT, useEnumLabel } from '../../core/i18n';
@@ -21,6 +21,7 @@ import {
 import { RowActions } from '../../components/TranslatableFields';
 import { PaymentDialog } from '../../components/PaymentDialog';
 import { StatusBadge } from '../../components/StatusBadge';
+import { DescribeLines } from './DescribeLines';
 import { ClientForm } from '../crm/ClientForm';
 import { useClientOptions } from '../crm/ClientProjects';
 
@@ -112,6 +113,21 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
       });
     }
   }, [isNew, meta, d, form, params, isQ, defaultTax]);
+
+  /** Adds lines the assistant wrote, in place of the empty ones. */
+  const addLines = (items: AssistantItem[]) => setForm((f) => f && {
+    ...f, items: [...f.items.filter((i) => i.description.trim() || toNumber(i.unit_price)), ...items.map((i) => ({ ...blankItem(defaultTax), ...i, details: i.details ?? '' }))],
+  });
+  const location = useLocation();
+  const draft = (location.state as { draft?: { subject: string | null; items: AssistantItem[] } } | null)?.draft;
+  const ready = !!form;
+  useEffect(() => {
+    if (!isNew || !ready || !draft) return;
+    addLines(draft.items);
+    setForm((f) => f && { ...f, subject: f.subject || (draft.subject ?? '') });
+    navigate(location.pathname + location.search, { replace: true, state: null }); // used once, not again after a reload
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isNew, ready, draft]);
 
   // Default client language for new documents
   useEffect(() => {
@@ -363,8 +379,9 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
               ))}
             </ul>
             {!locked && (
-              <div className="border-t border-line p-4 dark:border-night-3">
+              <div className="flex flex-wrap items-start gap-2 border-t border-line p-4 dark:border-night-3">
                 <Button size="sm" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => up({ items: [...form.items, blankItem(defaultTax)] })}>{t('documents.add_line')}</Button>
+                {meta?.assistant && <DescribeLines locale={form.locale} onLines={addLines} />}
               </div>
             )}
           </Card>

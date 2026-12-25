@@ -2026,5 +2026,38 @@
     "install_menu": "Dans le menu de Chrome ou Edge, choisissez « Installer » ou « Ajouter à l’écran d’accueil ». Dans Safari sur Mac : Fichier, puis « Ajouter au Dock ».",
     "install_apple": "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».",
     "lost": "Cet appareil n’est plus reconnu. Réactivez les notifications."
+  },
+  "assistant": {
+    "title": "Assistant",
+    "intro": "Écrivez ou parlez en darija, français, arabe, anglais ou espagnol. L’assistant prépare les formulaires, vous vérifiez et enregistrez.",
+    "privacy": "Votre question et les données utiles à la réponse sont envoyées au service d’IA de Cloudflare. Il peut se tromper : vérifiez les montants et les dates.",
+    "examples": {
+      "event": "Prépare un rendez-vous avec Karim lundi à 10h à Essaouira",
+      "today": "Qu’est-ce que j’ai à faire aujourd’hui ?",
+      "quote": "Devis : cabane 8x8 m à 3500 DH le m2 et piscine 4x8 m à 90000 DH",
+      "invoices": "Quelles factures ne sont pas encore payées ?"
+    },
+    "placeholder": "Écrire à l’assistant…",
+    "send": "Envoyer",
+    "speak": "Parler (une minute au plus)",
+    "stop": "Arrêter l’enregistrement",
+    "no_microphone": "Le microphone n’est pas accessible. Autorisez-le dans les réglages du navigateur.",
+    "nothing_heard": "Rien n’a été entendu. Réessayez plus près du microphone.",
+    "thinking": "Un instant…",
+    "ready": "C’est prêt. Vérifiez avant d’enregistrer.",
+    "not_understood": "Je n’ai pas compris. Pouvez-vous le dire autrement ?",
+    "restart": "Nouvelle conversation",
+    "open_event": "Ouvrir le rendez-vous",
+    "open_task": "Ouvrir la tâche",
+    "open_quote": "Ouvrir le devis",
+    "open_open": "Ouvrir la page",
+    "describe": "Décrire les travaux à l’assistant",
+    "describe_label": "Travaux à chiffrer",
+    "describe_hint": "Dans la langue de votre choix. Les lignes sont écrites dans la langue du document ; un prix non donné reste à 0.",
+    "describe_placeholder": "ex. cabane 8x8 m à 3500 DH le m2, terrasse 20 m2, 6 panneaux solaires",
+    "write_lines": "Créer les lignes",
+    "no_lines": "Aucune ligne trouvée. Donnez plus de détails.",
+    "lines_count": "Lignes : {{count}}",
+    "lines_added": "Lignes ajoutées : {{count}}. Vérifiez les prix."
   }
 }

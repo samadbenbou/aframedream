@@ -2026,5 +2026,38 @@
     "install_menu": "En el menú de Chrome o Edge, elija «Instalar» o «Añadir a pantalla de inicio». En Safari en Mac: Archivo y luego «Añadir al Dock».",
     "install_apple": "En Safari, toque Compartir y luego «Añadir a pantalla de inicio».",
     "lost": "Este dispositivo ya no se reconoce. Vuelva a activar las notificaciones."
+  },
+  "assistant": {
+    "title": "Asistente",
+    "intro": "Escriba o hable en dariya, francés, árabe, inglés o español. El asistente rellena los formularios; usted los revisa y los guarda.",
+    "privacy": "Su pregunta y los datos necesarios para responder se envían al servicio de IA de Cloudflare. Puede equivocarse: compruebe importes y fechas.",
+    "examples": {
+      "event": "Prepara una reunión con Karim el lunes a las 10 en Esauira",
+      "today": "¿Qué tengo que hacer hoy?",
+      "quote": "Presupuesto: cabaña 8x8 m a 3500 MAD el m2 y piscina 4x8 m a 90000 MAD",
+      "invoices": "¿Qué facturas aún no están pagadas?"
+    },
+    "placeholder": "Escriba al asistente…",
+    "send": "Enviar",
+    "speak": "Hablar (un minuto como máximo)",
+    "stop": "Detener la grabación",
+    "no_microphone": "No se puede usar el micrófono. Permítalo en los ajustes del navegador.",
+    "nothing_heard": "No se ha oído nada. Inténtelo más cerca del micrófono.",
+    "thinking": "Un momento…",
+    "ready": "Está listo. Revíselo antes de guardar.",
+    "not_understood": "No lo he entendido. ¿Puede decirlo de otra forma?",
+    "restart": "Nueva conversación",
+    "open_event": "Abrir el evento",
+    "open_task": "Abrir la tarea",
+    "open_quote": "Abrir el presupuesto",
+    "open_open": "Abrir la página",
+    "describe": "Describir los trabajos al asistente",
+    "describe_label": "Trabajos que presupuestar",
+    "describe_hint": "En el idioma que quiera. Las líneas se escriben en el idioma del documento; un precio no indicado queda en 0.",
+    "describe_placeholder": "p. ej. cabaña 8x8 m a 3500 MAD el m2, terraza de 20 m2, 6 paneles solares",
+    "write_lines": "Crear las líneas",
+    "no_lines": "No se han encontrado líneas. Dé más detalles.",
+    "lines_count": "Líneas: {{count}}",
+    "lines_added": "Líneas añadidas: {{count}}. Revise los precios."
   }
 }

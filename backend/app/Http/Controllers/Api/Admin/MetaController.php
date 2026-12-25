@@ -24,6 +24,7 @@ use App\Models\TeamDocument;
 use App\Models\TeamMember;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\Assistant\AssistantGateway;
 use App\Services\Countries;
 use App\Services\OptionLabels;
 use Illuminate\Http\JsonResponse;
@@ -56,6 +57,7 @@ class MetaController extends Controller
                 'departments' => TeamMember::DEPARTMENTS, 'contract_types' => TeamMember::CONTRACT_TYPES,
                 'statuses' => TeamMember::STATUSES, 'pay_periods' => TeamMember::PAY_PERIODS,
             ],
+            'assistant' => AssistantGateway::enabled(),
             'units' => DocumentRequest::UNITS,
             'tax_rates' => [0, 7, 10, 14, 20],
             'currencies' => DocumentRequest::CURRENCIES,

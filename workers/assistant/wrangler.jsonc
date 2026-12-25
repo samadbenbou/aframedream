@@ -1,0 +1,10 @@
+{
+  "name": "aframedream-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "vars": { "KEY_URL": "https://aframedream.vercel.app/api/v1/assistant/key" }
+}

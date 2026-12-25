@@ -2026,5 +2026,38 @@
     "install_menu": "In the Chrome or Edge menu, choose “Install” or “Add to Home screen”. In Safari on Mac: File, then “Add to Dock”.",
     "install_apple": "In Safari, tap Share, then “Add to Home Screen”.",
     "lost": "This device is no longer recognised. Turn notifications on again."
+  },
+  "assistant": {
+    "title": "Assistant",
+    "intro": "Write or speak in Darija, French, Arabic, English or Spanish. The assistant fills in the forms; you check and save them.",
+    "privacy": "Your question and the data needed to answer it are sent to Cloudflare’s AI service. It can be wrong: check amounts and dates.",
+    "examples": {
+      "event": "Prepare a meeting with Karim on Monday at 10 in Essaouira",
+      "today": "What do I have to do today?",
+      "quote": "Quote: 8x8 m cabin at 3500 MAD per m2 and 4x8 m pool at 90000 MAD",
+      "invoices": "Which invoices are not paid yet?"
+    },
+    "placeholder": "Write to the assistant…",
+    "send": "Send",
+    "speak": "Speak (up to one minute)",
+    "stop": "Stop recording",
+    "no_microphone": "The microphone cannot be used. Allow it in the browser settings.",
+    "nothing_heard": "Nothing was heard. Try again closer to the microphone.",
+    "thinking": "One moment…",
+    "ready": "It is ready. Check it before saving.",
+    "not_understood": "I did not understand. Could you put it another way?",
+    "restart": "New conversation",
+    "open_event": "Open the event",
+    "open_task": "Open the task",
+    "open_quote": "Open the quotation",
+    "open_open": "Open the page",
+    "describe": "Describe the work to the assistant",
+    "describe_label": "Work to quote",
+    "describe_hint": "In any language. Lines are written in the language of the document; a price you do not give stays at 0.",
+    "describe_placeholder": "e.g. 8x8 m cabin at 3500 MAD per m2, 20 m2 terrace, 6 solar panels",
+    "write_lines": "Create the lines",
+    "no_lines": "No lines found. Give more details.",
+    "lines_count": "Lines: {{count}}",
+    "lines_added": "Lines added: {{count}}. Check the prices."
   }
 }

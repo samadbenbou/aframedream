@@ -12,6 +12,7 @@ import { useBadges, useMessageAlert } from '../core/badges';
 import { NAV, SEGMENT_LABELS } from '../core/nav';
 import { useBreadcrumbCtx } from '../core/breadcrumbs';
 import { ErrorBoundary } from './ErrorBoundary';
+import { Assistant } from './Assistant';
 import { CommandPalette } from './CommandPalette';
 import { NotificationsMenu } from './NotificationsMenu';
 import { UserMenu, LanguageMenu, ThemeMenu } from './HeaderMenus';
@@ -198,6 +199,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-md p-2 text-charcoal-soft hover:bg-ivory md:hidden dark:text-ivory/75 dark:hover:bg-night-3" aria-label={t('search.placeholder')}><Search className="h-5 w-5" /></button>
           <a href="/" target="_blank" rel="noopener" className="hidden rounded-md p-2 text-charcoal-soft hover:bg-ivory xl:inline-flex dark:text-ivory/75 dark:hover:bg-night-3" title={t('nav.view_site')} aria-label={t('nav.view_site')}><ExternalLink className="h-[18px] w-[18px]" /></a>
           <div className="hidden items-center gap-3 sm:flex"><LanguageMenu /><ThemeMenu /></div>
+          <Assistant />
           <NotificationsMenu />
           <UserMenu />
         </header>
