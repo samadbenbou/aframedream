@@ -106,6 +106,19 @@ return [
         'visitor' => 'Visitor',
     ],
 
+    'expenses' => [
+        'submitted' => ':name asks for a refund',
+        'approved' => 'Your expense is approved',
+        'refused' => 'Your expense is refused',
+        'reimbursed' => 'Your expense has been paid back',
+        'already_answered' => 'This request already has an answer.',
+        'closed' => 'An expense that is paid back or refused can no longer change.',
+    ],
+
+    'accounting' => [
+        'columns' => ['date' => 'Date', 'journal' => 'Journal', 'document' => 'Document', 'account' => 'Account', 'label' => 'Label', 'debit' => 'Debit', 'credit' => 'Credit'],
+    ],
+
     'hr' => [
         'leave_requested' => ':name asks for leave',
         'leave_approved' => 'Your leave is approved',

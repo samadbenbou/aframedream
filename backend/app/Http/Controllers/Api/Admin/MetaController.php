@@ -7,6 +7,7 @@ use App\Http\Requests\Erp\DocumentRequest;
 use App\Models\CalendarEvent;
 use App\Models\ClientProject;
 use App\Models\Contract;
+use App\Models\Expense;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\Invoice;
@@ -42,6 +43,7 @@ class MetaController extends Controller
             'lead' => ['types' => Lead::TYPES, 'sources' => Lead::SOURCES, 'statuses' => Lead::STATUSES],
             'planning' => ['event_types' => CalendarEvent::TYPES, 'task_statuses' => Task::STATUSES, 'priorities' => Task::PRIORITIES],
             'hr' => ['leave_types' => LeaveRequest::TYPES, 'leave_statuses' => LeaveRequest::STATUSES, 'document_types' => TeamDocument::TYPES],
+            'expense' => ['categories' => Expense::categories(), 'statuses' => Expense::STATUSES],
             'contract' => ['kinds' => Contract::kindsFor($request->user(), true), 'statuses' => Contract::STATUSES],
             'ticket' => ['categories' => Ticket::CATEGORIES, 'statuses' => Ticket::STATUSES],
             'client_project_statuses' => ClientProject::STATUSES,

@@ -36,7 +36,7 @@
     "chat": "Live chat",
     "settings": "Settings",
     "users": "Users",
-    "group_purchases": "Purchases",
+    "group_purchases": "Purchases & accounting",
     "group_team": "Team",
     "suppliers": "Suppliers",
     "supplier_invoices": "Supplier invoices",
@@ -48,7 +48,9 @@
     "tickets": "Support",
     "leave": "Leave",
     "my_space": "My space",
-    "contracts": "Contracts"
+    "contracts": "Contracts",
+    "expenses": "Expenses",
+    "accounting": "Accounting"
   },
   "common": {
     "add": "Add",
@@ -179,7 +181,8 @@
       "tasks": "Tasks",
       "events": "Events",
       "tickets": "Tickets",
-      "contracts": "Contracts"
+      "contracts": "Contracts",
+      "expenses": "Expenses"
     }
   },
   "dashboard": {
@@ -1015,10 +1018,10 @@
     "role_abilities": "Permissions of the “{{role}}” role",
     "role_help": {
       "admin": "Full access, including users and settings.",
-      "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management. Contracts.",
+      "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management. Contracts. Expenses and accounting.",
       "sales": "Leads, clients, quotations, invoices and suppliers (read only), chat and the investment guide. Contracts.",
       "marketing": "Website content, blog, media, the investment guide, chat, leads and clients (read and export).",
-      "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay). Contracts (read only).",
+      "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay). Contracts (read only). Expenses and accounting.",
       "editor": "Website content, media and the investment guide.",
       "hr": "Team: records, pay, leave, documents and employment contracts. Calendar and messages."
     },
@@ -1089,6 +1092,13 @@
       "contracts": {
         "view": "View contracts (except staff contracts)",
         "manage": "Write, send and sign contracts (except staff contracts)"
+      },
+      "expenses": {
+        "view": "View expenses and their receipts",
+        "manage": "Record expenses and pay staff back"
+      },
+      "accounting": {
+        "view": "View the accounts and export the journal"
       }
     }
   },
@@ -1346,6 +1356,32 @@
       "signed": "Signed",
       "declined": "Declined",
       "cancelled": "Cancelled"
+    },
+    "expense_status": {
+      "pending": "To approve",
+      "approved": "To pay back",
+      "refused": "Refused",
+      "reimbursed": "Paid back"
+    },
+    "expense_category": {
+      "materials": "Materials",
+      "tools": "Tools and small equipment",
+      "fuel": "Fuel",
+      "travel": "Travel and hotels",
+      "meals": "Meals and hospitality",
+      "transport": "Transport and delivery",
+      "rent": "Rent and hire",
+      "utilities": "Water and electricity",
+      "repairs": "Maintenance and repairs",
+      "insurance": "Insurance",
+      "fees": "Professional fees",
+      "marketing": "Advertising",
+      "telecom": "Phone and internet",
+      "bank": "Bank charges",
+      "taxes": "Taxes and duties",
+      "salaries": "Salaries",
+      "social": "Social contributions (CNSS…)",
+      "other": "Other"
     }
   },
   "suppliers": {
@@ -1741,5 +1777,88 @@
       "signer_phone": "Phone",
       "expires_on": "Sign before"
     }
+  },
+  "expenses": {
+    "subtitle": "Things paid on the spot, receipts and costs staff paid for.",
+    "new": "New expense",
+    "search": "Expense, shop, person…",
+    "all_categories": "All categories",
+    "empty": "No expenses",
+    "empty_text": "An invoice to pay later goes in Supplier invoices.",
+    "totals": {
+      "spent": "Total spent",
+      "pending": "To approve",
+      "to_reimburse": "To pay back to staff"
+    },
+    "fields": {
+      "label": "Expense",
+      "category": "Category",
+      "spent_on": "Date",
+      "paid_by": "Paid by",
+      "merchant": "Shop or payee",
+      "vat": "Recoverable VAT"
+    },
+    "label_placeholder": "e.g. Diesel, screws, hotel in Essaouira",
+    "company": "The company",
+    "paid_by_hint": "Someone of the team will have to be paid back.",
+    "vat_hint": "Your accountant will tell you when it can be recovered.",
+    "no_vat": "None",
+    "receipt": "Receipt",
+    "delete_title": "Delete this expense?",
+    "refuse_title": "Refuse this request?",
+    "owed_to": "To pay back to {{name}}",
+    "pay_back": "Mark as paid back",
+    "pay_back_help": "Make the payment yourself first: nothing is sent to the bank from here.",
+    "paid_back": "Paid back on {{date}} ({{method}}).",
+    "mine": "My expenses",
+    "mine_help": "What you paid for the company.",
+    "ask": "Ask for a refund",
+    "photo": "Photo of the receipt or PDF",
+    "amount_paid": "Amount paid",
+    "received_on": "paid back on {{date}}"
+  },
+  "accounting": {
+    "subtitle": "Worked out from your invoices, payments and expenses.",
+    "export": "Export for the accountant",
+    "period": "Period",
+    "periods": {
+      "month": "This month",
+      "last_month": "Last month",
+      "quarter": "This quarter",
+      "last_quarter": "Last quarter",
+      "year": "This year",
+      "last_year": "Last year",
+      "custom": "Chosen dates"
+    },
+    "income": "Sales excl. VAT",
+    "purchases": "Purchases excl. VAT",
+    "expenses": "Expenses excl. VAT",
+    "result": "Result",
+    "costs": "Purchases and expenses excl. VAT",
+    "other_currencies": "{{n}} document(s) in another currency are not counted here. Everything is in {{currency}}.",
+    "by_month": "Sales and costs by month",
+    "by_month_help": "By date of invoice or expense.",
+    "cash": "Money in and out",
+    "cash_in": "Received from clients",
+    "cash_out": "Paid (suppliers, expenses, staff)",
+    "cash_change": "Difference",
+    "today": "As of today",
+    "today_help": "Whatever the period chosen, VAT included.",
+    "receivable": "Clients owe you",
+    "payable": "You owe suppliers",
+    "to_reimburse": "You owe staff",
+    "vat": "VAT for the period",
+    "vat_help": "Your accountant knows which of the two applies to your company.",
+    "on_payments": "By payments (cash basis)",
+    "on_invoices": "By invoices (accrual basis)",
+    "vat_collected": "VAT charged to clients",
+    "vat_deductible": "Recoverable VAT",
+    "vat_due": "To pay",
+    "vat_credit": "VAT credit",
+    "categories": "Expenses excl. VAT by category",
+    "projects": "Margin by project",
+    "projects_help": "Invoices and costs linked to a project, excl. VAT.",
+    "no_project": "Link invoices and expenses to a project to see its margin.",
+    "disclaimer": "These figures help you follow the business. They do not replace the VAT return or your accountant’s work."
   }
 }

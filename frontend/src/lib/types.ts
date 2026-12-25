@@ -196,7 +196,19 @@ export interface LeaveRequest {
 export interface LeaveBalance { year: number; allowance: number; taken: number; pending: number; left: number }
 export interface MySpaceData {
   member: { full_name: string; job_title: string | null; reference: string; hire_date: string | null; card_path: string | null };
-  balance: LeaveBalance; leaves: LeaveRequest[]; documents: TeamDocument[];
+  balance: LeaveBalance; leaves: LeaveRequest[]; documents: TeamDocument[]; expenses: Expense[];
+}
+export interface Expense {
+  id: number; reference: string; spent_on: string; category: string; label: string; merchant: string | null; currency: string; total: string; tax_total: string; method: string;
+  status: 'pending' | 'approved' | 'refused' | 'reimbursed'; decision_note: string | null; member: { id: number; full_name: string } | null; client_project: { id: number; name: string } | null;
+  reimbursed_on: string | null; reimbursed_method: string | null; receipt_name: string | null; notes: string | null; created_at: string;
+}
+interface VatFigures { collected: string; deductible: string; balance: string }
+export interface AccountingSummary {
+  from: string; to: string; currency: string; income: string; purchases: string; expenses: string; result: string; cash_in: string; cash_out: string;
+  vat: { on_payments: VatFigures; on_invoices: VatFigures }; receivable: string; payable: string; to_reimburse: string;
+  months: Array<{ month: string; income: string; costs: string; cash_in: string; cash_out: string }>; categories: Array<{ category: string; amount: string }>;
+  projects: Array<{ id: number; name: string; income: string; costs: string; margin: string }>; other_currencies: number;
 }
 export interface ContractTemplate { id: number; name: string; kind: string; locale: Locale; body: string }
 interface NamedRef { id: number; name: string }
@@ -274,6 +286,7 @@ export interface AdminMeta {
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
   ticket: { categories: string[]; statuses: string[] };
   hr: { leave_types: string[]; leave_statuses: string[]; document_types: string[] };
+  expense: { categories: string[]; statuses: string[] };
   /** Kinds this person may write; the list can show others. */
   contract: { kinds: string[]; statuses: string[] };
   planning: { event_types: string[]; task_statuses: TaskStatus[]; priorities: string[] };

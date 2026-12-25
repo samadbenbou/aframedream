@@ -49,7 +49,7 @@ export function BarsChart({ data, xKey, series, stacked, height = 260, valueForm
   return (
     <div style={{ height }} dir="ltr">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap={!stacked && series.length > 1 ? "18%" : "28%"} barGap={1}>
+        <BarChart data={data} margin={{ top: 16, right: 8, left: 0, bottom: 0 }} barCategoryGap={!stacked && series.length > 1 ? "18%" : "28%"} barGap={1}>
           <CartesianGrid vertical={false} stroke={p.grid} />
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={{ fill: p.axis, fontSize: 11 }} tickFormatter={xFormatter} interval="preserveStartEnd" />
           <YAxis tickLine={false} axisLine={false} tick={{ fill: p.axis, fontSize: 11 }} width={valueFormatter ? 64 : 32} allowDecimals={false} tickFormatter={valueFormatter} />

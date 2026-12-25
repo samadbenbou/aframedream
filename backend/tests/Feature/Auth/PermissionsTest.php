@@ -28,6 +28,8 @@ class PermissionsTest extends TestCase
             'invoices list' => ['GET', '/api/v1/admin/invoices', ['admin', 'manager', 'sales', 'accountant']],
             'suppliers list' => ['GET', '/api/v1/admin/suppliers', ['admin', 'manager', 'sales', 'accountant']],
             'supplier invoices list' => ['GET', '/api/v1/admin/supplier-invoices', ['admin', 'manager', 'sales', 'accountant']],
+            'expenses' => ['GET', '/api/v1/admin/expenses', ['admin', 'manager', 'accountant']],
+            'accounting' => ['GET', '/api/v1/admin/accounting?from=2026-01-01&to=2026-12-31', ['admin', 'manager', 'accountant']],
             'team list' => ['GET', '/api/v1/admin/team-members', ['admin', 'manager', 'accountant', 'hr']],
             'guides' => ['GET', '/api/v1/admin/investment-guides', ['admin', 'manager', 'sales', 'marketing', 'editor']],
             'guide stats' => ['GET', '/api/v1/admin/investment-guides-stats', ['admin', 'manager', 'sales', 'marketing', 'editor']],

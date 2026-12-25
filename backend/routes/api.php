@@ -102,6 +102,9 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('my-space/leave', [Admin\MySpaceController::class, 'requestLeave']);
         Route::post('my-space/leave/{leaveRequest}/cancel', [Admin\MySpaceController::class, 'cancelLeave']);
         Route::get('my-space/documents/{teamDocument}', [Admin\MySpaceController::class, 'document']);
+        Route::post('my-space/expenses', [Admin\MySpaceController::class, 'submitExpense']);
+        Route::delete('my-space/expenses/{expense}', [Admin\MySpaceController::class, 'cancelExpense']);
+        Route::get('my-space/expenses/{expense}/receipt', [Admin\MySpaceController::class, 'expenseReceipt']);
 
         // Contracts: the ability depends on the kind of contract, checked in the controller
         Route::get('contract-templates', [Admin\ContractController::class, 'templates']);
@@ -211,6 +214,25 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::post('supplier-invoices/{supplierInvoice}/attachment', [Admin\SupplierInvoiceController::class, 'attach']);
             Route::post('supplier-invoices/{supplierInvoice}/payments', [Admin\SupplierInvoiceController::class, 'pay']);
             Route::delete('supplier-payments/{supplierPayment}', [Admin\SupplierInvoiceController::class, 'destroyPayment']);
+        });
+
+        // Expenses, and the accounts made from every document
+        Route::middleware('ability:expenses.view')->group(function () {
+            Route::get('expenses', [Admin\ExpenseController::class, 'index']);
+            Route::get('expenses/{expense}', [Admin\ExpenseController::class, 'show']);
+            Route::get('expenses/{expense}/receipt', [Admin\ExpenseController::class, 'receipt']);
+        });
+        Route::middleware('ability:expenses.manage')->group(function () {
+            Route::post('expenses', [Admin\ExpenseController::class, 'store']);
+            Route::put('expenses/{expense}', [Admin\ExpenseController::class, 'update']);
+            Route::delete('expenses/{expense}', [Admin\ExpenseController::class, 'destroy']);
+            Route::post('expenses/{expense}/decide', [Admin\ExpenseController::class, 'decide']);
+            Route::post('expenses/{expense}/reimburse', [Admin\ExpenseController::class, 'reimburse']);
+            Route::post('expenses/{expense}/receipt', [Admin\ExpenseController::class, 'attach']);
+        });
+        Route::middleware('ability:accounting.view')->group(function () {
+            Route::get('accounting', [Admin\AccountingController::class, 'show']);
+            Route::get('accounting/export', [Admin\AccountingController::class, 'export']);
         });
 
         // Team (staff records; login accounts are "users" below)

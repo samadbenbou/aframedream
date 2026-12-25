@@ -9,6 +9,7 @@ import { date, num } from '../../core/format';
 import { Button, Card, CardHeader, EmptyState, ErrorState, PageHeader, Skeleton, buttonClass, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { DocumentList } from '../team/MemberFiles';
+import { MyExpenses } from './MyExpenses';
 import { LeaveForm, YearSelect } from './LeaveForm';
 
 /** One's own leave, documents and business card. */
@@ -54,6 +55,7 @@ export default function MySpace() {
                 </ul>
               )}
             </Card>
+            <MyExpenses expenses={d.expenses} onChange={refresh} />
             <Card><CardHeader title={t('hr.my_documents')} /><DocumentList documents={d.documents} path="admin/my-space/documents" /></Card>
           </div>
         </div>
