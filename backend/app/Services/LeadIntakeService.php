@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Client;
+use App\Models\Coupon;
 use App\Models\Lead;
 use App\Notifications\NewLeadNotification;
 use Illuminate\Http\Request;
@@ -20,6 +21,8 @@ use Throwable;
  */
 class LeadIntakeService
 {
+    public function __construct(private ReferralService $referrals) {}
+
     public const INVESTOR_SOURCES = ['investment_guide', 'investment_contact'];
 
     /**
@@ -31,7 +34,7 @@ class LeadIntakeService
         $data = $this->normalize($input, $request);
         $window = $duplicateWindowMinutes ?? (int) config('site.leads.duplicate_window_minutes', 10);
 
-        [$lead, $created] = DB::transaction(function () use ($data, $source, $window) {
+        [$lead, $created] = DB::transaction(function () use ($data, $source, $window, $input) {
             $existing = Lead::query()
                 ->where('email', $data['email'])
                 ->where('source', $source)
@@ -58,7 +61,9 @@ class LeadIntakeService
             }
 
             $client = Client::query()->where('email', $data['email'])->first();
-            $lead = Lead::create($data + ['client_id' => $client?->id]);
+            $code = mb_substr(Coupon::normalize(Sanitizer::text($input['code'] ?? null, 60)), 0, 40);
+            $lead = Lead::create($data + ['client_id' => $client?->id, 'meta' => $code === '' ? null : ['code' => $code]]);
+            $this->referrals->link($lead, $code);
             $lead->activities()->create([
                 'type' => 'system',
                 'body' => 'Lead created from website ('.$source.').',

@@ -55,6 +55,7 @@ final class SettingKeys
             'documents.quote_terms' => ['documents', true, false, $text],
             'documents.invoice_terms' => ['documents', true, false, $text],
             'documents.footer_note' => ['documents', true, false, $text],
+            'referrals.reward' => ['documents', false, false, 'nullable|numeric|min:0|max:9999999'], // owed to a client whose recommendation is won
             // Privacy & SEO
             'privacy.version' => ['general', false, true, 'nullable|string|max:20'],
             'seo.default_title' => ['seo', true, true, $str],

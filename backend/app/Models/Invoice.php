@@ -22,7 +22,7 @@ class Invoice extends Model
 
     protected $casts = [
         'issue_date' => 'date', 'due_date' => 'date', 'issued_at' => 'datetime', 'paid_at' => 'datetime',
-        'subtotal' => 'decimal:2', 'discount_total' => 'decimal:2', 'tax_total' => 'decimal:2', 'total' => 'decimal:2',
+        'subtotal' => 'decimal:2', 'discount_total' => 'decimal:2', 'coupon_value' => 'decimal:2', 'coupon_discount' => 'decimal:2', 'tax_total' => 'decimal:2', 'total' => 'decimal:2',
         'amount_paid' => 'decimal:2',
     ];
 

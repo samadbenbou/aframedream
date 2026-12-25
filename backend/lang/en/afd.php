@@ -60,7 +60,7 @@ return [
         'quotation' => 'Quotation', 'invoice' => 'Invoice', 'draft' => 'Draft', 'number' => 'No.', 'issue_date' => 'Date', 'valid_until' => 'Valid until',
         'due_date' => 'Due date', 'client' => 'Client', 'bill_to' => 'Bill to', 'subject' => 'Subject', 'project' => 'Project', 'reference' => 'Ref.',
         'description' => 'Description', 'qty' => 'Qty', 'unit' => 'Unit', 'unit_price' => 'Unit price', 'discount' => 'Disc.', 'vat' => 'VAT', 'amount_ht' => 'Amount (excl. VAT)',
-        'subtotal' => 'Gross subtotal', 'discount_total' => 'Discounts', 'total_ht' => 'Total excl. VAT', 'total_tva' => 'Total VAT', 'total_ttc' => 'Total incl. VAT',
+        'subtotal' => 'Gross subtotal', 'coupon' => 'Code', 'discount_total' => 'Discounts', 'total_ht' => 'Total excl. VAT', 'total_tva' => 'Total VAT', 'total_ttc' => 'Total incl. VAT',
         'vat_breakdown' => 'VAT breakdown', 'rate' => 'Rate', 'base' => 'Taxable base', 'tax' => 'VAT amount', 'amount_paid' => 'Amount paid', 'balance_due' => 'Balance due',
         'payment_terms' => 'Payment terms', 'payment_terms_days' => 'Payment due within :days days of the invoice date.',
         'bank_details' => 'Bank details', 'bank' => 'Bank', 'rib' => 'Account (RIB)', 'swift' => 'SWIFT', 'notes' => 'Notes', 'terms' => 'Terms',
@@ -115,6 +115,49 @@ return [
         'closed' => 'An expense that is paid back or refused can no longer change.',
     ],
 
+    'booking' => [
+        'event' => 'Appointment: :name',
+        'taken' => 'That time has just been taken. Please choose another.',
+        'too_many' => 'You already have three upcoming appointments.',
+        'closed' => 'This appointment can no longer be changed.',
+        'places' => ['phone' => 'Phone', 'video' => 'Video call', 'office' => 'At our office', 'site' => 'On your land'],
+    ],
+
+    'coupons' => [
+        'unknown' => 'This code does not exist or is no longer active.',
+        'not_started' => 'This code is valid from :date.',
+        'ended' => 'This code ended on :date.',
+        'other_client' => 'This code is reserved for another client.',
+        'currency' => 'This code is in :currency.',
+        'used_up' => 'This code has already been used as many times as allowed.',
+        'in_use' => 'This code is on documents: turn it off instead.',
+    ],
+
+    'referrals' => [
+        'earned' => 'Reward owed to :name',
+        'not_owed' => 'This reward is not due.',
+        'expense' => 'Referral: :name',
+    ],
+
+    'client_sheet' => [
+        'title' => 'Client sheet',
+        'contact' => 'Contact',
+        'email' => 'E-mail',
+        'phone' => 'Phone',
+        'address' => 'Address',
+        'since' => 'Client since',
+        'projects' => 'Projects',
+        'quotes' => 'Quotations',
+        'invoices' => 'Invoices',
+        'invoiced' => 'Invoiced',
+        'paid' => 'Received',
+        'balance' => 'Balance due',
+        'status' => 'Status',
+        'progress' => 'Progress',
+        'none' => 'None',
+        'scan' => 'Scan to open this client in the dashboard',
+    ],
+
     'accounting' => [
         'columns' => ['date' => 'Date', 'journal' => 'Journal', 'document' => 'Document', 'account' => 'Account', 'label' => 'Label', 'debit' => 'Debit', 'credit' => 'Credit'],
     ],
@@ -146,6 +189,10 @@ return [
     ],
 
     'planning' => [
+        'visitor_booked' => 'New appointment: :title',
+        'visitor_moved' => 'Appointment moved by the client: :title',
+        'visitor_cancelled' => 'Appointment cancelled by the client: :title',
+        'visitor_reassigned' => 'Appointment given to a colleague: :title',
         'event_invited' => 'Invitation: :title',
         'event_moved' => 'Event changed: :title',
         'event_cancelled' => 'Event cancelled: :title',

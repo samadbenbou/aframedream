@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Crm\ClientRequest;
 use App\Http\Resources\Crm\ClientResource;
 use App\Models\Client;
+use App\Services\Pdf\ClientSheetService;
 use App\Services\Sanitizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -50,6 +51,29 @@ class ClientController extends Controller
             'invoiced' => number_format((float) $open->sum('total'), 2, '.', ''),
             'paid' => number_format((float) $open->sum('amount_paid'), 2, '.', ''),
             'balance' => number_format((float) $open->sum(fn ($i) => (float) $i->total - (float) $i->amount_paid), 2, '.', ''),
+        ]);
+    }
+
+    /** Clients who already have this e-mail, phone or ICE, so that a scanned card does not create them twice. */
+    public function matches(Request $request): AnonymousResourceCollection
+    {
+        $data = $request->validate(['email' => ['nullable', 'string', 'max:190'], 'phone' => ['nullable', 'string', 'max:60'], 'ice' => ['nullable', 'string', 'max:30']]);
+        $digits = substr((string) preg_replace('/\D+/', '', $data['phone'] ?? ''), -9); // the same number with or without its country code
+        $email = Sanitizer::email($data['email'] ?? null);
+        $found = Client::query()->where(function ($w) use ($digits, $email, $data) {
+            $w->whereRaw('1 = 0')
+                ->when($email, fn ($q) => $q->orWhere('email', $email))
+                ->when($data['ice'] ?? null, fn ($q, $ice) => $q->orWhere('ice', $ice))
+                ->when(strlen($digits) === 9, fn ($q) => $q->orWhereRaw("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '.', ''), '(', ''), ')', '') LIKE ?", ['%'.$digits]));
+        })->limit(5)->get();
+
+        return ClientResource::collection($found);
+    }
+
+    public function pdf(Request $request, Client $client, ClientSheetService $sheets): Response
+    {
+        return response($sheets->render($client, $request->user()), 200, [
+            'Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$client->reference.'.pdf"', 'Cache-Control' => 'private, no-store',
         ]);
     }
 

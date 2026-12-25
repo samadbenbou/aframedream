@@ -50,7 +50,10 @@
     "my_space": "Mon espace",
     "contracts": "Contrats",
     "expenses": "Dépenses",
-    "accounting": "Comptabilité"
+    "accounting": "Comptabilité",
+    "appointments": "Rendez-vous",
+    "coupons": "Codes promo",
+    "referrals": "Parrainages"
   },
   "common": {
     "add": "Ajouter",
@@ -314,7 +317,14 @@
       "privacy_version": "Version de la politique de confidentialité",
       "page_url": "Page",
       "utm": "Campagne (UTM)",
-      "last_contacted_at": "Dernier contact"
+      "last_contacted_at": "Dernier contact",
+      "code": "Code donné"
+    },
+    "sent_by": "envoyé par {{name}}",
+    "code_kind": {
+      "coupon": "code promo",
+      "referral": "parrainage",
+      "unknown": "code inconnu"
     }
   },
   "clients": {
@@ -352,7 +362,10 @@
       "tax_id": "Identifiant fiscal (IF)",
       "locale": "Langue",
       "notes": "Notes internes"
-    }
+    },
+    "qr": "QR",
+    "qr_help": "Un collègue scanne ce code pour ouvrir la fiche sur son téléphone. Il doit être connecté au tableau de bord.",
+    "sheet": "Fiche PDF"
   },
   "projects_erp": {
     "subtitle": "Les chantiers réalisés pour les clients.",
@@ -979,7 +992,8 @@
       "seo_default_title": "Titre par défaut",
       "seo_default_description": "Description par défaut",
       "seo_og_image": "Image de partage",
-      "privacy_version": "Version de la politique de confidentialité"
+      "privacy_version": "Version de la politique de confidentialité",
+      "referrals_reward": "Récompense de parrainage (MAD)"
     },
     "hints": {
       "contact_whatsapp": "Chiffres uniquement, avec l’indicatif (ex. 212604537295)",
@@ -1382,6 +1396,25 @@
       "salaries": "Salaires",
       "social": "Charges sociales (CNSS…)",
       "other": "Autre"
+    },
+    "booking_place": {
+      "phone": "Par téléphone",
+      "video": "En visio",
+      "office": "Au bureau",
+      "site": "Sur le terrain du client"
+    },
+    "coupon_status": {
+      "active": "Actif",
+      "planned": "À venir",
+      "ended": "Terminé",
+      "used_up": "Épuisé",
+      "off": "Désactivé"
+    },
+    "referral_status": {
+      "pending": "En attente",
+      "earned": "À récompenser",
+      "paid": "Récompensé",
+      "cancelled": "Écarté"
     }
   },
   "suppliers": {
@@ -1860,5 +1893,117 @@
     "projects_help": "Factures et coûts reliés à un chantier, HT.",
     "no_project": "Reliez vos factures et dépenses à un chantier pour voir sa marge.",
     "disclaimer": "Ces chiffres vous aident à suivre l’activité. Ils ne remplacent ni la déclaration de TVA ni le travail de votre comptable."
+  },
+  "scan": {
+    "button": "Scanner",
+    "title": "Scanner un client",
+    "help": "Montrez un code QR, ou photographiez une carte de visite.",
+    "camera": "Image de la caméra",
+    "no_camera": "La caméra n’est pas disponible. Autorisez-la dans votre navigateur, ou choisissez une photo.",
+    "reading": "Lecture de la carte…",
+    "shoot": "Photographier la carte",
+    "photo": "Choisir une photo",
+    "script": "Écriture de la carte",
+    "latin": "Français, anglais, espagnol",
+    "arabic": "Arabe",
+    "nothing": "Rien de lisible. Reprenez la photo de près, bien éclairée.",
+    "failed": "Impossible de lire cette image.",
+    "other_code": "Ce code QR ne contient pas de contact.",
+    "known": "Déjà dans vos clients :",
+    "check": "Vérifiez chaque ligne avant d’enregistrer : la lecture peut se tromper.",
+    "again": "Recommencer",
+    "create": "Créer le client"
+  },
+  "booking": {
+    "subtitle": "Pris par les visiteurs sur le site.",
+    "see_page": "Voir la page",
+    "settings": "Réglages",
+    "tabs": {
+      "upcoming": "À venir",
+      "past": "Passés",
+      "cancelled": "Annulés"
+    },
+    "search": "Nom, e-mail, téléphone, référence…",
+    "empty": "Aucun rendez-vous",
+    "empty_text": "Ouvrez la prise de rendez-vous dans les réglages pour en recevoir.",
+    "with": "avec {{name}}",
+    "cancelled_by": {
+      "client": "Annulé par le client",
+      "staff": "Annulé par l’équipe"
+    },
+    "send": "Envoyer le lien",
+    "propose": "Proposer un autre",
+    "change": "Agenda",
+    "lead": "Demande",
+    "enabled": "Prise de rendez-vous ouverte",
+    "enabled_help": "Les visiteurs choisissent un créneau libre dans l’agenda des personnes ci-dessous.",
+    "hosts": "Qui reçoit les visiteurs",
+    "hosts_help": "Un créneau est proposé dès qu’une de ces personnes est libre. Les événements de l’agenda et les congés validés sont retirés.",
+    "hosts_required": "Choisissez au moins une personne active.",
+    "places": "Comment se rencontrer",
+    "places_required": "Choisissez au moins une façon.",
+    "video_link": "Lien de visio",
+    "video_help": "Le même pour tous les rendez-vous, par exemple une salle Google Meet. Sans lien, vous l’envoyez vous-même.",
+    "duration": "Durée",
+    "minutes": "{{n}} min",
+    "notice": "Délai minimum (heures)",
+    "horizon": "Jours à l’avance",
+    "hours": "Horaires, heure du Maroc",
+    "hours_error": "Vérifiez les horaires : la fin doit être après le début, sans chevauchement.",
+    "closed_day": "Fermé",
+    "from": "de",
+    "to": "à",
+    "add_hours": "Ajouter",
+    "closed": "Jours de fermeture",
+    "closed_help": "Jours fériés et fermetures exceptionnelles."
+  },
+  "coupons": {
+    "subtitle": "Remises que vos clients demandent avec un code.",
+    "new": "Nouveau code",
+    "search": "Rechercher un code…",
+    "empty": "Aucun code promo",
+    "empty_text": "Créez un code, puis ajoutez-le à un devis.",
+    "code": "Code promo",
+    "code_hint": "Lettres, chiffres et tirets.",
+    "discount": "Remise",
+    "valid": "Validité",
+    "uses": "Utilisations",
+    "from": "dès le {{date}}",
+    "until": "jusqu’au {{date}}",
+    "always": "Sans limite de date",
+    "type": "Type",
+    "percent": "Pourcentage",
+    "amount": "Montant HT",
+    "starts": "Début",
+    "ends": "Fin",
+    "max_uses": "Nombre maximum",
+    "max_uses_hint": "Vide : sans limite.",
+    "client": "Réservé à",
+    "everyone": "Tous les clients",
+    "label": "Note interne",
+    "label_hint": "Le client ne la voit pas.",
+    "active": "Code utilisable",
+    "delete_title": "Supprimer ce code ?",
+    "apply": "Appliquer",
+    "remove": "Retirer le code promo"
+  },
+  "referrals": {
+    "subtitle": "Demandes arrivées avec le code d’un client.",
+    "owed": "Récompenses à verser",
+    "search": "Client ou demande…",
+    "empty": "Aucun parrainage",
+    "empty_text": "Créez un code de parrainage depuis la fiche d’un client, puis envoyez-lui son lien.",
+    "by": "Envoyé par",
+    "no_reward": "Sans récompense",
+    "reward": "Récompense",
+    "pay": "Marquer versée",
+    "pay_title": "Récompense de {{name}}",
+    "add_expense": "Ajouter aussi aux dépenses",
+    "set_aside": "Écarter ce parrainage",
+    "card_help": "Qui vient avec ce code est compté comme envoyé par ce client.",
+    "make_code": "Créer un code de parrainage",
+    "qr": "Code QR du lien de parrainage",
+    "copy_link": "Copier le lien",
+    "send": "Envoyer"
   }
 }

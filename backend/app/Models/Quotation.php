@@ -21,7 +21,7 @@ class Quotation extends Model
 
     protected $casts = [
         'issue_date' => 'date', 'valid_until' => 'date', 'sent_at' => 'datetime', 'accepted_at' => 'datetime',
-        'subtotal' => 'decimal:2', 'discount_total' => 'decimal:2', 'tax_total' => 'decimal:2', 'total' => 'decimal:2',
+        'subtotal' => 'decimal:2', 'discount_total' => 'decimal:2', 'coupon_value' => 'decimal:2', 'coupon_discount' => 'decimal:2', 'tax_total' => 'decimal:2', 'total' => 'decimal:2',
     ];
 
     protected static function booted(): void

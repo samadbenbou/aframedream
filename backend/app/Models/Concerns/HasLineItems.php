@@ -2,9 +2,12 @@
 
 namespace App\Models\Concerns;
 
+use App\Services\CouponService;
+
 /**
  * Shared totals logic for quotations and invoices.
  * line_total (HT) = quantity × unit_price × (1 − discount%) ; tax per line at its own rate.
+ * A coupon lowers the sum of the lines; its share of each line is taken off before VAT.
  */
 trait HasLineItems
 {
@@ -13,7 +16,6 @@ trait HasLineItems
         $this->loadMissing('items');
         $gross = 0.0;
         $discount = 0.0;
-        $tax = 0.0;
         foreach ($this->items as $item) {
             $lineGross = round((float) $item->quantity * (float) $item->unit_price, 2);
             $lineDiscount = round($lineGross * ((float) $item->discount_percent / 100), 2);
@@ -24,8 +26,12 @@ trait HasLineItems
             }
             $gross += $lineGross;
             $discount += $lineDiscount;
-            $tax += round($lineNet * ((float) $item->tax_rate / 100), 2);
         }
+        $net = $gross - $discount;
+        $value = (float) $this->coupon_value;
+        $this->coupon_discount = round($this->coupon_type === 'percent' ? $net * $value / 100 : min($value, $net), 2);
+        $discount += (float) $this->coupon_discount;
+        $tax = array_sum(array_column($this->taxBreakdown(), 'tax'));
         $this->subtotal = round($gross, 2);
         $this->discount_total = round($discount, 2);
         $this->tax_total = round($tax, 2);
@@ -39,11 +45,13 @@ trait HasLineItems
     {
         $this->loadMissing('items');
         $rates = [];
-        foreach ($this->items as $item) {
+        $shares = CouponService::shares($this->items->map(fn ($i) => (float) $i->line_total)->all(), (float) $this->coupon_discount);
+        foreach ($this->items->values() as $i => $item) {
+            $base = (float) $item->line_total - $shares[$i];
             $key = number_format((float) $item->tax_rate, 2, '.', '');
             $rates[$key] ??= ['rate' => (float) $item->tax_rate, 'base' => 0.0, 'tax' => 0.0];
-            $rates[$key]['base'] += (float) $item->line_total;
-            $rates[$key]['tax'] += round((float) $item->line_total * ((float) $item->tax_rate / 100), 2);
+            $rates[$key]['base'] += $base;
+            $rates[$key]['tax'] += round($base * ((float) $item->tax_rate / 100), 2);
         }
         ksort($rates);
 

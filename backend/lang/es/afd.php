@@ -60,7 +60,7 @@ return [
         'quotation' => 'Presupuesto', 'invoice' => 'Factura', 'draft' => 'Borrador', 'number' => 'N.º', 'issue_date' => 'Fecha', 'valid_until' => 'Válido hasta',
         'due_date' => 'Vencimiento', 'client' => 'Cliente', 'bill_to' => 'Facturar a', 'subject' => 'Asunto', 'project' => 'Proyecto', 'reference' => 'Ref.',
         'description' => 'Descripción', 'qty' => 'Cant.', 'unit' => 'Unidad', 'unit_price' => 'Precio unit.', 'discount' => 'Dto.', 'vat' => 'IVA', 'amount_ht' => 'Importe (sin IVA)',
-        'subtotal' => 'Subtotal bruto', 'discount_total' => 'Descuentos', 'total_ht' => 'Base imponible', 'total_tva' => 'Total IVA', 'total_ttc' => 'Total (IVA incl.)',
+        'subtotal' => 'Subtotal bruto', 'coupon' => 'Código', 'discount_total' => 'Descuentos', 'total_ht' => 'Base imponible', 'total_tva' => 'Total IVA', 'total_ttc' => 'Total (IVA incl.)',
         'vat_breakdown' => 'Desglose del IVA', 'rate' => 'Tipo', 'base' => 'Base', 'tax' => 'Cuota IVA', 'amount_paid' => 'Pagado', 'balance_due' => 'Pendiente de pago',
         'payment_terms' => 'Condiciones de pago', 'payment_terms_days' => 'Pago a :days días desde la fecha de la factura.',
         'bank_details' => 'Datos bancarios', 'bank' => 'Banco', 'rib' => 'Cuenta (RIB)', 'swift' => 'SWIFT', 'notes' => 'Notas', 'terms' => 'Condiciones',
@@ -115,6 +115,49 @@ return [
         'closed' => 'Un gasto reembolsado o rechazado ya no puede cambiar.',
     ],
 
+    'booking' => [
+        'event' => 'Cita: :name',
+        'taken' => 'Esa hora se acaba de reservar. Elija otra.',
+        'too_many' => 'Ya tiene tres citas pendientes.',
+        'closed' => 'Esta cita ya no se puede cambiar.',
+        'places' => ['phone' => 'Teléfono', 'video' => 'Videollamada', 'office' => 'En nuestra oficina', 'site' => 'En su terreno'],
+    ],
+
+    'coupons' => [
+        'unknown' => 'Este código no existe o ya no está activo.',
+        'not_started' => 'Este código es válido a partir del :date.',
+        'ended' => 'Este código terminó el :date.',
+        'other_client' => 'Este código está reservado a otro cliente.',
+        'currency' => 'Este código está en :currency.',
+        'used_up' => 'Este código ya se ha usado las veces previstas.',
+        'in_use' => 'Este código figura en documentos: desactívelo.',
+    ],
+
+    'referrals' => [
+        'earned' => 'Recompensa pendiente para :name',
+        'not_owed' => 'Esta recompensa no está pendiente.',
+        'expense' => 'Recomendación: :name',
+    ],
+
+    'client_sheet' => [
+        'title' => 'Ficha de cliente',
+        'contact' => 'Contacto',
+        'email' => 'Correo',
+        'phone' => 'Teléfono',
+        'address' => 'Dirección',
+        'since' => 'Cliente desde',
+        'projects' => 'Proyectos',
+        'quotes' => 'Presupuestos',
+        'invoices' => 'Facturas',
+        'invoiced' => 'Facturado',
+        'paid' => 'Cobrado',
+        'balance' => 'Pendiente de pago',
+        'status' => 'Estado',
+        'progress' => 'Avance',
+        'none' => 'Ninguno',
+        'scan' => 'Escanee para abrir la ficha en el panel',
+    ],
+
     'accounting' => [
         'columns' => ['date' => 'Fecha', 'journal' => 'Diario', 'document' => 'Documento', 'account' => 'Cuenta', 'label' => 'Concepto', 'debit' => 'Debe', 'credit' => 'Haber'],
     ],
@@ -146,6 +189,10 @@ return [
     ],
 
     'planning' => [
+        'visitor_booked' => 'Nueva cita: :title',
+        'visitor_moved' => 'Cita cambiada por el cliente: :title',
+        'visitor_cancelled' => 'Cita cancelada por el cliente: :title',
+        'visitor_reassigned' => 'Cita asignada a un compañero: :title',
         'event_invited' => 'Invitación: :title',
         'event_moved' => 'Evento modificado: :title',
         'event_cancelled' => 'Evento cancelado: :title',

@@ -28,22 +28,36 @@ type Kind = 'quotation' | 'invoice';
 type Doc = Quotation | Invoice;
 interface FormState {
   client_id: string; lead_id: string; client_project_id: string; locale: Locale; currency: string; issue_date: string; end_date: string;
-  subject: string; notes: string; terms: string; items: LineItem[];
+  subject: string; notes: string; terms: string; items: LineItem[]; coupon: Applied | null;
 }
+type Applied = { code: string; type: 'percent' | 'amount'; value: string };
 
 const blankItem = (tax: number): LineItem => ({ description: '', details: '', quantity: 1, unit: 'u', unit_price: 0, discount_percent: 0, tax_rate: tax });
 
+const round2 = (v: number) => Math.round(v * 100) / 100;
+
 /** Mirrors the server computation (HasLineItems::recalculateTotals) for a live preview. */
-export function computeTotals(items: LineItem[]) {
-  let gross = 0, discount = 0, tax = 0;
+export function computeTotals(items: LineItem[], coupon: Applied | null = null) {
+  let gross = 0, discount = 0;
   const lines = items.map((it) => {
     const g = Math.round(toNumber(it.quantity) * toNumber(it.unit_price) * 100) / 100;
     const d = Math.round(g * (toNumber(it.discount_percent) / 100) * 100) / 100;
     const net = g - d;
-    gross += g; discount += d; tax += Math.round(net * (toNumber(it.tax_rate) / 100) * 100) / 100;
+    gross += g; discount += d;
     return net;
   });
-  return { lines, subtotal: gross, discount, tax, total: gross - discount + tax };
+  const net = gross - discount;
+  const value = toNumber(coupon?.value);
+  const off = coupon ? round2(coupon.type === 'percent' ? (net * value) / 100 : Math.min(value, net)) : 0;
+  // Each line carries its share of the coupon, so that VAT is right at each rate.
+  let sum = 0, given = 0, tax = 0;
+  lines.forEach((line, i) => {
+    sum += line;
+    const upTo = net > 0 ? round2((off * sum) / net) : 0;
+    tax += round2((line - (upTo - given)) * (toNumber(items[i].tax_rate) / 100));
+    given = upTo;
+  });
+  return { lines, subtotal: gross, discount, coupon: off, tax, total: net - off + tax };
 }
 
 export default function DocumentEditor({ kind }: { kind: Kind }) {
@@ -86,7 +100,7 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
       setForm({
         client_id: params.get('client_id') ?? '', lead_id: params.get('lead_id') ?? '', client_project_id: params.get('client_project_id') ?? '',
         locale: 'fr', currency: meta.defaults.currency ?? 'MAD', issue_date: todayIso(), end_date: todayIso(days ?? 30),
-        subject: '', notes: '', terms: '', items: [blankItem(defaultTax)],
+        subject: '', notes: '', terms: '', items: [blankItem(defaultTax)], coupon: null,
       });
     } else if (d) {
       setForm({
@@ -94,7 +108,7 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
         locale: d.locale, currency: d.currency, issue_date: d.issue_date?.slice(0, 10) ?? todayIso(),
         end_date: (isQ ? (d as Quotation).valid_until : (d as Invoice).due_date)?.slice(0, 10) ?? '',
         subject: d.subject ?? '', notes: d.notes ?? '', terms: d.terms ?? '',
-        items: d.items.map((it) => ({ ...it, details: it.details ?? '' })),
+        items: d.items.map((it) => ({ ...it, details: it.details ?? '' })), coupon: d.coupon,
       });
     }
   }, [isNew, meta, d, form, params, isQ, defaultTax]);
@@ -116,7 +130,7 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
   const status = d?.status;
   const canManage = can(isQ ? 'quotes.manage' : 'invoices.manage');
   const locked = !canManage || (!isNew && (isQ ? !['draft', 'sent'].includes(status ?? '') : status !== 'draft'));
-  const totals = useMemo(() => computeTotals(form?.items ?? []), [form?.items]);
+  const totals = useMemo(() => computeTotals(form?.items ?? [], form?.coupon), [form?.items, form?.coupon]);
   const currency = form?.currency ?? 'MAD';
 
   const invalidate = () => {
@@ -129,7 +143,7 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
     return {
       client_id: Number(f.client_id) || null, lead_id: Number(f.lead_id) || null, client_project_id: Number(f.client_project_id) || null,
       locale: f.locale, currency: f.currency, issue_date: f.issue_date, [isQ ? 'valid_until' : 'due_date']: f.end_date || null,
-      subject: f.subject || null, notes: f.notes || null, terms: f.terms || null,
+      subject: f.subject || null, notes: f.notes || null, terms: f.terms || null, coupon_code: f.coupon?.code ?? null,
       items: f.items.filter((i) => i.description.trim()).map((i) => ({
         description: i.description, details: i.details || null, quantity: toNumber(i.quantity), unit: i.unit, unit_price: toNumber(i.unit_price),
         discount_percent: toNumber(i.discount_percent), tax_rate: toNumber(i.tax_rate),
@@ -369,7 +383,8 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
             <dl className="space-y-2.5 text-[13.5px]">
               <div className="flex justify-between"><dt className="text-taupe dark:text-ivory/60">{t('documents.subtotal')}</dt><dd className="tabular-nums">{money(totals.subtotal, currency, uiLocale)}</dd></div>
               {totals.discount > 0 && <div className="flex justify-between"><dt className="text-taupe dark:text-ivory/60">{t('documents.discount_total')}</dt><dd className="tabular-nums">− {money(totals.discount, currency, uiLocale)}</dd></div>}
-              <div className="flex justify-between"><dt className="text-taupe dark:text-ivory/60">{t('documents.total_ht')}</dt><dd className="tabular-nums">{money(totals.subtotal - totals.discount, currency, uiLocale)}</dd></div>
+              {(form.coupon || !locked) && <CouponLine coupon={form.coupon} off={totals.coupon} error={err('coupon_code')} locked={locked} currency={currency} clientId={form.client_id} date={form.issue_date} suggested={isNew ? params.get('coupon') : null} onChange={(coupon) => { setErrors((e) => ({ ...e, coupon_code: [] })); up({ coupon }); }} />}
+              <div className="flex justify-between"><dt className="text-taupe dark:text-ivory/60">{t('documents.total_ht')}</dt><dd className="tabular-nums">{money(totals.subtotal - totals.discount - totals.coupon, currency, uiLocale)}</dd></div>
               <div className="flex justify-between"><dt className="text-taupe dark:text-ivory/60">{t('documents.tax_total')}</dt><dd className="tabular-nums">{money(totals.tax, currency, uiLocale)}</dd></div>
               <div className="flex justify-between border-t border-line pt-3 text-[16px] font-semibold dark:border-night-3"><dt>{t('documents.total_ttc')}</dt><dd className="tabular-nums">{money(totals.total, currency, uiLocale)}</dd></div>
               {inv && (
@@ -430,6 +445,29 @@ export default function DocumentEditor({ kind }: { kind: Kind }) {
       {d && <SendDialog open={sendOpen} onClose={() => setSendOpen(false)} base={base} id={d.id} email={d.client?.email ?? ''} onSent={() => { invalidate(); doc.refetch(); setForm(null); }} />}
       {inv && <PaymentDialog open={payOpen} onClose={() => setPayOpen(false)} url={`admin/invoices/${inv.id}/payments`} currency={inv.currency} balance={inv.balance_due} onSaved={() => { invalidate(); doc.refetch(); setForm(null); }} />}
     </div>
+  );
+}
+
+/** Promo code of the document: checked with the server before it is taken into account. */
+function CouponLine({ coupon, off, error, locked, currency, clientId, date: day, suggested, onChange }: {
+  coupon: Applied | null; off: number; error?: string; locked: boolean; currency: string; clientId: string; date: string; suggested: string | null; onChange: (c: Applied | null) => void;
+}) {
+  const { t } = useT();
+  const { locale } = useAdminLocale();
+  const [code, setCode] = useState(suggested ?? '');
+  const check = useMutation({ mutationFn: () => api.get<Wrapped<Applied>>('admin/coupons/check', { code: code.trim(), client_id: clientId || undefined, currency, date: day }), onSuccess: (r) => { onChange(r.data); setCode(''); } });
+  const problem = error ?? (check.error as Error | null)?.message;
+  if (coupon) return (
+    <div>
+      <div className="flex items-center justify-between gap-2"><dt className="flex min-w-0 items-center gap-1 text-taupe dark:text-ivory/60">{t('coupons.code')} <bdi className="truncate font-mono text-[12px]">{coupon.code}</bdi>{!locked && <button type="button" className="flex h-7 w-7 items-center justify-center" aria-label={t('coupons.remove')} onClick={() => onChange(null)}><XCircle className="h-3.5 w-3.5" /></button>}</dt><dd className="shrink-0 tabular-nums">− {money(off, currency, locale)}</dd></div>
+      {problem && <p role="alert" className="text-[12px] text-[#9b3d33] dark:text-[#eba79d]">{problem}</p>}
+    </div>
+  );
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) check.mutate(); }}>
+      <div className="flex gap-2"><Input value={code} maxLength={40} dir="ltr" className="uppercase" placeholder={t('coupons.code')} aria-label={t('coupons.code')} onChange={(e) => { setCode(e.target.value); check.reset(); }} /><Button type="submit" disabled={!code.trim()} loading={check.isPending}>{t('coupons.apply')}</Button></div>
+      {problem && <p role="alert" className="mt-1.5 text-[12px] text-[#9b3d33] dark:text-[#eba79d]">{problem}</p>}
+    </form>
   );
 }
 

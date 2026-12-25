@@ -60,7 +60,7 @@ return [
         'quotation' => 'Devis', 'invoice' => 'Facture', 'draft' => 'Brouillon', 'number' => 'N°', 'issue_date' => 'Date', 'valid_until' => 'Valable jusqu’au',
         'due_date' => 'Échéance', 'client' => 'Client', 'bill_to' => 'Adressé à', 'subject' => 'Objet', 'project' => 'Projet', 'reference' => 'Réf.',
         'description' => 'Désignation', 'qty' => 'Qté', 'unit' => 'Unité', 'unit_price' => 'P.U. HT', 'discount' => 'Remise', 'vat' => 'TVA', 'amount_ht' => 'Montant HT',
-        'subtotal' => 'Total brut HT', 'discount_total' => 'Remises', 'total_ht' => 'Total HT', 'total_tva' => 'Total TVA', 'total_ttc' => 'Total TTC',
+        'subtotal' => 'Total brut HT', 'coupon' => 'Code', 'discount_total' => 'Remises', 'total_ht' => 'Total HT', 'total_tva' => 'Total TVA', 'total_ttc' => 'Total TTC',
         'vat_breakdown' => 'Détail TVA', 'rate' => 'Taux', 'base' => 'Base HT', 'tax' => 'Montant TVA', 'amount_paid' => 'Déjà réglé', 'balance_due' => 'Reste à payer',
         'payment_terms' => 'Conditions de paiement', 'payment_terms_days' => 'Paiement à :days jours à compter de la date de facture.',
         'bank_details' => 'Coordonnées bancaires', 'bank' => 'Banque', 'rib' => 'RIB', 'swift' => 'SWIFT', 'notes' => 'Notes', 'terms' => 'Conditions',
@@ -115,6 +115,49 @@ return [
         'closed' => 'Une dépense remboursée ou refusée ne peut plus changer.',
     ],
 
+    'booking' => [
+        'event' => 'Rendez-vous : :name',
+        'taken' => 'Cet horaire vient d’être pris. Choisissez-en un autre.',
+        'too_many' => 'Vous avez déjà trois rendez-vous à venir.',
+        'closed' => 'Ce rendez-vous ne peut plus changer.',
+        'places' => ['phone' => 'Téléphone', 'video' => 'Appel vidéo', 'office' => 'À nos bureaux', 'site' => 'Sur votre terrain'],
+    ],
+
+    'coupons' => [
+        'unknown' => 'Ce code n’existe pas ou n’est plus actif.',
+        'not_started' => 'Ce code sera valable à partir du :date.',
+        'ended' => 'Ce code n’est plus valable depuis le :date.',
+        'other_client' => 'Ce code est réservé à un autre client.',
+        'currency' => 'Ce code est en :currency.',
+        'used_up' => 'Ce code a déjà été utilisé autant de fois que prévu.',
+        'in_use' => 'Ce code figure sur des documents : désactivez-le.',
+    ],
+
+    'referrals' => [
+        'earned' => 'Récompense due à :name',
+        'not_owed' => 'Cette récompense n’est pas à payer.',
+        'expense' => 'Parrainage : :name',
+    ],
+
+    'client_sheet' => [
+        'title' => 'Fiche client',
+        'contact' => 'Contact',
+        'email' => 'E-mail',
+        'phone' => 'Téléphone',
+        'address' => 'Adresse',
+        'since' => 'Client depuis',
+        'projects' => 'Chantiers',
+        'quotes' => 'Devis',
+        'invoices' => 'Factures',
+        'invoiced' => 'Facturé',
+        'paid' => 'Encaissé',
+        'balance' => 'Reste à payer',
+        'status' => 'Statut',
+        'progress' => 'Avancement',
+        'none' => 'Aucun',
+        'scan' => 'Scannez pour ouvrir la fiche dans le tableau de bord',
+    ],
+
     'accounting' => [
         'columns' => ['date' => 'Date', 'journal' => 'Journal', 'document' => 'Pièce', 'account' => 'Compte', 'label' => 'Libellé', 'debit' => 'Débit', 'credit' => 'Crédit'],
     ],
@@ -146,6 +189,10 @@ return [
     ],
 
     'planning' => [
+        'visitor_booked' => 'Nouveau rendez-vous : :title',
+        'visitor_moved' => 'Rendez-vous déplacé par le client : :title',
+        'visitor_cancelled' => 'Rendez-vous annulé par le client : :title',
+        'visitor_reassigned' => 'Rendez-vous confié à un collègue : :title',
         'event_invited' => 'Invitation : :title',
         'event_moved' => 'Événement modifié : :title',
         'event_cancelled' => 'Événement annulé : :title',

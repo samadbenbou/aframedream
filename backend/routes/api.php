@@ -41,6 +41,15 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');
 
     // Support tickets of clients (the token is the key to one ticket)
+    Route::get('booking', [Public\BookingController::class, 'show'])->middleware('throttle:chat');
+    Route::post('booking', [Public\BookingController::class, 'store'])->middleware('throttle:public-forms');
+    Route::middleware('throttle:chat')->where(['token' => '[A-Za-z0-9]{48}'])->group(function () {
+        Route::get('booking/{token}', [Public\BookingController::class, 'appointment']);
+        Route::post('booking/{token}/move', [Public\BookingController::class, 'move']);
+        Route::post('booking/{token}/cancel', [Public\BookingController::class, 'cancel']);
+        Route::get('booking/{token}/calendar.ics', [Public\BookingController::class, 'calendar']);
+    });
+
     Route::post('support/tickets', [Public\SupportController::class, 'store'])->middleware('throttle:public-forms');
     Route::middleware('throttle:chat')->where(['token' => '[A-Za-z0-9]{48}'])->group(function () {
         Route::get('support/tickets/{token}', [Public\SupportController::class, 'show']);
@@ -88,6 +97,10 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('notifications/{id}/read', [Admin\NotificationController::class, 'read']);
 
         // Calendar and tasks (who may open or edit each record is decided in the controllers)
+        Route::middleware('ability:planning.manage')->group(function () {
+            Route::get('booking-settings', [Admin\AppointmentController::class, 'settings']);
+            Route::put('booking-settings', [Admin\AppointmentController::class, 'updateSettings']);
+        });
         Route::middleware('ability:planning.use')->group(function () {
             Route::get('calendar', [Admin\CalendarController::class, 'index']);
             Route::get('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'show']);
@@ -142,8 +155,12 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::get('leads/export', [Admin\LeadController::class, 'export'])->middleware('ability:crm.export');
             Route::get('leads', [Admin\LeadController::class, 'index']);
             Route::get('leads/{lead}', [Admin\LeadController::class, 'show']);
+            Route::get('clients/matches', [Admin\ClientController::class, 'matches']);
             Route::get('clients', [Admin\ClientController::class, 'index']);
             Route::get('clients/{client}', [Admin\ClientController::class, 'show']);
+            Route::get('clients/{client}/pdf', [Admin\ClientController::class, 'pdf']);
+            Route::get('appointments', [Admin\AppointmentController::class, 'index']);
+            Route::get('referrals', [Admin\ReferralController::class, 'index']);
             Route::get('client-projects', [Admin\ClientProjectController::class, 'index']);
             Route::get('client-projects/{clientProject}', [Admin\ClientProjectController::class, 'show']);
         });
@@ -154,6 +171,9 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::post('leads/{lead}/activities', [Admin\LeadController::class, 'addActivity']);
             Route::post('leads/{lead}/convert', [Admin\LeadController::class, 'convert']);
             Route::post('clients', [Admin\ClientController::class, 'store']);
+            Route::post('clients/{client}/referral-code', [Admin\ReferralController::class, 'code']);
+            Route::put('referrals/{referral}', [Admin\ReferralController::class, 'update']);
+            Route::post('referrals/{referral}/pay', [Admin\ReferralController::class, 'pay']);
             Route::put('clients/{client}', [Admin\ClientController::class, 'update']);
             Route::delete('clients/{client}', [Admin\ClientController::class, 'destroy']);
             Route::post('client-projects', [Admin\ClientProjectController::class, 'store']);
@@ -163,12 +183,17 @@ Route::prefix('v1')->middleware('locale')->group(function () {
 
         // ERP — quotations
         Route::middleware('ability:quotes.view')->group(function () {
+            Route::get('coupons', [Admin\CouponController::class, 'index']);
             Route::get('quotations', [Admin\QuotationController::class, 'index']);
             Route::get('quotations/{quotation}', [Admin\QuotationController::class, 'show']);
             Route::get('quotations/{quotation}/pdf', [Admin\QuotationController::class, 'pdf']);
             Route::get('quotations/{quotation}/print', [Admin\QuotationController::class, 'print']);
         });
         Route::middleware('ability:quotes.manage')->group(function () {
+            Route::get('coupons/check', [Admin\CouponController::class, 'check']);
+            Route::post('coupons', [Admin\CouponController::class, 'store']);
+            Route::put('coupons/{coupon}', [Admin\CouponController::class, 'update']);
+            Route::delete('coupons/{coupon}', [Admin\CouponController::class, 'destroy']);
             Route::post('quotations', [Admin\QuotationController::class, 'store']);
             Route::put('quotations/{quotation}', [Admin\QuotationController::class, 'update']);
             Route::delete('quotations/{quotation}', [Admin\QuotationController::class, 'destroy']);

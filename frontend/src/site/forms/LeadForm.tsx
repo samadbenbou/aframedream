@@ -7,7 +7,7 @@ import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import type { LeadPayload, LeadSource, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
-import { getUtm, whatsappLink } from '../utils';
+import { getCode, getUtm, whatsappLink } from '../utils';
 import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
@@ -57,6 +57,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
       preferred_time: isMeeting ? z.string().min(1, req) : z.string().optional(),
       message: variant === 'quote' || variant === 'contact' ? z.string().trim().min(10, t('forms.errors.messageShort')).max(5000) : z.string().max(5000).optional(),
       consent: z.boolean().refine((v) => v === true, t('forms.errors.consent')),
+      code: z.string().max(40).optional(),
       website: z.string().optional(),
     });
   }, [t, needsPhone, isInvestor, isMeeting, variant]);
@@ -66,7 +67,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
     resolver: zodResolver(schema),
     defaultValues: {
       full_name: '', email: '', phone: '', country: isInvestor ? '' : undefined, service_id: defaultServiceId ? String(defaultServiceId) : '',
-      project_location: defaultLocation ?? '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: defaultMessage ?? '', consent: false, website: '',
+      project_location: defaultLocation ?? '', budget_range: '', investment_interest: '', preferred_date: '', preferred_time: '', message: defaultMessage ?? '', code: getCode(), consent: false, website: '',
     },
   });
 
@@ -91,6 +92,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
       privacy_version: site.forms.privacy_version,
       page_url: window.location.href.slice(0, 480),
       utm: getUtm(),
+      code: v.code?.trim() || undefined,
       website: v.website ?? '',
     };
     try {
@@ -180,6 +182,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
             {site.forms.investment_interests.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
           </SelectField>
         )}
+        {variant === 'quote' && <TextField id={id('code')} label={t('forms.code')} optional={opt} dir="ltr" autoComplete="off" maxLength={40} error={errors.code?.message} {...register('code')} />}
         <TextAreaField id={id('message')} label={t('forms.message')} className={compact ? '' : 'sm:col-span-2'}
           optional={variant === 'quote' || variant === 'contact' ? undefined : opt}
           placeholder={t(`forms.messagePlaceholder.${variant}`)} error={errors.message?.message} {...register('message')} />

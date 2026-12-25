@@ -8,6 +8,7 @@ import { PageLoader } from '@/components/ui/PageLoader';
 import { SiteProvider, type SiteContextValue } from './context';
 import { fallbackSite } from './fallback';
 import { useSiteQuery } from './api';
+import { getCode, getUtm } from './utils';
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
 import { FloatingActions } from './layout/FloatingActions';
@@ -31,6 +32,8 @@ const SupportPage = lazy(() => import('./pages/SupportPage'));
 const TicketPage = lazy(() => import('./pages/TicketPage'));
 const SignaturePage = lazy(() => import('./pages/SignaturePage'));
 const CardPage = lazy(() => import('./pages/CardPage'));
+const BookingPage = lazy(() => import('./pages/BookingPage'));
+const AppointmentPage = lazy(() => import('./pages/AppointmentPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
@@ -73,6 +76,9 @@ export default function SiteApp() {
       if (theme && previous) theme.content = previous;
     };
   }, []);
+
+  // Kept for the forms: the visitor may browse a while before writing to us.
+  useEffect(() => { getUtm(); getCode(); }, []);
 
   useEffect(() => {
     let alive = true;
@@ -122,6 +128,8 @@ export default function SiteApp() {
               <Route path={seg('privacy')} element={<PrivacyPage />} />
               <Route path={seg('support')} element={<SupportPage />} />
               <Route path={`${seg('support')}/:slug`} element={<TicketPage />} />
+              <Route path={seg('booking')} element={<BookingPage />} />
+              <Route path={`${seg('booking')}/:slug`} element={<AppointmentPage />} />
               <Route path={`${seg('signature')}/:slug`} element={<SignaturePage />} />
               <Route path={`${seg('card')}/:slug`} element={<CardPage />} />
               <Route path="*" element={<NotFoundPage />} />

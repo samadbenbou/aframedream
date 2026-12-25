@@ -191,7 +191,8 @@
       "tooMany": "Too many attempts. Please try again in a few minutes.",
       "generic": "Something went wrong. Please try again or contact us on WhatsApp."
     },
-    "sendWhatsApp": "Send this message on WhatsApp"
+    "sendWhatsApp": "Send this message on WhatsApp",
+    "code": "Promo or referral code"
   },
   "guide": {
     "eyebrow": "Investment guide",
@@ -253,7 +254,8 @@
       "contact": "Contact",
       "quote": "Request a quote",
       "guide": "Investment guide",
-      "support": "Client support"
+      "support": "Client support",
+      "booking": "Book an appointment"
     },
     "description": "Thoughtfully designed wooden spaces, inspired by nature and built for living.",
     "legalNote": "Market data shown on this website are official national statistics and do not prejudge the results of any particular investment."
@@ -766,5 +768,48 @@
     "qr": "QR code of this card",
     "notFound": "This card is no longer available",
     "notFoundBody": "You can still contact A-FRAME DREAM."
+  },
+  "booking": {
+    "title": "Book an appointment",
+    "subtitle": "Choose a time that suits you to talk about your project.",
+    "when": "When?",
+    "day": "Day",
+    "time": "Time",
+    "how": "How?",
+    "you": "Your details",
+    "timezone": "Times are in Morocco time.",
+    "places": {
+      "phone": "By phone",
+      "video": "Video call",
+      "office": "At our office",
+      "site": "On your land"
+    },
+    "subject": "What would you like to talk about?",
+    "subjectPlaceholder": "Your land, your budget, your questions…",
+    "submit": "Confirm appointment",
+    "chooseTime": "Choose a time.",
+    "done": "Your appointment is booked",
+    "keepLink": "Keep the link below: it lets you move or cancel the appointment. No e-mail is sent.",
+    "open": "See my appointment",
+    "duration": "{{n}} minutes, free",
+    "aside": "No time suits you? Write to us or call us.",
+    "closed": "Online booking is not open",
+    "full": "No free times at the moment",
+    "closedBody": "Contact us and we will find a time together.",
+    "yours": "Your appointment",
+    "cancelled": "Appointment cancelled",
+    "notFound": "Appointment not found",
+    "with": "With",
+    "join": "Join the video call",
+    "linkLater": "We will send you the link.",
+    "addToCalendar": "Add to my calendar",
+    "move": "Move",
+    "cancel": "Cancel",
+    "another": "Book another appointment",
+    "newTime": "Choose a new time",
+    "confirmMove": "Confirm change",
+    "back": "Back",
+    "cancelTitle": "Cancel this appointment?",
+    "confirmCancel": "Yes, cancel"
   }
 }

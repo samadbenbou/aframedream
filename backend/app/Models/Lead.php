@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasReference;
+use App\Services\ReferralService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -37,6 +38,16 @@ class Lead extends Model
         'utm' => 'array',
         'meta' => 'array',
     ];
+
+    protected static function booted(): void
+    {
+        static::updated(fn (self $lead) => $lead->wasChanged('status') && app(ReferralService::class)->follow($lead));
+    }
+
+    public function referral()
+    {
+        return $this->hasOne(Referral::class);
+    }
 
     public function service()
     {

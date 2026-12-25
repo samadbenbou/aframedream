@@ -108,6 +108,12 @@ Response `201`:
 * `POST /support/tickets` `{full_name, email, phone?, category: question|defect|maintenance|billing|other, subject, message, consent: true, privacy_version, website: ""}` → `201 {data: {reference, token}}`
 * `GET /support/tickets/{token}` → `{data: {reference, subject, category, status, created_at, messages: [{id, mine, body, created_at}]}}`, without internal notes; `POST …/messages` `{body}` answers and reopens the ticket. The token is the only key: the website shows the ticket at `/{locale}/support/{token}`.
 
+### Booking an appointment
+* `GET /booking?moving={token}` → `{data: {open, duration, places: [phone|video|office|site], timezone, days: {"2027-01-11": ["…Z", …]}}}`: free start times. Closed until it is turned on in the dashboard.
+* `POST /booking` `{starts_at, place, full_name, email, phone, message?, code?, locale, consent: true, privacy_version, page_url?, utm?, website: ""}` → `201 {data: {reference, token}}`; `422` on `starts_at` when the time has just been taken. It creates a lead, and an event in the calendar of the person who is free.
+* `GET /booking/{token}` → `{data: {reference, status: booked|cancelled, place, starts_at, ends_at, where, video_link, with, can_change}}`; `POST …/move` `{starts_at}`; `POST …/cancel`; `GET …/calendar.ics`. The page is `/{locale}/{booking}/{token}`, kept out of search engines.
+* `POST /leads`, the guide request and the booking accept `code`: a promo code or a client's referral code. Links with `?ref=CODE` fill it in.
+
 ### Signing a contract (client, supplier or member of staff)
 * `GET /signature/{token}` → `{data: {reference, title, locale, status: sent|signed|declined|cancelled|expired, signer_name, body, hash, expires_on, company, signed_at, signed_name, company_signed_at}}`; the first visit is recorded. `404` for a draft.
 * `POST /signature/{token}` `{name, signature: "data:image/png;base64,…", consent: true, hash}`: `409` if the text is not the one that was read (`hash`) or the contract is no longer waiting; `POST …/decline` `{reason?}`; `GET …/pdf`. The page is `/{locale}/signature/{token}`, kept out of search engines.
@@ -202,6 +208,20 @@ Response `201`:
 * `GET /admin/team-members?search=&department=&status=&contract_type=&client_project_id=`; `POST`; `PUT|DELETE /admin/team-members/{id}`
 `TeamMember = { id, reference, full_name, job_title, department, contract_type, status, email, phone, city, address, national_id, cnss_number, hire_date, end_date, pay_amount, pay_period, emergency_contact, notes, user: {id, name, role}|null, projects: [{id, name, status}] }` — write `user_id` and `project_ids`.
 
+### Appointments (`crm.view`; opening hours: `planning.manage`)
+* `GET /admin/appointments?when=upcoming|past|cancelled&search=` → paginated. An appointment follows its calendar event: move or delete the event and the client's page changes.
+* `GET|PUT /admin/booking-settings` `{enabled, duration, notice_hours, horizon_days, places, video_link, hours: {"1": [["09:00","12:00"]]}, closed: ["2027-01-11"], host_ids}`. Hours are in the company's time zone, days are 1 (Monday) to 7. Calendar events and approved leave are taken out.
+
+### Promo codes (`quotes.view` / `quotes.manage`)
+* `GET /admin/coupons?search=`; `POST`; `PUT|DELETE /admin/coupons/{id}` `{code, label, type: percent|amount, value, currency, starts_on, ends_on, max_uses, is_active, client_id}`; `GET /admin/coupons/check?code=&client_id=&currency=&date=` → `422` with the reason when it cannot be used.
+* Quotations and invoices take `coupon_code` and return `coupon: {code, type, value, discount}|null`. The discount applies before VAT, shared between the lines, and is part of `discount_total`.
+
+### Referrals (`crm.view` / `crm.manage`)
+* `POST /admin/clients/{id}/referral-code`; `GET /admin/referrals?status=pending|earned|paid|cancelled&client_id=&search=` → paginated, plus `owed: [{currency, total}]`; `PUT /admin/referrals/{id}` `{reward, currency, cancelled, notes}`; `POST …/pay` `{reward, currency, paid_on, method, add_expense}`. The usual reward is the setting `referrals.reward`.
+
+### Client sheets
+* `GET /admin/clients/{id}/pdf`: A4 sheet with a QR code that opens the client in the dashboard. `GET /admin/clients/matches?email=&phone=&ice=` → clients that already have one of them. Business cards are read on the device: no picture is sent to the server.
+
 ### Calendar and tasks (`planning.use`; `planning.manage` also sees and edits everyone's tasks and shared events)
 * `GET /admin/calendar?from=&to=&mine=` (100 days at most) → `{data: {events: [CalendarEvent], tasks: [Task], dates: [{kind: lead_meeting|invoice_due|supplier_due, id, at, title, url}]}}`. `dates` holds only what the reader's role may see. Timed records up to a day outside the period are included, because the reader's time zone is not known.
 * `POST /admin/calendar-events`; `GET|PUT|DELETE /admin/calendar-events/{id}`. Send the whole event: `{title, type, all_day, starts_at, ends_at, location?, description?, is_private?, reminder_minutes?, participant_ids?, client_id?, lead_id?, client_project_id?}`. Times carry their offset; all-day events use `YYYY-MM-DD`, last day included. The creator is the only participant when `participant_ids` is missing. Private events are visible to their creator and participants only, whatever the role.
@@ -256,7 +276,7 @@ and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title presen
 
 ### Settings
 * `GET /admin/settings` → `{data: {key: {value, group, is_translatable}}}`; `PUT /admin/settings` `{settings: {key: value}}`
-Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, seo.default_title (tr), seo.default_description (tr), seo.og_image`
+Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, referrals.reward, seo.default_title (tr), seo.default_description (tr), seo.og_image`
 
 ### Investment guides
 * `GET /admin/investment-guides` → `{data: [{id, locale, title, version, original_name, size, is_active, download_count, links_issued, uploaded_by, created_at}]}`

@@ -39,6 +39,17 @@ export function pad2(n: number) {
   return n.toString().padStart(2, '0');
 }
 
+/** Promo or referral code of the link that brought the visitor (?ref=), kept for the session. */
+export function getCode(): string {
+  try {
+    const code = new URLSearchParams(window.location.search).get('ref')?.trim().slice(0, 40);
+    if (code) sessionStorage.setItem('afd.code', code);
+    return sessionStorage.getItem('afd.code') ?? '';
+  } catch {
+    return '';
+  }
+}
+
 /** Read UTM parameters once from the landing URL (kept for the session) to attach to leads. */
 export function getUtm(): Record<string, string> | undefined {
   try {

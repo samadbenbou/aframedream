@@ -31,6 +31,7 @@ class QuotationResource extends JsonResource
             'items' => LineItemResource::collection($this->whenLoaded('items')),
             'subtotal' => $this->subtotal,
             'discount_total' => $this->discount_total,
+            'coupon' => $this->coupon_code ? ['code' => $this->coupon_code, 'type' => $this->coupon_type, 'value' => $this->coupon_value, 'discount' => $this->coupon_discount] : null,
             'tax_total' => $this->tax_total,
             'total' => $this->total,
             'tax_breakdown' => $this->when($this->relationLoaded('items'), fn () => $this->taxBreakdown()),

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { Building2, Plus } from 'lucide-react';
+import { Building2, Plus, ScanLine } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { Client, Paginated } from '@/lib/types';
 import { useAuth } from '../../core/auth';
@@ -12,6 +12,9 @@ import { date } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr } from '../../components/ui';
 import { ClientForm } from './ClientForm';
+import type { CardFields } from './readCard';
+
+const ScanClient = lazy(() => import('./ScanClient'));
 
 export default function Clients() {
   const { t } = useT();
@@ -28,6 +31,8 @@ export default function Clients() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced]);
   const [open, setOpen] = useState(false);
+  const [scan, setScan] = useState(false);
+  const [prefill, setPrefill] = useState<CardFields | null>(null);
   const perPage = Number(f.per_page) || 25;
   const q = useQuery({
     queryKey: ['admin', 'clients', f, page],
@@ -37,7 +42,7 @@ export default function Clients() {
   return (
     <div>
       <PageHeader title={t('nav.clients')} subtitle={q.data ? t('clients.count', { count: q.data.meta.total }) : undefined}
-        actions={can('crm.manage') && <Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => setOpen(true)}>{t('clients.new')}</Button>} />
+        actions={can('crm.manage') && <><Button icon={<ScanLine className="h-4 w-4" />} onClick={() => setScan(true)}>{t('scan.button')}</Button><Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => { setPrefill(null); setOpen(true); }}>{t('clients.new')}</Button></>} />
       <Card padded={false}>
         <div className="flex flex-wrap gap-2 border-b border-line p-3 dark:border-night-3">
           <SearchInput value={search} onChange={setSearch} placeholder={t('clients.search')} className="min-w-[220px] flex-1" />
@@ -71,7 +76,8 @@ export default function Clients() {
           </>
         )}
       </Card>
-      <ClientForm open={open} onClose={() => setOpen(false)} onSaved={(c) => navigate(`/admin/clients/${c.id}`)} />
+      {scan && <Suspense fallback={null}><ScanClient onClose={() => setScan(false)} onNew={(fields) => { setPrefill(fields); setScan(false); setOpen(true); }} /></Suspense>}
+      <ClientForm open={open} prefill={prefill} onClose={() => setOpen(false)} onSaved={(c) => navigate(`/admin/clients/${c.id}`)} />
     </div>
   );
 }

@@ -97,7 +97,12 @@
             <table class="totals">
                 @if((float) $doc->discount_total > 0)
                     <tr><td class="k">{{ $t('pdf.subtotal') }}</td><td class="v">{{ $money($doc->subtotal) }}</td></tr>
-                    <tr><td class="k">{{ $t('pdf.discount_total') }}</td><td class="v">− {{ $money($doc->discount_total) }}</td></tr>
+                    @if((float) $doc->discount_total > (float) $doc->coupon_discount)
+                        <tr><td class="k">{{ $t('pdf.discount_total') }}</td><td class="v">− {{ $money((float) $doc->discount_total - (float) $doc->coupon_discount) }}</td></tr>
+                    @endif
+                    @if((float) $doc->coupon_discount > 0)
+                        <tr><td class="k">{{ $t('pdf.coupon') }} <span class="ltr">{{ $doc->coupon_code }}</span></td><td class="v">− {{ $money($doc->coupon_discount) }}</td></tr>
+                    @endif
                 @endif
                 <tr><td class="k">{{ $t('pdf.total_ht') }}</td><td class="v">{{ $money((float) $doc->subtotal - (float) $doc->discount_total) }}</td></tr>
                 <tr><td class="k">{{ $t('pdf.total_tva') }}</td><td class="v">{{ $money($doc->tax_total) }}</td></tr>

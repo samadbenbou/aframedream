@@ -22,7 +22,7 @@ const GROUPS: Array<{ key: string; icon: typeof Phone; sections: Array<{ key: st
     { key: 'bank', fields: [['company.bank_name', 'text'], ['company.bank_rib', 'text'], ['company.bank_swift', 'text']] },
   ] },
   { key: 'documents', icon: FileText, sections: [
-    { key: 'documents', fields: [['documents.currency', 'currency'], ['documents.tax_rate', 'number'], ['documents.quote_validity_days', 'number'], ['documents.payment_terms_days', 'number']] },
+    { key: 'documents', fields: [['documents.currency', 'currency'], ['documents.tax_rate', 'number'], ['documents.quote_validity_days', 'number'], ['documents.payment_terms_days', 'number'], ['referrals.reward', 'number']] },
     { key: 'documents_texts', fields: [['documents.quote_terms', 'textarea'], ['documents.invoice_terms', 'textarea'], ['documents.footer_note', 'textarea']] },
   ] },
   { key: 'seo', icon: Search, sections: [{ key: 'seo', fields: [['seo.default_title', 'text'], ['seo.default_description', 'textarea'], ['seo.og_image', 'image']] }] },

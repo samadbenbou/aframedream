@@ -45,6 +45,7 @@ class StoreLeadRequest extends FormRequest
             'privacy_version' => ['required', 'string', 'max:20'],
             'page_url' => ['nullable', 'string', 'max:500'],
             'utm' => ['nullable', 'array'],
+            'code' => ['nullable', 'string', 'max:60'],
             'website' => ['nullable', 'prohibited'],
         ];
     }

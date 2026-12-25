@@ -28,6 +28,11 @@ class CalendarEvent extends Model
         static::saving(function (self $event) {
             $event->remind_at = $event->reminder_minutes === null ? null : $event->starts_at->copy()->subMinutes($event->reminder_minutes);
         });
+        // A meeting booked on the website follows its event, whoever moves or deletes it.
+        static::updated(fn (self $event) => $event->wasChanged(['starts_at', 'ends_at'])
+            && Appointment::query()->where('calendar_event_id', $event->id)->update(['starts_at' => $event->starts_at, 'ends_at' => $event->ends_at]));
+        static::deleted(fn (self $event) => Appointment::query()->where('calendar_event_id', $event->id)->where('status', 'booked')
+            ->update(['status' => 'cancelled', 'cancelled_by' => 'staff']));
     }
 
     public function participants()
