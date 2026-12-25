@@ -29,6 +29,12 @@ class TeamMemberResource extends JsonResource
             'end_date' => $this->end_date?->toDateString(),
             'pay_amount' => $this->pay_amount,
             'pay_period' => $this->pay_period,
+            'leave_days_per_year' => $this->leave_days_per_year,
+            // Changes with the picture, so that a new one is not hidden by the browser's copy.
+            'photo_url' => $this->photo_path ? '/api/v1/admin/team-members/'.$this->id.'/photo?v='.substr(md5($this->photo_path), 0, 8) : null,
+            'card_path' => $this->card_token ? '/fr/card/'.$this->card_token : null,
+            'card_phone' => $this->card_phone,
+            'card_email' => $this->card_email,
             'emergency_contact' => $this->emergency_contact,
             'notes' => $this->notes,
             'user' => $this->whenLoaded('user', fn () => $this->user ? ['id' => $this->user->id, 'name' => $this->user->name, 'role' => $this->user->role] : null),

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\CalendarEvent;
 use App\Models\Client;
+use App\Models\Contract;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Quotation;
@@ -26,7 +27,7 @@ class SearchController extends Controller
         $q = trim((string) $request->query('q', ''));
         $user = $request->user();
         $l = $user->locale ?: 'fr';
-        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'tasks' => [], 'events' => [], 'tickets' => [], 'services' => [], 'posts' => []];
+        $empty = ['leads' => [], 'clients' => [], 'quotations' => [], 'invoices' => [], 'suppliers' => [], 'supplier_invoices' => [], 'team' => [], 'tasks' => [], 'events' => [], 'tickets' => [], 'contracts' => [], 'services' => [], 'posts' => []];
         if (mb_strlen($q) < 2) {
             return response()->json(['data' => $empty]);
         }
@@ -77,6 +78,11 @@ class SearchController extends Controller
             $out['events'] = CalendarEvent::query()->visibleTo($user)->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('location', 'like', $like))
                 ->orderByDesc('starts_at')->limit(5)->get()
                 ->map(fn ($x) => ['id' => $x->id, 'type' => 'event', 'title' => $x->title, 'subtitle' => $x->starts_at->toDateString().($x->location ? ' · '.$x->location : ''), 'url' => '/admin/calendar?open='.$x->id])->all();
+        }
+        if (Contract::kindsFor($user)) {
+            $out['contracts'] = Contract::query()->visibleTo($user)->where(fn ($w) => $w->where('reference', 'like', $like)->orWhere('title', 'like', $like)->orWhere('signer_name', 'like', $like))
+                ->latest('id')->limit(5)->get()
+                ->map(fn ($x) => ['id' => $x->id, 'type' => 'contract', 'title' => $x->title, 'subtitle' => $x->reference.' · '.$x->signer_name, 'url' => '/admin/contracts/'.$x->id])->all();
         }
         if ($user->hasAbility('tickets.manage')) {
             $out['tickets'] = Ticket::query()->where(fn ($w) => $w->where('reference', 'like', $like)->orWhere('subject', 'like', $like)->orWhere('name', 'like', $like)->orWhere('email', 'like', $like))

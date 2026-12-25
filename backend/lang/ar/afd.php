@@ -106,6 +106,26 @@ return [
         'visitor' => 'زائر',
     ],
 
+    'hr' => [
+        'leave_requested' => 'طلب إجازة من :name',
+        'leave_approved' => 'تم قبول إجازتك',
+        'leave_refused' => 'تم رفض إجازتك',
+        'leave_cancelled' => 'تم إلغاء إجازتك',
+        'leave_overlap' => 'توجد إجازة أخرى مطلوبة أو مقبولة في هذه التواريخ.',
+        'leave_decided' => 'تم الرد على هذا الطلب من قبل.',
+    ],
+
+    'contracts' => [
+        'signed' => 'وقّع :name عقدًا',
+        'declined' => 'رفض :name التوقيع',
+        'unsigned' => 'غير موقّع',
+        'not_signed_yet' => 'لم يوقّع بعد',
+        'proof' => 'موقّع إلكترونيًا في :date (توقيت المغرب)، عنوان IP: :ip.',
+        'locked' => 'تم إرسال هذا العقد ولا يمكن تغييره. انسخه لتصحيحه.',
+        'signed_kept' => 'لا يمكن حذف عقد موقّع.',
+        'empty' => 'اكتب نص العقد قبل إرساله.',
+    ],
+
     'support' => [
         'ticket_new' => 'تذكرة دعم جديدة من :name',
         'ticket_reply' => 'رد :name على تذكرة',

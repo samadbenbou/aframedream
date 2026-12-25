@@ -106,6 +106,26 @@ return [
         'visitor' => 'Visiteur',
     ],
 
+    'hr' => [
+        'leave_requested' => ':name demande un congé',
+        'leave_approved' => 'Votre congé est accepté',
+        'leave_refused' => 'Votre congé est refusé',
+        'leave_cancelled' => 'Votre congé est annulé',
+        'leave_overlap' => 'Un autre congé est déjà demandé ou accepté à ces dates.',
+        'leave_decided' => 'Cette demande a déjà reçu une réponse.',
+    ],
+
+    'contracts' => [
+        'signed' => ':name a signé un contrat',
+        'declined' => ':name a refusé de signer',
+        'unsigned' => 'non signé',
+        'not_signed_yet' => 'Pas encore signé',
+        'proof' => 'Signé électroniquement le :date (heure du Maroc), adresse IP :ip.',
+        'locked' => 'Ce contrat a déjà été envoyé et ne peut plus changer. Dupliquez-le pour le corriger.',
+        'signed_kept' => 'Un contrat signé ne peut pas être supprimé.',
+        'empty' => 'Écrivez le texte du contrat avant de l’envoyer.',
+    ],
+
     'support' => [
         'ticket_new' => 'Nouveau ticket d’assistance de :name',
         'ticket_reply' => ':name a répondu à un ticket',

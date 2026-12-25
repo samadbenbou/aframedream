@@ -53,3 +53,20 @@ export async function uploadWithProgress<T>(url: string, form: FormData, onProgr
     xhr.send(form);
   });
 }
+
+/** Portrait photo: the middle square of the picture, small enough to send, turned the right way up. */
+export async function squarePhoto(file: File): Promise<File> {
+  const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const side = Math.min(image.width, image.height);
+  const size = Math.min(640, side);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, size, size);
+  image.close();
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+  if (!blob) throw new Error('image');
+  return new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+}

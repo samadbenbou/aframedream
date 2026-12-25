@@ -47,6 +47,17 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         Route::post('support/tickets/{token}/messages', [Public\SupportController::class, 'reply']);
     });
 
+    // Contracts to sign and business cards of the team (the token is the key)
+    Route::middleware('throttle:chat')->group(function () {
+        Route::get('signature/{token}', [Public\SignatureController::class, 'show']);
+        Route::post('signature/{token}', [Public\SignatureController::class, 'sign']);
+        Route::post('signature/{token}/decline', [Public\SignatureController::class, 'decline']);
+        Route::get('signature/{token}/pdf', [Public\SignatureController::class, 'pdf']);
+        Route::get('cards/{token}', [Public\CardController::class, 'show']);
+        Route::get('cards/{token}/photo', [Public\CardController::class, 'photo']);
+        Route::get('cards/{token}/contact.vcf', [Public\CardController::class, 'contact']);
+    });
+
     // Visitor live chat
     Route::middleware('throttle:chat')->group(function () {
         Route::post('chat/conversations', [Public\ChatController::class, 'start']);
@@ -85,6 +96,24 @@ Route::prefix('v1')->middleware('locale')->group(function () {
             Route::delete('calendar-events/{calendarEvent}', [Admin\CalendarController::class, 'destroy']);
             Route::apiResource('tasks', Admin\TaskController::class);
         });
+
+        // Own staff record, for everyone whose account is linked to one
+        Route::get('my-space', [Admin\MySpaceController::class, 'show']);
+        Route::post('my-space/leave', [Admin\MySpaceController::class, 'requestLeave']);
+        Route::post('my-space/leave/{leaveRequest}/cancel', [Admin\MySpaceController::class, 'cancelLeave']);
+        Route::get('my-space/documents/{teamDocument}', [Admin\MySpaceController::class, 'document']);
+
+        // Contracts: the ability depends on the kind of contract, checked in the controller
+        Route::get('contract-templates', [Admin\ContractController::class, 'templates']);
+        Route::post('contract-templates', [Admin\ContractController::class, 'storeTemplate']);
+        Route::put('contract-templates/{contractTemplate}', [Admin\ContractController::class, 'updateTemplate']);
+        Route::delete('contract-templates/{contractTemplate}', [Admin\ContractController::class, 'destroyTemplate']);
+        Route::apiResource('contracts', Admin\ContractController::class);
+        Route::post('contracts/{contract}/send', [Admin\ContractController::class, 'send']);
+        Route::post('contracts/{contract}/cancel', [Admin\ContractController::class, 'cancel']);
+        Route::post('contracts/{contract}/duplicate', [Admin\ContractController::class, 'duplicate']);
+        Route::post('contracts/{contract}/sign', [Admin\ContractController::class, 'companySign']);
+        Route::get('contracts/{contract}/pdf', [Admin\ContractController::class, 'pdf']);
 
         // Messages between staff (members only, checked in the controller)
         Route::get('badges', [Admin\StaffMessageController::class, 'badges']);
@@ -185,11 +214,25 @@ Route::prefix('v1')->middleware('locale')->group(function () {
         });
 
         // Team (staff records; login accounts are "users" below)
+        Route::middleware('ability:team.view')->group(function () {
+            Route::get('team-members/{teamMember}/photo', [Admin\TeamFileController::class, 'photo']);
+            Route::get('team-members/{teamMember}/documents', [Admin\TeamFileController::class, 'documents']);
+            Route::get('team-documents/{teamDocument}', [Admin\TeamFileController::class, 'document']);
+            Route::get('leave-requests', [Admin\LeaveController::class, 'index']);
+        });
         Route::get('team-members', [Admin\TeamMemberController::class, 'index'])->middleware('ability:team.view');
         Route::middleware('ability:team.manage')->group(function () {
             Route::post('team-members', [Admin\TeamMemberController::class, 'store']);
             Route::put('team-members/{teamMember}', [Admin\TeamMemberController::class, 'update']);
             Route::delete('team-members/{teamMember}', [Admin\TeamMemberController::class, 'destroy']);
+            Route::post('team-members/{teamMember}/photo', [Admin\TeamFileController::class, 'storePhoto']);
+            Route::delete('team-members/{teamMember}/photo', [Admin\TeamFileController::class, 'destroyPhoto']);
+            Route::put('team-members/{teamMember}/card', [Admin\TeamFileController::class, 'card']);
+            Route::post('team-members/{teamMember}/documents', [Admin\TeamFileController::class, 'storeDocument']);
+            Route::put('team-documents/{teamDocument}', [Admin\TeamFileController::class, 'updateDocument']);
+            Route::delete('team-documents/{teamDocument}', [Admin\TeamFileController::class, 'destroyDocument']);
+            Route::post('leave-requests', [Admin\LeaveController::class, 'store']);
+            Route::post('leave-requests/{leaveRequest}/decide', [Admin\LeaveController::class, 'decide']);
         });
 
         // CMS

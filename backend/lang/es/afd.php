@@ -106,6 +106,26 @@ return [
         'visitor' => 'Visitante',
     ],
 
+    'hr' => [
+        'leave_requested' => ':name solicita vacaciones o permiso',
+        'leave_approved' => 'Su ausencia está aprobada',
+        'leave_refused' => 'Su ausencia está rechazada',
+        'leave_cancelled' => 'Su ausencia está cancelada',
+        'leave_overlap' => 'Ya hay otra ausencia solicitada o aprobada en esas fechas.',
+        'leave_decided' => 'Esta solicitud ya ha recibido respuesta.',
+    ],
+
+    'contracts' => [
+        'signed' => ':name ha firmado un contrato',
+        'declined' => ':name ha rechazado firmar',
+        'unsigned' => 'sin firmar',
+        'not_signed_yet' => 'Aún sin firmar',
+        'proof' => 'Firmado electrónicamente el :date (hora de Marruecos), dirección IP :ip.',
+        'locked' => 'Este contrato ya se envió y no puede cambiar. Duplíquelo para corregirlo.',
+        'signed_kept' => 'Un contrato firmado no se puede eliminar.',
+        'empty' => 'Escriba el texto del contrato antes de enviarlo.',
+    ],
+
     'support' => [
         'ticket_new' => 'Nuevo ticket de soporte de :name',
         'ticket_reply' => ':name ha respondido a un ticket',

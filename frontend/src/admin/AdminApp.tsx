@@ -30,6 +30,10 @@ const Suppliers = lazy(() => import('./pages/purchases/Suppliers'));
 const SupplierDetail = lazy(() => import('./pages/purchases/SupplierDetail'));
 const SupplierInvoices = lazy(() => import('./pages/purchases/SupplierInvoices'));
 const Team = lazy(() => import('./pages/team/Team'));
+const Leave = lazy(() => import('./pages/hr/Leave'));
+const MySpace = lazy(() => import('./pages/hr/MySpace'));
+const Contracts = lazy(() => import('./pages/contracts/Contracts'));
+const ContractPage = lazy(() => import('./pages/contracts/ContractPage'));
 const CmsPages = lazy(() => import('./pages/cms/Pages'));
 const PageEditor = lazy(() => import('./pages/cms/PageEditor'));
 const EntityList = lazy(() => import('./pages/cms/EntityList'));
@@ -54,7 +58,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-function Guard({ ability, children }: { ability?: string; children: ReactNode }) {
+function Guard({ ability, children }: { ability?: string | string[]; children: ReactNode }) {
   const { can } = useAuth();
   if (ability && !can(ability)) return <ErrorState error={{ status: 403 }} />;
   return <>{children}</>;
@@ -123,6 +127,10 @@ function Shell() {
                 <Route path="suppliers/:id" element={<Guard ability="purchases.view"><SupplierDetail /></Guard>} />
                 <Route path="supplier-invoices" element={<Guard ability="purchases.view"><SupplierInvoices /></Guard>} />
                 <Route path="team" element={<Guard ability="team.view"><Team /></Guard>} />
+                <Route path="leave" element={<Guard ability="team.view"><Leave /></Guard>} />
+                <Route path="my-space" element={<MySpace />} />
+                <Route path="contracts" element={<Guard ability={['contracts.view', 'team.view']}><Contracts /></Guard>} />
+                <Route path="contracts/:id" element={<Guard ability={['contracts.view', 'team.view']}><ContractPage /></Guard>} />
                 <Route path="content/pages" element={<Guard ability="cms.manage"><CmsPages /></Guard>} />
                 <Route path="content/pages/:page" element={<Guard ability="cms.manage"><PageEditor /></Guard>} />
                 <Route path="content/services" element={<Guard ability="cms.manage"><EntityList type="services" /></Guard>} />

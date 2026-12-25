@@ -19,8 +19,8 @@ import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, I
 type UserRow = AuthUser & { is_active: boolean; created_at: string };
 /** A personal link that lets someone choose their own password. */
 interface AccessLink { url: string; expires_at: string; emailed: boolean }
-const ROLES: Role[] = ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor'];
-const ROLE_TONE: Record<Role, 'dark' | 'taupe' | 'sage' | 'sand' | 'info'> = { admin: 'dark', manager: 'taupe', sales: 'sage', marketing: 'info', accountant: 'sand', editor: 'info' };
+const ROLES: Role[] = ['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor'];
+const ROLE_TONE: Record<Role, 'dark' | 'taupe' | 'sage' | 'sand' | 'info'> = { admin: 'dark', manager: 'taupe', sales: 'sage', marketing: 'info', accountant: 'sand', hr: 'sage', editor: 'info' };
 
 export default function Users() {
   const { t } = useT();

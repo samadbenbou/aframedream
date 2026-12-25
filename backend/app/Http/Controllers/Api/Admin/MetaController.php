@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Erp\DocumentRequest;
 use App\Models\CalendarEvent;
 use App\Models\ClientProject;
+use App\Models\Contract;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\Invoice;
 use App\Models\Lead;
+use App\Models\LeaveRequest;
 use App\Models\Payment;
 use App\Models\Quotation;
 use App\Models\Service;
@@ -17,6 +19,7 @@ use App\Models\Setting;
 use App\Models\Supplier;
 use App\Models\SupplierInvoice;
 use App\Models\Task;
+use App\Models\TeamDocument;
 use App\Models\TeamMember;
 use App\Models\Ticket;
 use App\Models\User;
@@ -38,6 +41,8 @@ class MetaController extends Controller
             'role_abilities' => config('permissions.roles'),
             'lead' => ['types' => Lead::TYPES, 'sources' => Lead::SOURCES, 'statuses' => Lead::STATUSES],
             'planning' => ['event_types' => CalendarEvent::TYPES, 'task_statuses' => Task::STATUSES, 'priorities' => Task::PRIORITIES],
+            'hr' => ['leave_types' => LeaveRequest::TYPES, 'leave_statuses' => LeaveRequest::STATUSES, 'document_types' => TeamDocument::TYPES],
+            'contract' => ['kinds' => Contract::kindsFor($request->user(), true), 'statuses' => Contract::STATUSES],
             'ticket' => ['categories' => Ticket::CATEGORIES, 'statuses' => Ticket::STATUSES],
             'client_project_statuses' => ClientProject::STATUSES,
             'quotation_statuses' => Quotation::STATUSES,

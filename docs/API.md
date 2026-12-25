@@ -108,6 +108,14 @@ Response `201`:
 * `POST /support/tickets` `{full_name, email, phone?, category: question|defect|maintenance|billing|other, subject, message, consent: true, privacy_version, website: ""}` → `201 {data: {reference, token}}`
 * `GET /support/tickets/{token}` → `{data: {reference, subject, category, status, created_at, messages: [{id, mine, body, created_at}]}}`, without internal notes; `POST …/messages` `{body}` answers and reopens the ticket. The token is the only key: the website shows the ticket at `/{locale}/support/{token}`.
 
+### Signing a contract (client, supplier or member of staff)
+* `GET /signature/{token}` → `{data: {reference, title, locale, status: sent|signed|declined|cancelled|expired, signer_name, body, hash, expires_on, company, signed_at, signed_name, company_signed_at}}`; the first visit is recorded. `404` for a draft.
+* `POST /signature/{token}` `{name, signature: "data:image/png;base64,…", consent: true, hash}`: `409` if the text is not the one that was read (`hash`) or the contract is no longer waiting; `POST …/decline` `{reason?}`; `GET …/pdf`. The page is `/{locale}/signature/{token}`, kept out of search engines.
+* This is a simple electronic signature: name, drawing, time, IP address, browser and SHA-256 of the text are kept. It is not a qualified signature.
+
+### Business cards
+* `GET /cards/{token}` → `{data: {full_name, job_title, phone, email, has_photo}}` with only what was chosen for the card; `GET …/photo`; `GET …/contact.vcf`. The page is `/{locale}/card/{token}`. Turning a card off makes its address and QR code stop working.
+
 ### Live chat (visitor)
 * `POST /chat/conversations` `{ name?, email?, phone?, locale, message, page_url?, website: "" }` → `201 {data: {token, conversation: ChatConversation, messages: [ChatMessage]}}`
 * `GET /chat/conversations/{token}` → `{data: {conversation, messages}}`
@@ -207,6 +215,19 @@ Only the members of a conversation can open it, whatever their role; for everyon
 * `GET /admin/staff-threads`; `POST` `{user_ids, name?}` — one person and no name returns the existing conversation of that pair, or creates it; otherwise a group
 * `GET /admin/staff-threads/{id}?limit=` → conversation, `messages` (oldest first), `has_older`; `PUT` `{user_ids, name?}` (its author, groups only); `POST …/leave` (groups only)
 * `POST …/{id}/messages` `{body}`; `POST …/{id}/read` `{message_id}` marks everything up to that message as read; `DELETE /admin/staff-messages/{id}` empties one's own message for everyone
+
+### Leave, documents and cards (`team.view` to read, `team.manage` to change)
+* `GET /admin/leave-requests?status=&team_member_id=&year=` → a page of requests, plus `balances: [{id, full_name, year, allowance, taken, pending, left}]` (annual leave of that year); `POST` `{team_member_id, type, starts_on, ends_on, reason?, days?, approved?}`; `POST …/{id}/decide` `{status: approved|refused|cancelled, note?, days?}`
+* Days are counted without Sundays; public holidays are not deducted, so `days` can be corrected. Approved leave appears in the calendar of those who have `team.view`.
+* `POST|DELETE|GET /admin/team-members/{id}/photo`; `PUT …/card` `{enabled, card_phone?, card_email?}`; `GET|POST …/documents` (multipart `file, type, expires_on?, is_shared?`); `GET|PUT|DELETE /admin/team-documents/{id}`
+
+### My space (any signed-in user linked to a staff record)
+* `GET /admin/my-space?year=` → `{data: null | {member, balance, leaves, documents}}` (documents marked as shared only); `POST …/leave`; `POST …/leave/{id}/cancel` while it is pending; `GET …/documents/{id}`
+
+### Contracts
+* `contracts.view` / `contracts.manage` cover contracts with clients, suppliers and others; employment contracts need `team.view` / `team.manage` instead.
+* `GET /admin/contracts?search=&status=&kind=&client_id=&team_member_id=`; `POST`; `GET|PUT|DELETE /admin/contracts/{id}`; `POST …/send` (the text is then frozen), `…/cancel`, `…/duplicate`, `…/sign` `{signature}` (for the company); `GET …/pdf`
+* `GET|POST /admin/contract-templates`, `PUT|DELETE …/{id}`. `{{name}}`, `{{project}}` and the other `fields` returned by the list are filled in when a draft is saved; unknown ones become dots when it is sent.
 
 ### Support tickets (`tickets.manage`)
 * `GET /admin/tickets?search=&status=active|open|in_progress|waiting|resolved&category=&priority=&assigned_to=me|none|{id}&client_id=`; `POST` `{subject, name, message, email?, phone?, locale?, category?, priority?, assigned_to?, client_id?, client_project_id?}` (`message` is kept as an internal note); `GET|PUT|DELETE /admin/tickets/{id}`

@@ -14,10 +14,12 @@ class PermissionsTest extends TestCase
     public static function matrix(): array
     {
         return [
-            'dashboard' => ['GET', '/api/v1/admin/dashboard', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
-            'calendar' => ['GET', '/api/v1/admin/calendar?from=2026-12-01&to=2026-12-31', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
-            'tasks' => ['GET', '/api/v1/admin/tasks', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
-            'staff threads' => ['GET', '/api/v1/admin/staff-threads', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor']],
+            'dashboard' => ['GET', '/api/v1/admin/dashboard', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor']],
+            'calendar' => ['GET', '/api/v1/admin/calendar?from=2026-12-01&to=2026-12-31', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor']],
+            'tasks' => ['GET', '/api/v1/admin/tasks', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor']],
+            'staff threads' => ['GET', '/api/v1/admin/staff-threads', ['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor']],
+            'leave' => ['GET', '/api/v1/admin/leave-requests', ['admin', 'manager', 'accountant', 'hr']],
+            'contracts' => ['GET', '/api/v1/admin/contracts', ['admin', 'manager', 'sales', 'accountant', 'hr']],
             'tickets' => ['GET', '/api/v1/admin/tickets', ['admin', 'manager', 'sales']],
             'leads list' => ['GET', '/api/v1/admin/leads', ['admin', 'manager', 'sales', 'marketing', 'accountant']],
             'leads export' => ['GET', '/api/v1/admin/leads/export', ['admin', 'manager', 'sales', 'marketing']],
@@ -26,7 +28,7 @@ class PermissionsTest extends TestCase
             'invoices list' => ['GET', '/api/v1/admin/invoices', ['admin', 'manager', 'sales', 'accountant']],
             'suppliers list' => ['GET', '/api/v1/admin/suppliers', ['admin', 'manager', 'sales', 'accountant']],
             'supplier invoices list' => ['GET', '/api/v1/admin/supplier-invoices', ['admin', 'manager', 'sales', 'accountant']],
-            'team list' => ['GET', '/api/v1/admin/team-members', ['admin', 'manager', 'accountant']],
+            'team list' => ['GET', '/api/v1/admin/team-members', ['admin', 'manager', 'accountant', 'hr']],
             'guides' => ['GET', '/api/v1/admin/investment-guides', ['admin', 'manager', 'sales', 'marketing', 'editor']],
             'guide stats' => ['GET', '/api/v1/admin/investment-guides-stats', ['admin', 'manager', 'sales', 'marketing', 'editor']],
             'conversations' => ['GET', '/api/v1/admin/conversations', ['admin', 'manager', 'sales', 'marketing']],
@@ -37,7 +39,7 @@ class PermissionsTest extends TestCase
     /** @dataProvider matrix */
     public function test_role_matrix(string $method, string $uri, array $allowed): void
     {
-        foreach (['admin', 'manager', 'sales', 'marketing', 'accountant', 'editor'] as $role) {
+        foreach (['admin', 'manager', 'sales', 'marketing', 'accountant', 'hr', 'editor'] as $role) {
             $this->actingAs($this->staff($role));
             $status = $this->json($method, $uri)->baseResponse->getStatusCode();
             if (in_array($role, $allowed, true)) {

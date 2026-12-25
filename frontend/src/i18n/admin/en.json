@@ -45,7 +45,10 @@
     "calendar": "Calendar",
     "tasks": "Tasks",
     "messages": "Messages",
-    "tickets": "Support"
+    "tickets": "Support",
+    "leave": "Leave",
+    "my_space": "My space",
+    "contracts": "Contracts"
   },
   "common": {
     "add": "Add",
@@ -175,7 +178,8 @@
       "team": "Team",
       "tasks": "Tasks",
       "events": "Events",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "contracts": "Contracts"
     }
   },
   "dashboard": {
@@ -1011,11 +1015,12 @@
     "role_abilities": "Permissions of the “{{role}}” role",
     "role_help": {
       "admin": "Full access, including users and settings.",
-      "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management.",
-      "sales": "Leads, clients, quotations, invoices and suppliers (read only), chat and the investment guide.",
+      "manager": "CRM, quotations, invoices, suppliers, team, content, chat, guide and settings — but not user management. Contracts.",
+      "sales": "Leads, clients, quotations, invoices and suppliers (read only), chat and the investment guide. Contracts.",
       "marketing": "Website content, blog, media, the investment guide, chat, leads and clients (read and export).",
-      "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay).",
-      "editor": "Website content, media and the investment guide."
+      "accountant": "Clients (read only), quotations, invoices, suppliers and payments, team (read only, including pay). Contracts (read only).",
+      "editor": "Website content, media and the investment guide.",
+      "hr": "Team: records, pay, leave, documents and employment contracts. Calendar and messages."
     },
     "access": "Access",
     "access_invite": "They choose their own password with a personal link",
@@ -1068,8 +1073,8 @@
         "manage": "Manage suppliers, their invoices and payments"
       },
       "team": {
-        "view": "View staff records, including pay",
-        "manage": "Manage staff records"
+        "view": "View staff records, including pay, leave, documents and contracts",
+        "manage": "Manage staff records, leave, documents and contracts"
       },
       "planning": {
         "use": "Use the shared calendar and own tasks",
@@ -1080,6 +1085,10 @@
       },
       "tickets": {
         "manage": "Answer and manage support tickets"
+      },
+      "contracts": {
+        "view": "View contracts (except staff contracts)",
+        "manage": "Write, send and sign contracts (except staff contracts)"
       }
     }
   },
@@ -1192,7 +1201,8 @@
       "sales": "Sales",
       "marketing": "Marketing",
       "accountant": "Accountant",
-      "editor": "Content writer"
+      "editor": "Content writer",
+      "hr": "Human resources"
     },
     "content_status": {
       "draft": "Draft",
@@ -1274,7 +1284,8 @@
       "task": "Task",
       "lead_meeting": "Meeting requested by a lead",
       "invoice_due": "Client invoice due",
-      "supplier_due": "Supplier invoice to pay"
+      "supplier_due": "Supplier invoice to pay",
+      "leave": "Leave"
     },
     "task_status": {
       "todo": "To do",
@@ -1299,6 +1310,42 @@
       "maintenance": "Maintenance",
       "billing": "Billing",
       "other": "Other"
+    },
+    "leave_type": {
+      "annual": "Annual leave",
+      "sick": "Sick leave",
+      "family": "Family event",
+      "maternity": "Maternity or paternity",
+      "unpaid": "Unpaid leave",
+      "other": "Other"
+    },
+    "leave_status": {
+      "pending": "To approve",
+      "approved": "Approved",
+      "refused": "Refused",
+      "cancelled": "Cancelled"
+    },
+    "document_type": {
+      "contract": "Contract",
+      "identity": "Identity document",
+      "cnss": "CNSS",
+      "payslip": "Payslip",
+      "diploma": "Diploma",
+      "certificate": "Certificate",
+      "other": "Other"
+    },
+    "contract_kind": {
+      "client": "Client",
+      "employment": "Employment",
+      "supplier": "Supplier",
+      "other": "Other"
+    },
+    "contract_status": {
+      "draft": "Draft",
+      "sent": "To be signed",
+      "signed": "Signed",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
     }
   },
   "suppliers": {
@@ -1399,8 +1446,10 @@
       "cnss_number": "CNSS number",
       "user_id": "Dashboard account",
       "projects": "Projects",
-      "notes": "Internal notes"
-    }
+      "notes": "Internal notes",
+      "leave_days_per_year": "Leave days per year"
+    },
+    "leave_hint": "Working days, Monday to Saturday"
   },
   "planning": {
     "calendar_sub": "The team’s meetings, visits, tasks and due dates.",
@@ -1421,7 +1470,7 @@
     "show": {
       "event": "Events",
       "task": "Tasks",
-      "date": "Due dates and meeting requests"
+      "date": "Due dates, leave and meeting requests"
     },
     "more": "+ {{n}} more",
     "nothing": "Nothing on this day.",
@@ -1559,6 +1608,138 @@
       "status": "Status",
       "assigned_to": "Assigned to",
       "locale": "Client’s language"
+    }
+  },
+  "hr": {
+    "leave_sub": "The team’s leave requests and days left.",
+    "record_leave": "Record leave",
+    "ask_leave": "Ask for leave",
+    "send_request": "Send request",
+    "person": "Person",
+    "leave_type": "Type of leave",
+    "first_day": "First day",
+    "last_day": "Last day",
+    "reason": "Comment",
+    "days_hint": "Sundays are not counted. Public holidays are not deducted automatically.",
+    "approve_now": "Already approved",
+    "dates": "Dates",
+    "days": "Days",
+    "n_days": "{{n}} d",
+    "no_leave": "No leave",
+    "no_leave_text": "Requests sent from “My space” appear here.",
+    "balances": "Days left",
+    "balances_help": "Annual leave only, out of the year’s total.",
+    "approve": "Approve",
+    "refuse": "Refuse",
+    "cancel_leave": "Cancel this leave",
+    "decided_by": "Handled by {{name}}",
+    "note": "Note for the person",
+    "balance": {
+      "left": "Days left",
+      "taken": "Days taken",
+      "pending": "Waiting"
+    },
+    "my_leave": "My leave",
+    "my_documents": "My documents",
+    "my_card": "My card",
+    "not_linked": "Your account is not linked to a staff record",
+    "not_linked_text": "A manager can do it in Team: open your record, then choose your account.",
+    "add_photo": "Add photo",
+    "change_photo": "Change photo",
+    "card": "Business card",
+    "card_help": "A page to show or share with a QR code: name, job and photo.",
+    "card_on": "On",
+    "card_phone": "Show phone",
+    "card_email": "Show e-mail",
+    "open_card": "Open card",
+    "qr_alt": "QR code of {{name}}’s card",
+    "documents": "Documents",
+    "documents_help": "Visible to people who manage the team. A shared document is also visible to the person, in “My space”.",
+    "no_documents": "No documents",
+    "delete_document": "Delete this document?",
+    "shared": "Shared",
+    "document_type": "Type of document",
+    "expires_on": "Expires on",
+    "add_file": "Add file",
+    "expires": "Expires {{date}}",
+    "expired": "Expired {{date}}",
+    "year": "Year",
+    "annual_leave": "Annual leave"
+  },
+  "contracts": {
+    "subtitle": "Write a contract, send it and have it signed online.",
+    "new": "New contract",
+    "search": "Title, reference, signer…",
+    "all_kinds": "All types",
+    "empty": "No contracts",
+    "empty_text": "Start from a template or write the text directly.",
+    "none": "No contracts.",
+    "expired": "Too late to sign",
+    "templates": "Templates",
+    "new_template": "New template",
+    "template_name": "Template name",
+    "no_template": "No templates. Add your own texts, checked by your lawyer, so you never have to rewrite them.",
+    "delete_template": "Delete this template?",
+    "from_template": "Start from a template",
+    "choose_template": "Choose a template…",
+    "replace_text": "Replace the current text?",
+    "replace": "Replace",
+    "title_placeholder": "e.g. Building contract, 8 × 8 m cabin",
+    "format_hint": "## before a line makes a heading, **word** makes bold, - starts a list.",
+    "fields_hint": "Add a detail that fills itself in:",
+    "placeholders": {
+      "name": "Name",
+      "address": "Address",
+      "national_id": "National ID",
+      "ice": "ICE",
+      "phone": "Phone",
+      "email": "E-mail",
+      "job_title": "Job title",
+      "pay": "Pay",
+      "hire_date": "Hire date",
+      "project": "Project",
+      "amount": "Project amount",
+      "location": "Location",
+      "company": "Your company",
+      "company_address": "Company address",
+      "company_ice": "Company ICE",
+      "date": "Today’s date"
+    },
+    "who_signs": "Who signs",
+    "phone_hint": "To send the link by WhatsApp",
+    "save_draft": "Save draft",
+    "send": "Get it signed",
+    "send_title": "Get this contract signed?",
+    "send_text": "The text can no longer change. Any unknown detail becomes dots. You get a link to send to the signer.",
+    "ready": "Ready: send the link to the signer",
+    "signing_page": "Signing link",
+    "signing_page_help": "Send it to {{name}} only: anyone with this link can sign.",
+    "follow_up": "Follow-up",
+    "sent_at": "Prepared",
+    "viewed_at": "Opened",
+    "signed_at": "Signed",
+    "declined_at": "Declined",
+    "company_signed_at": "Signed by you",
+    "not_yet": "Not yet",
+    "sign_company": "Sign for the company",
+    "sign": "Sign",
+    "signed_ok": "Contract signed",
+    "draw_here": "Sign here",
+    "clear": "Clear",
+    "duplicate": "Copy to a new draft",
+    "cancel_contract": "Cancel contract",
+    "cancel_title": "Cancel this contract?",
+    "cancel_text": "It can no longer be signed with this link.",
+    "delete_title": "Delete this contract?",
+    "fields": {
+      "title": "Title",
+      "kind": "Type",
+      "locale": "Contract language",
+      "body": "Contract text",
+      "signer_name": "Signer",
+      "signer_email": "E-mail",
+      "signer_phone": "Phone",
+      "expires_on": "Sign before"
     }
   }
 }

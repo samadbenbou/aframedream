@@ -727,5 +727,44 @@
     "notFound": "Request not found",
     "notFoundBody": "Check that the link is complete, or send a new request.",
     "newTicket": "New request"
+  },
+  "signature": {
+    "title": "Contract signature",
+    "sign": "Sign the contract",
+    "expected": "This contract is to be signed by {{name}}.",
+    "before": "Please sign by {{date}}.",
+    "yours": "Your signature",
+    "draw": "Sign here with your finger or mouse",
+    "clear": "Clear",
+    "missing": "Please draw your signature.",
+    "consent": "I have read this contract, I accept it and I sign it electronically.",
+    "recorded": "We keep your name, signature, date and time, IP address and browser as proof.",
+    "download": "Download PDF",
+    "decline": "I do not want to sign",
+    "reason": "Why?",
+    "confirmDecline": "Decline the contract",
+    "back": "Back",
+    "changed": "This contract has changed in the meantime. Reload the page.",
+    "signedBody": "Signed by {{name}} on {{date}}. You can keep a copy.",
+    "status": {
+      "signed": "Contract signed, thank you",
+      "declined": "Contract declined",
+      "cancelled": "Contract cancelled",
+      "expired": "The time to sign has passed"
+    },
+    "body": {
+      "declined": "Your refusal is recorded. Contact us if you change your mind.",
+      "cancelled": "This contract is no longer valid. Contact us to receive a new one.",
+      "expired": "Contact us to receive a new link."
+    },
+    "notFound": "Contract not found",
+    "notFoundBody": "Check the link you received or contact us."
+  },
+  "card": {
+    "title": "Business card",
+    "save": "Add to my contacts",
+    "qr": "QR code of this card",
+    "notFound": "This card is no longer available",
+    "notFoundBody": "You can still contact A-FRAME DREAM."
   }
 }

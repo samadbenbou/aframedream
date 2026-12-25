@@ -727,5 +727,44 @@
     "notFound": "Demande introuvable",
     "notFoundBody": "Vérifiez que le lien est complet, ou envoyez une nouvelle demande.",
     "newTicket": "Nouvelle demande"
+  },
+  "signature": {
+    "title": "Signature d’un contrat",
+    "sign": "Signer le contrat",
+    "expected": "Ce contrat est à signer par {{name}}.",
+    "before": "À signer jusqu’au {{date}}.",
+    "yours": "Votre signature",
+    "draw": "Signez ici avec le doigt ou la souris",
+    "clear": "Effacer",
+    "missing": "Merci de dessiner votre signature.",
+    "consent": "J’ai lu ce contrat, je l’accepte et je le signe électroniquement.",
+    "recorded": "Nous conservons votre nom, votre signature, la date et l’heure, votre adresse IP et votre navigateur comme preuve.",
+    "download": "Télécharger le PDF",
+    "decline": "Je ne souhaite pas signer",
+    "reason": "Pourquoi ?",
+    "confirmDecline": "Refuser le contrat",
+    "back": "Retour",
+    "changed": "Ce contrat a changé entre-temps. Rechargez la page.",
+    "signedBody": "Signé par {{name}} le {{date}}. Vous pouvez garder une copie.",
+    "status": {
+      "signed": "Contrat signé, merci",
+      "declined": "Contrat refusé",
+      "cancelled": "Contrat annulé",
+      "expired": "Le délai pour signer est dépassé"
+    },
+    "body": {
+      "declined": "Votre refus est bien enregistré. Contactez-nous si vous changez d’avis.",
+      "cancelled": "Ce contrat n’est plus valable. Contactez-nous pour en recevoir un nouveau.",
+      "expired": "Contactez-nous pour recevoir un nouveau lien."
+    },
+    "notFound": "Contrat introuvable",
+    "notFoundBody": "Vérifiez le lien reçu ou contactez-nous."
+  },
+  "card": {
+    "title": "Carte de visite",
+    "save": "Ajouter à mes contacts",
+    "qr": "Code QR de cette carte",
+    "notFound": "Cette carte n’est plus disponible",
+    "notFoundBody": "Vous pouvez toujours contacter A-FRAME DREAM."
   }
 }

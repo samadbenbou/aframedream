@@ -11,13 +11,14 @@ import { date, money } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
 import { Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
+import { MemberFiles, MemberPhoto } from './MemberFiles';
 
-const TEXT = ['full_name', 'job_title', 'email', 'phone', 'city', 'address', 'national_id', 'cnss_number', 'hire_date', 'end_date', 'pay_amount', 'emergency_contact', 'notes'] as const;
+const TEXT = ['full_name', 'job_title', 'email', 'phone', 'city', 'address', 'national_id', 'cnss_number', 'hire_date', 'end_date', 'pay_amount', 'leave_days_per_year', 'emergency_contact', 'notes'] as const;
 type Form = Record<(typeof TEXT)[number] | 'department' | 'contract_type' | 'status' | 'pay_period' | 'user_id', string> & { project_ids: number[] };
 
 const toForm = (m: TeamMember | null): Form => ({
   ...(Object.fromEntries(TEXT.map((k) => [k, m?.[k] ?? ''])) as Record<(typeof TEXT)[number], string>),
-  department: m?.department ?? 'construction', contract_type: m?.contract_type ?? 'permanent', status: m?.status ?? 'active', pay_period: m?.pay_period ?? 'month',
+  leave_days_per_year: String(m?.leave_days_per_year ?? 18), department: m?.department ?? 'construction', contract_type: m?.contract_type ?? 'permanent', status: m?.status ?? 'active', pay_period: m?.pay_period ?? 'month',
   user_id: String(m?.user?.id ?? ''), project_ids: m?.projects?.map((p) => p.id) ?? [],
 });
 
@@ -55,6 +56,8 @@ export default function Team() {
   const openForm = (m: TeamMember | 'new') => { setErrors({}); setForm(toForm(m === 'new' ? null : m)); setEditing(m); };
   const close = () => { setEditing(null); setForm(null); };
   const done = (message: string) => { qc.invalidateQueries({ queryKey: ['admin', 'team'] }); toast(message); close(); };
+  // Photo, card and documents are saved on their own: keep what is being typed in the form.
+  const filesChanged = (m: TeamMember) => { setEditing(m); qc.invalidateQueries({ queryKey: ['admin', 'team'] }); };
   const save = useMutation({
     mutationFn: (v: Form) => {
       const body = { ...v, ...Object.fromEntries(TEXT.map((k) => [k, v[k] || null])), user_id: Number(v.user_id) || null };
@@ -101,7 +104,7 @@ export default function Team() {
               <tbody>
                 {q.data.data.map((m) => (
                   <Tr key={m.id} onClick={() => openForm(m)}>
-                    <Td><p className="font-medium">{m.full_name}</p><p className="text-[11.5px] text-taupe">{m.job_title ?? <span className="font-mono">{m.reference}</span>}</p></Td>
+                    <Td><div className="flex items-center gap-3"><MemberPhoto member={m} /><div><p className="font-medium">{m.full_name}</p><p className="text-[11.5px] text-taupe">{m.job_title ?? <span className="font-mono">{m.reference}</span>}</p></div></div></Td>
                     <Td className="hidden sm:table-cell">{label('team_department', m.department)}</Td>
                     <Td className="hidden md:table-cell"><span dir="ltr">{m.phone ?? '—'}</span></Td>
                     <Td className="hidden max-w-[240px] truncate lg:table-cell">{m.projects?.map((p) => p.name).join(', ') || '—'}</Td>
@@ -123,6 +126,7 @@ export default function Team() {
           <Button onClick={close}>{manage ? t('common.cancel') : t('common.close')}</Button>
           {manage && <Button variant="primary" loading={save.isPending} onClick={() => form && save.mutate(form)}>{t('common.save')}</Button>}
         </>}>
+        {form && current && <MemberFiles member={current} manage={manage} onChange={filesChanged} />}
         {form && (
           <fieldset disabled={!manage} className="grid gap-4 sm:grid-cols-2">
             {text('full_name', {}, { required: true })}
@@ -141,6 +145,7 @@ export default function Team() {
             </div>
             {text('hire_date', { type: 'date' })}
             {text('end_date', { type: 'date' })}
+            {text('leave_days_per_year', { type: 'number', min: 0, max: 365, step: '0.5' }, { hint: t('team.leave_hint') })}
             {text('national_id', { dir: 'ltr' })}
             {text('cnss_number', { dir: 'ltr' })}
             <Field label={t('team.fields.user_id')} error={errors.user_id?.[0]} hint={t('team.user_hint')} className="sm:col-span-2">

@@ -1,10 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   BarChart3, BookOpen, Briefcase, Building2, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers, LifeBuoy, Mail,
-  LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, HardHat, ReceiptText, Truck,
+  LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, FileSignature, HardHat, IdCard, Palmtree, ReceiptText, Truck,
 } from 'lucide-react';
 
-export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string; badge?: 'chat' | 'messages' | 'tickets'; end?: boolean }
+export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string | string[]; badge?: 'chat' | 'messages' | 'tickets'; end?: boolean }
 export interface NavGroup { key: string; items: NavItem[] }
 
 export const NAV: NavGroup[] = [
@@ -14,6 +14,7 @@ export const NAV: NavGroup[] = [
     items: [
       { key: 'calendar', to: '/admin/calendar', icon: CalendarDays, ability: 'planning.use' },
       { key: 'tasks', to: '/admin/tasks', icon: ListChecks, ability: 'planning.use' },
+      { key: 'my_space', to: '/admin/my-space', icon: IdCard },
     ],
   },
   {
@@ -29,6 +30,7 @@ export const NAV: NavGroup[] = [
     items: [
       { key: 'quotations', to: '/admin/quotations', icon: FileSpreadsheet, ability: 'quotes.view' },
       { key: 'invoices', to: '/admin/invoices', icon: Receipt, ability: 'invoices.view' },
+      { key: 'contracts', to: '/admin/contracts', icon: FileSignature, ability: ['contracts.view', 'team.view'] },
     ],
   },
   {
@@ -40,7 +42,10 @@ export const NAV: NavGroup[] = [
   },
   {
     key: 'team',
-    items: [{ key: 'team', to: '/admin/team', icon: HardHat, ability: 'team.view' }],
+    items: [
+      { key: 'team', to: '/admin/team', icon: HardHat, ability: 'team.view' },
+      { key: 'leave', to: '/admin/leave', icon: Palmtree, ability: 'team.view' },
+    ],
   },
   {
     key: 'content',
@@ -86,7 +91,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
   blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
   media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', messages: 'nav.messages', tickets: 'nav.tickets', settings: 'nav.settings',
-  suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
+  suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', leave: 'nav.leave', 'my-space': 'nav.my_space', contracts: 'nav.contracts', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
 };
 
 export { FileText };

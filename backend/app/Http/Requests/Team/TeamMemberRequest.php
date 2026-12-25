@@ -33,6 +33,7 @@ class TeamMemberRequest extends FormRequest
             'end_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:hire_date'],
             'pay_amount' => ['sometimes', 'nullable', 'numeric', 'min:0', 'max:99999999'],
             'pay_period' => ['sometimes', Rule::in(TeamMember::PAY_PERIODS)],
+            'leave_days_per_year' => ['sometimes', 'numeric', 'min:0', 'max:366'],
             'emergency_contact' => ['sometimes', 'nullable', 'string', 'max:190'],
             'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'project_ids' => ['sometimes', 'array', 'max:100'],
