@@ -36,7 +36,7 @@
     "chat": "Chat en vivo",
     "settings": "Ajustes",
     "users": "Usuarios",
-    "group_purchases": "Compras",
+    "group_purchases": "Compras y contabilidad",
     "group_team": "Equipo",
     "suppliers": "Proveedores",
     "supplier_invoices": "Facturas de proveedores",
@@ -48,7 +48,9 @@
     "tickets": "Soporte",
     "leave": "Vacaciones",
     "my_space": "Mi espacio",
-    "contracts": "Contratos"
+    "contracts": "Contratos",
+    "expenses": "Gastos",
+    "accounting": "Contabilidad"
   },
   "common": {
     "add": "Añadir",
@@ -179,7 +181,8 @@
       "tasks": "Tareas",
       "events": "Eventos",
       "tickets": "Tickets",
-      "contracts": "Contratos"
+      "contracts": "Contratos",
+      "expenses": "Gastos"
     }
   },
   "dashboard": {
@@ -1015,10 +1018,10 @@
     "role_abilities": "Permisos del rol «{{role}}»",
     "role_help": {
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
-      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios. Contratos.",
+      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios. Contratos. Gastos y contabilidad.",
       "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión. Contratos.",
       "marketing": "Contenidos del sitio, blog, medios, guía de inversión, chat, contactos y clientes (lectura y exportación).",
-      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios). Contratos (lectura).",
+      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios). Contratos (lectura). Gastos y contabilidad.",
       "editor": "Contenidos del sitio, medios y guía de inversión.",
       "hr": "Equipo: fichas, salarios, vacaciones, documentos y contratos de trabajo. Calendario y mensajes."
     },
@@ -1089,6 +1092,13 @@
       "contracts": {
         "view": "Ver los contratos (salvo los del equipo)",
         "manage": "Redactar, enviar y firmar los contratos (salvo los del equipo)"
+      },
+      "expenses": {
+        "view": "Ver los gastos y sus justificantes",
+        "manage": "Registrar gastos y reembolsar al equipo"
+      },
+      "accounting": {
+        "view": "Ver la contabilidad y exportar el diario"
       }
     }
   },
@@ -1346,6 +1356,32 @@
       "signed": "Firmado",
       "declined": "Rechazado",
       "cancelled": "Cancelado"
+    },
+    "expense_status": {
+      "pending": "Por aprobar",
+      "approved": "Por reembolsar",
+      "refused": "Rechazado",
+      "reimbursed": "Reembolsado"
+    },
+    "expense_category": {
+      "materials": "Materiales",
+      "tools": "Herramientas y pequeño equipo",
+      "fuel": "Combustible",
+      "travel": "Viajes y hoteles",
+      "meals": "Comidas y recepciones",
+      "transport": "Transporte y entrega",
+      "rent": "Alquileres",
+      "utilities": "Agua y electricidad",
+      "repairs": "Mantenimiento y reparaciones",
+      "insurance": "Seguros",
+      "fees": "Honorarios",
+      "marketing": "Publicidad",
+      "telecom": "Teléfono e internet",
+      "bank": "Gastos bancarios",
+      "taxes": "Impuestos y tasas",
+      "salaries": "Salarios",
+      "social": "Cargas sociales (CNSS…)",
+      "other": "Otro"
     }
   },
   "suppliers": {
@@ -1741,5 +1777,88 @@
       "signer_phone": "Teléfono",
       "expires_on": "Firmar antes del"
     }
+  },
+  "expenses": {
+    "subtitle": "Compras pagadas al momento, tickets y gastos adelantados por el equipo.",
+    "new": "Nuevo gasto",
+    "search": "Gasto, comercio, persona…",
+    "all_categories": "Todas las categorías",
+    "empty": "Sin gastos",
+    "empty_text": "Una factura que se pagará más tarde va en Facturas de proveedores.",
+    "totals": {
+      "spent": "Total de gastos",
+      "pending": "Por aprobar",
+      "to_reimburse": "Por reembolsar al equipo"
+    },
+    "fields": {
+      "label": "Gasto",
+      "category": "Categoría",
+      "spent_on": "Fecha",
+      "paid_by": "Pagado por",
+      "merchant": "Comercio o beneficiario",
+      "vat": "IVA recuperable"
+    },
+    "label_placeholder": "p. ej. Gasóleo, tornillos, hotel en Esauira",
+    "company": "La empresa",
+    "paid_by_hint": "Habrá que reembolsar a la persona del equipo.",
+    "vat_hint": "Su contable le dirá cuándo es recuperable.",
+    "no_vat": "Ninguno",
+    "receipt": "Justificante",
+    "delete_title": "¿Eliminar este gasto?",
+    "refuse_title": "¿Rechazar esta solicitud?",
+    "owed_to": "Por reembolsar a {{name}}",
+    "pay_back": "Marcar como reembolsado",
+    "pay_back_help": "Haga primero el pago usted mismo: desde aquí no se envía nada al banco.",
+    "paid_back": "Reembolsado el {{date}} ({{method}}).",
+    "mine": "Mis gastos",
+    "mine_help": "Lo que ha pagado por la empresa.",
+    "ask": "Pedir un reembolso",
+    "photo": "Foto del ticket o PDF",
+    "amount_paid": "Importe pagado",
+    "received_on": "reembolsado el {{date}}"
+  },
+  "accounting": {
+    "subtitle": "Calculado a partir de sus facturas, pagos y gastos.",
+    "export": "Exportar para el contable",
+    "period": "Periodo",
+    "periods": {
+      "month": "Este mes",
+      "last_month": "Mes pasado",
+      "quarter": "Este trimestre",
+      "last_quarter": "Trimestre pasado",
+      "year": "Este año",
+      "last_year": "Año pasado",
+      "custom": "Fechas elegidas"
+    },
+    "income": "Ventas sin IVA",
+    "purchases": "Compras sin IVA",
+    "expenses": "Gastos sin IVA",
+    "result": "Resultado",
+    "costs": "Compras y gastos sin IVA",
+    "other_currencies": "{{n}} documento(s) en otra moneda no se cuentan aquí. Todo está en {{currency}}.",
+    "by_month": "Ventas y costes por mes",
+    "by_month_help": "Según la fecha de las facturas y los gastos.",
+    "cash": "Dinero cobrado y pagado",
+    "cash_in": "Cobrado de clientes",
+    "cash_out": "Pagado (proveedores, gastos, equipo)",
+    "cash_change": "Diferencia",
+    "today": "A día de hoy",
+    "today_help": "Sea cual sea el periodo elegido, IVA incluido.",
+    "receivable": "Los clientes le deben",
+    "payable": "Usted debe a proveedores",
+    "to_reimburse": "Usted debe al equipo",
+    "vat": "IVA del periodo",
+    "vat_help": "Su contable sabe cuál de los dos cálculos se aplica a su empresa.",
+    "on_payments": "Según los pagos (criterio de caja)",
+    "on_invoices": "Según las facturas (devengo)",
+    "vat_collected": "IVA repercutido",
+    "vat_deductible": "IVA recuperable",
+    "vat_due": "A pagar",
+    "vat_credit": "Crédito de IVA",
+    "categories": "Gastos sin IVA por categoría",
+    "projects": "Margen por proyecto",
+    "projects_help": "Facturas y costes vinculados a un proyecto, sin IVA.",
+    "no_project": "Vincule facturas y gastos a un proyecto para ver su margen.",
+    "disclaimer": "Estas cifras ayudan a seguir la actividad. No sustituyen la declaración de IVA ni el trabajo de su contable."
   }
 }

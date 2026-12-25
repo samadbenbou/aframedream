@@ -106,6 +106,19 @@ return [
         'visitor' => 'Visitante',
     ],
 
+    'expenses' => [
+        'submitted' => ':name pide un reembolso',
+        'approved' => 'Su gasto está aprobado',
+        'refused' => 'Su gasto está rechazado',
+        'reimbursed' => 'Su gasto ha sido reembolsado',
+        'already_answered' => 'Esta solicitud ya tiene respuesta.',
+        'closed' => 'Un gasto reembolsado o rechazado ya no puede cambiar.',
+    ],
+
+    'accounting' => [
+        'columns' => ['date' => 'Fecha', 'journal' => 'Diario', 'document' => 'Documento', 'account' => 'Cuenta', 'label' => 'Concepto', 'debit' => 'Debe', 'credit' => 'Haber'],
+    ],
+
     'hr' => [
         'leave_requested' => ':name solicita vacaciones o permiso',
         'leave_approved' => 'Su ausencia está aprobada',

@@ -106,6 +106,19 @@ return [
         'visitor' => 'زائر',
     ],
 
+    'expenses' => [
+        'submitted' => ':name يطلب استرداد مصاريف',
+        'approved' => 'تم قبول مصاريفك',
+        'refused' => 'تم رفض مصاريفك',
+        'reimbursed' => 'تم تعويض مصاريفك',
+        'already_answered' => 'تم الرد على هذا الطلب مسبقًا.',
+        'closed' => 'لا يمكن تعديل مصروف تم تعويضه أو رفضه.',
+    ],
+
+    'accounting' => [
+        'columns' => ['date' => 'التاريخ', 'journal' => 'اليومية', 'document' => 'الوثيقة', 'account' => 'الحساب', 'label' => 'البيان', 'debit' => 'مدين', 'credit' => 'دائن'],
+    ],
+
     'hr' => [
         'leave_requested' => 'طلب إجازة من :name',
         'leave_approved' => 'تم قبول إجازتك',

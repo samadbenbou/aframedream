@@ -29,6 +29,8 @@ const DocumentEditor = lazy(() => import('./pages/erp/DocumentEditor'));
 const Suppliers = lazy(() => import('./pages/purchases/Suppliers'));
 const SupplierDetail = lazy(() => import('./pages/purchases/SupplierDetail'));
 const SupplierInvoices = lazy(() => import('./pages/purchases/SupplierInvoices'));
+const Expenses = lazy(() => import('./pages/accounting/Expenses'));
+const Accounting = lazy(() => import('./pages/accounting/Accounting'));
 const Team = lazy(() => import('./pages/team/Team'));
 const Leave = lazy(() => import('./pages/hr/Leave'));
 const MySpace = lazy(() => import('./pages/hr/MySpace'));
@@ -126,6 +128,8 @@ function Shell() {
                 <Route path="suppliers" element={<Guard ability="purchases.view"><Suppliers /></Guard>} />
                 <Route path="suppliers/:id" element={<Guard ability="purchases.view"><SupplierDetail /></Guard>} />
                 <Route path="supplier-invoices" element={<Guard ability="purchases.view"><SupplierInvoices /></Guard>} />
+                <Route path="expenses" element={<Guard ability="expenses.view"><Expenses /></Guard>} />
+                <Route path="accounting" element={<Guard ability="accounting.view"><Accounting /></Guard>} />
                 <Route path="team" element={<Guard ability="team.view"><Team /></Guard>} />
                 <Route path="leave" element={<Guard ability="team.view"><Leave /></Guard>} />
                 <Route path="my-space" element={<MySpace />} />

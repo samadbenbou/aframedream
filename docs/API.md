@@ -216,13 +216,23 @@ Only the members of a conversation can open it, whatever their role; for everyon
 * `GET /admin/staff-threads/{id}?limit=` → conversation, `messages` (oldest first), `has_older`; `PUT` `{user_ids, name?}` (its author, groups only); `POST …/leave` (groups only)
 * `POST …/{id}/messages` `{body}`; `POST …/{id}/read` `{message_id}` marks everything up to that message as read; `DELETE /admin/staff-messages/{id}` empties one's own message for everyone
 
+### Expenses (`expenses.view` / `expenses.manage`)
+* `GET /admin/expenses?search=&status=pending|approved|refused|reimbursed|to_reimburse&category=&team_member_id=&client_project_id=&date_from=&date_to=` → paginated, plus `totals: [{currency, spent, pending, to_reimburse}]`; `POST`; `GET|PUT|DELETE /admin/expenses/{id}`
+* An expense with a `team_member_id` was paid by that person and has to be paid back; without one, the company paid it.
+* `POST …/{id}/decide` `{status: approved|refused, note?, tax_total?}`; `POST …/{id}/reimburse` `{paid_at, method}`; `GET|POST …/{id}/receipt` (multipart `file`)
+* Staff ask for their own refunds from My space: `POST /admin/my-space/expenses` (multipart, with `file`), `DELETE …/{id}` while pending, `GET …/{id}/receipt`
+
+### Accounting (`accounting.view`)
+* `GET /admin/accounting?from=&to=` → sales, purchases, expenses, result, cash, open balances, VAT on payments and on invoices, months, categories and projects. All computed from the documents, in the main currency only.
+* `GET /admin/accounting/export?from=&to=` → CSV journal for the accountant. Account numbers are in `backend/config/accounting.php`; an accountant must check them, and the VAT treatment, before they are used in a return.
+
 ### Leave, documents and cards (`team.view` to read, `team.manage` to change)
 * `GET /admin/leave-requests?status=&team_member_id=&year=` → a page of requests, plus `balances: [{id, full_name, year, allowance, taken, pending, left}]` (annual leave of that year); `POST` `{team_member_id, type, starts_on, ends_on, reason?, days?, approved?}`; `POST …/{id}/decide` `{status: approved|refused|cancelled, note?, days?}`
 * Days are counted without Sundays; public holidays are not deducted, so `days` can be corrected. Approved leave appears in the calendar of those who have `team.view`.
 * `POST|DELETE|GET /admin/team-members/{id}/photo`; `PUT …/card` `{enabled, card_phone?, card_email?}`; `GET|POST …/documents` (multipart `file, type, expires_on?, is_shared?`); `GET|PUT|DELETE /admin/team-documents/{id}`
 
 ### My space (any signed-in user linked to a staff record)
-* `GET /admin/my-space?year=` → `{data: null | {member, balance, leaves, documents}}` (documents marked as shared only); `POST …/leave`; `POST …/leave/{id}/cancel` while it is pending; `GET …/documents/{id}`
+* `GET /admin/my-space?year=` → `{data: null | {member, balance, leaves, documents, expenses}}` (documents marked as shared only); `POST …/leave`; `POST …/leave/{id}/cancel` while it is pending; `GET …/documents/{id}`
 
 ### Contracts
 * `contracts.view` / `contracts.manage` cover contracts with clients, suppliers and others; employment contracts need `team.view` / `team.manage` instead.

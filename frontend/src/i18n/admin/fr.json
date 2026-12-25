@@ -36,7 +36,7 @@
     "chat": "Chat en direct",
     "settings": "Paramètres",
     "users": "Utilisateurs",
-    "group_purchases": "Achats",
+    "group_purchases": "Achats & comptabilité",
     "group_team": "Équipe",
     "suppliers": "Fournisseurs",
     "supplier_invoices": "Factures fournisseurs",
@@ -48,7 +48,9 @@
     "tickets": "Assistance",
     "leave": "Congés",
     "my_space": "Mon espace",
-    "contracts": "Contrats"
+    "contracts": "Contrats",
+    "expenses": "Dépenses",
+    "accounting": "Comptabilité"
   },
   "common": {
     "add": "Ajouter",
@@ -179,7 +181,8 @@
       "tasks": "Tâches",
       "events": "Événements",
       "tickets": "Tickets",
-      "contracts": "Contrats"
+      "contracts": "Contrats",
+      "expenses": "Dépenses"
     }
   },
   "dashboard": {
@@ -1015,10 +1018,10 @@
     "role_abilities": "Droits du rôle « {{role}} »",
     "role_help": {
       "admin": "Accès complet, y compris les utilisateurs et les paramètres.",
-      "manager": "CRM, devis, factures, fournisseurs, équipe, contenus, chat, guide et paramètres — sans gestion des utilisateurs. Contrats.",
+      "manager": "CRM, devis, factures, fournisseurs, équipe, contenus, chat, guide et paramètres — sans gestion des utilisateurs. Contrats. Dépenses et comptabilité.",
       "sales": "Prospects, clients, devis, factures et fournisseurs (lecture), chat et guide d’investissement. Contrats.",
       "marketing": "Contenus du site, blog, médiathèque, guide d’investissement, chat, prospects et clients (lecture et export).",
-      "accountant": "Clients (lecture), devis, factures, fournisseurs et paiements, équipe (lecture, salaires compris). Contrats (lecture).",
+      "accountant": "Clients (lecture), devis, factures, fournisseurs et paiements, équipe (lecture, salaires compris). Contrats (lecture). Dépenses et comptabilité.",
       "editor": "Contenus du site, médiathèque et guide d’investissement.",
       "hr": "Équipe : fiches, salaires, congés, documents et contrats de travail. Calendrier et messages."
     },
@@ -1089,6 +1092,13 @@
       "contracts": {
         "view": "Voir les contrats (sauf ceux de l’équipe)",
         "manage": "Écrire, envoyer et signer les contrats (sauf ceux de l’équipe)"
+      },
+      "expenses": {
+        "view": "Voir les dépenses et leurs justificatifs",
+        "manage": "Enregistrer les dépenses et rembourser l’équipe"
+      },
+      "accounting": {
+        "view": "Voir la comptabilité et exporter le journal"
       }
     }
   },
@@ -1346,6 +1356,32 @@
       "signed": "Signé",
       "declined": "Refusé",
       "cancelled": "Annulé"
+    },
+    "expense_status": {
+      "pending": "À valider",
+      "approved": "À rembourser",
+      "refused": "Refusée",
+      "reimbursed": "Remboursée"
+    },
+    "expense_category": {
+      "materials": "Matériaux",
+      "tools": "Outillage et petit matériel",
+      "fuel": "Carburant",
+      "travel": "Déplacements et hôtels",
+      "meals": "Repas et réceptions",
+      "transport": "Transport et livraison",
+      "rent": "Loyer et locations",
+      "utilities": "Eau et électricité",
+      "repairs": "Entretien et réparations",
+      "insurance": "Assurances",
+      "fees": "Honoraires",
+      "marketing": "Publicité",
+      "telecom": "Téléphone et internet",
+      "bank": "Frais bancaires",
+      "taxes": "Impôts et taxes",
+      "salaries": "Salaires",
+      "social": "Charges sociales (CNSS…)",
+      "other": "Autre"
     }
   },
   "suppliers": {
@@ -1741,5 +1777,88 @@
       "signer_phone": "Téléphone",
       "expires_on": "À signer avant le"
     }
+  },
+  "expenses": {
+    "subtitle": "Achats payés tout de suite, tickets et frais avancés par l’équipe.",
+    "new": "Nouvelle dépense",
+    "search": "Dépense, magasin, personne…",
+    "all_categories": "Toutes les catégories",
+    "empty": "Aucune dépense",
+    "empty_text": "Une facture à payer plus tard va dans Factures fournisseurs.",
+    "totals": {
+      "spent": "Total des dépenses",
+      "pending": "À valider",
+      "to_reimburse": "À rembourser à l’équipe"
+    },
+    "fields": {
+      "label": "Dépense",
+      "category": "Catégorie",
+      "spent_on": "Date",
+      "paid_by": "Payé par",
+      "merchant": "Magasin ou bénéficiaire",
+      "vat": "TVA récupérable"
+    },
+    "label_placeholder": "ex. Gasoil, vis, hôtel à Essaouira",
+    "company": "La société",
+    "paid_by_hint": "Une personne de l’équipe sera à rembourser.",
+    "vat_hint": "Votre comptable vous dira quand elle est récupérable.",
+    "no_vat": "Aucune",
+    "receipt": "Justificatif",
+    "delete_title": "Supprimer cette dépense ?",
+    "refuse_title": "Refuser cette demande ?",
+    "owed_to": "À rembourser à {{name}}",
+    "pay_back": "Marquer comme remboursé",
+    "pay_back_help": "Faites d’abord le paiement vous-même : rien n’est envoyé à la banque d’ici.",
+    "paid_back": "Remboursée le {{date}} ({{method}}).",
+    "mine": "Mes frais",
+    "mine_help": "Ce que vous avez payé pour l’entreprise.",
+    "ask": "Demander un remboursement",
+    "photo": "Photo du ticket ou PDF",
+    "amount_paid": "Montant payé",
+    "received_on": "remboursé le {{date}}"
+  },
+  "accounting": {
+    "subtitle": "Calculé à partir de vos factures, paiements et dépenses.",
+    "export": "Exporter pour le comptable",
+    "period": "Période",
+    "periods": {
+      "month": "Ce mois",
+      "last_month": "Mois dernier",
+      "quarter": "Ce trimestre",
+      "last_quarter": "Trimestre dernier",
+      "year": "Cette année",
+      "last_year": "Année dernière",
+      "custom": "Dates choisies"
+    },
+    "income": "Ventes HT",
+    "purchases": "Achats HT",
+    "expenses": "Dépenses HT",
+    "result": "Résultat",
+    "costs": "Achats et dépenses HT",
+    "other_currencies": "{{n}} document(s) dans une autre devise ne sont pas comptés ici. Tout est en {{currency}}.",
+    "by_month": "Ventes et coûts par mois",
+    "by_month_help": "Selon la date des factures et des dépenses.",
+    "cash": "Argent encaissé et payé",
+    "cash_in": "Encaissé des clients",
+    "cash_out": "Payé (fournisseurs, dépenses, équipe)",
+    "cash_change": "Différence",
+    "today": "Aujourd’hui",
+    "today_help": "Quelle que soit la période choisie, TVA comprise.",
+    "receivable": "Les clients vous doivent",
+    "payable": "Vous devez aux fournisseurs",
+    "to_reimburse": "Vous devez à l’équipe",
+    "vat": "TVA de la période",
+    "vat_help": "Votre comptable sait lequel des deux calculs s’applique à votre société.",
+    "on_payments": "Selon les paiements (encaissement)",
+    "on_invoices": "Selon les factures (débit)",
+    "vat_collected": "TVA facturée aux clients",
+    "vat_deductible": "TVA récupérable",
+    "vat_due": "À payer",
+    "vat_credit": "Crédit de TVA",
+    "categories": "Dépenses HT par catégorie",
+    "projects": "Marge par chantier",
+    "projects_help": "Factures et coûts reliés à un chantier, HT.",
+    "no_project": "Reliez vos factures et dépenses à un chantier pour voir sa marge.",
+    "disclaimer": "Ces chiffres vous aident à suivre l’activité. Ils ne remplacent ni la déclaration de TVA ni le travail de votre comptable."
   }
 }

@@ -106,6 +106,19 @@ return [
         'visitor' => 'Visiteur',
     ],
 
+    'expenses' => [
+        'submitted' => ':name demande un remboursement',
+        'approved' => 'Votre note de frais est acceptée',
+        'refused' => 'Votre note de frais est refusée',
+        'reimbursed' => 'Votre note de frais est remboursée',
+        'already_answered' => 'Cette demande a déjà reçu une réponse.',
+        'closed' => 'Une dépense remboursée ou refusée ne peut plus changer.',
+    ],
+
+    'accounting' => [
+        'columns' => ['date' => 'Date', 'journal' => 'Journal', 'document' => 'Pièce', 'account' => 'Compte', 'label' => 'Libellé', 'debit' => 'Débit', 'credit' => 'Crédit'],
+    ],
+
     'hr' => [
         'leave_requested' => ':name demande un congé',
         'leave_approved' => 'Votre congé est accepté',

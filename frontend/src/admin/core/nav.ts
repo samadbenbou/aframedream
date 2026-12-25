@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BarChart3, BookOpen, Briefcase, Building2, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers, LifeBuoy, Mail,
-  LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, FileSignature, HardHat, IdCard, Palmtree, ReceiptText, Truck,
+  BarChart3, BookOpen, Briefcase, Building2, Calculator, CalendarDays, FileSpreadsheet, FileText, FolderKanban, HelpCircle, Images, Layers, LifeBuoy, Mail,
+  LayoutDashboard, LayoutTemplate, ListChecks, ListTree, MessagesSquare, Receipt, Settings, Shapes, Tags, Users, UserSquare2, Download, FileSignature, HardHat, IdCard, Palmtree, ReceiptText, Truck, Wallet,
 } from 'lucide-react';
 
 export interface NavItem { key: string; to: string; icon: LucideIcon; ability?: string | string[]; badge?: 'chat' | 'messages' | 'tickets'; end?: boolean }
@@ -38,6 +38,8 @@ export const NAV: NavGroup[] = [
     items: [
       { key: 'suppliers', to: '/admin/suppliers', icon: Truck, ability: 'purchases.view' },
       { key: 'supplier_invoices', to: '/admin/supplier-invoices', icon: ReceiptText, ability: 'purchases.view' },
+      { key: 'expenses', to: '/admin/expenses', icon: Wallet, ability: 'expenses.view' },
+      { key: 'accounting', to: '/admin/accounting', icon: Calculator, ability: 'accounting.view' },
     ],
   },
   {
@@ -91,7 +93,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   invoices: 'nav.invoices', content: 'nav.group_content', pages: 'nav.pages', services: 'nav.services', projects: 'nav.projects',
   blog: 'nav.blog', 'blog-categories': 'nav.blog_categories', faqs: 'nav.faqs', gallery: 'nav.gallery', collections: 'nav.collections',
   media: 'nav.media', investment: 'nav.group_investment', guides: 'nav.guides', chat: 'nav.chat', messages: 'nav.messages', tickets: 'nav.tickets', settings: 'nav.settings',
-  suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', leave: 'nav.leave', 'my-space': 'nav.my_space', contracts: 'nav.contracts', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
+  suppliers: 'nav.suppliers', 'supplier-invoices': 'nav.supplier_invoices', team: 'nav.team', leave: 'nav.leave', 'my-space': 'nav.my_space', contracts: 'nav.contracts', expenses: 'nav.expenses', accounting: 'nav.accounting', users: 'nav.users', profile: 'nav.profile', new: 'common.new',
 };
 
 export { FileText };
