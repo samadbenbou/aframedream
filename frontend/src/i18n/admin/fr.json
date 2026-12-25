@@ -2005,5 +2005,26 @@
     "qr": "Code QR du lien de parrainage",
     "copy_link": "Copier le lien",
     "send": "Envoyer"
+  },
+  "device": {
+    "title": "Cet appareil",
+    "subtitle": "Demandes, rendez-vous, tâches et messages, même quand le tableau de bord est fermé.",
+    "turn_on": "Recevoir les notifications ici",
+    "turn_off": "Arrêter sur cet appareil",
+    "test": "Essayer",
+    "test_sent": "Notification envoyée. Elle arrive en quelques secondes.",
+    "unsupported": "Ce navigateur ne reçoit pas de notifications.",
+    "install-first": "Sur iPhone et iPad, installez d’abord l’application, puis ouvrez-la depuis l’écran d’accueil.",
+    "blocked": "Les notifications de ce site sont bloquées. Autorisez-les dans les réglages du navigateur, puis revenez ici.",
+    "this_one": "cet appareil",
+    "since": "Depuis le {{date}}",
+    "failed": "Activation impossible : {{reason}}",
+    "app": "Application",
+    "install": "Installer l’application",
+    "installed": "Vous utilisez déjà l’application installée.",
+    "install_help": "Ajoute une icône et ouvre le tableau de bord dans sa propre fenêtre.",
+    "install_menu": "Dans le menu de Chrome ou Edge, choisissez « Installer » ou « Ajouter à l’écran d’accueil ». Dans Safari sur Mac : Fichier, puis « Ajouter au Dock ».",
+    "install_apple": "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».",
+    "lost": "Cet appareil n’est plus reconnu. Réactivez les notifications."
   }
 }

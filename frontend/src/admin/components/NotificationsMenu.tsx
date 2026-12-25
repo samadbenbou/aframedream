@@ -2,12 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Bell, CheckCheck } from 'lucide-react';
+import { Bell, BellRing, CheckCheck } from 'lucide-react';
 import { api } from '@/lib/api';
 import { formatDate } from '@/lib/locales';
 import type { AppNotification } from '@/lib/types';
 import { useAuth } from '../core/auth';
 import { useT } from '../core/i18n';
+import { refreshDevice, useDeviceNotifications } from '../core/device';
 import { useAdminLocale } from '../core/locale';
 import { getAdminEcho } from '../core/echo';
 import { Dropdown } from './Dropdown';
@@ -57,6 +58,17 @@ export function NotificationsMenu() {
     seen.current = new Set(q.data.data.map((n) => n.id));
   }, [q.data, toast]);
 
+  const device = useDeviceNotifications();
+  const turnOn = useMutation({ mutationFn: device.turnOn, onError: (e) => toast(t('device.failed', { reason: (e as Error).message }), 'error') });
+  useEffect(() => { void refreshDevice(); }, []);
+  // A notification was tapped while the dashboard was open somewhere.
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const go = (e: MessageEvent) => { if (e.data?.type === 'open' && String(e.data.url).startsWith('/admin')) navigate(e.data.url); };
+    navigator.serviceWorker.addEventListener('message', go);
+    return () => navigator.serviceWorker.removeEventListener('message', go);
+  }, [navigate]);
+
   const readOne = useMutation({
     mutationFn: (id: string) => api.post(`admin/notifications/${id}/read`),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'notifications'] }),
@@ -100,6 +112,11 @@ export function NotificationsMenu() {
               </li>
             ))}
           </ul>
+          {device.state === 'off' && (
+            <button type="button" disabled={turnOn.isPending} onClick={() => turnOn.mutate()} className="flex min-h-11 w-full items-center gap-2 border-t border-line px-3.5 py-2.5 text-start text-[13px] font-medium hover:bg-ivory dark:border-night-3 dark:hover:bg-night-3">
+              <BellRing className="h-4 w-4 shrink-0" />{t('device.turn_on')}
+            </button>
+          )}
         </div>
       )}
     </Dropdown>

@@ -115,6 +115,7 @@ return [
         'closed' => 'Une dépense remboursée ou refusée ne peut plus changer.',
     ],
 
+    'push' => ['test' => 'Les notifications arrivent bien sur cet appareil.'],
     'booking' => [
         'event' => 'Rendez-vous : :name',
         'taken' => 'Cet horaire vient d’être pris. Choisissez-en un autre.',

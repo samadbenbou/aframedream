@@ -57,6 +57,11 @@ class User extends Authenticatable
         return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
     }
 
+    public function pushSubscriptions()
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
+
     public function assignedLeads()
     {
         return $this->hasMany(Lead::class, 'assigned_to');

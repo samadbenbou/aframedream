@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAbility;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\PrepareDatabase;
+use App\Http\Middleware\SendPushNotifications;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\StatefulDashboardRequests;
 use Illuminate\Foundation\Application;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'auth:sanctum']])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(PrepareDatabase::class);
+        $middleware->append(SendPushNotifications::class);
         $middleware->api(prepend: [StatefulDashboardRequests::class]);
         $middleware->trustProxies(at: '*');
         $middleware->alias([

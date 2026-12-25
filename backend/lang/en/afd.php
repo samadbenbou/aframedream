@@ -115,6 +115,7 @@ return [
         'closed' => 'An expense that is paid back or refused can no longer change.',
     ],
 
+    'push' => ['test' => 'Notifications reach this device.'],
     'booking' => [
         'event' => 'Appointment: :name',
         'taken' => 'That time has just been taken. Please choose another.',

@@ -2005,5 +2005,26 @@
     "qr": "Código QR del enlace de recomendación",
     "copy_link": "Copiar el enlace",
     "send": "Enviar"
+  },
+  "device": {
+    "title": "Este dispositivo",
+    "subtitle": "Solicitudes, citas, tareas y mensajes, aunque el panel esté cerrado.",
+    "turn_on": "Recibir notificaciones aquí",
+    "turn_off": "Detener en este dispositivo",
+    "test": "Probar",
+    "test_sent": "Notificación enviada. Llega en unos segundos.",
+    "unsupported": "Este navegador no recibe notificaciones.",
+    "install-first": "En iPhone y iPad, instale primero la aplicación y ábrala desde la pantalla de inicio.",
+    "blocked": "Las notificaciones de este sitio están bloqueadas. Permítalas en los ajustes del navegador y vuelva aquí.",
+    "this_one": "este dispositivo",
+    "since": "Desde el {{date}}",
+    "failed": "No se pudo activar: {{reason}}",
+    "app": "Aplicación",
+    "install": "Instalar la aplicación",
+    "installed": "Ya usa la aplicación instalada.",
+    "install_help": "Añade un icono y abre el panel en su propia ventana.",
+    "install_menu": "En el menú de Chrome o Edge, elija «Instalar» o «Añadir a pantalla de inicio». En Safari en Mac: Archivo y luego «Añadir al Dock».",
+    "install_apple": "En Safari, toque Compartir y luego «Añadir a pantalla de inicio».",
+    "lost": "Este dispositivo ya no se reconoce. Vuelva a activar las notificaciones."
   }
 }
