@@ -29,6 +29,8 @@ const GuidePage = lazy(() => import('./pages/GuidePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const SupportPage = lazy(() => import('./pages/SupportPage'));
 const TicketPage = lazy(() => import('./pages/TicketPage'));
+const SignaturePage = lazy(() => import('./pages/SignaturePage'));
+const CardPage = lazy(() => import('./pages/CardPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
@@ -45,6 +47,7 @@ function ScrollToTop() {
 
 export default function SiteApp() {
   const params = useParams();
+  const { pathname } = useLocation();
   const locale = (isLocale(params.locale) ? params.locale : 'fr') as Locale;
   const { i18n } = useTranslation('site');
   const [ready, setReady] = useState(false);
@@ -90,6 +93,7 @@ export default function SiteApp() {
   if (!ready && !i18n.hasResourceBundle(locale, 'site')) return <PageLoader dark />;
 
   const seg = (k: keyof typeof PAGE_SEGMENTS) => PAGE_SEGMENTS[k][locale];
+  const onCard = pathname.split('/')[2] === seg('card');
 
   return (
     <SiteProvider value={ctx}>
@@ -118,13 +122,16 @@ export default function SiteApp() {
               <Route path={seg('privacy')} element={<PrivacyPage />} />
               <Route path={seg('support')} element={<SupportPage />} />
               <Route path={`${seg('support')}/:slug`} element={<TicketPage />} />
+              <Route path={`${seg('signature')}/:slug`} element={<SignaturePage />} />
+              <Route path={`${seg('card')}/:slug`} element={<CardPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>
         <Footer />
       </div>
-      <FloatingActions chatOpen={chatOpen} unread={unread} />
+      {/* A business card has its own phone and WhatsApp buttons. */}
+      {!onCard && <FloatingActions chatOpen={chatOpen} unread={unread} />}
       <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} onUnread={setUnread} />
       <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </SiteProvider>

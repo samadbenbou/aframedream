@@ -11,5 +11,6 @@ const STYLES: Record<string, string> = {
   lead_meeting: 'bg-[#e3e9ee] text-[#3a5163] dark:bg-[#3a5163]/50 dark:text-[#cfdde8]',
   invoice_due: 'bg-[#e6eedf] text-[#3f5b31] dark:bg-[#3f5b31]/50 dark:text-[#d3e5c5]',
   supplier_due: 'bg-[#f5e1de] text-[#8a352c] dark:bg-[#8a352c]/50 dark:text-[#f3c0b8]',
+  leave: 'bg-[#efe4f0] text-[#5d3f63] dark:bg-[#5d3f63]/60 dark:text-[#e5cfe9]',
 };
 export const entryStyle = (e: Entry) => STYLES[e.type] ?? STYLES.other;

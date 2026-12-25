@@ -45,7 +45,10 @@
     "calendar": "Calendrier",
     "tasks": "Tâches",
     "messages": "Messages",
-    "tickets": "Assistance"
+    "tickets": "Assistance",
+    "leave": "Congés",
+    "my_space": "Mon espace",
+    "contracts": "Contrats"
   },
   "common": {
     "add": "Ajouter",
@@ -175,7 +178,8 @@
       "team": "Équipe",
       "tasks": "Tâches",
       "events": "Événements",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "contracts": "Contrats"
     }
   },
   "dashboard": {
@@ -1011,11 +1015,12 @@
     "role_abilities": "Droits du rôle « {{role}} »",
     "role_help": {
       "admin": "Accès complet, y compris les utilisateurs et les paramètres.",
-      "manager": "CRM, devis, factures, fournisseurs, équipe, contenus, chat, guide et paramètres — sans gestion des utilisateurs.",
-      "sales": "Prospects, clients, devis, factures et fournisseurs (lecture), chat et guide d’investissement.",
+      "manager": "CRM, devis, factures, fournisseurs, équipe, contenus, chat, guide et paramètres — sans gestion des utilisateurs. Contrats.",
+      "sales": "Prospects, clients, devis, factures et fournisseurs (lecture), chat et guide d’investissement. Contrats.",
       "marketing": "Contenus du site, blog, médiathèque, guide d’investissement, chat, prospects et clients (lecture et export).",
-      "accountant": "Clients (lecture), devis, factures, fournisseurs et paiements, équipe (lecture, salaires compris).",
-      "editor": "Contenus du site, médiathèque et guide d’investissement."
+      "accountant": "Clients (lecture), devis, factures, fournisseurs et paiements, équipe (lecture, salaires compris). Contrats (lecture).",
+      "editor": "Contenus du site, médiathèque et guide d’investissement.",
+      "hr": "Équipe : fiches, salaires, congés, documents et contrats de travail. Calendrier et messages."
     },
     "access": "Accès",
     "access_invite": "La personne choisit son mot de passe grâce à un lien personnel",
@@ -1068,8 +1073,8 @@
         "manage": "Gérer les fournisseurs, leurs factures et les paiements"
       },
       "team": {
-        "view": "Voir les fiches de l’équipe, salaires compris",
-        "manage": "Gérer les fiches de l’équipe"
+        "view": "Voir les fiches de l’équipe, salaires, congés, documents et contrats compris",
+        "manage": "Gérer les fiches, congés, documents et contrats de l’équipe"
       },
       "planning": {
         "use": "Utiliser le calendrier partagé et ses tâches",
@@ -1080,6 +1085,10 @@
       },
       "tickets": {
         "manage": "Répondre aux tickets d’assistance et les gérer"
+      },
+      "contracts": {
+        "view": "Voir les contrats (sauf ceux de l’équipe)",
+        "manage": "Écrire, envoyer et signer les contrats (sauf ceux de l’équipe)"
       }
     }
   },
@@ -1192,7 +1201,8 @@
       "sales": "Commercial",
       "marketing": "Marketing",
       "accountant": "Comptable",
-      "editor": "Rédacteur de contenu"
+      "editor": "Rédacteur de contenu",
+      "hr": "Ressources humaines"
     },
     "content_status": {
       "draft": "Brouillon",
@@ -1274,7 +1284,8 @@
       "task": "Tâche",
       "lead_meeting": "Rendez-vous demandé par un prospect",
       "invoice_due": "Facture client à encaisser",
-      "supplier_due": "Facture fournisseur à payer"
+      "supplier_due": "Facture fournisseur à payer",
+      "leave": "Congé"
     },
     "task_status": {
       "todo": "À faire",
@@ -1299,6 +1310,42 @@
       "maintenance": "Entretien",
       "billing": "Facturation",
       "other": "Autre"
+    },
+    "leave_type": {
+      "annual": "Congé annuel",
+      "sick": "Maladie",
+      "family": "Événement familial",
+      "maternity": "Maternité ou paternité",
+      "unpaid": "Congé sans solde",
+      "other": "Autre"
+    },
+    "leave_status": {
+      "pending": "À valider",
+      "approved": "Accepté",
+      "refused": "Refusé",
+      "cancelled": "Annulé"
+    },
+    "document_type": {
+      "contract": "Contrat",
+      "identity": "Pièce d’identité",
+      "cnss": "CNSS",
+      "payslip": "Bulletin de paie",
+      "diploma": "Diplôme",
+      "certificate": "Certificat ou attestation",
+      "other": "Autre"
+    },
+    "contract_kind": {
+      "client": "Client",
+      "employment": "Travail",
+      "supplier": "Fournisseur",
+      "other": "Autre"
+    },
+    "contract_status": {
+      "draft": "Brouillon",
+      "sent": "À signer",
+      "signed": "Signé",
+      "declined": "Refusé",
+      "cancelled": "Annulé"
     }
   },
   "suppliers": {
@@ -1399,8 +1446,10 @@
       "cnss_number": "N° CNSS",
       "user_id": "Compte du tableau de bord",
       "projects": "Chantiers",
-      "notes": "Notes internes"
-    }
+      "notes": "Notes internes",
+      "leave_days_per_year": "Jours de congé par an"
+    },
+    "leave_hint": "Jours ouvrables, du lundi au samedi"
   },
   "planning": {
     "calendar_sub": "Rendez-vous, visites, tâches et échéances de l’équipe.",
@@ -1421,7 +1470,7 @@
     "show": {
       "event": "Événements",
       "task": "Tâches",
-      "date": "Échéances et demandes de rendez-vous"
+      "date": "Échéances, congés et demandes de rendez-vous"
     },
     "more": "+ {{n}} autres",
     "nothing": "Rien ce jour-là.",
@@ -1559,6 +1608,138 @@
       "status": "Statut",
       "assigned_to": "Attribué à",
       "locale": "Langue du client"
+    }
+  },
+  "hr": {
+    "leave_sub": "Demandes de congé de l’équipe et jours restants.",
+    "record_leave": "Enregistrer un congé",
+    "ask_leave": "Demander un congé",
+    "send_request": "Envoyer la demande",
+    "person": "Personne",
+    "leave_type": "Type de congé",
+    "first_day": "Premier jour",
+    "last_day": "Dernier jour",
+    "reason": "Remarque",
+    "days_hint": "Les dimanches ne sont pas comptés. Les jours fériés ne sont pas déduits automatiquement.",
+    "approve_now": "Déjà accepté",
+    "dates": "Dates",
+    "days": "Jours",
+    "n_days": "{{n}} j",
+    "no_leave": "Aucun congé",
+    "no_leave_text": "Les demandes envoyées depuis « Mon espace » apparaissent ici.",
+    "balances": "Jours restants",
+    "balances_help": "Congé annuel seulement, sur le total de l’année.",
+    "approve": "Accepter",
+    "refuse": "Refuser",
+    "cancel_leave": "Annuler ce congé",
+    "decided_by": "Traité par {{name}}",
+    "note": "Mot pour la personne",
+    "balance": {
+      "left": "Jours restants",
+      "taken": "Jours pris",
+      "pending": "En attente"
+    },
+    "my_leave": "Mes congés",
+    "my_documents": "Mes documents",
+    "my_card": "Ma carte",
+    "not_linked": "Votre compte n’est pas relié à une fiche de l’équipe",
+    "not_linked_text": "Un responsable peut le faire dans Équipe : ouvrir votre fiche, puis choisir votre compte.",
+    "add_photo": "Ajouter une photo",
+    "change_photo": "Changer la photo",
+    "card": "Carte de visite",
+    "card_help": "Une page à montrer ou à partager avec un code QR : nom, fonction et photo.",
+    "card_on": "Active",
+    "card_phone": "Montrer le téléphone",
+    "card_email": "Montrer l’e-mail",
+    "open_card": "Voir la carte",
+    "qr_alt": "Code QR de la carte de {{name}}",
+    "documents": "Documents",
+    "documents_help": "Visibles par les personnes qui gèrent l’équipe. Un document partagé est aussi visible par la personne, dans « Mon espace ».",
+    "no_documents": "Aucun document",
+    "delete_document": "Supprimer ce document ?",
+    "shared": "Partagé",
+    "document_type": "Type de document",
+    "expires_on": "Expire le",
+    "add_file": "Ajouter un fichier",
+    "expires": "Expire le {{date}}",
+    "expired": "Expiré le {{date}}",
+    "year": "Année",
+    "annual_leave": "Congé annuel"
+  },
+  "contracts": {
+    "subtitle": "Écrire un contrat, l’envoyer et le faire signer en ligne.",
+    "new": "Nouveau contrat",
+    "search": "Titre, référence, signataire…",
+    "all_kinds": "Tous les types",
+    "empty": "Aucun contrat",
+    "empty_text": "Vous pouvez partir d’un modèle ou écrire le texte directement.",
+    "none": "Aucun contrat.",
+    "expired": "Délai dépassé",
+    "templates": "Modèles",
+    "new_template": "Nouveau modèle",
+    "template_name": "Nom du modèle",
+    "no_template": "Aucun modèle. Ajoutez vos propres textes, vérifiés par votre juriste, pour ne plus les réécrire.",
+    "delete_template": "Supprimer ce modèle ?",
+    "from_template": "Partir d’un modèle",
+    "choose_template": "Choisir un modèle…",
+    "replace_text": "Remplacer le texte actuel ?",
+    "replace": "Remplacer",
+    "title_placeholder": "ex. Contrat de construction, cabane 8 × 8 m",
+    "format_hint": "## devant une ligne fait un titre, **mot** met en gras, - commence une liste.",
+    "fields_hint": "Ajouter une information qui se remplit toute seule :",
+    "placeholders": {
+      "name": "Nom",
+      "address": "Adresse",
+      "national_id": "CIN",
+      "ice": "ICE",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "job_title": "Fonction",
+      "pay": "Salaire",
+      "hire_date": "Date d’embauche",
+      "project": "Chantier",
+      "amount": "Montant du chantier",
+      "location": "Lieu",
+      "company": "Votre société",
+      "company_address": "Adresse de la société",
+      "company_ice": "ICE de la société",
+      "date": "Date du jour"
+    },
+    "who_signs": "Qui signe",
+    "phone_hint": "Pour envoyer le lien par WhatsApp",
+    "save_draft": "Enregistrer le brouillon",
+    "send": "Préparer la signature",
+    "send_title": "Préparer la signature ?",
+    "send_text": "Le texte ne pourra plus changer. Une information inconnue sera remplacée par des pointillés. Vous recevrez un lien à envoyer au signataire.",
+    "ready": "Prêt : envoyez le lien au signataire",
+    "signing_page": "Lien de signature",
+    "signing_page_help": "À envoyer à {{name}} seulement : toute personne ayant ce lien peut signer.",
+    "follow_up": "Suivi",
+    "sent_at": "Préparé",
+    "viewed_at": "Ouvert",
+    "signed_at": "Signé",
+    "declined_at": "Refusé",
+    "company_signed_at": "Signé par vous",
+    "not_yet": "Pas encore",
+    "sign_company": "Signer pour la société",
+    "sign": "Signer",
+    "signed_ok": "Contrat signé",
+    "draw_here": "Signez ici",
+    "clear": "Effacer",
+    "duplicate": "Copier en brouillon",
+    "cancel_contract": "Annuler le contrat",
+    "cancel_title": "Annuler ce contrat ?",
+    "cancel_text": "Il ne pourra plus être signé avec ce lien.",
+    "delete_title": "Supprimer ce contrat ?",
+    "fields": {
+      "title": "Titre",
+      "kind": "Type",
+      "locale": "Langue du contrat",
+      "body": "Texte du contrat",
+      "signer_name": "Signataire",
+      "signer_email": "E-mail",
+      "signer_phone": "Téléphone",
+      "expires_on": "À signer avant le"
     }
   }
 }

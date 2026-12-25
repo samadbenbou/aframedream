@@ -10,6 +10,7 @@ use App\Http\Resources\Planning\TaskResource;
 use App\Models\CalendarEvent;
 use App\Models\Invoice;
 use App\Models\Lead;
+use App\Models\LeaveRequest;
 use App\Models\SupplierInvoice;
 use App\Models\Task;
 use App\Models\User;
@@ -140,6 +141,12 @@ class CalendarController extends Controller
             SupplierInvoice::query()->open()->with('supplier')->whereBetween('due_date', [$from, $to])->limit(300)->get()
                 ->each(function (SupplierInvoice $x) use (&$dates) {
                     $dates[] = ['kind' => 'supplier_due', 'id' => $x->id, 'at' => $x->due_date->toDateString(), 'title' => $x->supplier_number.' · '.$x->supplier?->name, 'url' => '/admin/supplier-invoices?open='.$x->id];
+                });
+        }
+        if ($user->hasAbility('team.view')) {
+            LeaveRequest::query()->with('member')->where('status', 'approved')->overlapping($from, $to)->limit(300)->get()
+                ->each(function (LeaveRequest $x) use (&$dates) {
+                    $dates[] = ['kind' => 'leave', 'id' => $x->id, 'at' => $x->starts_on->toDateString(), 'until' => $x->ends_on->toDateString(), 'title' => $x->member?->full_name ?? '—', 'url' => '/admin/leave'];
                 });
         }
 

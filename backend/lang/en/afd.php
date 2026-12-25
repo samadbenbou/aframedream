@@ -106,6 +106,26 @@ return [
         'visitor' => 'Visitor',
     ],
 
+    'hr' => [
+        'leave_requested' => ':name asks for leave',
+        'leave_approved' => 'Your leave is approved',
+        'leave_refused' => 'Your leave is refused',
+        'leave_cancelled' => 'Your leave is cancelled',
+        'leave_overlap' => 'Another leave is already requested or approved on these dates.',
+        'leave_decided' => 'This request has already been answered.',
+    ],
+
+    'contracts' => [
+        'signed' => ':name signed a contract',
+        'declined' => ':name declined to sign',
+        'unsigned' => 'not signed',
+        'not_signed_yet' => 'Not signed yet',
+        'proof' => 'Signed electronically on :date (Morocco time), IP address :ip.',
+        'locked' => 'This contract has already been sent and can no longer change. Duplicate it to correct it.',
+        'signed_kept' => 'A signed contract cannot be deleted.',
+        'empty' => 'Write the text of the contract before sending it.',
+    ],
+
     'support' => [
         'ticket_new' => 'New support ticket from :name',
         'ticket_reply' => ':name answered a ticket',

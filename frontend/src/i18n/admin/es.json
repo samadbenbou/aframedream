@@ -45,7 +45,10 @@
     "calendar": "Calendario",
     "tasks": "Tareas",
     "messages": "Mensajes",
-    "tickets": "Soporte"
+    "tickets": "Soporte",
+    "leave": "Vacaciones",
+    "my_space": "Mi espacio",
+    "contracts": "Contratos"
   },
   "common": {
     "add": "Añadir",
@@ -175,7 +178,8 @@
       "team": "Equipo",
       "tasks": "Tareas",
       "events": "Eventos",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "contracts": "Contratos"
     }
   },
   "dashboard": {
@@ -1011,11 +1015,12 @@
     "role_abilities": "Permisos del rol «{{role}}»",
     "role_help": {
       "admin": "Acceso completo, incluidos usuarios y ajustes.",
-      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios.",
-      "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión.",
+      "manager": "CRM, presupuestos, facturas, proveedores, equipo, contenidos, chat, guía y ajustes — sin gestión de usuarios. Contratos.",
+      "sales": "Contactos, clientes, presupuestos, facturas y proveedores (solo lectura), chat y guía de inversión. Contratos.",
       "marketing": "Contenidos del sitio, blog, medios, guía de inversión, chat, contactos y clientes (lectura y exportación).",
-      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios).",
-      "editor": "Contenidos del sitio, medios y guía de inversión."
+      "accountant": "Clientes (solo lectura), presupuestos, facturas, proveedores y pagos, equipo (solo lectura, incluidos los salarios). Contratos (lectura).",
+      "editor": "Contenidos del sitio, medios y guía de inversión.",
+      "hr": "Equipo: fichas, salarios, vacaciones, documentos y contratos de trabajo. Calendario y mensajes."
     },
     "access": "Acceso",
     "access_invite": "La persona elige su contraseña con un enlace personal",
@@ -1068,8 +1073,8 @@
         "manage": "Gestionar proveedores, sus facturas y los pagos"
       },
       "team": {
-        "view": "Ver las fichas del equipo, incluidos los salarios",
-        "manage": "Gestionar las fichas del equipo"
+        "view": "Ver las fichas del equipo, incluidos salarios, vacaciones, documentos y contratos",
+        "manage": "Gestionar las fichas, vacaciones, documentos y contratos del equipo"
       },
       "planning": {
         "use": "Usar el calendario compartido y sus tareas",
@@ -1080,6 +1085,10 @@
       },
       "tickets": {
         "manage": "Responder y gestionar los tickets de soporte"
+      },
+      "contracts": {
+        "view": "Ver los contratos (salvo los del equipo)",
+        "manage": "Redactar, enviar y firmar los contratos (salvo los del equipo)"
       }
     }
   },
@@ -1192,7 +1201,8 @@
       "sales": "Comercial",
       "marketing": "Marketing",
       "accountant": "Contable",
-      "editor": "Redactor de contenidos"
+      "editor": "Redactor de contenidos",
+      "hr": "Recursos humanos"
     },
     "content_status": {
       "draft": "Borrador",
@@ -1274,7 +1284,8 @@
       "task": "Tarea",
       "lead_meeting": "Reunión solicitada por un contacto",
       "invoice_due": "Factura de cliente por cobrar",
-      "supplier_due": "Factura de proveedor por pagar"
+      "supplier_due": "Factura de proveedor por pagar",
+      "leave": "Vacaciones"
     },
     "task_status": {
       "todo": "Por hacer",
@@ -1299,6 +1310,42 @@
       "maintenance": "Mantenimiento",
       "billing": "Facturación",
       "other": "Otro"
+    },
+    "leave_type": {
+      "annual": "Vacaciones anuales",
+      "sick": "Enfermedad",
+      "family": "Asunto familiar",
+      "maternity": "Maternidad o paternidad",
+      "unpaid": "Permiso sin sueldo",
+      "other": "Otro"
+    },
+    "leave_status": {
+      "pending": "Por aprobar",
+      "approved": "Aprobado",
+      "refused": "Rechazado",
+      "cancelled": "Cancelado"
+    },
+    "document_type": {
+      "contract": "Contrato",
+      "identity": "Documento de identidad",
+      "cnss": "CNSS",
+      "payslip": "Nómina",
+      "diploma": "Título",
+      "certificate": "Certificado",
+      "other": "Otro"
+    },
+    "contract_kind": {
+      "client": "Cliente",
+      "employment": "Laboral",
+      "supplier": "Proveedor",
+      "other": "Otro"
+    },
+    "contract_status": {
+      "draft": "Borrador",
+      "sent": "Por firmar",
+      "signed": "Firmado",
+      "declined": "Rechazado",
+      "cancelled": "Cancelado"
     }
   },
   "suppliers": {
@@ -1399,8 +1446,10 @@
       "cnss_number": "N.º CNSS",
       "user_id": "Cuenta del panel",
       "projects": "Obras",
-      "notes": "Notas internas"
-    }
+      "notes": "Notas internas",
+      "leave_days_per_year": "Días de vacaciones al año"
+    },
+    "leave_hint": "Días laborables, de lunes a sábado"
   },
   "planning": {
     "calendar_sub": "Reuniones, visitas, tareas y vencimientos del equipo.",
@@ -1421,7 +1470,7 @@
     "show": {
       "event": "Eventos",
       "task": "Tareas",
-      "date": "Vencimientos y solicitudes de reunión"
+      "date": "Vencimientos, vacaciones y solicitudes de cita"
     },
     "more": "+ {{n}} más",
     "nothing": "Nada este día.",
@@ -1559,6 +1608,138 @@
       "status": "Estado",
       "assigned_to": "Asignado a",
       "locale": "Idioma del cliente"
+    }
+  },
+  "hr": {
+    "leave_sub": "Solicitudes de vacaciones del equipo y días restantes.",
+    "record_leave": "Registrar vacaciones",
+    "ask_leave": "Pedir vacaciones",
+    "send_request": "Enviar la solicitud",
+    "person": "Persona",
+    "leave_type": "Tipo de permiso",
+    "first_day": "Primer día",
+    "last_day": "Último día",
+    "reason": "Comentario",
+    "days_hint": "Los domingos no se cuentan. Los festivos no se descuentan automáticamente.",
+    "approve_now": "Ya aprobado",
+    "dates": "Fechas",
+    "days": "Días",
+    "n_days": "{{n}} d",
+    "no_leave": "Sin vacaciones",
+    "no_leave_text": "Aquí aparecen las solicitudes enviadas desde «Mi espacio».",
+    "balances": "Días restantes",
+    "balances_help": "Solo vacaciones anuales, sobre el total del año.",
+    "approve": "Aprobar",
+    "refuse": "Rechazar",
+    "cancel_leave": "Cancelar este permiso",
+    "decided_by": "Gestionado por {{name}}",
+    "note": "Nota para la persona",
+    "balance": {
+      "left": "Días restantes",
+      "taken": "Días disfrutados",
+      "pending": "En espera"
+    },
+    "my_leave": "Mis vacaciones",
+    "my_documents": "Mis documentos",
+    "my_card": "Mi tarjeta",
+    "not_linked": "Su cuenta no está vinculada a una ficha del equipo",
+    "not_linked_text": "Un responsable puede hacerlo en Equipo: abrir su ficha y elegir su cuenta.",
+    "add_photo": "Añadir foto",
+    "change_photo": "Cambiar la foto",
+    "card": "Tarjeta de visita",
+    "card_help": "Una página para mostrar o compartir con un código QR: nombre, puesto y foto.",
+    "card_on": "Activa",
+    "card_phone": "Mostrar el teléfono",
+    "card_email": "Mostrar el correo",
+    "open_card": "Ver la tarjeta",
+    "qr_alt": "Código QR de la tarjeta de {{name}}",
+    "documents": "Documentos",
+    "documents_help": "Visibles para quienes gestionan el equipo. Un documento compartido también lo ve la persona, en «Mi espacio».",
+    "no_documents": "Sin documentos",
+    "delete_document": "¿Eliminar este documento?",
+    "shared": "Compartido",
+    "document_type": "Tipo de documento",
+    "expires_on": "Caduca el",
+    "add_file": "Añadir archivo",
+    "expires": "Caduca el {{date}}",
+    "expired": "Caducó el {{date}}",
+    "year": "Año",
+    "annual_leave": "Vacaciones anuales"
+  },
+  "contracts": {
+    "subtitle": "Redacte un contrato, envíelo y haga que lo firmen en línea.",
+    "new": "Nuevo contrato",
+    "search": "Título, referencia, firmante…",
+    "all_kinds": "Todos los tipos",
+    "empty": "Sin contratos",
+    "empty_text": "Parta de un modelo o escriba el texto directamente.",
+    "none": "Sin contratos.",
+    "expired": "Plazo vencido",
+    "templates": "Modelos",
+    "new_template": "Nuevo modelo",
+    "template_name": "Nombre del modelo",
+    "no_template": "Sin modelos. Añada sus propios textos, revisados por su jurista, para no volver a escribirlos.",
+    "delete_template": "¿Eliminar este modelo?",
+    "from_template": "Partir de un modelo",
+    "choose_template": "Elegir un modelo…",
+    "replace_text": "¿Reemplazar el texto actual?",
+    "replace": "Reemplazar",
+    "title_placeholder": "p. ej. Contrato de construcción, cabaña 8 × 8 m",
+    "format_hint": "## delante de una línea crea un título, **palabra** pone negrita, - empieza una lista.",
+    "fields_hint": "Añadir un dato que se rellena solo:",
+    "placeholders": {
+      "name": "Nombre",
+      "address": "Dirección",
+      "national_id": "Documento de identidad",
+      "ice": "ICE",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "job_title": "Puesto",
+      "pay": "Salario",
+      "hire_date": "Fecha de contratación",
+      "project": "Proyecto",
+      "amount": "Importe del proyecto",
+      "location": "Lugar",
+      "company": "Su empresa",
+      "company_address": "Dirección de la empresa",
+      "company_ice": "ICE de la empresa",
+      "date": "Fecha de hoy"
+    },
+    "who_signs": "Quién firma",
+    "phone_hint": "Para enviar el enlace por WhatsApp",
+    "save_draft": "Guardar borrador",
+    "send": "Preparar la firma",
+    "send_title": "¿Preparar la firma?",
+    "send_text": "El texto ya no podrá cambiar. Los datos desconocidos se sustituirán por puntos. Obtendrá un enlace para enviar al firmante.",
+    "ready": "Listo: envíe el enlace al firmante",
+    "signing_page": "Enlace de firma",
+    "signing_page_help": "Envíelo solo a {{name}}: quien tenga este enlace puede firmar.",
+    "follow_up": "Seguimiento",
+    "sent_at": "Preparado",
+    "viewed_at": "Abierto",
+    "signed_at": "Firmado",
+    "declined_at": "Rechazado",
+    "company_signed_at": "Firmado por ustedes",
+    "not_yet": "Todavía no",
+    "sign_company": "Firmar por la empresa",
+    "sign": "Firmar",
+    "signed_ok": "Contrato firmado",
+    "draw_here": "Firme aquí",
+    "clear": "Borrar",
+    "duplicate": "Copiar como borrador",
+    "cancel_contract": "Anular el contrato",
+    "cancel_title": "¿Anular este contrato?",
+    "cancel_text": "Ya no se podrá firmar con este enlace.",
+    "delete_title": "¿Eliminar este contrato?",
+    "fields": {
+      "title": "Título",
+      "kind": "Tipo",
+      "locale": "Idioma del contrato",
+      "body": "Texto del contrato",
+      "signer_name": "Firmante",
+      "signer_email": "Correo",
+      "signer_phone": "Teléfono",
+      "expires_on": "Firmar antes del"
     }
   }
 }

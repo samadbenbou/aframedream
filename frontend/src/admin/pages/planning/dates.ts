@@ -54,7 +54,7 @@ export function toEntries(data: CalendarData | undefined): Entry[] {
   const tasks = data.tasks.map((x): Entry => ({ key: `task-${x.id}`, kind: 'task', type: 'task', title: x.title, first: x.due_date!, last: x.due_date!, done: x.status === 'done', task: x }));
   const dates = data.dates.map((x): Entry => {
     const base = { key: `${x.kind}-${x.id}`, kind: x.kind, type: x.kind, title: x.title, url: x.url };
-    if (isDay(x.at)) return { ...base, first: x.at, last: x.at };
+    if (isDay(x.at)) return { ...base, first: x.at, last: x.until ?? x.at };
     const start = new Date(x.at);
     return { ...base, first: dayOf(start), last: dayOf(start), start, end: new Date(start.getTime() + 30 * 60_000) };
   });

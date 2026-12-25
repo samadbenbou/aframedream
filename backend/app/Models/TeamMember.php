@@ -23,14 +23,26 @@ class TeamMember extends Model
 
     protected $fillable = [
         'reference', 'user_id', 'full_name', 'job_title', 'department', 'contract_type', 'status', 'email', 'phone', 'city', 'address',
-        'national_id', 'cnss_number', 'hire_date', 'end_date', 'pay_amount', 'pay_period', 'emergency_contact', 'notes',
+        'national_id', 'cnss_number', 'hire_date', 'end_date', 'pay_amount', 'pay_period', 'emergency_contact', 'notes', 'leave_days_per_year',
     ];
 
-    protected $casts = ['hire_date' => 'date', 'end_date' => 'date', 'pay_amount' => 'decimal:2'];
+    protected $hidden = ['card_token', 'photo_path'];
+
+    protected $casts = ['hire_date' => 'date', 'end_date' => 'date', 'pay_amount' => 'decimal:2', 'leave_days_per_year' => 'float', 'card_phone' => 'boolean', 'card_email' => 'boolean'];
 
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function leaves()
+    {
+        return $this->hasMany(LeaveRequest::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(TeamDocument::class);
     }
 
     public function projects()

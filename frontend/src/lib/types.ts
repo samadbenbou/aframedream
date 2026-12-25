@@ -113,7 +113,7 @@ export interface ChatMessage { id: number; sender_type: 'visitor' | 'staff' | 's
 export interface ChatConversation { id: number; status: 'open' | 'closed'; visitor_name: string | null; locale: Locale; created_at: string; last_message_at: string | null }
 
 /* ---------- Auth / admin ---------- */
-export type Role = 'admin' | 'manager' | 'sales' | 'marketing' | 'accountant' | 'editor';
+export type Role = 'admin' | 'manager' | 'sales' | 'marketing' | 'accountant' | 'hr' | 'editor';
 export interface AuthUser {
   id: number; name: string; email: string; role: Role; phone: string | null; job_title: string | null; locale: Locale;
   theme: 'light' | 'dark' | 'system'; avatar_url: string | null; notify_new_leads: boolean; abilities: string[]; last_login_at: string | null;
@@ -186,7 +186,32 @@ export interface TeamMember {
   email: string | null; phone: string | null; city: string | null; address: string | null; national_id: string | null; cnss_number: string | null;
   hire_date: string | null; end_date: string | null; pay_amount: string | null; pay_period: string; emergency_contact: string | null; notes: string | null;
   user?: { id: number; name: string; role: Role } | null; projects?: Array<{ id: number; name: string; status: ClientProjectStatus }>;
+  leave_days_per_year: string | null; photo_url: string | null; card_path: string | null; card_phone: boolean; card_email: boolean;
 }
+export interface TeamDocument { id: number; type: string; name: string; size: number; expires_on: string | null; is_shared: boolean; created_at: string }
+export interface LeaveRequest {
+  id: number; type: string; starts_on: string; ends_on: string; days: number; reason: string | null; status: string;
+  decision_note: string | null; decided_by: string | null; decided_at: string | null; created_at: string;
+}
+export interface LeaveBalance { year: number; allowance: number; taken: number; pending: number; left: number }
+export interface MySpaceData {
+  member: { full_name: string; job_title: string | null; reference: string; hire_date: string | null; card_path: string | null };
+  balance: LeaveBalance; leaves: LeaveRequest[]; documents: TeamDocument[];
+}
+export interface ContractTemplate { id: number; name: string; kind: string; locale: Locale; body: string }
+interface NamedRef { id: number; name: string }
+export interface Contract {
+  id: number; reference: string; kind: string; title: string; locale: Locale; status: string; is_expired: boolean; signer_name: string;
+  client: NamedRef | null; client_project: NamedRef | null; team_member: NamedRef | null; supplier: NamedRef | null;
+  expires_on: string | null; sent_at: string | null; signed_at: string | null; company_signed_at: string | null; created_at: string;
+  body?: string | null; signer_email?: string | null; signer_phone?: string | null; signer_ip?: string | null; signed_name?: string | null; content_hash?: string | null;
+  viewed_at?: string | null; declined_at?: string | null; decline_reason?: string | null; company_signed_name?: string | null; public_path?: string | null;
+}
+export interface PublicContract {
+  reference: string; title: string; locale: Locale; status: string; signer_name: string; body: string | null; hash: string; expires_on: string | null;
+  company: string; signed_at: string | null; signed_name: string | null; company_signed_at: string | null;
+}
+export interface PublicCard { full_name: string; job_title: string | null; phone: string | null; email: string | null; has_photo: boolean }
 
 export interface StaffMessage { id: number; body: string | null; deleted: boolean; mine: boolean; author: string | null; created_at: string }
 export interface StaffThread {
@@ -214,7 +239,7 @@ export interface CalendarEvent extends CrmLinks {
   location: string | null; description: string | null; is_private: boolean; reminder_minutes: number | null;
   participants: Array<{ id: number; name: string }>; created_by: { id: number; name: string } | null; can_edit: boolean;
 }
-export interface CalendarDate { kind: 'lead_meeting' | 'invoice_due' | 'supplier_due'; id: number; at: string; title: string; url: string }
+export interface CalendarDate { kind: 'lead_meeting' | 'invoice_due' | 'supplier_due' | 'leave'; id: number; at: string; until?: string; title: string; url: string }
 export interface CalendarData { events: CalendarEvent[]; tasks: Task[]; dates: CalendarDate[] }
 
 export interface AdminConversation {
@@ -248,6 +273,9 @@ export interface AdminMeta {
   roles: Role[]; abilities: Record<string, string>; role_abilities: Record<Role, string[]>;
   lead: { types: string[]; sources: string[]; statuses: LeadStatus[] };
   ticket: { categories: string[]; statuses: string[] };
+  hr: { leave_types: string[]; leave_statuses: string[]; document_types: string[] };
+  /** Kinds this person may write; the list can show others. */
+  contract: { kinds: string[]; statuses: string[] };
   planning: { event_types: string[]; task_statuses: TaskStatus[]; priorities: string[] };
   client_project_statuses: ClientProjectStatus[]; quotation_statuses: QuotationStatus[]; invoice_statuses: InvoiceStatus[];
   supplier_categories: string[]; supplier_invoice_statuses: string[];

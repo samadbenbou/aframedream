@@ -25,6 +25,8 @@ export const PAGE_SEGMENTS = {
   quote: { fr: 'demande-de-devis', ar: 'request-a-quote', en: 'request-a-quote', es: 'solicitar-presupuesto' },
   privacy: { fr: 'politique-de-confidentialite', ar: 'privacy-policy', en: 'privacy-policy', es: 'politica-de-privacidad' },
   support: { fr: 'support', ar: 'support', en: 'support', es: 'support' },
+  card: { fr: 'card', ar: 'card', en: 'card', es: 'card' },
+  signature: { fr: 'signature', ar: 'signature', en: 'signature', es: 'signature' },
   guide: { fr: 'guide-investissement', ar: 'investment-guide', en: 'investment-guide', es: 'guia-de-inversion' },
 } as const satisfies Record<string, Record<Locale, string>>;
 

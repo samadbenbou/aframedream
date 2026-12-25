@@ -68,7 +68,7 @@ export default function Tickets() {
                 {q.data.data.map((x) => (
                   <Tr key={x.id} onClick={() => navigate(`/admin/tickets/${x.id}`)}>
                     <Td className="max-w-[70vw] sm:max-w-[320px]">
-                      <Link to={`/admin/tickets/${x.id}`} onClick={(e) => e.stopPropagation()} className="block truncate font-medium hover:underline" dir="auto">{x.subject}</Link>
+                      <Link to={`/admin/tickets/${x.id}`} onClick={(e) => e.stopPropagation()} className="block truncate font-medium hover:underline"><bdi>{x.subject}</bdi></Link>
                       <span className="flex items-center gap-2 text-[11.5px] text-taupe dark:text-ivory/55"><bdi className="font-mono">{x.reference}</bdi>{(x.priority === 'high' || x.priority === 'urgent') && <StatusBadge group="task_priority" value={x.priority} />}</span>
                       <span className="block truncate text-[12px] text-taupe md:hidden dark:text-ivory/55">{x.name}</span>
                       <span className="mt-1 block sm:hidden"><StatusBadge group="ticket_status" value={x.status} /></span>

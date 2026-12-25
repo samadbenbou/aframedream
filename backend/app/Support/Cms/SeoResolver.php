@@ -62,14 +62,14 @@ final class SeoResolver
                 break;
             }
         }
-        if ($page === 'support' && $slug !== null && count($segments) === 3) {
-            // A client's own ticket: its address is a secret, so nothing here repeats it.
+        if (in_array($page, ['support', 'card', 'signature'], true) && $slug !== null && count($segments) === 3) {
+            // A ticket, a contract or a business card: the address is a secret, so nothing here repeats it.
             $result['noindex'] = true;
-            $result['canonical'] = $base.'/'.$locale.'/'.$segment;
+            $result['canonical'] = $base.'/'.$locale.($page === 'support' ? '/'.$segment : '');
 
             return $result;
         }
-        if ($page === null || count($segments) > 3 || ($slug !== null && ! in_array($page, ['services', 'projects', 'blog'], true))) {
+        if ($page === null || in_array($page, ['card', 'signature'], true) || count($segments) > 3 || ($slug !== null && ! in_array($page, ['services', 'projects', 'blog'], true))) {
             $result['status'] = 404;
             $result['noindex'] = true;
             $result['title'] = '404 — '.$siteName;

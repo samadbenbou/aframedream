@@ -49,7 +49,7 @@ class TeamMemberController extends Controller
     public function destroy(TeamMember $teamMember): Response
     {
         // Release the unique login link so the account can be linked to another record.
-        $teamMember->forceFill(['user_id' => null])->save();
+        $teamMember->forceFill(['user_id' => null, 'card_token' => null])->save();
         $teamMember->delete();
 
         return response()->noContent();

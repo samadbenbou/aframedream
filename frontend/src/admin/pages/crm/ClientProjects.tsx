@@ -15,8 +15,9 @@ import { StatusBadge } from '../../components/StatusBadge';
 
 type Form = { client_id: string; service_id: string; manager_id: string; name: string; location: string; status: string; start_date: string; end_date: string; budget: string; currency: string; progress: number; description: string };
 
-export function useClientOptions() {
+export function useClientOptions(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['admin', 'clients', 'options'],
     queryFn: () => api.get<Paginated<Client>>('admin/clients', { per_page: 100 }).then((r) => r.data),
     staleTime: 60_000,

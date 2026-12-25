@@ -6,7 +6,8 @@ import type { AuthUser, Wrapped } from '@/lib/types';
 interface AuthCtx {
   user: AuthUser | null;
   loading: boolean;
-  can: (ability: string) => boolean;
+  /** With several abilities, one of them is enough. */
+  can: (ability: string | string[]) => boolean;
   login: (email: string, password: string, remember: boolean) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refresh: () => Promise<unknown>;
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return {
       user,
       loading: me.isLoading,
-      can: (ability) => !!user?.abilities?.includes(ability),
+      can: (ability) => [ability].flat().some((a) => !!user?.abilities?.includes(a)),
       login,
       logout,
       refresh: () => me.refetch(),
