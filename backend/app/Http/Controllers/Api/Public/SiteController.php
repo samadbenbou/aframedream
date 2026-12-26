@@ -78,13 +78,19 @@ class SiteController extends PublicController
                 'budget_options' => $this->options('budget_options', $locale),
                 'contact_budget_options' => $this->options('contact_budget_options', $locale),
                 'investment_interests' => $this->options('investment_interests', $locale),
-                'privacy_version' => (string) $s('privacy.version', '2026-12-01'),
+                'privacy_version' => (string) $s('privacy.version', '2026-12-26'),
             ],
             'seo' => [
                 'default_title' => $tr('seo.default_title', 'A-FRAME DREAM'),
                 'default_description' => $tr('seo.default_description', ''),
                 'og_image' => ImageUrl::make($s('seo.og_image')),
             ],
+            'notice' => filled($tr('notice.title')) ? [
+                'title' => $tr('notice.title'),
+                'text' => $tr('notice.text'),
+                'button' => $tr('notice.button'),
+                'target' => $s('notice.target') ?: 'guide',
+            ] : null,
             'realtime' => $this->realtime(),
             'routes' => config('site.routes'),
         ];

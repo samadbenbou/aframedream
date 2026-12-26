@@ -22,6 +22,7 @@ class InvestorPathMigrationTest extends TestCase
         PageSection::query()->where('page', 'investment')->whereIn('key', ['brief', 'build', 'land', 'abroad'])->delete();
         CollectionItem::query()->whereIn('group', ['investment_facts', 'build_stages', 'investor_abroad'])->delete();
         Faq::query()->where('context', 'investment')->orderBy('sort_order')->limit(4)->get()->each->delete();
+        PageSection::query()->create(['page' => 'investment', 'key' => 'booking', 'content' => [], 'data' => [], 'published_locales' => []]); // a section at the time
         foreach (['hero', 'who', 'overview', 'tour', 'model', 'location', 'market', 'features', 'gallery', 'process', 'booking', 'faq', 'cta', 'disclaimer'] as $order => $key) {
             PageSection::query()->where('page', 'investment')->where('key', $key)->update(['sort_order' => $order, 'is_active' => true]);
         }
@@ -39,7 +40,7 @@ class InvestorPathMigrationTest extends TestCase
             ->assertJsonCount(4, 'data.collections.investment_facts')
             ->assertJsonCount(6, 'data.collections.build_stages')
             ->assertJsonCount(4, 'data.collections.investor_abroad');
-        $this->assertSame(array_values(array_diff(array_slice(config('cms.pages.investment'), 0, -3), ['land'])), $page->json('data.order'));
+        $this->assertSame(array_values(array_diff(array_slice(config('cms.pages.investment'), 0, -3), ['land'])), array_values(array_diff($page->json('data.order'), ['booking'])));
         $this->assertStringContainsString('build-stage-6-ready.webp', $page->json('data.collections.build_stages.5.data.image'));
         $this->assertSame($questions + 4, Faq::query()->where('context', 'investment')->count());
     }

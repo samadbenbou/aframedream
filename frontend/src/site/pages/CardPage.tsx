@@ -25,7 +25,7 @@ export default function CardPage() {
   const c = q.data;
   const row = 'glass-blur flex min-h-12 items-center gap-3 rounded-full px-5 text-base hover:bg-ink/65';
   return (
-    <section className="pb-24 pt-32 sm:pt-40">
+    <section className="pb-24 pt-38 sm:pt-44">
       <Seo title={c?.full_name ?? t('card.title')} noindex />
       <div className="container-arch max-w-md">
         {q.isLoading ? <Skeleton className="h-96" /> : q.error instanceof ApiError && q.error.status === 404 ? <EmptyState title={t('card.notFound')} body={t('card.notFoundBody')} action={<ContactActions />} /> : !c ? <ErrorState onRetry={() => q.refetch()} /> : (

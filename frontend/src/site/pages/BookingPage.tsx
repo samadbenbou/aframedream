@@ -30,8 +30,9 @@ export default function BookingPage() {
           <PhotoPanel className="p-5 sm:p-10 lg:col-span-8">
             {q.isLoading ? <Skeleton className="h-96" /> : q.isError ? <ErrorState onRetry={() => q.refetch()} /> : free ? <BookingForm data={q.data!} /> : (
               <div>
-                <h2 className="h3">{t(q.data?.open ? 'booking.full' : 'booking.closed')}</h2>
-                <p className="mb-8 mt-3 text-base text-mist/90">{t('booking.closedBody')}</p>
+                {/* Without our own agenda, the dialog offers the owner's Calendly or a request form. */}
+                <h2 className="h3">{t(q.data?.open ? 'booking.full' : 'booking.when')}</h2>
+                <p className="mb-8 mt-3 text-base text-mist/90">{t(q.data?.open ? 'booking.closedBody' : 'contact.meetingSubtitle')}</p>
                 {!site.contact.booking_open && <BookingLink className="mb-8" />}
                 <div className="flex flex-wrap gap-3"><ContactActions /></div>
               </div>

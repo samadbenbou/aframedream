@@ -9,12 +9,12 @@ return [
         'data' => [
             'legal_review_required' => true,
             'admin_note' => 'Draft policy — have it reviewed by a legal professional and add the CNDP declaration/authorisation number before relying on it.',
-            'version' => '2026-12-01',
+            'version' => '2026-12-26',
         ],
         'content' => [
             'fr' => [
                 'title' => 'Politique de confidentialité',
-                'subtitle' => 'Version du 1er décembre 2026',
+                'subtitle' => 'Version du 26 décembre 2026',
                 'seo_title' => 'Politique de confidentialité',
                 'body' => <<<'MD'
 ## 1. Responsable du traitement
@@ -59,7 +59,7 @@ Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectifi
 Pour exercer vos droits, écrivez à **contact@aframedream.ma** en précisant votre demande. Vous pouvez également saisir la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP — www.cndp.ma).
 
 ## 10. Cookies et stockage local
-Le site utilise uniquement des cookies strictement nécessaires (session et sécurité des formulaires) et mémorise votre choix de langue dans votre navigateur. Aucun cookie publicitaire n’est utilisé.
+Le site utilise des cookies strictement nécessaires (session et sécurité des formulaires) et mémorise vos choix dans votre navigateur : langue, cookies, annonce fermée, conversation en cours. Avec votre accord, il affiche aussi l’agenda de rendez-vous de Calendly, qui dépose ses propres cookies. Vous pouvez changer d’avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Nous n’utilisons aucun cookie publicitaire.
 
 ## 11. Modifications
 Cette politique peut évoluer. La version en vigueur et sa date figurent en haut de cette page ; la version acceptée lors de chaque envoi de formulaire est enregistrée.
@@ -67,7 +67,7 @@ MD,
             ],
             'en' => [
                 'title' => 'Privacy policy',
-                'subtitle' => 'Version of 1 December 2026',
+                'subtitle' => 'Version of 26 December 2026',
                 'seo_title' => 'Privacy policy',
                 'body' => <<<'MD'
 ## 1. Data controller
@@ -112,7 +112,7 @@ Under Law 09-08 you have the right to access, rectify and object to the processi
 To exercise your rights, write to **contact@aframedream.ma**. You may also contact Morocco's data protection authority, the CNDP (www.cndp.ma).
 
 ## 10. Cookies and local storage
-The website only uses strictly necessary cookies (session and form security) and remembers your language choice in your browser. No advertising cookies are used.
+The website uses strictly necessary cookies (session and form security) and remembers your choices in your browser: language, cookies, closed announcement, current conversation. With your agreement, it also shows the Calendly booking calendar, which sets its own cookies. You can change your mind at any time with the “Cookie settings” link at the bottom of every page. We do not use advertising cookies.
 
 ## 11. Changes
 This policy may change. The current version and its date are shown at the top of this page; the version you accepted is recorded with each form submission.
@@ -120,7 +120,7 @@ MD,
             ],
             'es' => [
                 'title' => 'Política de privacidad',
-                'subtitle' => 'Versión del 1 de diciembre de 2026',
+                'subtitle' => 'Versión del 26 de diciembre de 2026',
                 'seo_title' => 'Política de privacidad',
                 'body' => <<<'MD'
 ## 1. Responsable del tratamiento
@@ -165,7 +165,7 @@ Conforme a la ley 09-08, tiene derecho de acceso, rectificación y oposición al
 Para ejercer sus derechos, escriba a **contact@aframedream.ma**. También puede dirigirse a la autoridad marroquí de protección de datos, la CNDP (www.cndp.ma).
 
 ## 10. Cookies y almacenamiento local
-El sitio solo utiliza cookies estrictamente necesarias (sesión y seguridad de formularios) y recuerda su elección de idioma en su navegador. No se utilizan cookies publicitarias.
+El sitio utiliza cookies estrictamente necesarias (sesión y seguridad de formularios) y recuerda sus elecciones en su navegador: idioma, cookies, aviso cerrado, conversación en curso. Con su acuerdo, muestra también la agenda de citas de Calendly, que instala sus propias cookies. Puede cambiar de opinión en cualquier momento con el enlace «Configurar cookies» al pie de cada página. No utilizamos cookies publicitarias.
 
 ## 11. Cambios
 Esta política puede cambiar. La versión vigente y su fecha figuran al principio de esta página; con cada envío de formulario se registra la versión aceptada.
@@ -173,7 +173,7 @@ MD,
             ],
             'ar' => [
                 'title' => 'سياسة الخصوصية',
-                'subtitle' => 'نسخة 1 دجنبر 2026',
+                'subtitle' => 'نسخة 26 دجنبر 2026',
                 'seo_title' => 'سياسة الخصوصية',
                 'body' => <<<'MD'
 ## 1. المسؤول عن المعالجة
@@ -218,7 +218,7 @@ MD,
 لممارسة حقوقكم، راسلونا على **contact@aframedream.ma**. ويمكنكم أيضًا اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP — www.cndp.ma).
 
 ## 10. ملفات تعريف الارتباط والتخزين المحلي
-لا يستعمل الموقع سوى ملفات تعريف الارتباط الضرورية تقنيًا (الجلسة وأمان الاستمارات)، ويحفظ اختياركم للّغة في متصفحكم. لا تُستعمل أي ملفات تعريف ارتباط إشهارية.
+يستعمل الموقع ملفات تعريف الارتباط الضرورية تقنيًا (الجلسة وأمان الاستمارات)، ويحفظ اختياراتكم في متصفحكم: اللغة، وملفات تعريف الارتباط، والإعلان المغلق، والمحادثة الجارية. وبموافقتكم، يعرض أيضًا جدول المواعيد من Calendly الذي يضع ملفاته الخاصة. ويمكنكم تغيير رأيكم في أي وقت عبر رابط «إعدادات ملفات الارتباط» أسفل كل صفحة. لا نستعمل أي ملفات تعريف ارتباط إشهارية.
 
 ## 11. التعديلات
 قد تتطوّر هذه السياسة. تظهر النسخة السارية وتاريخها في أعلى هذه الصفحة، وتُسجَّل النسخة المقبولة مع كل إرسال للاستمارة.

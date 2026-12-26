@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSite } from '../context';
 
 /** Calendly pages can be embedded; any other booking URL is opened in a new tab. */
-function calendlyEmbed(url: string, locale: string): string | null {
+export function calendlyEmbed(url: string, locale: string): string | null {
   try {
     const u = new URL(url);
     if (u.protocol !== 'https:' || u.hostname !== 'calendly.com') return null;
@@ -18,7 +18,7 @@ function calendlyEmbed(url: string, locale: string): string | null {
   }
 }
 
-/** The owner's online calendar (Settings → Contact → booking URL), embedded in the page. */
+/** The owner's online calendar (Settings → Contact → booking URL), embedded. */
 export function BookingCalendar({ url }: { url: string }) {
   const { t } = useTranslation('site');
   const { locale } = useSite();

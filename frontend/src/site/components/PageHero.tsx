@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, subtitle, image, imageAlt, variant = 
 }) {
   const withImage = image !== undefined;
   return (
-    <section className={clsx('relative isolate', withImage ? 'flex min-h-[78svh] items-end pt-40 pb-14 sm:pb-20' : 'pt-32 sm:pt-40', !withImage && (compact ? 'pb-10' : 'pb-14'))}>
+    <section className={clsx('relative isolate', withImage ? 'flex min-h-[78svh] items-end pt-40 pb-14 sm:pb-20' : 'pt-38 sm:pt-44', !withImage && (compact ? 'pb-10' : 'pb-14'))}>
       {withImage && (
         <div className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem]">
           <Img src={image} alt={imageAlt ?? title} variant={variant} eager className="h-full w-full" />

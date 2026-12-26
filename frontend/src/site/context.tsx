@@ -12,6 +12,7 @@ export interface SiteContextValue {
   setAlternates: (a: Alternates | null) => void;
   openGuide: () => void;
   openChat: () => void;
+  openMeeting: () => void;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);

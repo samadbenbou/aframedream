@@ -13,6 +13,7 @@ import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
 import { FloatingActions } from './layout/FloatingActions';
 import { ChatWidget } from './chat/ChatWidget';
+import { CookieBanner } from './layout/CookieBanner';
 import { GuideModal } from './investment/GuideModal';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -34,6 +35,7 @@ const SignaturePage = lazy(() => import('./pages/SignaturePage'));
 const CardPage = lazy(() => import('./pages/CardPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage'));
 const AppointmentPage = lazy(() => import('./pages/AppointmentPage'));
+const MeetingModal = lazy(() => import('./components/MeetingModal'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
@@ -50,12 +52,13 @@ function ScrollToTop() {
 
 export default function SiteApp() {
   const params = useParams();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const locale = (isLocale(params.locale) ? params.locale : 'fr') as Locale;
   const { i18n } = useTranslation('site');
   const [ready, setReady] = useState(false);
   const [alternates, setAlternates] = useState<Alternates | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [meeting, setMeeting] = useState<'never' | 'open' | 'closed'>('never');
   const [chatOpen, setChatOpen] = useState(false);
   const [unread, setUnread] = useState(0);
 
@@ -91,9 +94,13 @@ export default function SiteApp() {
 
   const openGuide = useCallback(() => setGuideOpen(true), []);
   const openChat = useCallback(() => setChatOpen(true), []);
+  const openMeeting = useCallback(() => setMeeting('open'), []);
+  const closeMeeting = useCallback(() => setMeeting('closed'), []);
+  // Links made when booking was a section of the investment page.
+  useEffect(() => { if (hash === '#booking') openMeeting(); }, [hash, openMeeting]);
   const ctx: SiteContextValue = useMemo(
-    () => ({ locale, site, siteReady: !!siteQ.data, alternates, setAlternates, openGuide, openChat }),
-    [locale, site, siteQ.data, alternates, openGuide, openChat],
+    () => ({ locale, site, siteReady: !!siteQ.data, alternates, setAlternates, openGuide, openChat, openMeeting }),
+    [locale, site, siteQ.data, alternates, openGuide, openChat, openMeeting],
   );
 
   if (!ready && !i18n.hasResourceBundle(locale, 'site')) return <PageLoader dark />;
@@ -142,6 +149,9 @@ export default function SiteApp() {
       {!onCard && <FloatingActions chatOpen={chatOpen} unread={unread} />}
       <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} onUnread={setUnread} />
       <GuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+      {/* Loaded on first use, then kept so that it can fade out. */}
+      {meeting !== 'never' && <Suspense fallback={null}><MeetingModal open={meeting === 'open'} onClose={closeMeeting} /></Suspense>}
+      <CookieBanner />
     </SiteProvider>
   );
 }

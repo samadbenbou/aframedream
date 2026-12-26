@@ -23,7 +23,7 @@ export function fallbackSite(locale: Locale): SiteData {
     },
     social: { ...BRAND.social },
     navigation: { services: [] },
-    forms: { budget_options: [], contact_budget_options: [], investment_interests: [], privacy_version: '2026-12-01' },
+    forms: { budget_options: [], contact_budget_options: [], investment_interests: [], privacy_version: '2026-12-26' },
     seo: { default_title: 'A-FRAME DREAM', default_description: '', og_image: null },
     realtime: { enabled: false, key: null, host: null, port: null, scheme: null },
     routes: PAGE_SEGMENTS as unknown as SiteData['routes'],
