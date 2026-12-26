@@ -194,22 +194,28 @@ class ContentSeeder extends Seeder
             return;
         }
         foreach ($data['posts'] as $post) {
-            BlogPost::create([
-                'blog_category_id' => $categories[$post['category']] ?? null,
-                'author_id' => null,
-                'slug' => $post['slug'],
-                'title' => $post['title'],
-                'excerpt' => $post['excerpt'],
-                'body' => $post['body'],
-                'cover_image' => null,
-                'seo_title' => $post['title'],
-                'seo_description' => $post['seo_description'],
-                'reading_minutes' => $post['reading_minutes'],
-                'status' => 'published',
-                'published_locales' => $this->localesOf($post['title']),
-                'published_at' => Carbon::parse($post['published_at']),
-            ]);
+            self::createPost($post, $categories[$post['category']] ?? null);
         }
+    }
+
+    /** One article of content/blog.php (also used by migrations that add articles to a site already in use). */
+    public static function createPost(array $post, ?int $categoryId): BlogPost
+    {
+        return BlogPost::create([
+            'blog_category_id' => $categoryId,
+            'author_id' => null,
+            'slug' => $post['slug'],
+            'title' => $post['title'],
+            'excerpt' => $post['excerpt'],
+            'body' => $post['body'],
+            'cover_image' => null,
+            'seo_title' => $post['title'],
+            'seo_description' => $post['seo_description'],
+            'reading_minutes' => $post['reading_minutes'],
+            'status' => 'published',
+            'published_locales' => self::localesOf($post['title']),
+            'published_at' => Carbon::parse($post['published_at']),
+        ]);
     }
 
     /** {fr: {...}, en: {...}} for one field of a service defined per locale. */
@@ -226,7 +232,7 @@ class ContentSeeder extends Seeder
     }
 
     /** Locales that have content, in canonical order. */
-    private function localesOf(array $translations): array
+    private static function localesOf(array $translations): array
     {
         return array_values(array_filter(Locales::ALL, fn ($l) => ! empty($translations[$l] ?? null)));
     }

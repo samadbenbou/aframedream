@@ -73,11 +73,11 @@ class SpaController extends Controller
         return Cache::remember('spa:index:'.md5($file).':'.$mtime, 3600, fn () => file_get_contents($file));
     }
 
-    public function inject(string $html, array $seo): string
+    /** The SEO tags of one page, as HTML (also written into the static pages by content:snapshot). */
+    public static function head(array $seo): string
     {
         $e = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $locale = $seo['locale'];
-        $dir = Locales::isRtl($locale) ? 'rtl' : 'ltr';
         $ogLocales = ['fr' => 'fr_MA', 'ar' => 'ar_MA', 'en' => 'en_GB', 'es' => 'es_ES'];
 
         $tags = [];
@@ -116,9 +116,18 @@ class SpaController extends Controller
         }
         if (! empty($seo['jsonld'])) {
             $json = json_encode($seo['jsonld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
-            $tags[] = '<script type="application/ld+json">'.$json.'</script>';
+            $tags[] = '<script type="application/ld+json" data-seo-jsonld="1">'.$json.'</script>';
         }
-        $head = implode("\n    ", $tags);
+
+        return implode("\n    ", $tags);
+    }
+
+    public function inject(string $html, array $seo): string
+    {
+        $e = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $locale = $seo['locale'];
+        $dir = Locales::isRtl($locale) ? 'rtl' : 'ltr';
+        $head = self::head($seo);
 
         // Remove the static defaults from the built index.html
         $html = preg_replace('#<title>.*?</title>#is', '', $html, 1);
