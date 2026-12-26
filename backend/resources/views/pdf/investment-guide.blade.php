@@ -28,14 +28,17 @@
     .name { font-size: 11pt; font-weight: bold; color: #302E2A; }
     td.row { vertical-align: top; padding: 1.9mm 0; border-bottom: 0.2mm solid #D8CDBA; }
     .number { font-size: 17pt; font-weight: bold; color: #B0AE8F; width: 12mm; }
-    td.stage { width: 50%; vertical-align: top; padding-bottom: 2mm; }
+    td.stage { width: 50%; vertical-align: top; border: 0.35mm solid #B0AE8F; background-color: #FBFAF7; padding: 2.5mm 3mm; }
+    .stage-fact { font-size: 8.5pt; color: #302E2A; padding: 1.2mm 0 0; }
+    .stage-label { font-size: 7.5pt; color: #716B63; }
+    td.total { background-color: #302E2A; color: #F7F5F0; padding: 3mm 5mm; font-size: 10.5pt; font-weight: bold; }
     td.card { background-color: #F7F5F0; border-top: 0.6mm solid #B0AE8F; padding: 3.5mm 4.5mm; vertical-align: top; width: 50%; }
     .answer, .answer p { font-size: 9pt; line-height: 1.4; color: #4a4741; margin: 0; }
     td.small { padding: 2.2mm 4mm; }
     td.small .text { font-size: 8.5pt; line-height: 1.35; }
     .note { font-size: 7.5pt; color: #716B63; }
     .disclaimer { background-color: #EFE9DE; padding: 4.5mm 5mm; font-size: 8pt; color: #302E2A; line-height: 1.5; }
-    .contact td { padding: 1.5mm 0; font-size: 10pt; border-bottom: 0.2mm solid #D8CDBA; }
+    .contact td { padding: 1.1mm 0; font-size: 9.5pt; line-height: 1.35; border-bottom: 0.2mm solid #D8CDBA; }
     .ltr { direction: ltr; }
     table { border-collapse: separate; border-spacing: 0; }
 </style>
@@ -135,15 +138,21 @@
             <tr>
                 @foreach($row as $stage)
                     <td class="stage">
-                        @if($stage['image'])<img src="{{ $stage['image'] }}" style="width: 82mm;" />@endif
-                        <div class="name" style="margin-top: 1.5mm;">{{ $loop->parent->index * 2 + $loop->iteration }}. {{ $stage['title'] }}</div>
-                        <div class="text">{!! $md($stage['body']) !!}</div>
+                        @if($stage['image'])<img src="{{ $stage['image'] }}" style="width: 76mm;" />@endif
+                        <div class="name" style="margin-top: 2mm;">{!! $icon($stage['data']['icon'] ?? null) !!} {{ $loop->parent->index * 2 + $loop->iteration }}. {{ $stage['title'] }}</div>
+                        <div class="answer">{!! $md($stage['body']) !!}</div>
+                        @if($stage['cost'])<div class="stage-fact"><span class="stage-label">{{ $t('cost') }}</span> <b>{{ $stage['cost'] }}</b></div>@endif
+                        @if($stage['time'])<div class="stage-fact"><span class="stage-label">{{ $t('time') }}</span> <b>{{ $stage['time'] }}</b></div>@endif
                     </td>
                 @endforeach
                 @if(count($row) === 1)<td style="width: 50%;"></td>@endif
             </tr>
         @endforeach
     </table>
+    @if($total)
+        <table class="grid" width="100%"><tr><td class="total">{{ $t('total') }}: {{ $total['cost'] }} · {{ $total['time'] }}</td></tr></table>
+    @endif
+    @if(! empty($build['note']))<div class="note" style="margin: 0 2.5mm;">{{ $build['note'] }}</div>@endif
 @endif
 
 {{-- ============ FROM ABROAD + STEPS ============ --}}
@@ -189,15 +198,18 @@
         <div class="answer">{!! $md($faq['a']) !!}</div>
     @endforeach
 @endif
-<div class="title" style="margin-top: 7mm;">{{ $t('contact') }}</div>
+<div class="title" style="margin-top: 5mm;">{{ $t('contact') }}</div>
 <div class="sub">{{ $s('cta')['body'] ?? '' }}</div>
-<table class="contact" width="100%" style="margin-top: 4mm;">
+<table class="contact" width="100%" style="margin-top: 1mm;">
     <tr><td style="width: 32%; color: #716B63;">{{ __('afd.pdf.whatsapp', [], $l) }}</td><td><a href="https://wa.me/{{ $contact['whatsapp'] }}"><span class="ltr" dir="ltr">{{ $contact['phone'] }}</span></a></td></tr>
     <tr><td style="color: #716B63;">{{ __('afd.pdf.email', [], $l) }}</td><td><a href="mailto:{{ $contact['email'] }}">{{ $contact['email'] }}</a></td></tr>
     <tr><td style="color: #716B63;">{{ __('afd.pdf.address', [], $l) }}</td><td>{{ $contact['address'] }}</td></tr>
     <tr><td style="color: #716B63;">{{ __('afd.pdf.website', [], $l) }}</td><td>{{ $contact['website'] }}</td></tr>
+    @if($contact['social'])
+        <tr><td style="color: #716B63;">{{ $t('social') }}</td><td>@foreach($contact['social'] as $network => $url)<a href="{{ $url }}">{{ $network }}</a>@if(! $loop->last) · @endif @endforeach<br><span class="ltr" dir="ltr">{{ $contact['handle'] }}</span></td></tr>
+    @endif
 </table>
-<div class="disclaimer" style="margin-top: 5mm;">
+<div class="disclaimer" style="margin-top: 4mm;">
     <b>{{ $t('disclaimer_title') }}</b><br>
     {{ $t('disclaimer') }}
 </div>

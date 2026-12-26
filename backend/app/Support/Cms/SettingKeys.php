@@ -31,6 +31,7 @@ final class SettingKeys
             'social.youtube' => ['social', false, true, $url],
             'social.facebook' => ['social', false, true, $url],
             'social.tiktok' => ['social', false, true, $url],
+            'social.linkedin' => ['social', false, true, $url],
             // Company & legal (used on quotations / invoices)
             'company.name' => ['company', false, true, $str],
             'company.tagline' => ['company', true, true, $str],

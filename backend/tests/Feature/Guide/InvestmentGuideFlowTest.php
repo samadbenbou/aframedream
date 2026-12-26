@@ -121,6 +121,18 @@ class InvestmentGuideFlowTest extends TestCase
         $this->assertTrue(GuideDownload::firstOrFail()->emailed);
     }
 
+    public function test_every_request_is_emailed_once_a_mail_server_is_set(): void
+    {
+        $this->fakeGuide('fr');
+        config(['mail.default' => 'log']);
+        $this->postJson('/api/v1/investment-guide/request', $this->guidePayload())->assertCreated()->assertJsonPath('data.emailed', false);
+        Mail::assertNothingQueued();
+
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.example.com']);
+        $this->postJson('/api/v1/investment-guide/request', $this->guidePayload())->assertCreated()->assertJsonPath('data.emailed', true);
+        Mail::assertQueued(GuideLinkMail::class, 1);
+    }
+
     public function test_guide_link_mail_renders_rtl_in_arabic(): void
     {
         $this->fakeGuide('ar');
@@ -129,6 +141,8 @@ class InvestmentGuideFlowTest extends TestCase
             $html = $mail->render();
             $this->assertStringContainsString('dir="rtl"', $html);
             $this->assertStringContainsString('/api/v1/investment-guide/download/', $html);
+            $this->assertStringContainsString('alt="A-FRAME DREAM"', $html);
+            $this->assertStringContainsString('wa.me/212627204690', $html);
 
             return true;
         });

@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\GuideDownload;
 use App\Models\Lead;
+use App\Support\Cms\ContactDetails;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -32,6 +33,7 @@ class GuideLinkMail extends Mailable implements ShouldQueue
             'rtl' => $this->locale === 'ar',
             'name' => $this->lead->full_name,
             'url' => $this->url,
+            'contact' => ContactDetails::for($this->locale),
             'expires' => $this->download->expires_at,
         ]);
     }

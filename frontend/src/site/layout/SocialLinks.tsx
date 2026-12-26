@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { FacebookIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from '@/components/icons/Social';
+import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, YouTubeIcon } from '@/components/icons/Social';
 import { useSite } from '../context';
 
 export function SocialLinks({ className, tone = 'dark' }: { className?: string; tone?: 'dark' | 'light' }) {
@@ -9,10 +9,11 @@ export function SocialLinks({ className, tone = 'dark' }: { className?: string; 
     { key: 'youtube', url: site.social.youtube, Icon: YouTubeIcon, label: 'YouTube' },
     { key: 'facebook', url: site.social.facebook, Icon: FacebookIcon, label: 'Facebook' },
     { key: 'tiktok', url: site.social.tiktok, Icon: TikTokIcon, label: 'TikTok' },
+    { key: 'linkedin', url: site.social.linkedin, Icon: LinkedInIcon, label: 'LinkedIn' },
   ].filter((i) => !!i.url);
   if (!items.length) return null;
   return (
-    <ul className={clsx('flex items-center gap-2', className)}>
+    <ul className={clsx('flex flex-wrap items-center gap-2', className)}>
       {items.map(({ key, url, Icon, label }) => (
         <li key={key}>
           <a href={url!} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${site.social.handle}`}

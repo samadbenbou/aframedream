@@ -12,6 +12,7 @@ use App\Support\Cms\CmsCache;
 use App\Support\Cms\ImageUrl;
 use App\Support\Cms\PublicResponse;
 use App\Support\Locales;
+use App\Support\MailStatus;
 use Illuminate\Http\Request;
 
 class SiteController extends PublicController
@@ -67,6 +68,7 @@ class SiteController extends PublicController
                 'youtube' => $s('social.youtube') ?: null,
                 'facebook' => $s('social.facebook') ?: null,
                 'tiktok' => $s('social.tiktok') ?: null,
+                'linkedin' => $s('social.linkedin') ?: null,
             ],
             'navigation' => [
                 'services' => ServiceSummaryResource::collection($services)->resolve($request),
@@ -75,6 +77,7 @@ class SiteController extends PublicController
                 'budget_options' => $this->options('budget_options', $locale),
                 'contact_budget_options' => $this->options('contact_budget_options', $locale),
                 'investment_interests' => $this->options('investment_interests', $locale),
+                'guide_by_email' => MailStatus::canSend(),
                 'privacy_version' => (string) $s('privacy.version', '2026-12-01'),
             ],
             'seo' => [

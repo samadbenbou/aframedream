@@ -698,6 +698,10 @@
       "point_label": "Periodo",
       "point_value": "Valor",
       "chart": "Tipo de gráfico",
+      "weeks_min": "Semanas (de)",
+      "weeks_max": "Semanas (a)",
+      "cost_min": "Coste en MAD (de)",
+      "cost_max": "Coste en MAD (a)",
       "linkedin": "URL de LinkedIn",
       "author": "Autor",
       "role": "Cargo"
@@ -979,6 +983,7 @@
       "social_tiktok": "TikTok",
       "social_youtube": "YouTube",
       "social_facebook": "Facebook",
+      "social_linkedin": "LinkedIn",
       "company_name": "Nombre de la empresa",
       "company_tagline": "Lema",
       "company_description": "Descripción",

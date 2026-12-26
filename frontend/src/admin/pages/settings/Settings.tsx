@@ -15,7 +15,7 @@ type Kind = 'text' | 'email' | 'url' | 'tel' | 'number' | 'textarea' | 'image' |
 
 const GROUPS: Array<{ key: string; icon: typeof Phone; sections: Array<{ key: string; fields: Array<[string, Kind]> }> }> = [
   { key: 'contact', icon: Phone, sections: [{ key: 'contact', fields: [['contact.email', 'email'], ['contact.phone', 'tel'], ['contact.phone_display', 'tel'], ['contact.whatsapp', 'tel'], ['contact.address', 'text'], ['contact.opening_hours', 'text'], ['contact.map_url', 'url'], ['contact.booking_url', 'url']] }] },
-  { key: 'social', icon: Share2, sections: [{ key: 'social', fields: [['social.handle', 'text'], ['social.instagram', 'url'], ['social.tiktok', 'url'], ['social.youtube', 'url'], ['social.facebook', 'url']] }] },
+  { key: 'social', icon: Share2, sections: [{ key: 'social', fields: [['social.handle', 'text'], ['social.instagram', 'url'], ['social.tiktok', 'url'], ['social.youtube', 'url'], ['social.facebook', 'url'], ['social.linkedin', 'url']] }] },
   { key: 'company', icon: Building2, sections: [
     { key: 'brand', fields: [['company.name', 'text'], ['company.tagline', 'text'], ['company.description', 'textarea']] },
     { key: 'legal', fields: [['company.legal_name', 'text'], ['company.legal_form', 'text'], ['company.capital', 'text'], ['company.address', 'text'], ['company.ice', 'text'], ['company.rc', 'text'], ['company.if', 'text'], ['company.patente', 'text'], ['company.cnss', 'text']] },

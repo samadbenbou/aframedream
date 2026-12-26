@@ -36,7 +36,7 @@ class InvestmentGuideController extends Controller
 
         $window = (int) config('site.guide.duplicate_window_hours', 24) * 60;
         [$lead] = $intake->capture($request->validated() + ['source' => 'investment_guide', 'locale' => $locale], $request, $window);
-        $result = $links->issue($lead, $locale, $request->boolean('send_email'));
+        $result = $links->issue($lead, $locale, $request->boolean('send_email', true));
 
         $message = $result['url']
             ? __('afd.messages.guide_ready', [], $locale).($result['emailed'] ? ' '.__('afd.messages.guide_emailed', [], $locale) : '')

@@ -51,7 +51,7 @@ built-in content (`frontend/public/content`, written by `php artisan content:sna
 2. Create a TiDB Cloud Starter cluster (MySQL-compatible) and connect it to the
    project with its Vercel integration, framework "General". It adds `TIDB_HOST`, `TIDB_PORT`, `TIDB_USER`, `TIDB_PASSWORD`, `TIDB_DATABASE`.
 3. **Settings → Environment Variables**, Production: `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first administrator, and
-   `APP_URL` once the site has its own domain. Optional: `MAIL_*`, `LEADS_NOTIFY_EMAILS`, `APP_KEY`.
+   `APP_URL` once the site has its own domain. Optional: `MAIL_*`, `LEADS_NOTIFY_EMAILS`, `APP_KEY`. With a Gmail account: `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`, the address as `MAIL_USERNAME` and `MAIL_FROM_ADDRESS`, an app password as `MAIL_PASSWORD`. Until `MAIL_HOST` is set, no guide e-mail is sent and the form does not announce one.
 4. Redeploy. The first request creates the tables, the starter content and the administrator (about a minute; other visitors see the built-in content meanwhile).
 
 Checking the installation: open `/api/v1/site` on the site.

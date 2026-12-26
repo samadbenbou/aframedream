@@ -30,7 +30,7 @@ export default function HomePage() {
     telephone: site.contact.phone,
     address: { '@type': 'PostalAddress', streetAddress: 'Gueliz', addressLocality: 'Marrakech', postalCode: '40000', addressCountry: 'MA' },
     areaServed: 'MA',
-    sameAs: [site.social.instagram, site.social.youtube, site.social.facebook, site.social.tiktok].filter(Boolean),
+    sameAs: [site.social.instagram, site.social.youtube, site.social.facebook, site.social.tiktok, site.social.linkedin].filter(Boolean),
     url: typeof window !== 'undefined' ? window.location.origin : undefined,
   };
 

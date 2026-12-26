@@ -208,7 +208,7 @@
       "steps": "Sus seis pasos"
     },
     "submit": "Recibir la guía",
-    "emailMeLink": "Enviarme también el enlace por correo",
+    "emailMeLink": "También le enviamos el enlace por correo electrónico.",
     "note": "La guía es un documento informativo. No constituye una oferta ni un asesoramiento financiero; no se garantiza ninguna rentabilidad.",
     "successTitle": "Gracias — su guía está lista.",
     "successBody": "Su enlace de descarga es personal y temporal.",
@@ -307,6 +307,13 @@
     "unavailable": "La política de privacidad no está disponible temporalmente. Contáctenos para recibirla."
   },
   "investment": {
+    "stages": {
+      "cost": "Coste estimado",
+      "time": "Plazo estimado",
+      "total": "Total estimado para una cabaña",
+      "costRange": "{{range}} MAD",
+      "weeksRange": "{{range}} semanas"
+    },
     "seoTitle": "Invertir en refugios A-Frame en Marruecos",
     "seoDescription": "Casas A-Frame de madera para alojamiento turístico en la naturaleza entre Marrakech y Esauira (RN8).",
     "hero": {

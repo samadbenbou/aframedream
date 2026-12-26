@@ -43,7 +43,6 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
       phone: z.string().trim().min(1, req).regex(PHONE, t('forms.errors.phone')),
       country: z.string().min(1, req),
-      send_email: z.boolean().optional(),
       consent: z.boolean().refine((v) => v === true, t('forms.errors.consent')),
       website: z.string().optional(),
     });
@@ -52,14 +51,14 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
 
   const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { full_name: '', email: '', phone: '', country: '', send_email: true, consent: false, website: '' },
+    defaultValues: { full_name: '', email: '', phone: '', country: '', consent: false, website: '' },
   });
 
   const onSubmit = handleSubmit(async (v) => {
     setFormError(null);
     const payload: GuideRequestPayload = {
       full_name: v.full_name, email: v.email, phone: v.phone, country: v.country, locale,
-      consent: v.consent, privacy_version: site.forms.privacy_version, send_email: !!v.send_email,
+      consent: v.consent, privacy_version: site.forms.privacy_version, send_email: true,
       page_url: window.location.href.slice(0, 480), utm: getUtm(), code: getCode() || undefined, website: v.website ?? '',
     };
     try {
@@ -131,10 +130,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
         </SelectField>
       </div>
       <div className="mt-7 space-y-4">
-        <div className="flex items-start gap-3">
-          <input id={id('send')} type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-glow" {...register('send_email')} />
-          <label htmlFor={id('send')} className="text-[15px] text-mist/90">{t('guide.emailMeLink')}</label>
-        </div>
+        {site.forms.guide_by_email && <p className="text-[15px] text-mist/90">{t('guide.emailMeLink')}</p>}
         <ConsentField id={id('consent')} error={errors.consent?.message} {...register('consent')} />
       </div>
       {formError && <p className="mt-6 border-s-2 border-[#ffb4a2] ps-3 text-[15px] text-[#ffb4a2]" role="alert">{formError}</p>}

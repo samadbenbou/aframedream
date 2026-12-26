@@ -6,6 +6,7 @@ use App\Mail\GuideLinkMail;
 use App\Models\GuideDownload;
 use App\Models\InvestmentGuide;
 use App\Models\Lead;
+use App\Support\MailStatus;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Throwable;
@@ -37,7 +38,7 @@ class GuideLinkService
         $url = route('guide.download', ['token' => $token]);
 
         $emailed = false;
-        if ($sendEmail) {
+        if ($sendEmail && MailStatus::canSend()) {
             try {
                 Mail::to($lead->email, $lead->full_name)->send((new GuideLinkMail($lead, $download, $url))->locale($locale));
                 $download->forceFill(['emailed' => true])->save();
