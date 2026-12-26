@@ -119,7 +119,7 @@ def shell(s, M):
                 lining.add(foot_in + u * t + Vector((0, ya, 0)) - n * o * 0, (0, yb - ya, 0), u * 0.137, n * 0.02)
             t += 0.14
         for yy in (y0 - fo - 0.045, y1 + ro):
-            fascia.add(base + Vector((0, yy, 0)) - n * 0.27, u * (slope + eave - 0.0), (0, 0.045, 0), n * 0.30)
+            fascia.add(base + Vector((0, yy + 0.002 * sg, 0)) - n * 0.27, u * (slope + eave - 0.0), (0, 0.045, 0), n * 0.30)
     skin.box((0, (ro - fo) / 2, s.ridge + 0.03), (0.3, s.size + fo + ro + 0.06, 0.05), 1)
     n_f = max(5, round(s.size / 1.35) + 1)
     bw, bd = 0.10, 0.2
@@ -127,8 +127,9 @@ def shell(s, M):
         y = y0 + 0.12 + (s.size - 0.42) * i / (n_f - 1)
         for sg in (1, -1):
             u, n = up(sg), nrm(sg)
-            p = Vector((sg * s.inner, y, 0)) - n * bd / 2
-            q = Vector((0, y, s.inner * s.tan)) - n * bd / 2 - u * 0.02
+            yy = y + 0.002 * sg      # the two rafters cross at the ridge: faces in one plane would render black
+            p = Vector((sg * s.inner, yy, 0)) - n * bd / 2
+            q = Vector((0, yy, s.inner * s.tan)) - n * bd / 2 - u * 0.02
             beams.between(p - u * 0.12, q, bd, bw)
         zc = s.inner * s.tan - 0.95 - 0.04 * s.size
         if zc > s.mezz + 1.95 or y < s.edge - 0.3:

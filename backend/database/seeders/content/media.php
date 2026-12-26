@@ -270,10 +270,28 @@ return [
             'file' => 'build-stage-6-ready.webp', 'folder' => 'investment', 'category' => 'exterior',
             'alt' => ['fr' => 'Cabane A-Frame terminée, avec jardin et piscine', 'ar' => 'كوخ A-Frame مكتمل مع حديقة ومسبح', 'en' => 'Finished A-frame cabin with garden and pool', 'es' => 'Cabaña A-Frame terminada, con jardín y piscina'],
         ],
+
+        // The whole site: 3D images of the concept, made with tools/cabin-tour/estate.py
+        'estate_overview' => [
+            'file' => 'estate-overview.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Vue de drone en 3D : quatre cabanes, le restaurant, le café et la clôture au bord de la RN8', 'ar' => 'منظر جوي ثلاثي الأبعاد: أربعة أكواخ ومطعم ومقهى وسياج بجانب الطريق الوطنية رقم 8', 'en' => '3D drone view: four cabins, the restaurant, the café and the fence beside the RN8', 'es' => 'Vista de dron en 3D: cuatro cabañas, el restaurante, la cafetería y la valla junto a la RN8'],
+        ],
+        'estate_cabins' => [
+            'file' => 'estate-cabins.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Image 3D : cabanes avec piscine et promeneurs sur les allées', 'ar' => 'صورة ثلاثية الأبعاد: أكواخ بمسابحها ونزلاء يمشون في الممرات', 'en' => '3D image: cabins with pools and guests on the footpaths', 'es' => 'Imagen 3D: cabañas con piscina y huéspedes en los senderos'],
+        ],
+        'estate_entrance' => [
+            'file' => 'estate-entrance.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Image 3D : portail en bois sur la RN8, restaurant et parking', 'ar' => 'صورة ثلاثية الأبعاد: بوابة خشبية على الطريق الوطنية رقم 8 ومطعم وموقف سيارات', 'en' => '3D image: timber gate on the RN8, restaurant and car park', 'es' => 'Imagen 3D: portón de madera en la RN8, restaurante y aparcamiento'],
+        ],
+        'estate_above' => [
+            'file' => 'estate-above.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Plan du domaine en 3D vu d’en haut : allées, panneaux solaires et château d’eau en bois', 'ar' => 'مخطط الموقع ثلاثي الأبعاد من الأعلى: الممرات والألواح الشمسية وخزان الماء الخشبي', 'en' => '3D plan of the site from above: footpaths, solar panels and wooden water tower', 'es' => 'Plano 3D del terreno desde arriba: senderos, paneles solares y torre de agua de madera'],
+        ],
     ],
 
     // collection group => file keys, in the order of its items (only filled while an item has no image)
-    'collections' => ['build_stages' => ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6']],
+    'collections' => ['build_stages' => ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'], 'estate_views' => ['estate_overview', 'estate_cabins', 'estate_entrance', 'estate_above']],
 
     // page => section => file key (only filled while the section's image is empty)
     'sections' => [

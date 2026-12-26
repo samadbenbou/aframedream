@@ -72,6 +72,35 @@ return [
         ],
     ],
 
+    'estate' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'The site from above',
+                'title' => 'What the finished site could look like.',
+                'subtitle' => 'Fly over the site with us: the cabins and their pools, the footpaths, the restaurant, the café and the parking.',
+                'note' => '3D images and video of our concept. No plot has been chosen yet: the number of cabins and the layout will depend on the land and the permits.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Le domaine vu du ciel',
+                'title' => 'À quoi le domaine pourrait ressembler.',
+                'subtitle' => 'Survolez le domaine avec nous : les cabanes et leurs piscines, les allées, le restaurant, le café et le parking.',
+                'note' => 'Images et vidéo 3D de notre concept. Aucun terrain n’est encore choisi : le nombre de cabanes et le plan dépendront du terrain et des autorisations.',
+            ],
+            'ar' => [
+                'eyebrow' => 'الموقع من الأعلى',
+                'title' => 'هكذا يمكن أن يبدو الموقع بعد اكتماله.',
+                'subtitle' => 'حلّق معنا فوق الموقع: الأكواخ ومسابحها، والممرات، والمطعم، والمقهى، وموقف السيارات.',
+                'note' => 'صور وفيديو ثلاثية الأبعاد لفكرتنا. لم تُختر أي قطعة أرض بعد: سيعتمد عدد الأكواخ والتصميم على الأرض والتراخيص.',
+            ],
+            'es' => [
+                'eyebrow' => 'El terreno desde el aire',
+                'title' => 'Así podría ser el conjunto terminado.',
+                'subtitle' => 'Sobrevuele el terreno con nosotros: las cabañas y sus piscinas, los senderos, el restaurante, la cafetería y el aparcamiento.',
+                'note' => 'Imágenes y vídeo 3D de nuestro concepto. Todavía no se ha elegido ningún terreno: el número de cabañas y la distribución dependerán del terreno y de los permisos.',
+            ],
+        ],
+    ],
+
     'who' => [
         'data' => ['image' => null],
         'content' => [

@@ -29,3 +29,17 @@ python stages.py --out ../../backend/database/seeders/assets/media
 ```
 
 When there are photos of a real site, replace the pictures in **Admin → Content → Collections → Construction stages**.
+
+## The whole site from a drone (investment page)
+
+`estate.py` builds four cabins with their pools on fenced land beside the RN8: footpaths and guests, restaurant, café, wooden water tower,
+ground-mounted solar panels, car park. It makes four pictures and a 12-second flight.
+
+```
+python estate.py --out ../../backend/database/seeders/assets/media             # estate-overview, -above, -cabins, -entrance (about 20 min)
+python estate.py --flight 0:288 --width 1280 --samples 8 --out out/flight      # 288 pictures, 2 to 3 hours
+python estate.py --out out/flight --encode ../../frontend/public/media/film    # estate-1280.mp4, estate-640.mp4, estate-poster.webp
+```
+
+It is a concept: no plot has been chosen. The page says so, and it must keep saying so until there is one.
+After changing the four pictures, run `php artisan content:snapshot`; on a site that already has them, replace them in /admin.

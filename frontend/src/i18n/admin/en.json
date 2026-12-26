@@ -731,6 +731,7 @@
       "stats": "Company figures",
       "investment_facts": "Investment: key figures",
       "build_stages": "Construction stages",
+      "estate_views": "Investment: the site from above",
       "project_land": "Investment: where to build",
       "investor_abroad": "Investing from abroad"
     },
@@ -751,6 +752,7 @@
       "stats": "Verified company figures only.",
       "investment_facts": "Figures at the top of the investment page and in the guide. The title is the figure.",
       "build_stages": "Pictures and texts of the construction, on the investment page and in the guide.",
+      "estate_views": "3D pictures of the whole site, on the investment page.",
       "project_land": "Areas and land rules, on the investment page and in the guide.",
       "investor_abroad": "What foreign investors must know first."
     }
@@ -805,6 +807,7 @@
       "model": "Rental investment model",
       "brief": "Key figures",
       "build": "Construction stages",
+      "estate": "The site from above",
       "land": "Where we want to build",
       "abroad": "Investing from abroad"
     }
