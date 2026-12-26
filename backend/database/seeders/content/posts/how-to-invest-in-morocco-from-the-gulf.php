@@ -73,7 +73,11 @@ Un partenaire sérieux répond à ces questions sans se presser.
 
 ## Notre projet
 
-A-FRAME DREAM conçoit des cabanes en bois destinées à la location touristique, entre Marrakech et Essaouira. Découvrez [notre page investissement](/fr/investissement), demandez [le guide](/fr/guide-investissement) ou [prenez rendez-vous](/fr/rendez-vous) par visioconférence.
+A-FRAME DREAM conçoit des cabanes en bois destinées à la location touristique, entre Marrakech et Essaouira.
+
+Dans ce projet, chaque investisseur reçoit **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.
+
+Découvrez [notre page investissement](/fr/investissement), demandez [le guide](/fr/guide-investissement) ou [prenez rendez-vous](/fr/rendez-vous) par visioconférence.
 
 *Cet article informe. Il ne remplace pas l’avis d’un avocat, d’un notaire ou d’un conseiller fiscal. Sources : [Avocatlib](https://avocatlib.ma/en/legal-guides/investissement-etranger-au-maroc-procedure-legale-mtz88334), [Village de la justice](https://www.village-justice.com/articles/les-investissements-etrangers-maroc-cadre-garantie-des-transferts-dispositif,59449.html), [Wego](https://rahhal.wego.com/blog/%D9%81%D9%8A%D8%B2%D8%A7-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D9%88%D9%91%D8%AF-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D9%87%D8%B0%D9%87-%D8%A7%D9%84/).*
 MD,
@@ -121,7 +125,11 @@ MD,
 
 ## مشروعنا
 
-تصمم A-FRAME DREAM أكواخًا خشبية مخصصة للإيجار السياحي بين مراكش والصويرة. اكتشفوا [صفحة الاستثمار](/ar/investment)، أو اطلبوا [دليل الاستثمار](/ar/investment-guide)، أو [احجزوا موعدًا](/ar/booking) عبر الفيديو.
+تصمم A-FRAME DREAM أكواخًا خشبية مخصصة للإيجار السياحي بين مراكش والصويرة.
+
+في هذا المشروع، يحصل كل مستثمر على **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.
+
+اكتشفوا [صفحة الاستثمار](/ar/investment)، أو اطلبوا [دليل الاستثمار](/ar/investment-guide)، أو [احجزوا موعدًا](/ar/booking) عبر الفيديو.
 
 *هذا المقال للإخبار فقط ولا يعوض رأي محامٍ أو موثق أو مستشار ضريبي. المصادر: [Avocatlib](https://avocatlib.ma/en/legal-guides/investissement-etranger-au-maroc-procedure-legale-mtz88334)، [Village de la justice](https://www.village-justice.com/articles/les-investissements-etrangers-maroc-cadre-garantie-des-transferts-dispositif,59449.html)، [Wego](https://rahhal.wego.com/blog/%D9%81%D9%8A%D8%B2%D8%A7-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D9%88%D9%91%D8%AF-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D9%87%D8%B0%D9%87-%D8%A7%D9%84/).*
 MD,
@@ -169,7 +177,11 @@ A serious partner answers these questions and gives you time to think.
 
 ## Our project
 
-A-FRAME DREAM designs wooden cabins for holiday rental between Marrakech and Essaouira. See [our investment page](/en/investment), request [the guide](/en/investment-guide) or [book a video call](/en/booking).
+A-FRAME DREAM designs wooden cabins for holiday rental between Marrakech and Essaouira.
+
+In this project, each investor receives **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.
+
+See [our investment page](/en/investment), request [the guide](/en/investment-guide) or [book a video call](/en/booking).
 
 *This article is for information and does not replace advice from a lawyer, a notary or a tax adviser. Sources: [Avocatlib](https://avocatlib.ma/en/legal-guides/investissement-etranger-au-maroc-procedure-legale-mtz88334), [Village de la justice](https://www.village-justice.com/articles/les-investissements-etrangers-maroc-cadre-garantie-des-transferts-dispositif,59449.html) (in French), [Wego](https://rahhal.wego.com/blog/%D9%81%D9%8A%D8%B2%D8%A7-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D9%88%D9%91%D8%AF-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D9%87%D8%B0%D9%87-%D8%A7%D9%84/) (in Arabic).*
 MD,
@@ -217,7 +229,11 @@ Un socio serio responde a estas preguntas y le da tiempo para pensarlo.
 
 ## Nuestro proyecto
 
-A-FRAME DREAM diseña cabañas de madera para el alquiler turístico entre Marrakech y Esauira. Consulte [nuestra página de inversión](/es/inversion), solicite [la guía](/es/guia-de-inversion) o [reserve una videollamada](/es/reservar-cita).
+A-FRAME DREAM diseña cabañas de madera para el alquiler turístico entre Marrakech y Esauira.
+
+En este proyecto, cada inversor recibe el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.
+
+Consulte [nuestra página de inversión](/es/inversion), solicite [la guía](/es/guia-de-inversion) o [reserve una videollamada](/es/reservar-cita).
 
 *Este artículo es informativo y no sustituye el consejo de un abogado, un notario o un asesor fiscal. Fuentes: [Avocatlib](https://avocatlib.ma/en/legal-guides/investissement-etranger-au-maroc-procedure-legale-mtz88334) (en inglés), [Village de la justice](https://www.village-justice.com/articles/les-investissements-etrangers-maroc-cadre-garantie-des-transferts-dispositif,59449.html) (en francés), [Wego](https://rahhal.wego.com/blog/%D9%81%D9%8A%D8%B2%D8%A7-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D9%88%D9%91%D8%AF-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D9%87%D8%B0%D9%87-%D8%A7%D9%84/) (en árabe).*
 MD,
