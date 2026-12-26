@@ -22,6 +22,16 @@ const NAV: Array<{ key: PageKey; label: string }> = [
   { key: 'contact', label: 'nav.contact' },
 ];
 
+/** Both offers stay visible at every width: the short label is used on phones and where the full menu needs the room. */
+function HeaderButton({ to, className, label, short }: { to: string; className: string; label: string; short: string }) {
+  return (
+    <Link to={to} aria-label={label} className={clsx(className, 'min-h-10 whitespace-nowrap px-3 py-1.5 text-[13px] sm:px-4 md:px-5 md:py-2 md:text-[15px] xl:px-4 min-[90rem]:px-5')}>
+      <span className="md:hidden xl:inline min-[90rem]:hidden">{short}</span>
+      <span className="hidden md:inline xl:hidden min-[90rem]:inline">{label}</span>
+    </Link>
+  );
+}
+
 export function Header() {
   const { t } = useTranslation('site');
   const { site } = useSite();
@@ -31,23 +41,28 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
 
+  // Hide while the page scrolls down, show again as soon as it scrolls up. Distance is counted from the last change
+  // of direction, so a slow scroll works like a fast one and a trembling finger changes nothing.
   useEffect(() => {
+    // Phones let the page bounce past its ends: that is not a scroll.
+    const position = () => Math.min(Math.max(window.scrollY, 0), document.documentElement.scrollHeight - window.innerHeight);
+    let last = position();
+    let turn = last;
+    let down = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      // Hide on fast downward scroll deep in the page, reveal on scroll up.
-      setHidden(y > 640 && y > lastY.current + 4 && !menuOpen);
-      if (y < lastY.current - 4 || y < 640) setHidden(false);
-      lastY.current = y;
+      const y = position();
+      if (y !== last && y > last !== down) { down = y > last; turn = last; }
+      last = y;
+      if (y < 80 || menuOpen || servicesOpen) setHidden(false);
+      else if (Math.abs(y - turn) > 12) setHidden(down);
     };
-    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
+  }, [menuOpen, servicesOpen]);
 
-  useEffect(() => { setMenuOpen(false); setServicesOpen(false); }, [location.pathname]);
+  useEffect(() => { setMenuOpen(false); setServicesOpen(false); setHidden(false); }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -61,16 +76,17 @@ export function Header() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-glow focus:px-4 focus:py-2 focus:text-ink">{t('nav.skip')}</a>
       <header
+        onFocus={() => setHidden(false)}
         className={clsx(
-          'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5',
-          hidden && !reduce ? '-translate-y-[110%]' : 'translate-y-0',
+          'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-300 ease-out motion-reduce:transition-none sm:px-5',
+          hidden ? '-translate-y-[110%]' : 'translate-y-0',
         )}
       >
-        <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 ps-6 pe-3">
+        <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-3 ps-4 pe-2 sm:gap-6 sm:ps-6 sm:pe-3">
           {/* The frosted layer is a sibling of the menu, not its parent: a blur nested in a blur would not see the page. */}
           <span className={clsx('absolute inset-0 -z-10 rounded-full', menuOpen ? 'border border-white/18' : 'glass-blur')} aria-hidden="true" />
           <Link to={path('home')} className="shrink-0" aria-label="A-FRAME DREAM — Home">
-            <Logo variant="white" className="h-9 lg:h-10" />
+            <Logo variant="white" className="h-7 min-[25rem]:h-8 sm:h-9 lg:h-10" />
           </Link>
 
           <nav aria-label={t('nav.main')} className="hidden items-center gap-1 whitespace-nowrap xl:flex">
@@ -125,10 +141,10 @@ export function Header() {
             )}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <div className="hidden sm:block"><LanguageSwitcher /></div>
-            <Link to={path('quote')} className="btn-outline hidden whitespace-nowrap px-5 py-2 lg:inline-flex xl:hidden min-[1440px]:inline-flex">{t('cta.requestQuote')}</Link>
-            <Link to={path('investment')} className="btn-primary hidden whitespace-nowrap px-5 py-2 md:inline-flex">{t('cta.investWithUs')}</Link>
+            <HeaderButton to={path('quote')} className="btn-outline" label={t('cta.requestQuote')} short={t('cta.quoteShort')} />
+            <HeaderButton to={path('investment')} className="btn-primary" label={t('cta.investWithUs')} short={t('cta.investShort')} />
             <button type="button" className="inline-flex h-11 w-11 items-center justify-center text-mist xl:hidden" onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t('nav.close') : t('nav.menu')}>
               {menuOpen ? <X className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" /> : <Menu className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />}

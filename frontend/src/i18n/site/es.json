@@ -16,6 +16,8 @@
     "toggleServices": "Mostrar los servicios"
   },
   "cta": {
+    "quoteShort": "Cotizar",
+    "investShort": "Invertir",
     "requestQuote": "Solicitar presupuesto",
     "investWithUs": "Invierta con nosotros",
     "callUs": "Llámenos",
