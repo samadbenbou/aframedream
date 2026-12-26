@@ -41,23 +41,28 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
 
+  // Hide while the page scrolls down, show again as soon as it scrolls up. Distance is counted from the last change
+  // of direction, so a slow scroll works like a fast one and a trembling finger changes nothing.
   useEffect(() => {
+    // Phones let the page bounce past its ends: that is not a scroll.
+    const position = () => Math.min(Math.max(window.scrollY, 0), document.documentElement.scrollHeight - window.innerHeight);
+    let last = position();
+    let turn = last;
+    let down = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      // Hide on fast downward scroll deep in the page, reveal on scroll up.
-      setHidden(y > 640 && y > lastY.current + 4 && !menuOpen);
-      if (y < lastY.current - 4 || y < 640) setHidden(false);
-      lastY.current = y;
+      const y = position();
+      if (y !== last && y > last !== down) { down = y > last; turn = last; }
+      last = y;
+      if (y < 80 || menuOpen || servicesOpen) setHidden(false);
+      else if (Math.abs(y - turn) > 12) setHidden(down);
     };
-    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
+  }, [menuOpen, servicesOpen]);
 
-  useEffect(() => { setMenuOpen(false); setServicesOpen(false); }, [location.pathname]);
+  useEffect(() => { setMenuOpen(false); setServicesOpen(false); setHidden(false); }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -71,9 +76,10 @@ export function Header() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-glow focus:px-4 focus:py-2 focus:text-ink">{t('nav.skip')}</a>
       <header
+        onFocus={() => setHidden(false)}
         className={clsx(
-          'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5',
-          hidden && !reduce ? '-translate-y-[110%]' : 'translate-y-0',
+          'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-300 ease-out motion-reduce:transition-none sm:px-5',
+          hidden ? '-translate-y-[110%]' : 'translate-y-0',
         )}
       >
         <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-3 ps-4 pe-2 sm:gap-6 sm:ps-6 sm:pe-3">
