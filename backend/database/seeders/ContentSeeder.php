@@ -104,8 +104,9 @@ class ContentSeeder extends Seeder
         }
         $data = require self::DIR.'/faqs.php';
 
-        foreach (['general', 'investment'] as $context) {
-            foreach ($data[$context] as $order => $faq) {
+        $sets = ['general' => $data['general'], 'investment' => $data['investment']] + require self::DIR.'/regional_faqs.php';
+        foreach ($sets as $context => $faqs) {
+            foreach ($faqs as $order => $faq) {
                 $this->faq($faq, $context, null, $order);
             }
         }

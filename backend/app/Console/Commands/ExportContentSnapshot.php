@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Http\Controllers\Web\SitemapController;
 use App\Http\Controllers\Web\SpaController;
-use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Support\Cms\CmsCache;
 use App\Support\Cms\SeoResolver;
@@ -151,7 +150,7 @@ class ExportContentSnapshot extends Command
         foreach (array_keys(config('cms.pages')) as $page) {
             $list[] = "pages/$page";
         }
-        foreach (array_diff(Faq::CONTEXTS, ['service']) as $context) {
+        foreach (['general', 'investment'] as $context) {
             $list[] = "faqs?context=$context";
         }
         foreach (GalleryItem::query()->distinct()->orderBy('collection')->pluck('collection') as $collection) {

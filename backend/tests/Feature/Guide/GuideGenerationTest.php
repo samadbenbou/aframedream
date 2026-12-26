@@ -3,8 +3,12 @@
 namespace Tests\Feature\Guide;
 
 use App\Http\Controllers\Api\Admin\InvestmentGuideController;
+use App\Models\Faq;
 use App\Models\InvestmentGuide;
 use App\Models\User;
+use App\Services\Pdf\InvestmentGuideBuilder;
+use App\Support\InvestorRegion;
+use App\Support\Locales;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +39,57 @@ class GuideGenerationTest extends TestCase
         $this->assertSame(1, InvestmentGuide::where('locale', 'fr')->count());
         $this->assertSame('2027.01', InvestmentGuide::where('locale', 'fr')->first()->version);
         Storage::disk('local')->assertMissing($first->file_path);
+    }
+
+    public function test_the_country_of_the_investor_decides_which_guide_is_downloaded(): void
+    {
+        Storage::fake('local');
+        $faq = fn (string $context, string $question) => Faq::create([
+            'context' => $context, 'question' => ['en' => $question], 'answer' => ['en' => 'Answer.'], 'status' => 'published', 'published_locales' => ['en'],
+        ]);
+        $faq('investment', 'For everyone?');
+        $faq('investment_gulf', 'From the Gulf?');
+        $faq('investment_europe', 'From Europe?');
+        $builder = app(InvestmentGuideBuilder::class);
+        $this->assertSame(['From the Gulf?'], array_column($builder->content('en', 'gulf')['regional'], 'q'));
+        $this->assertSame([], $builder->content('en')['regional']);
+
+        $guide = $builder->generate('en', '2026.12');
+        $download = function (string $country) {
+            $url = $this->postJson('/api/v1/investment-guide/request', [
+                'full_name' => 'Test', 'email' => strtolower($country).'@example.com', 'phone' => '+212600000000', 'country' => $country, 'locale' => 'en', 'consent' => true, 'privacy_version' => '1',
+            ])->assertCreated()->json('data.download_url');
+
+            return $this->get($url)->assertOk()->headers->get('Content-Disposition');
+        };
+        $this->assertStringContainsString('EN_Gulf_', $download('SA'));
+        $this->assertStringContainsString('EN_Europe_', $download('DE'));
+        $this->assertStringContainsString('Guide_EN_v', $download('JP'));
+
+        $regional = str_replace('.pdf', '-gulf.pdf', $guide->file_path);
+        Storage::disk('local')->assertExists($regional);
+        $builder->generate('en', '2027.01');
+        Storage::disk('local')->assertMissing($regional);
+
+        // A PDF uploaded by the team is the same for everyone
+        $guide->fresh()->update(['original_name' => 'our-guide.pdf']);
+        $this->assertStringContainsString('Guide_EN_v', $download('AE'));
+    }
+
+    public function test_every_region_has_its_questions_in_every_language(): void
+    {
+        $sets = require database_path('seeders/content/regional_faqs.php');
+        $this->assertSame(array_map(InvestorRegion::faqContext(...), InvestorRegion::ALL), array_keys($sets));
+        foreach ($sets as $context => $faqs) {
+            $this->assertContains($context, Faq::CONTEXTS);
+            $this->assertCount(6, $faqs);
+            foreach ($faqs as $faq) {
+                foreach (Locales::ALL as $l) {
+                    $this->assertNotEmpty($faq['question'][$l]);
+                    $this->assertNotEmpty($faq['answer'][$l]);
+                }
+            }
+        }
     }
 
     /** Admin action (route to be registered by the coordinator: POST /admin/investment-guides/generate). */

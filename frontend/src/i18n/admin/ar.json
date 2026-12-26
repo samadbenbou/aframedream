@@ -1265,6 +1265,10 @@
     "faq_context": {
       "general": "عام",
       "investment": "الاستثمار",
+      "investment_gulf": "الدليل: مستثمرو الخليج",
+      "investment_europe": "الدليل: مستثمرو أوروبا",
+      "investment_america": "الدليل: مستثمرو أمريكا وكندا",
+      "investment_morocco": "الدليل: مستثمرو المغرب",
       "service": "صفحة خدمة"
     },
     "gallery_category": {

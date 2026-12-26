@@ -7,14 +7,16 @@ use App\Models\Faq;
 use App\Models\InvestmentGuide;
 use App\Models\PageSection;
 use App\Support\Cms\ContactDetails;
+use App\Support\InvestorRegion;
 use App\Support\Locales;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 /**
  * Builds the short, illustrated A4 Investment Guide from CMS content (investment page sections, collections and first questions) in one
  * language, and registers it as the active guide for that language. It repeats what the page says and adds nothing:
- * no return is promised.
+ * no return is promised. The guide of a region adds the questions of investors who live there.
  */
 class InvestmentGuideBuilder
 {
@@ -22,7 +24,7 @@ class InvestmentGuideBuilder
 
     private ?array $icons = null;
 
-    public function content(string $l): array
+    public function content(string $l, ?string $region = null): array
     {
         $sections = PageSection::query()->where('page', 'investment')->where('is_active', true)->get()
             ->mapWithKeys(fn (PageSection $s) => [$s->key => ['content' => (array) ($s->tr('content', $l, true) ?? []), 'data' => $s->data ?? []]])->all();
@@ -33,7 +35,7 @@ class InvestmentGuideBuilder
             ->filter(fn ($i) => $i['title'] || $i['body'] || ($i['data']['value'] ?? null) !== null)->values()->all();
 
         // The first questions only: the page has them all
-        $faqs = Faq::query()->where('context', 'investment')->publishedIn($l)->orderBy('sort_order')->orderBy('id')->limit(6)->get()
+        $questions = fn (string $context) => Faq::query()->where('context', $context)->publishedIn($l)->orderBy('sort_order')->orderBy('id')->limit(6)->get()
             ->map(fn (Faq $f) => ['q' => $f->tr('question', $l), 'a' => $f->tr('answer', $l)])
             ->filter(fn ($f) => $f['q'] && $f['a'])->values()->all();
 
@@ -44,15 +46,17 @@ class InvestmentGuideBuilder
             'land' => $collection('project_land'),
             'abroad' => $collection('investor_abroad'),
             'steps' => $collection('investment_steps'),
-            'faqs' => $faqs,
+            'faqs' => $questions('investment'),
+            'regional' => $region ? $questions(InvestorRegion::faqContext($region)) : [],
             'contact' => ContactDetails::for($l),
         ];
     }
 
-    /** Render the PDF bytes for a locale. */
-    public function render(string $l, string $version): string
+    /** Render the PDF bytes for a locale, and for a region when its questions are filled in. */
+    public function render(string $l, string $version, ?string $region = null): string
     {
-        $data = $this->content($l);
+        $data = $this->content($l, $region);
+        $data['region'] = $data['regional'] ? $region : null;
         $last = end($data['stages']);
         $data['cover'] = $this->picture($last['data']['image'] ?? null, 900);
         $data['stages'] = array_map(fn ($stage) => $stage + [
@@ -121,9 +125,37 @@ class InvestmentGuideBuilder
             if ($old && $old !== $path) {
                 Storage::disk('local')->delete($old);
             }
+            if ($old) {
+                Storage::disk('local')->delete(array_map(fn (string $region) => $this->regionalPath($old, $region), InvestorRegion::ALL));
+            }
 
             return $guide;
         });
+    }
+
+    /** Path of the guide for a region, made at the first request and kept until the guide changes. Uploaded guides are the same for everyone. */
+    public function pathFor(InvestmentGuide $guide, ?string $region): string
+    {
+        if (! $region || ! str_ends_with((string) $guide->original_name, self::GENERATED_SUFFIX)) {
+            return $guide->file_path;
+        }
+        $path = $this->regionalPath($guide->file_path, $region);
+        try {
+            if (! Storage::disk('local')->exists($path)) {
+                Storage::disk('local')->put($path, $this->render($guide->locale, (string) $guide->version, $region));
+            }
+
+            return $path;
+        } catch (Throwable $e) {
+            report($e); // the general guide is better than no guide
+
+            return $guide->file_path;
+        }
+    }
+
+    private function regionalPath(string $path, string $region): string
+    {
+        return substr($path, 0, -4).'-'.$region.'.pdf';
     }
 
     /** "35 000 – 55 000 MAD" or "2 – 3 weeks", from the numbers of a construction stage; null when they are not filled in. */

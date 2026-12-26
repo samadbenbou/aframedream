@@ -36,6 +36,9 @@
     .answer, .answer p { font-size: 9pt; line-height: 1.4; color: #4a4741; margin: 0; }
     td.small { padding: 2.2mm 4mm; }
     td.small .text { font-size: 8.5pt; line-height: 1.35; }
+    td.region { padding: 1.8mm 3.5mm; }
+    td.region .name { font-size: 10pt; line-height: 1.3; }
+    td.region .text { font-size: {{ $rtl ? '9.3pt' : '8.3pt' }}; line-height: {{ $rtl ? '1.4' : '1.3' }}; }
     .note { font-size: 7.5pt; color: #716B63; }
     .disclaimer { background-color: #EFE9DE; padding: 4.5mm 5mm; font-size: 8pt; color: #302E2A; line-height: 1.5; }
     .contact td { padding: 1.1mm 0; font-size: 9.5pt; line-height: 1.35; border-bottom: 0.2mm solid #D8CDBA; }
@@ -73,6 +76,7 @@
     <div style="font-size: 27pt; line-height: 1.2; color: #F7F5F0; font-weight: bold; margin-top: 4mm;">{{ $hero['title'] ?? $t('title') }}</div>
     <div style="border-bottom: 0.4mm solid #B0AE8F; width: 30mm; margin-top: 8mm;"></div>
     <div style="font-size: 11pt; color: #D8CDBA; margin-top: 6mm;">{{ $t('location_line') }}</div>
+    @if($region)<div style="font-size: 11pt; color: #F7F5F0; font-weight: bold; margin-top: 3mm;">{{ $t('regions.'.$region.'.cover') }}</div>@endif
 </div>
 <div style="position: fixed; {{ $start }}: 22mm; bottom: 16mm; width: 166mm; font-size: 9pt; color: #B0AE8F;">
     {{ $contact['website'] }} · {{ $contact['email'] }} · <span class="ltr">{{ $contact['phone'] }}</span>
@@ -157,10 +161,24 @@
 
 {{-- ============ FROM ABROAD + STEPS ============ --}}
 @php $far = $s('abroad'); $process = $s('process'); @endphp
-@if(count($abroad) || count($steps))
+@if(count($regional) || count($abroad) || count($steps))
     {!! $pagebreak !!}
 @endif
-@if(count($abroad))
+@if(count($regional))
+    <div class="title">{{ $t('regions.'.$region.'.title') }}</div>
+    <div class="rule"></div>
+    <table class="grid" width="100%">
+        @foreach(array_chunk($regional, 2) as $row)
+            <tr>
+                @foreach($row as $faq)
+                    <td class="card region"><div class="name">{{ $faq['q'] }}</div><div class="text">{!! $md($faq['a']) !!}</div></td>
+                @endforeach
+                @if(count($row) === 1)<td style="width: 50%;"></td>@endif
+            </tr>
+        @endforeach
+    </table>
+    <div class="note" style="margin: 0 2.5mm 4mm;">{{ $t('regional_note') }}</div>
+@elseif(count($abroad))
     <div class="title">{{ $far['title'] ?? '' }}</div>
     <div class="rule"></div>
     <table class="grid" width="100%">

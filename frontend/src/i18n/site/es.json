@@ -200,6 +200,7 @@
     "code": "Código de descuento o de recomendación"
   },
   "guide": {
+    "countryHint": "Su guía responde a las preguntas de los inversores de este país.",
     "eyebrow": "Guía de inversión",
     "modalTitle": "Recibir la guía de inversión",
     "intro": "Complete el formulario para descargar la guía de inmediato. Es informativa y no constituye una oferta.",

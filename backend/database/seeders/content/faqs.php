@@ -33,7 +33,7 @@ return [
 
     'investment' => [
         $q(
-            ['en' => 'Can I invest from the Gulf without living in Morocco?', 'fr' => 'Puis-je investir depuis le Golfe sans vivre au Maroc ?', 'ar' => 'هل يمكنني الاستثمار من الخليج دون الإقامة في المغرب؟', 'es' => '¿Puedo invertir desde el Golfo sin vivir en Marruecos?'],
+            ['en' => 'Can I invest without living in Morocco?', 'fr' => 'Puis-je investir sans vivre au Maroc ?', 'ar' => 'هل يمكنني الاستثمار دون الإقامة في المغرب؟', 'es' => '¿Puedo invertir sin vivir en Marruecos?'],
             ['en' => 'Yes, Morocco lets non-residents invest. When the investment is paid in foreign currency through a bank, the rules of the Office des Changes guarantee the transfer of income and sale proceeds abroad. The first discussions can take place by video call or WhatsApp.', 'fr' => 'Oui, le Maroc permet aux non-résidents d’investir. Lorsque l’investissement est financé en devises par voie bancaire, la réglementation de l’Office des Changes garantit le transfert à l’étranger des revenus et du produit de la cession. Les premiers échanges peuvent se faire en visioconférence ou sur WhatsApp.', 'ar' => 'نعم، يسمح المغرب لغير المقيمين بالاستثمار. وعندما يُموَّل الاستثمار بالعملة الأجنبية عبر البنك، تضمن قواعد مكتب الصرف تحويل المداخيل وحصيلة البيع إلى الخارج. ويمكن أن تتم اللقاءات الأولى عبر مكالمة مرئية أو واتساب.', 'es' => 'Sí, Marruecos permite invertir a los no residentes. Cuando la inversión se paga en divisas a través de un banco, las normas del Office des Changes garantizan la transferencia al extranjero de los ingresos y del producto de la venta. Las primeras conversaciones pueden ser por videollamada o WhatsApp.']
         ),
         $q(

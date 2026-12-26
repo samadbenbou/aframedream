@@ -9,7 +9,7 @@ class Faq extends Model
 {
     use HasTranslations;
 
-    public const CONTEXTS = ['general', 'investment', 'service'];
+    public const CONTEXTS = ['general', 'investment', 'investment_gulf', 'investment_europe', 'investment_america', 'investment_morocco', 'service'];
 
     protected array $translatable = ['question', 'answer'];
 

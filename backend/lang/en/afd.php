@@ -222,6 +222,13 @@ return [
     ],
 
     'guide' => [
+        'regions' => [
+            'gulf' => ['cover' => 'For investors living in the Gulf', 'title' => 'You invest from the Gulf'],
+            'europe' => ['cover' => 'For investors living in Europe', 'title' => 'You invest from Europe'],
+            'america' => ['cover' => 'For investors living in the United States and Canada', 'title' => 'You invest from the United States or Canada'],
+            'morocco' => ['cover' => 'For investors living in Morocco', 'title' => 'You invest from Morocco'],
+        ],
+        'regional_note' => 'General information, checked in December 2026. Tax and entry rules can change: confirm your own case with an accountant or a notary.',
         'kicker' => 'Investment guide',
         'title' => 'A-frame wooden houses — nature tourism accommodation in Morocco',
         'location_line' => 'Between Marrakech and Essaouira · RN8 road · Morocco',

@@ -200,6 +200,7 @@
     "code": "Code promo ou de parrainage"
   },
   "guide": {
+    "countryHint": "Votre guide répond aux questions des investisseurs de ce pays.",
     "eyebrow": "Guide investisseur",
     "modalTitle": "Recevoir le guide investisseur",
     "intro": "Remplissez le formulaire pour télécharger immédiatement le guide. Il est informatif et ne constitue pas une offre.",

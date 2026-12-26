@@ -106,7 +106,7 @@ Response `201`:
   "emailed": true, "message": "…" } }
 ```
 ### `GET /investment-guide/availability` → `{data: {available: bool, locales: ["fr","en"]}}`
-### `GET /investment-guide/download/{token}` → streams the PDF (`Content-Disposition: attachment`). 410 if expired or exhausted, 404 if unknown.
+### `GET /investment-guide/download/{token}` → streams the PDF (`Content-Disposition: attachment`). The country given in the form (`App\Support\InvestorRegion`: gulf, europe, america, morocco) decides which questions it answers, in the language asked for; other countries get the general guide. The questions are the FAQs of the contexts `investment_{region}`. A regional PDF is made at its first download and made again after the guides are generated. An uploaded PDF is served as it is. 410 if expired or exhausted, 404 if unknown.
 
 ### Support tickets (client)
 * `POST /support/tickets` `{full_name, email, phone?, category: question|defect|maintenance|billing|other, subject, message, consent: true, privacy_version, website: ""}` → `201 {data: {reference, token}}`
