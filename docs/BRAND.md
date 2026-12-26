@@ -65,11 +65,11 @@ backgrounds and the symbol alone only where the full logo cannot fit.
   The web files are in `frontend/public/fonts/madani-arabic/`: weights 400, 500, 600 and 700, each split into a Latin and
   an Arabic file. They were made from the owner's `.ttf` files with `pyftsubset` (fonttools).
 * It is a commercial font (© Namela). Do not commit the `.ttf` files: this repository is public.
-* PDFs still use Montserrat for Latin text (`backend/resources/fonts/montserrat`).
-* PDFs (mPDF) need TrueType files: place `MadaniArabic-Regular.ttf` and `MadaniArabic-Bold.ttf` in a directory and set
-  `PDF_ARABIC_FONT_DIR` in `backend/.env`. PDFs then use it in every language.
-  Without them, Latin text uses Montserrat and Arabic the PDF engine's bundled font. The font is commercial and this
-  repository is public: never commit the files.
+* PDFs (guide, quotes, invoices) use it too. mPDF needs TrueType files, so the Vercel image makes them from copies of the
+  same web files (`backend/resources/fonts/madani-arabic`) with `backend/docker/vercel/pdf-fonts.py`.
+* On another server or locally, run that script (it needs fonttools and brotli) or use the owner's `.ttf` files, and set
+  `PDF_ARABIC_FONT_DIR` in `backend/.env` to the folder. Without it, Latin text uses Montserrat and Arabic the PDF
+  engine's bundled font.
 
 Arabic text is never letter-spaced or upper-cased (CSS guards in `index.css`), and every Arabic page sets
 `<html lang="ar" dir="rtl">`.
