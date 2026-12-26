@@ -10,7 +10,7 @@ class Supplier extends Model
 {
     use HasReference, SoftDeletes;
 
-    public const CATEGORIES = ['wood', 'materials', 'pool', 'solar', 'plants', 'equipment', 'subcontractor', 'transport', 'services', 'other'];
+    public const CATEGORIES = ['wood', 'materials', 'pool', 'solar', 'plants', 'equipment', 'carpentry', 'metalwork', 'masonry', 'plumbing_electricity', 'subcontractor', 'transport', 'services', 'other'];
 
     protected static string $referencePrefix = 'FRN';
 
