@@ -244,7 +244,36 @@ return [
             'file' => 'unsplash-planning-meeting-laptops.webp', 'folder' => 'blog',
             'alt' => ['fr' => 'Réunion de travail autour d’un plan de financement', 'ar' => 'اجتماع عمل حول خطة تمويل', 'en' => 'Working meeting over a financing plan', 'es' => 'Reunión de trabajo sobre un plan de financiación'],
         ],
+
+        // Construction stages: 3D images of the concept, made with tools/cabin-tour/stages.py
+        'stage_1' => [
+            'file' => 'build-stage-1-land.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Terrain piquété avant la construction', 'ar' => 'أرض محدّدة المعالم قبل البناء', 'en' => 'Marked-out land before construction', 'es' => 'Terreno marcado antes de la construcción'],
+        ],
+        'stage_2' => [
+            'file' => 'build-stage-2-foundation.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Base du plancher sur plots et bois livré', 'ar' => 'قاعدة الأرضية على دعامات مع الخشب المُسلَّم', 'en' => 'Floor base on footings, with the timber delivered', 'es' => 'Base del suelo sobre zapatas y madera entregada'],
+        ],
+        'stage_3' => [
+            'file' => 'build-stage-3-frame.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Charpente en bois en forme de A', 'ar' => 'هيكل خشبي على شكل حرف A', 'en' => 'Wooden frame in the shape of an A', 'es' => 'Estructura de madera en forma de A'],
+        ],
+        'stage_4' => [
+            'file' => 'build-stage-4-envelope.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Cabane fermée par sa toiture métallique et ses vitrages', 'ar' => 'كوخ مغلق بسقفه المعدني وواجهته الزجاجية', 'en' => 'Cabin closed by its metal roof and glazing', 'es' => 'Cabaña cerrada con cubierta metálica y cristales'],
+        ],
+        'stage_5' => [
+            'file' => 'build-stage-5-fit-out.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Cabane avec terrasse, intérieur et piscine', 'ar' => 'كوخ مع شرفة وتجهيز داخلي ومسبح', 'en' => 'Cabin with terrace, interior and pool', 'es' => 'Cabaña con terraza, interior y piscina'],
+        ],
+        'stage_6' => [
+            'file' => 'build-stage-6-ready.webp', 'folder' => 'investment', 'category' => 'exterior',
+            'alt' => ['fr' => 'Cabane A-Frame terminée, avec jardin et piscine', 'ar' => 'كوخ A-Frame مكتمل مع حديقة ومسبح', 'en' => 'Finished A-frame cabin with garden and pool', 'es' => 'Cabaña A-Frame terminada, con jardín y piscina'],
+        ],
     ],
+
+    // collection group => file keys, in the order of its items (only filled while an item has no image)
+    'collections' => ['build_stages' => ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6']],
 
     // page => section => file key (only filled while the section's image is empty)
     'sections' => [

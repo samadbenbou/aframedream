@@ -87,6 +87,14 @@ class ExportContentSnapshot extends Command
         foreach (array_diff(array_keys($routes), ['support', 'card', 'signature']) as $page) {
             $texts[$path($page)] = $this->sectionsText($snapshot["pages/$page"]['data']['sections'] ?? []);
         }
+        // The investment page shows its figures, stages, advice, steps and questions from collections
+        $investment = $snapshot['pages/investment']['data'];
+        foreach (['investment_facts', 'build_stages', 'investor_abroad', 'investment_steps'] as $group) {
+            $texts[$path('investment')] .= "\n\n".implode("\n", array_map(fn ($item) => "- {$item['title']}: {$item['body']}", $investment['collections'][$group] ?? []));
+        }
+        foreach ($investment['data']['faqs'] ?? [] as $faq) {
+            $texts[$path('investment')] .= "\n\n### {$faq['question']}\n\n{$faq['answer']}";
+        }
         foreach (['services', 'projects', 'blog'] as $type) {
             $texts[$path($type)] .= "\n\n".implode("\n", array_map(fn ($item) => $link($type, $item), $snapshot[$type]['data']));
             foreach ($snapshot[$type]['data'] as $item) {

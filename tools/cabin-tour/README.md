@@ -18,3 +18,14 @@ python render.py --index                                                        
 To use renders or 360° photos of a real cabin instead, replace `<size>-<viewpoint>.webp` (4096 × 2048) and
 `<size>-<viewpoint>-2k.webp` (2048 × 1024) and keep the names. The centre of each image must look from the front
 gable towards the back of the house.
+
+## Construction stages
+
+`stages.py` renders the 8 × 8 m cabin from one viewpoint at six stages, from the bare land to the finished house, for the
+"Construction" section of the investment page and the investment guide (about 10 minutes on 4 cores):
+
+```bash
+python stages.py --out ../../backend/database/seeders/assets/media
+```
+
+When there are photos of a real site, replace the pictures in **Admin → Content → Collections → Construction stages**.

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\BlogPost;
+use App\Models\CollectionItem;
 use App\Models\GalleryItem;
 use App\Models\Media;
 use App\Models\PageSection;
@@ -41,12 +42,29 @@ class MediaSeeder extends Seeder
         $this->projects($manifest['projects'], $paths);
         $this->posts($manifest['posts'], $paths);
         $this->gallery($manifest, $paths);
+        foreach (array_keys($manifest['collections']) as $group) {
+            $this->collection($group);
+        }
 
         if (! Setting::get('seo.og_image') && isset($paths[$manifest['og_image']])) {
             Setting::put('seo.og_image', $paths[$manifest['og_image']], 'seo', false, true);
         }
 
         CmsCache::bump();
+    }
+
+    /** Install the pictures of one collection. Also used by the migration that adds the construction stages to a live site. */
+    public function collection(string $group): void
+    {
+        $manifest = require __DIR__.'/content/media.php';
+        $items = CollectionItem::query()->where('group', $group)->orderBy('sort_order')->orderBy('id')->get();
+        foreach ($manifest['collections'][$group] as $index => $fileKey) {
+            $item = $items->get($index);
+            if ($item && empty($item->data['image'])) {
+                $path = $this->install(Storage::disk('public'), $manifest['files'][$fileKey]);
+                $item->update(['data' => array_merge($item->data ?? [], ['image' => $path])]);
+            }
+        }
     }
 
     /** Copy one file to the public disk (once) and register it in the media library. Returns its disk path. */

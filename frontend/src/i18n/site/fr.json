@@ -200,10 +200,11 @@
     "intro": "Remplissez le formulaire pour télécharger immédiatement le guide. Il est informatif et ne constitue pas une offre.",
     "asideTitle": "Dans le guide",
     "contents": {
-      "concept": "Le concept A-Frame et notre approche constructive",
-      "location": "Le site : le corridor RN8 entre Marrakech et Essaouira",
-      "market": "Le contexte touristique au Maroc, chiffres officiels",
-      "process": "Les étapes et modalités de participation"
+      "figures": "Le projet en quatre chiffres",
+      "model": "Comment fonctionne l’investissement",
+      "build": "La construction, étape par étape, en images",
+      "abroad": "Ce qu’il faut savoir pour investir depuis l’étranger",
+      "steps": "Vos six étapes"
     },
     "submit": "Recevoir le guide",
     "emailMeLink": "M’envoyer aussi le lien par e-mail",
@@ -312,8 +313,8 @@
       "meeting": "Prendre rendez-vous",
       "location": "Marrakech — RN8 — Essaouira · Maroc",
       "eyebrow": "Investir avec A-FRAME DREAM",
-      "title": "Votre investissement réfléchi commence ici.",
-      "subtitle": "Découvrez une nouvelle façon d’investir dans l’hébergement touristique nature au Maroc, à travers des maisons en bois A-Frame modernes."
+      "title": "Investissez dans des cabanes nature au Maroc, étape par étape.",
+      "subtitle": "Nous construisons des cabanes A-Frame en bois entre Marrakech et Essaouira, puis nous les louons à des voyageurs. Voyez comment cela fonctionne, puis téléchargez le guide court."
     },
     "map": {
       "title": "Marrakech — RN8 — Essaouira",
@@ -369,9 +370,9 @@
     "disclaimerTitle": "Avertissement",
     "process": {
       "step": "Étape {{n}}",
-      "eyebrow": "Processus d’investissement",
-      "title": "Six étapes claires.",
-      "subtitle": "Un parcours transparent, de la découverte du projet jusqu’aux accords formels."
+      "eyebrow": "Votre parcours",
+      "title": "Six étapes, et vous pouvez vous arrêter à tout moment avant de signer.",
+      "subtitle": "Aucun paiement n’est demandé sur ce site."
     },
     "cta": {
       "primary": "Parler à notre équipe investissement",
@@ -509,33 +510,33 @@
       ],
       "steps": [
         {
-          "title": "Découvrir le projet",
-          "text": "Parcourez le concept, la localisation et le contexte du marché.",
+          "title": "Lisez le guide court",
+          "text": "Quelques pages illustrées : le projet, les étapes et les questions à poser.",
           "icon": ""
         },
         {
-          "title": "Demander le guide investisseur",
-          "text": "Recevez immédiatement le guide de présentation.",
+          "title": "Parlez-nous",
+          "text": "En visioconférence, sur WhatsApp ou à Marrakech. Dites-nous votre budget et votre objectif.",
           "icon": ""
         },
         {
-          "title": "Planifier un échange",
-          "text": "Rencontrez notre équipe, à Marrakech ou en visioconférence.",
+          "title": "Recevez l’étude d’investissement",
+          "text": "Coûts, hypothèses, calendrier et risques, par écrit.",
           "icon": ""
         },
         {
-          "title": "Étudier l’étude d’investissement",
-          "text": "Analysez les hypothèses, les coûts et le calendrier.",
+          "title": "Faites tout vérifier",
+          "text": "Prenez le temps de consulter votre avocat, votre notaire ou votre conseiller, et venez voir le terrain.",
           "icon": ""
         },
         {
-          "title": "Échanger sur les modalités",
-          "text": "Définissez ensemble la formule de participation adaptée.",
+          "title": "Signez l’accord",
+          "text": "Votre montant, votre part et la durée sont fixés avant tout versement.",
           "icon": ""
         },
         {
-          "title": "Accords formels",
-          "text": "Le cas échéant, formalisation par des accords écrits.",
+          "title": "Suivez le chantier, puis les locations",
+          "text": "Vous suivez la construction étape par étape, jusqu’à l’arrivée des premiers voyageurs.",
           "icon": ""
         }
       ]
@@ -573,29 +574,32 @@
     },
     "model": {
       "eyebrow": "Le modèle",
-      "title": "Comment fonctionne l’investissement locatif.",
+      "title": "Comment travaille votre argent.",
       "items": [
         {
           "title": "Vous participez",
-          "text": "Vous achetez une ou plusieurs unités, vous co-investissez dans le projet ou vous apportez un terrain."
+          "text": "Vous co-investissez dans le projet, vous prenez une ou plusieurs cabanes, ou vous apportez un terrain."
         },
         {
           "title": "Nous construisons",
           "text": "Notre équipe conçoit et construit les cabanes en bois, de 6 × 6 m à 12 × 12 m."
         },
         {
-          "title": "La cabane est louée",
-          "text": "Elle accueille des voyageurs, en hébergement touristique nature."
+          "title": "Les voyageurs louent",
+          "text": "Les cabanes accueillent des touristes en quête de nature, près de Marrakech et de l’océan."
         },
         {
-          "title": "Tout est écrit",
-          "text": "Montants, durée et partage des revenus figurent dans l’étude d’investissement, puis dans un accord signé. Aucun rendement n’est promis."
+          "title": "Vous recevez votre part",
+          "text": "Votre part des revenus est fixée dans un accord signé. Elle dépend des locations réelles et n’est pas garantie."
         }
       ]
     },
     "ownCabin": {
       "text": "Vous voulez plutôt une cabane pour vous, sur votre terrain ?",
       "link": "Choisir ma cabane"
+    },
+    "articles": {
+      "title": "À lire avant d’investir"
     }
   },
   "home": {

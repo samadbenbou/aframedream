@@ -200,10 +200,11 @@
     "intro": "Complete the form to download the guide immediately. It is informative and does not constitute an offer.",
     "asideTitle": "Inside the guide",
     "contents": {
-      "concept": "The A-frame concept and construction approach",
-      "location": "The site: the RN8 corridor between Marrakech and Essaouira",
-      "market": "Tourism context in Morocco, official figures",
-      "process": "Steps and participation options"
+      "figures": "The project in four figures",
+      "model": "How the investment works",
+      "build": "The construction, stage by stage, in pictures",
+      "abroad": "What to know when you invest from abroad",
+      "steps": "Your six steps"
     },
     "submit": "Get the guide",
     "emailMeLink": "Also email me the download link",
@@ -312,8 +313,8 @@
       "meeting": "Book a Meeting",
       "location": "Marrakech — RN8 — Essaouira · Morocco",
       "eyebrow": "Invest with A-FRAME DREAM",
-      "title": "Your Smart Investment Starts Here.",
-      "subtitle": "Discover a new way to invest in nature-inspired tourism accommodation in Morocco through modern A-Frame wooden houses."
+      "title": "Invest in nature cabins in Morocco, step by step.",
+      "subtitle": "We build wooden A-frame cabins between Marrakech and Essaouira and rent them to travellers. See how it works, then download the short guide."
     },
     "map": {
       "title": "Marrakech — RN8 — Essaouira",
@@ -369,9 +370,9 @@
     "disclaimerTitle": "Disclaimer",
     "process": {
       "step": "Step {{n}}",
-      "eyebrow": "Investment process",
-      "title": "Six clear steps.",
-      "subtitle": "A transparent path from first discovery to formal agreements."
+      "eyebrow": "Your path",
+      "title": "Six steps, and you can stop at any of them before signing.",
+      "subtitle": "No payment is taken on this website."
     },
     "cta": {
       "primary": "Talk to Our Investment Team",
@@ -509,33 +510,33 @@
       ],
       "steps": [
         {
-          "title": "Discover the project",
-          "text": "Explore the concept, the location and the market context.",
+          "title": "Read the short guide",
+          "text": "A few pages with pictures: the project, the stages and the questions to ask.",
           "icon": ""
         },
         {
-          "title": "Request the investment guide",
-          "text": "Receive the presentation guide immediately.",
+          "title": "Talk to us",
+          "text": "By video call, on WhatsApp or in Marrakech. Tell us your budget and your goal.",
           "icon": ""
         },
         {
-          "title": "Schedule a discussion",
-          "text": "Meet our team in Marrakech or by video call.",
+          "title": "Receive the investment study",
+          "text": "Costs, assumptions, calendar and risks, in writing.",
           "icon": ""
         },
         {
-          "title": "Review the investment study",
-          "text": "Analyse the assumptions, costs and timeline.",
+          "title": "Have everything checked",
+          "text": "Take the time to consult your lawyer, notary or adviser, and come to see the land.",
           "icon": ""
         },
         {
-          "title": "Discuss participation options",
-          "text": "Define together the participation option that suits you.",
+          "title": "Sign the agreement",
+          "text": "Your amount, your share and the duration are fixed before any payment.",
           "icon": ""
         },
         {
-          "title": "Formal agreements",
-          "text": "Where applicable, proceed through written agreements.",
+          "title": "Follow the build, then the rentals",
+          "text": "You follow the construction stage by stage, until the first travellers arrive.",
           "icon": ""
         }
       ]
@@ -573,29 +574,32 @@
     },
     "model": {
       "eyebrow": "The model",
-      "title": "How the rental investment works.",
+      "title": "How your money works.",
       "items": [
         {
           "title": "You take part",
-          "text": "You buy one or more units, co-invest in the project or contribute land."
+          "text": "You co-invest in the project, take one or more cabins, or contribute land."
         },
         {
           "title": "We build",
           "text": "Our team designs and builds the wooden cabins, from 6 × 6 m to 12 × 12 m."
         },
         {
-          "title": "The cabin is rented",
-          "text": "It welcomes travellers as nature tourism accommodation."
+          "title": "Travellers rent",
+          "text": "The cabins welcome tourists who want nature near Marrakech and the ocean."
         },
         {
-          "title": "Everything is in writing",
-          "text": "Amounts, duration and income sharing are set out in the investment study, then in a signed agreement. No return is promised."
+          "title": "You receive your share",
+          "text": "Your share of the income is set in a signed agreement. It depends on real rentals and is not guaranteed."
         }
       ]
     },
     "ownCabin": {
       "text": "Would you rather have a cabin of your own, on your land?",
       "link": "Choose my cabin"
+    },
+    "articles": {
+      "title": "Read before you invest"
     }
   },
   "home": {

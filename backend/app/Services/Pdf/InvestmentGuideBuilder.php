@@ -12,9 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Builds the multi-page A4 Investment Guide brochure from CMS content (investment page sections,
- * collections and FAQs) in one language, and registers it as the active guide for that language.
- * Contains no return/ROI figures — only published market statistics with their sources.
+ * Builds the short, illustrated A4 Investment Guide from CMS content (investment page sections, collections and first questions) in one
+ * language, and registers it as the active guide for that language. It repeats what the page says and adds nothing:
+ * no return is promised.
  */
 class InvestmentGuideBuilder
 {
@@ -30,20 +30,17 @@ class InvestmentGuideBuilder
             ->map(fn (CollectionItem $i) => ['title' => $i->tr('title', $l, true), 'body' => $i->tr('body', $l, true), 'data' => $i->data ?? []])
             ->filter(fn ($i) => $i['title'] || $i['body'] || ($i['data']['value'] ?? null) !== null)->values()->all();
 
-        $faqs = Faq::query()->where('context', 'investment')->where('status', 'published')->orderBy('sort_order')->get()
-            ->filter(fn (Faq $f) => ! is_array($f->published_locales) || in_array($l, $f->published_locales, true) || $f->tr('question', $l))
-            ->map(fn (Faq $f) => ['q' => $f->tr('question', $l, true), 'a' => $f->tr('answer', $l, true)])
+        // The first questions only: the page has them all
+        $faqs = Faq::query()->where('context', 'investment')->publishedIn($l)->orderBy('sort_order')->orderBy('id')->limit(4)->get()
+            ->map(fn (Faq $f) => ['q' => $f->tr('question', $l), 'a' => $f->tr('answer', $l)])
             ->filter(fn ($f) => $f['q'] && $f['a'])->values()->all();
 
         return [
             'sections' => $sections,
-            'highlights' => $collection('project_highlights'),
-            'location' => $collection('location_highlights'),
-            'indicators' => $collection('market_indicators'),
-            'series' => $collection('market_series'),
-            'features' => $collection('investment_features'),
+            'facts' => $collection('investment_facts'),
+            'stages' => $collection('build_stages'),
+            'abroad' => $collection('investor_abroad'),
             'steps' => $collection('investment_steps'),
-            'team' => $collection('team_members'),
             'faqs' => $faqs,
             'contact' => [
                 'email' => Setting::get('contact.email', 'contact@aframedream.ma'),
@@ -60,7 +57,9 @@ class InvestmentGuideBuilder
     public function render(string $l, string $version): string
     {
         $data = $this->content($l);
-        $data['charts'] = array_map(fn ($s) => $this->chartSvgPath($s, $l), $data['series']);
+        $data['stages'] = array_map(fn ($stage) => $stage + ['image' => $this->picture($stage['data']['image'] ?? null, 900)], $data['stages']);
+        $last = end($data['stages']);
+        $data['cover'] = $last['image'] ?? null;
         $rtl = $l === 'ar';
 
         $mpdf = MpdfFactory::make($l, [
@@ -125,46 +124,24 @@ class InvestmentGuideBuilder
         });
     }
 
-    /** Vertical bar chart as an SVG file (mPDF renders SVG images natively). */
-    private function chartSvgPath(array $series, string $l): ?string
+    /** A picture of the media library as a JPEG file at most $width pixels wide: the guide has to stay light to download. */
+    private function picture(?string $path, int $width): ?string
     {
-        $points = array_values(array_filter($series['data']['points'] ?? [], fn ($p) => isset($p['label'], $p['value']) && is_numeric($p['value'])));
-        if (! $points) {
+        $bytes = $path ? Storage::disk('public')->get($path) : null;
+        $image = $bytes ? @imagecreatefromstring($bytes) : false;
+        if (! $image) {
             return null;
         }
-        if ($l === 'ar') {
-            $points = array_reverse($points); // read right-to-left
+        if (imagesx($image) > $width) {
+            $image = imagescale($image, $width);
         }
-        $w = 520;
-        $h = 210;
-        $padTop = 26;
-        $padBottom = 30;
-        $max = max(array_map(fn ($p) => (float) $p['value'], $points)) ?: 1;
-        $n = count($points);
-        $slot = $w / $n;
-        $barW = min(46, $slot * 0.56);
-        $unit = (string) ($series['data']['unit'] ?? '');
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'.$w.'" height="'.$h.'" viewBox="0 0 '.$w.' '.$h.'">';
-        $svg .= '<line x1="0" y1="'.($h - $padBottom).'" x2="'.$w.'" y2="'.($h - $padBottom).'" stroke="#D8CDBA" stroke-width="1"/>';
-        foreach ($points as $i => $p) {
-            $v = (float) $p['value'];
-            $bh = ($h - $padTop - $padBottom) * ($v / $max);
-            $x = $i * $slot + ($slot - $barW) / 2;
-            $y = $h - $padBottom - $bh;
-            $last = $i === ($l === 'ar' ? 0 : $n - 1);
-            $svg .= '<rect x="'.round($x, 1).'" y="'.round($y, 1).'" width="'.round($barW, 1).'" height="'.round($bh, 1).'" fill="'.($last ? '#716B63' : '#B0AE8F').'"/>';
-            $label = htmlspecialchars(rtrim(rtrim(number_format($v, 1, '.', ''), '0'), '.'), ENT_XML1);
-            $svg .= '<text x="'.round($x + $barW / 2, 1).'" y="'.round($y - 7, 1).'" font-size="12" text-anchor="middle" fill="#302E2A" font-family="DejaVu Sans">'.$label.'</text>';
-            $svg .= '<text x="'.round($x + $barW / 2, 1).'" y="'.($h - 10).'" font-size="11" text-anchor="middle" fill="#716B63" font-family="DejaVu Sans">'.htmlspecialchars((string) $p['label'], ENT_XML1).'</text>';
-        }
-        $svg .= '</svg>';
-        $dir = storage_path('app/mpdf/charts');
+        $dir = storage_path('app/mpdf/pictures');
         if (! is_dir($dir)) {
             @mkdir($dir, 0775, true);
         }
-        $path = $dir.'/'.md5($svg).'.svg';
-        file_put_contents($path, $svg);
+        $file = $dir.'/'.md5($bytes).'-'.$width.'.jpg';
+        imagejpeg($image, $file, 84);
 
-        return $path;
+        return $file;
     }
 }
