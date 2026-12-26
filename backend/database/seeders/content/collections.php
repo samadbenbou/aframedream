@@ -114,8 +114,9 @@ return [
             ['en' => 'FIFA World Cup, co-hosted by Morocco. With Spain and Portugal. Marrakech is one of the six Moroccan cities in the bid.', 'fr' => 'Coupe du monde, co-organisée par le Maroc. Avec l’Espagne et le Portugal. Marrakech est l’une des six villes marocaines du dossier.', 'ar' => 'كأس العالم، بتنظيم مشترك مع المغرب. مع إسبانيا والبرتغال. مراكش من بين ست مدن مغربية في ملف الترشيح.', 'es' => 'Mundial de fútbol, coorganizado por Marruecos. Con España y Portugal. Marrakech es una de las seis ciudades marroquíes de la candidatura.'], ['icon' => 'globe']),
         $i(['en' => '15 years', 'fr' => '15 ans', 'ar' => '15 سنة', 'es' => '15 años'],
             ['en' => 'Planned life of the project. A long-term rental project, well beyond the World Cup.', 'fr' => 'Durée prévue du projet. Un projet locatif de long terme, bien au-delà de la Coupe du monde.', 'ar' => 'المدة المتوقعة للمشروع. مشروع تأجير طويل الأمد، يمتد إلى ما بعد كأس العالم بكثير.', 'es' => 'Duración prevista del proyecto. Un proyecto de alquiler a largo plazo, mucho más allá del Mundial.'], ['icon' => 'calendar-check']),
-        $i(['en' => '4', 'fr' => '4', 'ar' => '4', 'es' => '4'],
-            ['en' => 'Cabin sizes, from 6 × 6 m to 12 × 12 m. You can visit each one in 3D on our website.', 'fr' => 'Tailles de cabane, de 6 × 6 m à 12 × 12 m. Chacune se visite en 3D sur notre site.', 'ar' => 'مقاسات للأكواخ، من 6 × 6 م إلى 12 × 12 م. يمكنك زيارة كل واحد منها بتقنية ثلاثية الأبعاد على موقعنا.', 'es' => 'Tamaños de cabaña, de 6 × 6 m a 12 × 12 m. Puede visitar cada una en 3D en nuestro sitio web.'], ['icon' => 'ruler']),
+        // Samad, 2026-12-26: a share of the profits. Never present it as guaranteed or as a yearly return.
+        $i(['en' => '10%', 'fr' => '10 %', 'ar' => '10%', 'es' => '10 %'],
+            ['en' => 'The investor’s share of the project’s profits. It depends on real results and is not guaranteed.', 'fr' => 'La part de l’investisseur dans les bénéfices du projet. Elle dépend des résultats réels et n’est pas garantie.', 'ar' => 'حصة المستثمر من أرباح المشروع. وهي مرتبطة بالنتائج الفعلية وغير مضمونة.', 'es' => 'La parte del inversor en los beneficios del proyecto. Depende de los resultados reales y no está garantizada.'], ['icon' => 'coins']),
     ],
 
     // Pictures: content/media.php, made with tools/cabin-tour/stages.py

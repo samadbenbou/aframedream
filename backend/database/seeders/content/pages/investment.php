@@ -143,7 +143,7 @@ return [
                     ['title' => 'You take part', 'text' => 'You co-invest in the project, take one or more cabins, or contribute land.'],
                     ['title' => 'We build', 'text' => 'Our team designs and builds the wooden cabins, from 6 × 6 m to 12 × 12 m.'],
                     ['title' => 'Travellers rent', 'text' => 'The cabins welcome tourists who want nature near Marrakech and the ocean.'],
-                    ['title' => 'You receive your share', 'text' => 'Your share of the income is set in a signed agreement. It depends on real rentals and is not guaranteed.'],
+                    ['title' => 'You receive your share', 'text' => 'You receive 10% of the project’s profits, as set in a signed agreement. The amount depends on real rentals and is not guaranteed.'],
                 ],
             ],
             'fr' => [
@@ -153,7 +153,7 @@ return [
                     ['title' => 'Vous participez', 'text' => 'Vous co-investissez dans le projet, vous prenez une ou plusieurs cabanes, ou vous apportez un terrain.'],
                     ['title' => 'Nous construisons', 'text' => 'Notre équipe conçoit et construit les cabanes en bois, de 6 × 6 m à 12 × 12 m.'],
                     ['title' => 'Les voyageurs louent', 'text' => 'Les cabanes accueillent des touristes en quête de nature, près de Marrakech et de l’océan.'],
-                    ['title' => 'Vous recevez votre part', 'text' => 'Votre part des revenus est fixée dans un accord signé. Elle dépend des locations réelles et n’est pas garantie.'],
+                    ['title' => 'Vous recevez votre part', 'text' => 'Vous recevez 10 % des bénéfices du projet, selon un accord signé. Le montant dépend des locations réelles et n’est pas garanti.'],
                 ],
             ],
             'ar' => [
@@ -163,7 +163,7 @@ return [
                     ['title' => 'تشارك معنا', 'text' => 'تشارك في تمويل المشروع، أو تأخذ كوخًا أو أكثر، أو تساهم بقطعة أرض.'],
                     ['title' => 'نتولّى البناء', 'text' => 'يصمّم فريقنا الأكواخ الخشبية ويبنيها، من 6 × 6 م إلى 12 × 12 م.'],
                     ['title' => 'يستأجر المسافرون', 'text' => 'تستقبل الأكواخ سيّاحًا يبحثون عن الطبيعة قرب مراكش والمحيط.'],
-                    ['title' => 'تحصل على حصتك', 'text' => 'تُحدَّد حصتك من المداخيل في اتفاق موقَّع. وهي مرتبطة بالإيجارات الفعلية وغير مضمونة.'],
+                    ['title' => 'تحصل على حصتك', 'text' => 'تحصل على 10% من أرباح المشروع وفق اتفاق موقَّع. والمبلغ مرتبط بالإيجارات الفعلية وغير مضمون.'],
                 ],
             ],
             'es' => [
@@ -173,7 +173,7 @@ return [
                     ['title' => 'Usted participa', 'text' => 'Coinvierte en el proyecto, toma una o varias cabañas o aporta un terreno.'],
                     ['title' => 'Nosotros construimos', 'text' => 'Nuestro equipo diseña y construye las cabañas de madera, de 6 × 6 m a 12 × 12 m.'],
                     ['title' => 'Los viajeros alquilan', 'text' => 'Las cabañas reciben a turistas que buscan naturaleza cerca de Marrakech y del océano.'],
-                    ['title' => 'Recibe su parte', 'text' => 'Su parte de los ingresos se fija en un acuerdo firmado. Depende de los alquileres reales y no está garantizada.'],
+                    ['title' => 'Recibe su parte', 'text' => 'Recibe el 10 % de los beneficios del proyecto, según un acuerdo firmado. El importe depende de los alquileres reales y no está garantizado.'],
                 ],
             ],
         ],
