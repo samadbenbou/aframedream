@@ -123,7 +123,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       <div className={grid}>
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" dir="ltr" label={t('forms.email')} autoComplete="email" error={errors.email?.message} {...register('email')} />
-        <SelectField id={id('country')} label={t('forms.country')} autoComplete="country" error={errors.country?.message} {...register('country')}>
+        <SelectField id={id('country')} label={t('forms.country')} hint={t('guide.countryHint')} autoComplete="country" error={errors.country?.message} {...register('country')}>
           <option value="">{t('forms.selectCountry')}</option>
           <optgroup label="—">{countries.priority.map((c) => <option key={`p-${c.code}`} value={c.code}>{c.name}</option>)}</optgroup>
           <optgroup label="A–Z">{countries.all.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</optgroup>

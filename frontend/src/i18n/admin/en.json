@@ -1255,6 +1255,10 @@
     "faq_context": {
       "general": "General",
       "investment": "Investment",
+      "investment_gulf": "Guide: Gulf investors",
+      "investment_europe": "Guide: investors in Europe",
+      "investment_america": "Guide: investors in the USA and Canada",
+      "investment_morocco": "Guide: investors in Morocco",
       "service": "Service page"
     },
     "gallery_category": {

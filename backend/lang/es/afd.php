@@ -222,6 +222,13 @@ return [
     ],
 
     'guide' => [
+        'regions' => [
+            'gulf' => ['cover' => 'Para inversores del Golfo', 'title' => 'Invierte desde el Golfo'],
+            'europe' => ['cover' => 'Para inversores de Europa', 'title' => 'Invierte desde Europa'],
+            'america' => ['cover' => 'Para inversores de Estados Unidos y Canadá', 'title' => 'Invierte desde Estados Unidos o Canadá'],
+            'morocco' => ['cover' => 'Para inversores de Marruecos', 'title' => 'Invierte desde Marruecos'],
+        ],
+        'regional_note' => 'Información general, comprobada en diciembre de 2026. Las normas fiscales y de entrada pueden cambiar: confirme su caso con un contable o un notario.',
         'kicker' => 'Guía de inversión',
         'title' => 'Casas A-Frame de madera — alojamiento turístico de naturaleza en Marruecos',
         'location_line' => 'Entre Marrakech y Esauira · Carretera RN8 · Marruecos',

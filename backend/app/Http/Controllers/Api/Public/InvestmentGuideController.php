@@ -7,6 +7,8 @@ use App\Http\Requests\Leads\GuideRequest;
 use App\Models\InvestmentGuide;
 use App\Services\GuideLinkService;
 use App\Services\LeadIntakeService;
+use App\Services\Pdf\InvestmentGuideBuilder;
+use App\Support\InvestorRegion;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -59,7 +61,7 @@ class InvestmentGuideController extends Controller
     }
 
     /** Streams the private PDF for a valid, unexpired token. */
-    public function download(Request $request, string $token, GuideLinkService $links): Response
+    public function download(Request $request, string $token, GuideLinkService $links, InvestmentGuideBuilder $builder): Response
     {
         $locale = $request->attributes->get('locale', 'fr');
         $download = $links->find($token);
@@ -81,6 +83,10 @@ class InvestmentGuideController extends Controller
             return $this->fail($request, 410, __('afd.messages.guide_expired', [], $locale), $locale);
         }
 
+        // The country given in the form decides which questions the guide answers
+        $region = InvestorRegion::ofCountry($download->lead?->country);
+        $path = $builder->pathFor($guide, $region);
+
         DB::transaction(function () use ($download, $guide) {
             $download->forceFill([
                 'download_count' => $download->download_count + 1,
@@ -90,9 +96,9 @@ class InvestmentGuideController extends Controller
             $guide->increment('download_count');
         });
 
-        $name = 'A-FRAME-DREAM_Investment-Guide_'.strtoupper($guide->locale).'_v'.preg_replace('/[^0-9A-Za-z.\-]/', '', (string) $guide->version).'.pdf';
+        $name = 'A-FRAME-DREAM_Investment-Guide_'.strtoupper($guide->locale).($path === $guide->file_path ? '' : '_'.ucfirst($region)).'_v'.preg_replace('/[^0-9A-Za-z.\-]/', '', (string) $guide->version).'.pdf';
 
-        return $disk->download($guide->file_path, $name, [
+        return $disk->download($path, $name, [
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'private, no-store, max-age=0',
             'X-Robots-Tag' => 'noindex, nofollow',

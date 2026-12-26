@@ -200,6 +200,7 @@
     "code": "Promo or referral code"
   },
   "guide": {
+    "countryHint": "Your guide answers the questions of investors in this country.",
     "eyebrow": "Investment guide",
     "modalTitle": "Get the investment guide",
     "intro": "Complete the form to download the guide immediately. It is informative and does not constitute an offer.",

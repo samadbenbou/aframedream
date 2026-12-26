@@ -222,6 +222,13 @@ return [
     ],
 
     'guide' => [
+        'regions' => [
+            'gulf' => ['cover' => 'Pour les investisseurs du Golfe', 'title' => 'Vous investissez depuis le Golfe'],
+            'europe' => ['cover' => 'Pour les investisseurs d’Europe', 'title' => 'Vous investissez depuis l’Europe'],
+            'america' => ['cover' => 'Pour les investisseurs des États-Unis et du Canada', 'title' => 'Vous investissez depuis l’Amérique du Nord'],
+            'morocco' => ['cover' => 'Pour les investisseurs du Maroc', 'title' => 'Vous investissez depuis le Maroc'],
+        ],
+        'regional_note' => 'Informations générales, vérifiées en décembre 2026. Les règles fiscales et d’entrée peuvent changer : faites confirmer votre cas par un comptable ou un notaire.',
         'kicker' => 'Guide d’investissement',
         'title' => 'Maisons A-Frame en bois — hébergement touristique nature au Maroc',
         'location_line' => 'Entre Marrakech et Essaouira · Route RN8 · Maroc',
