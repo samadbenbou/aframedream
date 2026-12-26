@@ -54,6 +54,22 @@ class InvestorArticlesMigrationTest extends TestCase
         $this->assertSame($seeded, $bodies());
     }
 
+    public function test_the_essaouira_road_is_added_to_the_land_article_once(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $body = fn () => BlogPost::query()->whereSlug('buying-land-in-morocco-as-a-foreigner', 'en')->first()->body;
+        $seeded = $body();
+        $migration = require database_path('migrations/2026_12_26_000600_add_essaouira_road_to_land_article.php');
+
+        $migration->down();
+        foreach ($body() as $text) {
+            $this->assertStringNotContainsString('2-92-832', $text);
+        }
+        $migration->up();
+        $migration->up(); // running it again changes nothing
+        $this->assertSame($seeded, $body());
+    }
+
     public function test_every_link_between_pages_leads_somewhere(): void
     {
         $this->seed(ContentSeeder::class);
