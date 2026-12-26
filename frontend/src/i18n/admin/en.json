@@ -951,7 +951,8 @@
       "company": "Company & legal",
       "documents": "Documents",
       "seo": "SEO",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "notice": "Announcement"
     },
     "sections": {
       "contact": "Contact details",
@@ -962,13 +963,15 @@
       "documents": "Quotations & invoices",
       "documents_texts": "Default texts",
       "seo": "Default SEO",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "notice": "Announcement above the menu"
     },
     "sections_help": {
       "legal": "Printed on quotations and invoices.",
       "bank": "Printed on invoices for bank transfers.",
       "documents_texts": "Used when a document has no specific terms.",
-      "privacy": "Consent records keep the version accepted by each visitor."
+      "privacy": "Consent records keep the version accepted by each visitor.",
+      "notice": "Small black bubble at the top of every page. Leave the title empty in every language to hide it."
     },
     "fields": {
       "contact_email": "Email",
@@ -1011,7 +1014,11 @@
       "seo_default_description": "Default description",
       "seo_og_image": "Social sharing image",
       "privacy_version": "Privacy policy version",
-      "referrals_reward": "Referral reward (MAD)"
+      "referrals_reward": "Referral reward (MAD)",
+      "notice_title": "Title",
+      "notice_text": "Text",
+      "notice_button": "Button",
+      "notice_target": "Opens"
     },
     "hints": {
       "contact_whatsapp": "Digits only, with country code (e.g. 212627204690)",
@@ -1020,6 +1027,16 @@
       "documents_tax_rate": "Standard Moroccan VAT is 20%",
       "privacy_version": "Change it whenever the policy changes (e.g. 2026-12-01)",
       "seo_og_image": "1200 × 630 px recommended"
+    },
+    "notice_targets": {
+      "guide": "The investment guide form",
+      "meeting": "Meeting booking",
+      "investment": "The Investment page",
+      "quote": "The quote request",
+      "services": "The Services page",
+      "projects": "The Projects page",
+      "blog": "The blog",
+      "contact": "The Contact page"
     }
   },
   "users": {

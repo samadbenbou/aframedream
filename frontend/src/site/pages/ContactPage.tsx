@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { usePage } from '../api';
@@ -20,7 +19,6 @@ export default function ContactPage() {
   const cms = usePage('contact').data;
   const hero = cms?.sections?.hero?.content;
   const details = cms?.sections?.details?.content;
-  const [mode, setMode] = useState<'contact' | 'meeting'>('contact');
   const c = site.contact;
   const rows = [
     { icon: <Phone className="h-5 w-5" aria-hidden="true" />, label: t('contact.phone'), value: <bdi>{c.phone_display}</bdi>, href: telLink(c.phone) },
@@ -59,25 +57,21 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className="mt-10">
+              <h2 className="h4">{text(details, 'meeting_title', t('contact.tabMeeting'))}</h2>
+              <p className="mb-5 mt-2 text-base text-mist-dim">{text(details, 'meeting_body', t('contact.meetingSubtitle'))}</p>
+              <BookingLink />
+            </div>
+            <div className="mt-10">
               <p className="mb-3 text-[13px] text-mist-dim">{t('footer.follow')} <bdi>{site.social.handle}</bdi></p>
               <SocialLinks />
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.06}>
             <PhotoPanel className="p-5 sm:p-10">
-              <div role="tablist" aria-label={t('contact.formTitle')} className="mb-8 flex flex-wrap gap-2">
-                {(['contact', 'meeting'] as const).map((m) => (
-                  <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
-                    className="pill">
-                    {m === 'contact' ? t('contact.tabMessage') : text(details, 'meeting_title', t('contact.tabMeeting'))}
-                  </button>
-                ))}
-              </div>
-              <h2 className="h3">{mode === 'contact' ? t('contact.formTitle') : text(details, 'meeting_title', t('contact.tabMeeting'))}</h2>
-              <p className="mt-2 mb-8 text-base text-mist/90">{mode === 'contact' ? t('contact.formSubtitle') : text(details, 'meeting_body', t('contact.meetingSubtitle'))}</p>
-              {mode === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
-              <LeadForm key={mode} variant={mode} />
+              <h2 className="h3">{t('contact.formTitle')}</h2>
+              <p className="mt-2 mb-8 text-base text-mist/90">{t('contact.formSubtitle')}</p>
+              <LeadForm variant="contact" />
             </PhotoPanel>
           </Reveal>
         </div>

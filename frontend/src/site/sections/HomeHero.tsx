@@ -31,7 +31,7 @@ export function HomeHero({ section }: { section?: Section }) {
   };
 
   return (
-    <section className="relative isolate flex min-h-svh items-end pt-32 pb-24 sm:pb-12" aria-labelledby="hero-title">
+    <section className="relative isolate flex min-h-svh items-end pt-44 pb-24 sm:pt-40" aria-labelledby="hero-title">
       <div className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem]">
         <img src={imageUrl(section?.data?.image) ?? DEFAULT_PHOTO} alt="" className="h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/65 to-ink/45 sm:via-ink/50 sm:to-ink/30" aria-hidden="true" />

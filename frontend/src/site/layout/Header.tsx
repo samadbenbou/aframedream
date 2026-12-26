@@ -7,6 +7,7 @@ import clsx from 'clsx';
 import { Logo } from '@/components/brand/Logo';
 import type { PageKey } from '@/lib/locales';
 import { usePath, useSite } from '../context';
+import { Notice } from './Notice';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SocialLinks } from './SocialLinks';
@@ -82,6 +83,7 @@ export function Header() {
           hidden ? '-translate-y-[110%]' : 'translate-y-0',
         )}
       >
+        {site.notice && !menuOpen && <Notice notice={site.notice} />}
         <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-3 ps-4 pe-2 sm:gap-6 sm:ps-6 sm:pe-3">
           {/* The frosted layer is a sibling of the menu, not its parent: a blur nested in a blur would not see the page. */}
           <span className={clsx('absolute inset-0 -z-10 rounded-full', menuOpen ? 'border border-white/18' : 'glass-blur')} aria-hidden="true" />

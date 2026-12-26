@@ -951,7 +951,8 @@
       "company": "Entreprise & mentions légales",
       "documents": "Documents",
       "seo": "Référencement",
-      "privacy": "Confidentialité"
+      "privacy": "Confidentialité",
+      "notice": "Annonce"
     },
     "sections": {
       "contact": "Coordonnées",
@@ -962,13 +963,15 @@
       "documents": "Devis & factures",
       "documents_texts": "Textes par défaut",
       "seo": "Référencement par défaut",
-      "privacy": "Politique de confidentialité"
+      "privacy": "Politique de confidentialité",
+      "notice": "Annonce au-dessus du menu"
     },
     "sections_help": {
       "legal": "Imprimées sur les devis et les factures.",
       "bank": "Imprimées sur les factures pour les virements.",
       "documents_texts": "Utilisés lorsqu’un document n’a pas de conditions spécifiques.",
-      "privacy": "Les consentements conservent la version acceptée par chaque visiteur."
+      "privacy": "Les consentements conservent la version acceptée par chaque visiteur.",
+      "notice": "Petite bulle noire affichée en haut de chaque page. Laissez le titre vide dans toutes les langues pour la masquer."
     },
     "fields": {
       "contact_email": "E-mail",
@@ -1011,7 +1014,11 @@
       "seo_default_description": "Description par défaut",
       "seo_og_image": "Image de partage",
       "privacy_version": "Version de la politique de confidentialité",
-      "referrals_reward": "Récompense de parrainage (MAD)"
+      "referrals_reward": "Récompense de parrainage (MAD)",
+      "notice_title": "Titre",
+      "notice_text": "Texte",
+      "notice_button": "Bouton",
+      "notice_target": "Ouvre"
     },
     "hints": {
       "contact_whatsapp": "Chiffres uniquement, avec l’indicatif (ex. 212627204690)",
@@ -1020,6 +1027,16 @@
       "documents_tax_rate": "Le taux normal de TVA au Maroc est de 20 %",
       "privacy_version": "À modifier à chaque changement de la politique (ex. 2026-12-01)",
       "seo_og_image": "1200 × 630 px recommandé"
+    },
+    "notice_targets": {
+      "guide": "Le formulaire du guide investisseur",
+      "meeting": "La prise de rendez-vous",
+      "investment": "La page Investissement",
+      "quote": "La demande de devis",
+      "services": "La page Services",
+      "projects": "La page Réalisations",
+      "blog": "Le blog",
+      "contact": "La page Contact"
     }
   },
   "users": {

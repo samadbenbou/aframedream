@@ -32,6 +32,11 @@ final class SettingKeys
             'social.facebook' => ['social', false, true, $url],
             'social.tiktok' => ['social', false, true, $url],
             'social.linkedin' => ['social', false, true, $url],
+            // Announcement above the website header; no title in any language = not shown
+            'notice.title' => ['notice', true, true, 'nullable|string|max:60'],
+            'notice.text' => ['notice', true, true, 'nullable|string|max:140'],
+            'notice.button' => ['notice', true, true, 'nullable|string|max:20'],
+            'notice.target' => ['notice', false, true, 'nullable|in:guide,meeting,investment,quote,services,projects,blog,contact'],
             // Company & legal (used on quotations / invoices)
             'company.name' => ['company', false, true, $str],
             'company.tagline' => ['company', true, true, $str],

@@ -289,7 +289,6 @@
     "meetingSubtitle": "Choisissez une date et une heure ; nous confirmons le rendez-vous par e-mail ou par téléphone.",
     "title": "Parlons de votre prochain projet.",
     "subtitle": "Dites-nous ce que vous souhaitez construire ou développer. Nous vous répondrons pour organiser un premier échange.",
-    "bookingPrefer": "Vous préférez choisir un créneau vous-même ?",
     "bookingOpen": "Ouvrir l’agenda en ligne"
   },
   "quote": {
@@ -377,9 +376,7 @@
     },
     "modals": {
       "discussTitle": "Discuter de votre investissement",
-      "discussIntro": "Partagez vos questions : notre équipe investissement vous répond et peut vous transmettre l’étude d’investissement.",
-      "meetingTitle": "Prendre rendez-vous",
-      "meetingIntro": "Proposez une date et une heure. Rendez-vous à Marrakech ou en visioconférence ; nous confirmons par e-mail."
+      "discussIntro": "Partagez vos questions : notre équipe investissement vous répond et peut vous transmettre l’étude d’investissement."
     },
     "disclaimerTitle": "Avertissement",
     "process": {
@@ -555,13 +552,6 @@
         }
       ]
     },
-    "booking": {
-      "eyebrow": "Rendez-vous",
-      "title": "Réservez un échange avec notre équipe.",
-      "subtitle": "Choisissez directement le créneau qui vous convient dans notre agenda. Nous répondons à vos questions sur le projet et les modalités de participation.",
-      "frameTitle": "Agenda de rendez-vous",
-      "notShowing": "L’agenda ne s’affiche pas ?"
-    },
     "tour": {
       "eyebrow": "Visite virtuelle",
       "title": "Entrez dans votre futur A-Frame.",
@@ -614,6 +604,10 @@
     },
     "articles": {
       "title": "À lire avant d’investir"
+    },
+    "booking": {
+      "frameTitle": "Agenda de rendez-vous",
+      "notShowing": "L’agenda ne s’affiche pas ?"
     }
   },
   "home": {
@@ -811,7 +805,6 @@
     "open": "Voir mon rendez-vous",
     "duration": "{{n}} minutes, gratuit",
     "aside": "Aucun horaire ne convient ? Écrivez-nous ou appelez-nous.",
-    "closed": "La réservation en ligne n’est pas ouverte",
     "full": "Aucun créneau libre pour le moment",
     "closedBody": "Contactez-nous : nous trouverons un moment ensemble.",
     "yours": "Votre rendez-vous",
@@ -829,5 +822,21 @@
     "back": "Retour",
     "cancelTitle": "Annuler ce rendez-vous ?",
     "confirmCancel": "Oui, annuler"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "Nous utilisons les cookies nécessaires au site et, si vous l’acceptez, ceux de Calendly pour l’agenda de rendez-vous.",
+    "all": "Tout accepter",
+    "necessary": "Nécessaires",
+    "manage": "Gérer les cookies"
+  },
+  "meeting": {
+    "calendly": "Choisissez votre créneau dans notre agenda en ligne. Il est fourni par Calendly, qui dépose ses propres cookies.",
+    "showCalendar": "Afficher l’agenda",
+    "byForm": "Proposer une date par formulaire"
+  },
+  "notice": {
+    "label": "Annonce",
+    "see": "Voir"
   }
 }

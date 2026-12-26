@@ -951,7 +951,8 @@
       "company": "Empresa y datos legales",
       "documents": "Documentos",
       "seo": "SEO",
-      "privacy": "Privacidad"
+      "privacy": "Privacidad",
+      "notice": "Aviso"
     },
     "sections": {
       "contact": "Datos de contacto",
@@ -962,13 +963,15 @@
       "documents": "Presupuestos y facturas",
       "documents_texts": "Textos por defecto",
       "seo": "SEO por defecto",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "notice": "Aviso sobre el menú"
     },
     "sections_help": {
       "legal": "Se imprime en presupuestos y facturas.",
       "bank": "Se imprime en las facturas para las transferencias.",
       "documents_texts": "Se usan cuando un documento no tiene condiciones propias.",
-      "privacy": "Los consentimientos guardan la versión aceptada por cada visitante."
+      "privacy": "Los consentimientos guardan la versión aceptada por cada visitante.",
+      "notice": "Pequeña burbuja negra en la parte superior de cada página. Deje el título vacío en todos los idiomas para ocultarla."
     },
     "fields": {
       "contact_email": "Correo",
@@ -1011,7 +1014,11 @@
       "seo_default_description": "Descripción por defecto",
       "seo_og_image": "Imagen para compartir",
       "privacy_version": "Versión de la política de privacidad",
-      "referrals_reward": "Recompensa por recomendación (MAD)"
+      "referrals_reward": "Recompensa por recomendación (MAD)",
+      "notice_title": "Título",
+      "notice_text": "Texto",
+      "notice_button": "Botón",
+      "notice_target": "Abre"
     },
     "hints": {
       "contact_whatsapp": "Solo dígitos, con el prefijo del país (p. ej. 212627204690)",
@@ -1020,6 +1027,16 @@
       "documents_tax_rate": "El IVA general en Marruecos es del 20 %",
       "privacy_version": "Cámbiala cada vez que cambie la política (p. ej. 2026-12-01)",
       "seo_og_image": "Se recomienda 1200 × 630 px"
+    },
+    "notice_targets": {
+      "guide": "El formulario de la guía de inversión",
+      "meeting": "La reserva de cita",
+      "investment": "La página Inversión",
+      "quote": "La solicitud de presupuesto",
+      "services": "La página Servicios",
+      "projects": "La página Proyectos",
+      "blog": "El blog",
+      "contact": "La página Contacto"
     }
   },
   "users": {

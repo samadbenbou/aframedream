@@ -289,7 +289,6 @@
     "meetingSubtitle": "Elija fecha y hora; confirmaremos la cita por correo o por teléfono.",
     "title": "Hablemos de su próximo proyecto.",
     "subtitle": "Cuéntenos qué desea construir o desarrollar. Le responderemos para organizar una primera conversación.",
-    "bookingPrefer": "¿Prefiere elegir usted mismo la franja horaria?",
     "bookingOpen": "Abrir la agenda en línea"
   },
   "quote": {
@@ -377,9 +376,7 @@
     },
     "modals": {
       "discussTitle": "Hablar de su inversión",
-      "discussIntro": "Comparta sus preguntas: nuestro equipo de inversión le responderá y puede enviarle el estudio de inversión.",
-      "meetingTitle": "Reservar una reunión",
-      "meetingIntro": "Proponga fecha y hora. Nos reunimos en Marrakech o por videollamada; confirmamos por correo."
+      "discussIntro": "Comparta sus preguntas: nuestro equipo de inversión le responderá y puede enviarle el estudio de inversión."
     },
     "disclaimerTitle": "Aviso",
     "process": {
@@ -555,13 +552,6 @@
         }
       ]
     },
-    "booking": {
-      "eyebrow": "Reservar una cita",
-      "title": "Reserve una reunión con nuestro equipo.",
-      "subtitle": "Elija directamente en nuestra agenda el horario que le convenga. Responderemos a sus preguntas sobre el proyecto y las formas de participar.",
-      "frameTitle": "Agenda de citas",
-      "notShowing": "¿No se muestra la agenda?"
-    },
     "tour": {
       "eyebrow": "Visita virtual",
       "title": "Entre en su futura A-Frame.",
@@ -614,6 +604,10 @@
     },
     "articles": {
       "title": "Lea antes de invertir"
+    },
+    "booking": {
+      "frameTitle": "Agenda de citas",
+      "notShowing": "¿No se muestra la agenda?"
     }
   },
   "home": {
@@ -811,7 +805,6 @@
     "open": "Ver mi cita",
     "duration": "{{n}} minutos, gratis",
     "aside": "¿Ninguna hora le conviene? Escríbanos o llámenos.",
-    "closed": "La reserva en línea no está abierta",
     "full": "No hay horas libres por el momento",
     "closedBody": "Contáctenos y encontraremos un momento juntos.",
     "yours": "Su cita",
@@ -829,5 +822,21 @@
     "back": "Volver",
     "cancelTitle": "¿Cancelar esta cita?",
     "confirmCancel": "Sí, cancelar"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "Usamos las cookies necesarias para el sitio y, si las acepta, las de Calendly para la agenda de citas.",
+    "all": "Aceptar todas",
+    "necessary": "Solo necesarias",
+    "manage": "Configurar cookies"
+  },
+  "meeting": {
+    "calendly": "Elija su horario en nuestra agenda en línea. La ofrece Calendly, que instala sus propias cookies.",
+    "showCalendar": "Mostrar la agenda",
+    "byForm": "Proponer una fecha por formulario"
+  },
+  "notice": {
+    "label": "Aviso",
+    "see": "Ver"
   }
 }

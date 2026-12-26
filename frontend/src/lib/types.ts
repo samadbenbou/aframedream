@@ -33,7 +33,11 @@ export interface SiteData {
   routes: Record<string, Record<Locale, string>>;
   /** Set only in the bundled snapshot (src/site/snapshot.ts): the API is unreachable, so chat is unavailable. */
   offline?: boolean;
+  /** Announcement above the header (Settings → Announcement). Absent in older bundled snapshots. */
+  notice?: SiteNotice | null;
 }
+/** `target` is a page key, or `guide` / `meeting` for the matching dialog. */
+export interface SiteNotice { title: string; text: string | null; button: string | null; target: 'guide' | 'meeting' | 'investment' | 'quote' | 'services' | 'projects' | 'blog' | 'contact' }
 
 export interface SectionContent {
   eyebrow?: string; title?: string; subtitle?: string; body?: string;
