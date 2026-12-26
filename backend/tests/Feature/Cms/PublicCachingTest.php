@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Cms;
 
+use App\Support\Cms\CmsCache;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\InteractsWithBackOffice;
 use Tests\TestCase;
@@ -26,6 +27,14 @@ class PublicCachingTest extends TestCase
         $this->assertStringNotContainsString('Accept-Language', (string) $response->headers->get('Vary'));
 
         $this->assertStringContainsString('Accept-Language', (string) $this->getJson('/api/v1/services')->headers->get('Vary'));
+    }
+
+    public function test_a_new_release_does_not_reuse_the_answers_of_the_previous_one(): void
+    {
+        config(['site.release' => 'old']);
+        CmsCache::remember('site:fr', fn () => 'old answer');
+        config(['site.release' => 'new']);
+        $this->assertSame('new answer', CmsCache::remember('site:fr', fn () => 'new answer'));
     }
 
     public function test_previews_and_the_dashboard_are_never_kept(): void
