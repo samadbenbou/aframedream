@@ -9,7 +9,7 @@ import type { Client, Wrapped } from '@/lib/types';
 import type { CardFields } from './readCard';
 import { useT } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
-import { Button, Drawer, Field, Input, Modal, Select, Textarea, useToast } from '../../components/ui';
+import { Button, Drawer, Field, Input, PhoneInput, Modal, Select, Textarea, useToast } from '../../components/ui';
 
 const schema = z.object({
   type: z.enum(['individual', 'company']),
@@ -33,7 +33,7 @@ export function ClientForm({ open, onClose, client, onSaved, compact, prefill }:
   const meta = useMeta().data;
   const toast = useToast();
   const qc = useQueryClient();
-  const { register, handleSubmit, reset, watch, setError, formState } = useForm<V>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, reset, watch, setValue, setError, formState } = useForm<V>({ resolver: zodResolver(schema) });
   useEffect(() => {
     if (open) reset({
       type: client?.type ?? (prefill?.company_name ? 'company' : 'individual'), name: client?.name ?? prefill?.name ?? '', company_name: client?.company_name ?? prefill?.company_name ?? '', email: client?.email ?? prefill?.email ?? '',
@@ -63,8 +63,8 @@ export function ClientForm({ open, onClose, client, onSaved, compact, prefill }:
       <Field label={type === 'company' ? t('clients.fields.contact_name') : t('clients.fields.name')} required error={err('name')}><Input {...register('name')} invalid={!!err('name')} /></Field>
       {type === 'company' && <Field label={t('clients.fields.company_name')} error={err('company_name')}><Input {...register('company_name')} /></Field>}
       <Field label={t('clients.fields.email')} error={err('email')}><Input type="email" dir="ltr" {...register('email')} /></Field>
-      <Field label={t('clients.fields.phone')}><Input type="tel" dir="ltr" {...register('phone')} /></Field>
       <Field label={t('clients.fields.country')}><Select {...register('country')}><option value="">—</option>{meta?.countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select></Field>
+      <Field label={t('clients.fields.phone')}><PhoneInput value={watch('phone') ?? ''} onChange={(v) => setValue('phone', v, { shouldDirty: true })} country={watch('country')} /></Field>
       <Field label={t('clients.fields.city')}><Input {...register('city')} /></Field>
       <Field label={t('clients.fields.address')} className="sm:col-span-2"><Textarea rows={2} {...register('address')} /></Field>
       {type === 'company' && <Field label={t('clients.fields.ice')} hint={t('clients.ice_hint')}><Input dir="ltr" {...register('ice')} /></Field>}

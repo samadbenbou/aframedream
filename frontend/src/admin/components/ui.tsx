@@ -1,12 +1,14 @@
 /* Admin UI primitives — brand-consistent, light/dark aware. */
 import {
   cloneElement, createContext, forwardRef, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState,
-  type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
+  type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, Info, Loader2, X, XCircle } from 'lucide-react';
+import { PhoneInput as BasePhoneInput } from '@/components/PhoneInput';
 import { useT } from '../core/i18n';
+import { useAdminLocale } from '../core/locale';
 
 /* ---------- Buttons ---------- */
 type BtnVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'subtle';
@@ -95,6 +97,16 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   );
 });
 
+/** Phone number with the list of country codes. `country`: the one chosen in the same form, whose code is proposed. */
+export function PhoneInput({ className, ...rest }: Omit<ComponentProps<typeof BasePhoneInput>, 'locale' | 'codeLabel'>) {
+  const { t } = useT();
+  const { locale } = useAdminLocale();
+  return (
+    <BasePhoneInput autoComplete="off" maxLength={34} locale={locale} codeLabel={t('common.phone_code')} {...rest}
+      className={clsx(sized(className), 'px-0 focus-within:border-taupe focus-within:ring-2 focus-within:ring-taupe/15 dark:focus-within:border-sage dark:focus-within:ring-sage/20')} />
+  );
+}
+
 const LABELABLE = new Set<unknown>(['input', 'select', 'textarea']);
 
 export function Field({ label, error, hint, children, className, required, htmlFor }: {
@@ -104,7 +116,7 @@ export function Field({ label, error, hint, children, className, required, htmlF
   // Tie the label to a single form control child when the caller didn't pass htmlFor.
   let control = children;
   let forId = htmlFor;
-  if (!forId && label && isValidElement<{ id?: string }>(children) && (LABELABLE.has(children.type) || children.type === Input || children.type === Select || children.type === Textarea)) {
+  if (!forId && label && isValidElement<{ id?: string }>(children) && (LABELABLE.has(children.type) || children.type === Input || children.type === PhoneInput || children.type === Select || children.type === Textarea)) {
     forId = children.props.id ?? autoId;
     if (!children.props.id) control = cloneElement(children, { id: forId });
   }

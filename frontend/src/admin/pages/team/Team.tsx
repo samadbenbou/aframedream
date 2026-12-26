@@ -9,7 +9,7 @@ import { useAdminLocale } from '../../core/locale';
 import { useMeta } from '../../core/meta';
 import { date, money } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
-import { Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
+import { Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, PhoneInput, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { MemberFiles, MemberPhoto } from './MemberFiles';
 
@@ -133,7 +133,7 @@ export default function Team() {
             {text('job_title', { placeholder: t('team.job_placeholder') })}
             {select('department', 'team_department', meta?.team.departments ?? [form.department])}
             {select('status', 'team_status', meta?.team.statuses ?? [form.status])}
-            {text('phone', { type: 'tel', dir: 'ltr' })}
+            <Field label={t('team.fields.phone')} error={errors.phone?.[0]}><PhoneInput value={form.phone} onChange={(phone) => up({ phone })} /></Field>
             {text('email', { type: 'email', dir: 'ltr' })}
             {text('city')}
             {text('emergency_contact')}

@@ -13,7 +13,7 @@ import { useMeta } from '../../core/meta';
 import { dateTime, relativeTime } from '../../core/format';
 import { useDebounced, whatsappLink } from '../../core/utils';
 import { getAdminEcho } from '../../core/echo';
-import { Badge, Button, EmptyState, ErrorState, Modal, Field, Input, SearchInput, Select, Skeleton, Tabs, Textarea, buttonClass, useToast } from '../../components/ui';
+import { Badge, Button, EmptyState, ErrorState, Modal, Field, Input, SearchInput, PhoneInput, Select, Skeleton, Tabs, Textarea, buttonClass, useToast } from '../../components/ui';
 
 type Filter = 'open' | 'unread' | 'mine' | 'closed';
 type ListResponse = Paginated<AdminConversation> & { meta: { unread_total?: number } };
@@ -285,7 +285,7 @@ function CreateLeadModal({ conversation, onClose }: { conversation: AdminConvers
         <Field label={t('leads.fields.full_name')} error={errors.full_name?.[0]}><Input value={v.full_name} onChange={(e) => setV({ ...v, full_name: e.target.value })} /></Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('leads.fields.email')} required={!conversation.visitor_email} error={errors.email?.[0]}><Input type="email" dir="ltr" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} /></Field>
-          <Field label={t('leads.fields.phone')} error={errors.phone?.[0]}><Input dir="ltr" value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })} /></Field>
+          <Field label={t('leads.fields.phone')} error={errors.phone?.[0]}><PhoneInput value={v.phone} onChange={(phone) => setV({ ...v, phone })} /></Field>
           <Field label={t('leads.fields.type')}><Select value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })}>{(meta?.lead.types ?? ['client', 'investor']).map((x) => <option key={x} value={x}>{t(`enums.lead_type.${x}`)}</option>)}</Select></Field>
           <Field label={t('leads.fields.service')}><Select value={v.service_id} onChange={(e) => setV({ ...v, service_id: e.target.value })}><option value="">—</option>{meta?.services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</Select></Field>
         </div>

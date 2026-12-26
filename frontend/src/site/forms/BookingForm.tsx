@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -8,16 +8,15 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
+import { isPhone } from '@/lib/phone';
 import type { BookingDays, Wrapped } from '@/lib/types';
 import { usePath, useSite } from '../context';
 import { getCode, getUtm } from '../utils';
 import { SlotPicker, slotDay, slotTime } from '../components/SlotPicker';
 import { CopyLinkButton } from '../components/CopyLinkButton';
-import { Honeypot, TextAreaField, TextField } from './Field';
+import { Honeypot, PhoneField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
-
-const PHONE = /^[+()0-9\s.\-]{6,24}$/;
 
 export function BookingForm({ data }: { data: BookingDays }) {
   const { t } = useTranslation('site');
@@ -36,7 +35,7 @@ export function BookingForm({ data }: { data: BookingDays }) {
     return z.object({
       full_name: z.string().trim().min(2, req).max(120),
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
-      phone: z.string().trim().min(1, req).regex(PHONE, t('forms.errors.phone')),
+      phone: z.string().trim().min(1, req).refine(isPhone, t('forms.errors.phone')),
       message: z.string().max(5000),
       code: z.string().max(40),
       consent: z.boolean().refine((v) => v === true, t('forms.errors.consent')),
@@ -44,7 +43,7 @@ export function BookingForm({ data }: { data: BookingDays }) {
     });
   }, [t]);
   type Values = z.infer<typeof schema>;
-  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
+  const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema), defaultValues: { full_name: '', email: '', phone: '', message: '', code: getCode(), consent: false, website: '' },
   });
   const send = handleSubmit(async (v) => {
@@ -87,7 +86,9 @@ export function BookingForm({ data }: { data: BookingDays }) {
       <div className="grid gap-7 sm:grid-cols-2 sm:gap-x-8">
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" label={t('forms.email')} autoComplete="email" dir="ltr" error={errors.email?.message} {...register('email')} />
-        <TextField id={id('phone')} type="tel" label={t('forms.phone')} autoComplete="tel" dir="ltr" placeholder="+212 6…" error={errors.phone?.message} {...register('phone')} />
+        <Controller name="phone" control={control} render={({ field }) => (
+          <PhoneField id={id('phone')} label={t('forms.phone')} error={errors.phone?.message} {...field} />
+        )} />
         <TextField id={id('code')} label={t('forms.code')} optional={t('forms.optional')} dir="ltr" autoComplete="off" maxLength={40} error={errors.code?.message} {...register('code')} />
         <TextAreaField id={id('message')} label={t('booking.subject')} optional={t('forms.optional')} className="sm:col-span-2" placeholder={t('booking.subjectPlaceholder')} error={errors.message?.message} {...register('message')} />
       </div>

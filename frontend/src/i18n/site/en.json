@@ -141,6 +141,7 @@
     "fullName": "Full name",
     "email": "Email",
     "phone": "Phone",
+    "phoneCode": "Country code",
     "country": "Country",
     "service": "Service",
     "selectService": "Choose a service",

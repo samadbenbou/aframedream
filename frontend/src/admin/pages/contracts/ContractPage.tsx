@@ -14,7 +14,7 @@ import { useMeta } from '../../core/meta';
 import { date, dateTime } from '../../core/format';
 import { whatsappLink } from '../../core/utils';
 import { useBreadcrumbLabel } from '../../core/breadcrumbs';
-import { Badge, Button, Card, CardHeader, Dl, ErrorState, Field, Input, Modal, PageHeader, Select, Skeleton, Textarea, buttonClass, useConfirm, useToast } from '../../components/ui';
+import { Badge, Button, Card, CardHeader, Dl, ErrorState, Field, Input, Modal, PageHeader, PhoneInput, Select, Skeleton, Textarea, buttonClass, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useClientOptions } from '../crm/ClientProjects';
 import { CrmLinkFields } from '../planning/CrmLinkFields';
@@ -146,7 +146,7 @@ function Editor({ contract }: { contract: Contract | null }) {
               {kind === 'employment' && <Field label={t('hr.person')}><Select value={f.team_member_id} onChange={(e) => { const x = members.find((m) => String(m.id) === e.target.value); up({ team_member_id: e.target.value, ...(x ? sign(x.full_name, x.email, x.phone) : {}) }); }}><option value="">—</option>{c?.team_member && !members.some((m) => m.id === c.team_member!.id) && <option value={c.team_member.id}>{c.team_member.name}</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.full_name}</option>)}</Select></Field>}
               {kind === 'supplier' && <Field label={t('purchases.fields.supplier')}><Select value={f.supplier_id} onChange={(e) => { const x = suppliers.find((m) => String(m.id) === e.target.value); up({ supplier_id: e.target.value, ...(x ? sign(x.name, x.email, x.phone) : {}) }); }}><option value="">—</option>{c?.supplier && !suppliers.some((m) => m.id === c.supplier!.id) && <option value={c.supplier.id}>{c.supplier.name}</option>}{suppliers.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</Select></Field>}
               <Field label={t('contracts.fields.signer_name')} required error={errors.signer_name?.[0]}><Input value={f.signer_name} maxLength={120} dir="auto" onChange={(e) => up({ signer_name: e.target.value })} /></Field>
-              <Field label={t('contracts.fields.signer_phone')} hint={t('contracts.phone_hint')} error={errors.signer_phone?.[0]}><Input dir="ltr" value={f.signer_phone} maxLength={40} onChange={(e) => up({ signer_phone: e.target.value })} /></Field>
+              <Field label={t('contracts.fields.signer_phone')} hint={t('contracts.phone_hint')} error={errors.signer_phone?.[0]}><PhoneInput value={f.signer_phone} onChange={(signer_phone) => up({ signer_phone })} /></Field>
               <Field label={t('contracts.fields.signer_email')} error={errors.signer_email?.[0]}><Input type="email" dir="ltr" value={f.signer_email} onChange={(e) => up({ signer_email: e.target.value })} /></Field>
               <Field label={t('contracts.fields.locale')}><Select value={f.locale} onChange={(e) => up({ locale: e.target.value as typeof f.locale })}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}</Select></Field>
               <Field label={t('contracts.fields.expires_on')} error={errors.expires_on?.[0]}><Input type="date" value={f.expires_on} onChange={(e) => up({ expires_on: e.target.value })} /></Field>

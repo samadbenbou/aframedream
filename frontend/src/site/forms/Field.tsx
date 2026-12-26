@@ -1,5 +1,8 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import { PhoneInput } from '@/components/PhoneInput';
+import { useSite } from '../context';
 
 interface Base { label: string; error?: string; optional?: string; hint?: ReactNode; className?: string }
 
@@ -25,6 +28,21 @@ export const TextField = forwardRef<HTMLInputElement, Base & InputHTMLAttributes
   ),
 );
 TextField.displayName = 'TextField';
+
+/** Phone number with the list of country codes. Use it in a react-hook-form `Controller`. */
+export const PhoneField = forwardRef<HTMLInputElement, Base & { id: string; name?: string; value: string; country?: string; onChange: (value: string) => void; onBlur?: () => void }>(
+  ({ label, error, optional, hint, className, id, ...rest }, ref) => {
+    const { t } = useTranslation('site');
+    const { locale } = useSite();
+    return (
+      <Wrap id={id} label={label} error={error} optional={optional} hint={hint} className={className}>
+        <PhoneInput ref={ref} id={id} locale={locale} codeLabel={t('forms.phoneCode')} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} {...rest}
+          className={clsx('field p-0 focus-within:border-glow focus-within:bg-white/18 focus-within:ring-2 focus-within:ring-glow/40', error && 'border-[#ffb4a2]')} />
+      </Wrap>
+    );
+  },
+);
+PhoneField.displayName = 'PhoneField';
 
 export const SelectField = forwardRef<HTMLSelectElement, Base & SelectHTMLAttributes<HTMLSelectElement> & { id: string; children: ReactNode }>(
   ({ label, error, optional, hint, className, id, children, ...rest }, ref) => (

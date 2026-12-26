@@ -8,7 +8,7 @@ import { LOCALES, LOCALE_META } from '@/lib/locales';
 import type { Lead, Wrapped } from '@/lib/types';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
-import { Button, Drawer, Field, Input, Select, Textarea, useToast } from '../../components/ui';
+import { Button, Drawer, Field, Input, PhoneInput, Select, Textarea, useToast } from '../../components/ui';
 
 const schema = z.object({
   type: z.enum(['client', 'investor']),
@@ -36,7 +36,7 @@ export function LeadForm({ open, onClose, lead, onSaved }: { open: boolean; onCl
   const meta = useMeta().data;
   const toast = useToast();
   const qc = useQueryClient();
-  const { register, handleSubmit, reset, watch, setError, formState } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, reset, watch, setValue, setError, formState } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   useEffect(() => {
     if (!open) return;
@@ -85,8 +85,8 @@ export function LeadForm({ open, onClose, lead, onSaved }: { open: boolean; onCl
         <Field label={t('leads.fields.source')}><Select {...register('source')}>{(meta?.lead.sources ?? ['manual']).map((x) => <option key={x} value={x}>{label('lead_source', x)}</option>)}</Select></Field>
         <Field label={t('leads.fields.full_name')} required error={err('full_name')} className="sm:col-span-2"><Input {...register('full_name')} invalid={!!err('full_name')} /></Field>
         <Field label={t('leads.fields.email')} required error={err('email')}><Input type="email" dir="ltr" {...register('email')} invalid={!!err('email')} /></Field>
-        <Field label={t('leads.fields.phone')} error={err('phone')}><Input type="tel" dir="ltr" {...register('phone')} /></Field>
         <Field label={t('leads.fields.country')}><Select {...register('country')}><option value="">—</option>{meta?.countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select></Field>
+        <Field label={t('leads.fields.phone')} error={err('phone')}><PhoneInput value={watch('phone') ?? ''} onChange={(v) => setValue('phone', v, { shouldDirty: true })} country={watch('country')} /></Field>
         <Field label={t('leads.fields.city')}><Input {...register('city')} /></Field>
         <Field label={t('leads.fields.locale')}><Select {...register('locale')}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}</Select></Field>
         <Field label={t('leads.fields.status')}><Select {...register('status')}>{(meta?.lead.statuses ?? []).map((s) => <option key={s} value={s}>{label('lead_status', s)}</option>)}</Select></Field>

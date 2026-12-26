@@ -8,7 +8,7 @@ import { useAuth } from '../../core/auth';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
 import { BADGES_KEY } from '../../core/badges';
-import { Button, Drawer, Field, Input, Select, Textarea, useToast } from '../../components/ui';
+import { Button, Drawer, Field, Input, PhoneInput, Select, Textarea, useToast } from '../../components/ui';
 import { useClientOptions } from '../crm/ClientProjects';
 
 /** A ticket opened by staff, for a client who phoned or wrote elsewhere. */
@@ -52,7 +52,7 @@ export function NewTicketDrawer({ onClose }: { onClose: () => void }) {
           </Select>
         </Field>
         <Field label={t('tickets.fields.name')} required className="sm:col-span-2" error={errors.name?.[0]}><Input value={f.name} maxLength={120} placeholder={client?.display_name} onChange={(e) => up({ name: e.target.value })} /></Field>
-        <Field label={t('tickets.fields.phone')} error={errors.phone?.[0]}><Input dir="ltr" value={f.phone} maxLength={40} placeholder={client?.phone ?? ''} onChange={(e) => up({ phone: e.target.value })} /></Field>
+        <Field label={t('tickets.fields.phone')} error={errors.phone?.[0]}><PhoneInput value={f.phone} placeholder={client?.phone ?? ''} onChange={(phone) => up({ phone })} /></Field>
         <Field label={t('tickets.fields.email')} error={errors.email?.[0]}><Input type="email" dir="ltr" value={f.email} placeholder={client?.email ?? ''} onChange={(e) => up({ email: e.target.value })} /></Field>
         <Field label={t('tickets.fields.subject')} required className="sm:col-span-2" error={errors.subject?.[0]}><Input value={f.subject} maxLength={190} dir="auto" onChange={(e) => up({ subject: e.target.value })} /></Field>
         <Field label={t('tickets.fields.message')} required hint={t('tickets.message_hint')} className="sm:col-span-2" error={errors.message?.[0]}><Textarea rows={5} value={f.message} maxLength={5000} dir="auto" onChange={(e) => up({ message: e.target.value })} /></Field>
