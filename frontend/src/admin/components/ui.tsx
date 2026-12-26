@@ -103,7 +103,7 @@ export function PhoneInput({ className, ...rest }: Omit<ComponentProps<typeof Ba
   const { locale } = useAdminLocale();
   return (
     <BasePhoneInput autoComplete="off" maxLength={34} locale={locale} codeLabel={t('common.phone_code')} {...rest}
-      className={clsx(sized(className), 'px-0 focus-within:border-taupe focus-within:ring-2 focus-within:ring-taupe/15 dark:focus-within:border-sage dark:focus-within:ring-sage/20')} />
+      className={clsx(sized(className), 'px-0! focus-within:border-taupe focus-within:ring-2 focus-within:ring-taupe/15 dark:focus-within:border-sage dark:focus-within:ring-sage/20')} />
   );
 }
 
