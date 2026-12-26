@@ -40,10 +40,10 @@ export function RouteMap({ label }: { label?: string }) {
             <path d="M0 6 Q6 2 12 6 T24 6" fill="none" stroke="#2f5560" strokeWidth="1" />
           </pattern>
           <linearGradient id={`${uid}-zone`} x1="0" x2="1">
-            <stop offset="0" stopColor="#ffb95e" stopOpacity="0" />
-            <stop offset="0.2" stopColor="#ffb95e" stopOpacity="0.38" />
-            <stop offset="0.8" stopColor="#ffb95e" stopOpacity="0.38" />
-            <stop offset="1" stopColor="#ffb95e" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--color-glow)" stopOpacity="0" />
+            <stop offset="0.2" stopColor="var(--color-glow)" stopOpacity="0.38" />
+            <stop offset="0.8" stopColor="var(--color-glow)" stopOpacity="0.38" />
+            <stop offset="1" stopColor="var(--color-glow)" stopOpacity="0" />
           </linearGradient>
         </defs>
 

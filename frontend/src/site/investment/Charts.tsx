@@ -12,7 +12,7 @@ import { unitLabel } from './marketData';
  * per-mark hover tooltip; an accessible data table travels with every chart.
  */
 
-const C = { mark: '#ffb95e', markHover: '#f0f5f2', grid: '#2a3b36', axis: '#6d817a', text: '#b9c7c1', surface: '#13231f' };
+const C = { mark: 'var(--color-glow)', markHover: '#f0f5f2', grid: '#2a3b36', axis: '#6d817a', text: '#b9c7c1', surface: '#13231f' };
 const PAD = { top: 28, right: 8, bottom: 30, left: 44 };
 
 function useWidth<T extends HTMLElement>() {

@@ -114,12 +114,12 @@
   --color-line: #e4ded3;
   --color-charcoal-soft: #4a4741;
 
-  /* Public website: dusk forest and window light (see docs/BRAND.md) */
+  /* Public website: dusk forest and the logo colour (see docs/BRAND.md) */
   --color-ink: #0b1614;          /* Page background, text on the accent */
   --color-ink-2: #13231f;        /* Raised solid surface */
   --color-mist: #f0f5f2;         /* Text */
   --color-mist-dim: #b9c7c1;     /* Secondary text */
-  --color-glow: #ffb95e;         /* The one accent: actions, selected state, icons */
+  --color-glow: #afa584;         /* The one accent, the light colour of the logo: actions, selected state, icons */
 
   --color-night: #1f1e1b;        /* Dark mode base (charcoal family) */
   --color-night-2: #282622;
