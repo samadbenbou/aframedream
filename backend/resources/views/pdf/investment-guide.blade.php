@@ -30,11 +30,12 @@
     .number { font-size: 17pt; font-weight: bold; color: #B0AE8F; width: 12mm; }
     td.stage { width: 50%; vertical-align: top; padding-bottom: 2mm; }
     td.card { background-color: #F7F5F0; border-top: 0.6mm solid #B0AE8F; padding: 3.5mm 4.5mm; vertical-align: top; width: 50%; }
+    .answer, .answer p { font-size: 9pt; line-height: 1.4; color: #4a4741; margin: 0; }
     td.small { padding: 2.2mm 4mm; }
     td.small .text { font-size: 9pt; line-height: 1.4; }
     .note { font-size: 7.5pt; color: #716B63; }
     .disclaimer { background-color: #EFE9DE; padding: 4.5mm 5mm; font-size: 8pt; color: #302E2A; line-height: 1.5; }
-    .contact td { padding: 2.2mm 0; font-size: 11pt; border-bottom: 0.2mm solid #D8CDBA; }
+    .contact td { padding: 1.5mm 0; font-size: 10pt; border-bottom: 0.2mm solid #D8CDBA; }
     .ltr { direction: ltr; }
     table { border-collapse: separate; border-spacing: 0; }
 </style>
@@ -184,11 +185,11 @@
     <div class="title">{{ $s('faq')['title'] ?? '' }}</div>
     <div class="rule"></div>
     @foreach($faqs as $faq)
-        <div class="name" style="margin-top: 3.5mm;">{{ $faq['q'] }}</div>
-        <div class="text">{!! $md($faq['a']) !!}</div>
+        <div class="name" style="margin-top: 2.6mm;">{{ $faq['q'] }}</div>
+        <div class="answer">{!! $md($faq['a']) !!}</div>
     @endforeach
 @endif
-<div class="title" style="margin-top: 11mm;">{{ $t('contact') }}</div>
+<div class="title" style="margin-top: 7mm;">{{ $t('contact') }}</div>
 <div class="sub">{{ $s('cta')['body'] ?? '' }}</div>
 <table class="contact" width="100%" style="margin-top: 4mm;">
     <tr><td style="width: 32%; color: #716B63;">{{ __('afd.pdf.whatsapp', [], $l) }}</td><td><a href="https://wa.me/{{ $contact['whatsapp'] }}"><span class="ltr" dir="ltr">{{ $contact['phone'] }}</span></a></td></tr>
@@ -196,7 +197,7 @@
     <tr><td style="color: #716B63;">{{ __('afd.pdf.address', [], $l) }}</td><td>{{ $contact['address'] }}</td></tr>
     <tr><td style="color: #716B63;">{{ __('afd.pdf.website', [], $l) }}</td><td>{{ $contact['website'] }}</td></tr>
 </table>
-<div class="disclaimer" style="margin-top: 8mm;">
+<div class="disclaimer" style="margin-top: 5mm;">
     <b>{{ $t('disclaimer_title') }}</b><br>
     {{ $t('disclaimer') }}
 </div>
