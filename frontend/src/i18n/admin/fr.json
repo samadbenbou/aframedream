@@ -723,7 +723,10 @@
       "contact_budget_options": "Budgets de projet",
       "investment_interests": "Intérêts d’investissement",
       "testimonials": "Témoignages",
-      "stats": "Chiffres de l’entreprise"
+      "stats": "Chiffres de l’entreprise",
+      "investment_facts": "Investissement : chiffres clés",
+      "build_stages": "Étapes de construction",
+      "investor_abroad": "Investir depuis l’étranger"
     },
     "help": {
       "why_choose": "Les raisons de choisir A-FRAME DREAM (accueil et à propos).",
@@ -739,7 +742,10 @@
       "contact_budget_options": "Les choix de budget des formulaires de contact et de devis.",
       "investment_interests": "Les choix d’intérêt des formulaires investisseurs.",
       "testimonials": "Témoignages clients (uniquement réels).",
-      "stats": "Uniquement des chiffres vérifiés de l’entreprise."
+      "stats": "Uniquement des chiffres vérifiés de l’entreprise.",
+      "investment_facts": "Chiffres en haut de la page investissement et dans le guide. Le titre est le chiffre.",
+      "build_stages": "Images et textes de la construction, sur la page investissement et dans le guide.",
+      "investor_abroad": "Ce que les investisseurs étrangers doivent savoir."
     }
   },
   "pages": {
@@ -789,7 +795,10 @@
       "brand": "Marque",
       "newsletter": "Newsletter",
       "paths": "Deux offres : construire ou investir",
-      "model": "Modèle d’investissement locatif"
+      "model": "Modèle d’investissement locatif",
+      "brief": "Chiffres clés",
+      "build": "Étapes de construction",
+      "abroad": "Investir depuis l’étranger"
     }
   },
   "media": {

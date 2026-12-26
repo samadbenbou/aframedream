@@ -5,12 +5,12 @@ import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { Download, FileText, LoaderCircle, Lock } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
-import { formatDate, LOCALE_META, LOCALES, type Locale } from '@/lib/locales';
+import { formatDate, LOCALE_META } from '@/lib/locales';
 import type { GuideRequestPayload, GuideRequestResult, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
 import { usePage } from '../api';
 import { getCode, getUtm, text } from '../utils';
-import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
+import { Honeypot, SelectField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
 import { countryOptions } from './countries';
@@ -24,7 +24,7 @@ function formatSize(bytes: number) {
 }
 
 /**
- * Investment-guide request: creates an investor lead, then returns a temporary, single-purpose download link.
+ * Investment-guide request, kept to four fields: the team asks about budget and goals in the first call. Creates an investor lead, then returns a temporary, single-purpose download link.
  * The permanent PDF location is never exposed.
  */
 export function GuideForm({ compact = false }: { compact?: boolean }) {
@@ -43,10 +43,6 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
       phone: z.string().trim().min(1, req).regex(PHONE, t('forms.errors.phone')),
       country: z.string().min(1, req),
-      locale: z.enum(['fr', 'ar', 'en', 'es']),
-      budget_range: z.string().optional(),
-      investment_interest: z.string().optional(),
-      message: z.string().max(5000).optional(),
       send_email: z.boolean().optional(),
       consent: z.boolean().refine((v) => v === true, t('forms.errors.consent')),
       website: z.string().optional(),
@@ -56,14 +52,13 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
 
   const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { full_name: '', email: '', phone: '', country: '', locale, budget_range: '', investment_interest: '', message: '', send_email: true, consent: false, website: '' },
+    defaultValues: { full_name: '', email: '', phone: '', country: '', send_email: true, consent: false, website: '' },
   });
 
   const onSubmit = handleSubmit(async (v) => {
     setFormError(null);
     const payload: GuideRequestPayload = {
-      full_name: v.full_name, email: v.email, phone: v.phone, country: v.country, locale: v.locale as Locale,
-      budget_range: v.budget_range || undefined, investment_interest: v.investment_interest || undefined, message: v.message || undefined,
+      full_name: v.full_name, email: v.email, phone: v.phone, country: v.country, locale,
       consent: v.consent, privacy_version: site.forms.privacy_version, send_email: !!v.send_email,
       page_url: window.location.href.slice(0, 480), utm: getUtm(), code: getCode() || undefined, website: v.website ?? '',
     };
@@ -120,7 +115,6 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   }
 
   const id = (n: string) => `${uid}-${n}`;
-  const opt = t('forms.optional');
   const grid = compact ? 'grid gap-6 sm:grid-cols-2 sm:gap-x-7' : 'grid gap-7 sm:grid-cols-2 sm:gap-x-8';
 
   return (
@@ -129,28 +123,12 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       <div className={grid}>
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" dir="ltr" label={t('forms.email')} autoComplete="email" error={errors.email?.message} {...register('email')} />
-        <TextField id={id('phone')} type="tel" dir="ltr" label={t('forms.phone')} autoComplete="tel" placeholder="+212 6…" error={errors.phone?.message} {...register('phone')} />
+        <TextField id={id('phone')} type="tel" dir="ltr" label={t('forms.phone')} autoComplete="tel" placeholder="+971 …" error={errors.phone?.message} {...register('phone')} />
         <SelectField id={id('country')} label={t('forms.country')} autoComplete="country" error={errors.country?.message} {...register('country')}>
           <option value="">{t('forms.selectCountry')}</option>
           <optgroup label="—">{countries.priority.map((c) => <option key={`p-${c.code}`} value={c.code}>{c.name}</option>)}</optgroup>
           <optgroup label="A–Z">{countries.all.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</optgroup>
         </SelectField>
-        <SelectField id={id('locale')} label={t('forms.preferredLanguage')} error={errors.locale?.message} {...register('locale')}>
-          {LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}
-        </SelectField>
-        {site.forms.budget_options.length > 0 && (
-          <SelectField id={id('budget')} label={t('forms.investmentBudget')} optional={opt} {...register('budget_range')}>
-            <option value="">{t('forms.selectBudget')}</option>
-            {site.forms.budget_options.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
-          </SelectField>
-        )}
-        {site.forms.investment_interests.length > 0 && (
-          <SelectField id={id('interest')} label={t('forms.investmentInterest')} optional={opt} className={site.forms.budget_options.length ? 'sm:col-span-2' : ''} {...register('investment_interest')}>
-            <option value="">{t('forms.selectInterest')}</option>
-            {site.forms.investment_interests.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
-          </SelectField>
-        )}
-        <TextAreaField id={id('message')} label={t('forms.message')} optional={opt} rows={3} className="sm:col-span-2" {...register('message')} />
       </div>
       <div className="mt-7 space-y-4">
         <div className="flex items-start gap-3">

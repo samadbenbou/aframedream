@@ -723,7 +723,10 @@
       "contact_budget_options": "Project budget options",
       "investment_interests": "Investment interests",
       "testimonials": "Testimonials",
-      "stats": "Company figures"
+      "stats": "Company figures",
+      "investment_facts": "Investment: key figures",
+      "build_stages": "Construction stages",
+      "investor_abroad": "Investing from abroad"
     },
     "help": {
       "why_choose": "Reasons to choose A-FRAME DREAM (home & about pages).",
@@ -739,7 +742,10 @@
       "contact_budget_options": "Budget choices on contact and quote forms.",
       "investment_interests": "Interest choices on investor forms.",
       "testimonials": "Client testimonials (only real ones).",
-      "stats": "Verified company figures only."
+      "stats": "Verified company figures only.",
+      "investment_facts": "Figures at the top of the investment page and in the guide. The title is the figure.",
+      "build_stages": "Pictures and texts of the construction, on the investment page and in the guide.",
+      "investor_abroad": "What foreign investors must know first."
     }
   },
   "pages": {
@@ -789,7 +795,10 @@
       "brand": "Brand",
       "newsletter": "Newsletter",
       "paths": "Two offers: build or invest",
-      "model": "Rental investment model"
+      "model": "Rental investment model",
+      "brief": "Key figures",
+      "build": "Construction stages",
+      "abroad": "Investing from abroad"
     }
   },
   "media": {

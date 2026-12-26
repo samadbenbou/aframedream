@@ -92,18 +92,58 @@ return [
     ],
 
     'investment_steps' => [
-        $i(['fr' => 'Découvrir le projet', 'ar' => 'اكتشاف المشروع', 'en' => 'Discover the project', 'es' => 'Descubrir el proyecto'],
-            ['fr' => 'Parcourez le concept, la localisation et le contexte du marché.', 'ar' => 'تعرّف على المفهوم والموقع وسياق السوق.', 'en' => 'Explore the concept, the location and the market context.', 'es' => 'Conozca el concepto, la ubicación y el contexto de mercado.']),
-        $i(['fr' => 'Demander le guide investisseur', 'ar' => 'طلب دليل الاستثمار', 'en' => 'Request the investment guide', 'es' => 'Solicitar la guía de inversión'],
-            ['fr' => 'Recevez immédiatement le guide de présentation.', 'ar' => 'توصّل فورًا بدليل التقديم.', 'en' => 'Receive the presentation guide immediately.', 'es' => 'Reciba al instante la guía de presentación.']),
-        $i(['fr' => 'Planifier un échange', 'ar' => 'تحديد موعد للنقاش', 'en' => 'Schedule a discussion', 'es' => 'Programar una conversación'],
-            ['fr' => 'Rencontrez notre équipe, à Marrakech ou en visioconférence.', 'ar' => 'التقِ بفريقنا في مراكش أو عبر الاتصال المرئي.', 'en' => 'Meet our team in Marrakech or by video call.', 'es' => 'Reúnase con nuestro equipo en Marrakech o por videollamada.']),
-        $i(['fr' => 'Étudier l’étude d’investissement', 'ar' => 'الاطلاع على دراسة الاستثمار', 'en' => 'Review the investment study', 'es' => 'Revisar el estudio de inversión'],
-            ['fr' => 'Analysez les hypothèses, les coûts et le calendrier.', 'ar' => 'حلّل الفرضيات والتكاليف والجدول الزمني.', 'en' => 'Analyse the assumptions, costs and timeline.', 'es' => 'Analice las hipótesis, los costes y el calendario.']),
-        $i(['fr' => 'Échanger sur les modalités', 'ar' => 'مناقشة صيغ المشاركة', 'en' => 'Discuss participation options', 'es' => 'Hablar de las modalidades'],
-            ['fr' => 'Définissez ensemble la formule de participation adaptée.', 'ar' => 'حدّدوا معًا صيغة المشاركة الملائمة.', 'en' => 'Define together the participation option that suits you.', 'es' => 'Definan juntos la fórmula de participación adecuada.']),
-        $i(['fr' => 'Accords formels', 'ar' => 'الاتفاقيات الرسمية', 'en' => 'Formal agreements', 'es' => 'Acuerdos formales'],
-            ['fr' => 'Le cas échéant, formalisation par des accords écrits.', 'ar' => 'عند الاقتضاء، تُضفى الصبغة الرسمية باتفاقيات مكتوبة.', 'en' => 'Where applicable, proceed through written agreements.', 'es' => 'En su caso, formalización mediante acuerdos escritos.']),
+        $i(['en' => 'Read the short guide', 'fr' => 'Lisez le guide court', 'ar' => 'اقرأ الدليل المختصر', 'es' => 'Lea la guía breve'],
+            ['en' => 'A few pages with pictures: the project, the stages and the questions to ask.', 'fr' => 'Quelques pages illustrées : le projet, les étapes et les questions à poser.', 'ar' => 'بضع صفحات مصوّرة: المشروع والمراحل والأسئلة التي ينبغي طرحها.', 'es' => 'Unas pocas páginas ilustradas: el proyecto, las etapas y las preguntas que hacer.']),
+        $i(['en' => 'Talk to us', 'fr' => 'Parlez-nous', 'ar' => 'تحدّث معنا', 'es' => 'Hable con nosotros'],
+            ['en' => 'By video call, on WhatsApp or in Marrakech. Tell us your budget and your goal.', 'fr' => 'En visioconférence, sur WhatsApp ou à Marrakech. Dites-nous votre budget et votre objectif.', 'ar' => 'عبر مكالمة مرئية أو واتساب أو في مراكش. أخبرنا بميزانيتك وهدفك.', 'es' => 'Por videollamada, WhatsApp o en Marrakech. Cuéntenos su presupuesto y su objetivo.']),
+        $i(['en' => 'Receive the investment study', 'fr' => 'Recevez l’étude d’investissement', 'ar' => 'استلم دراسة الاستثمار', 'es' => 'Reciba el estudio de inversión'],
+            ['en' => 'Costs, assumptions, calendar and risks, in writing.', 'fr' => 'Coûts, hypothèses, calendrier et risques, par écrit.', 'ar' => 'التكاليف والفرضيات والجدول الزمني والمخاطر، كتابةً.', 'es' => 'Costes, hipótesis, calendario y riesgos, por escrito.']),
+        $i(['en' => 'Have everything checked', 'fr' => 'Faites tout vérifier', 'ar' => 'تحقّق من كل شيء', 'es' => 'Haga que lo revisen todo'],
+            ['en' => 'Take the time to consult your lawyer, notary or adviser, and come to see the land.', 'fr' => 'Prenez le temps de consulter votre avocat, votre notaire ou votre conseiller, et venez voir le terrain.', 'ar' => 'خذ وقتك لاستشارة محاميك أو موثّقك أو مستشارك، وتعال لرؤية الأرض.', 'es' => 'Tómese el tiempo de consultar a su abogado, notario o asesor y venga a ver el terreno.']),
+        $i(['en' => 'Sign the agreement', 'fr' => 'Signez l’accord', 'ar' => 'وقّع الاتفاق', 'es' => 'Firme el acuerdo'],
+            ['en' => 'Your amount, your share and the duration are fixed before any payment.', 'fr' => 'Votre montant, votre part et la durée sont fixés avant tout versement.', 'ar' => 'يُحدَّد مبلغك وحصتك والمدة قبل أي دفع.', 'es' => 'Su importe, su parte y la duración se fijan antes de cualquier pago.']),
+        $i(['en' => 'Follow the build, then the rentals', 'fr' => 'Suivez le chantier, puis les locations', 'ar' => 'تابع البناء ثم الإيجار', 'es' => 'Siga la obra y después los alquileres'],
+            ['en' => 'You follow the construction stage by stage, until the first travellers arrive.', 'fr' => 'Vous suivez la construction étape par étape, jusqu’à l’arrivée des premiers voyageurs.', 'ar' => 'تتابع البناء مرحلة بمرحلة، إلى حين وصول أول المسافرين.', 'es' => 'Sigue la construcción etapa por etapa, hasta la llegada de los primeros viajeros.']),
+    ],
+
+    // The project in a few figures: the title is the figure
+    'investment_facts' => [
+        $i(['en' => '19.8 M', 'fr' => '19,8 M', 'ar' => '19.8 مليون', 'es' => '19,8 M'],
+            ['en' => 'Visitors in Morocco in 2025, a record. 14% more than in 2024. Source: Ministry of Tourism.', 'fr' => 'Visiteurs au Maroc en 2025, un record. 14 % de plus qu’en 2024. Source : ministère du Tourisme.', 'ar' => 'زائر للمغرب سنة 2025، رقم قياسي. بزيادة 14% عن سنة 2024. المصدر: وزارة السياحة.', 'es' => 'Visitantes en Marruecos en 2025, un récord. Un 14 % más que en 2024. Fuente: Ministerio de Turismo.'], ['icon' => 'plane']),
+        $i(['en' => '2030', 'fr' => '2030', 'ar' => '2030', 'es' => '2030'],
+            ['en' => 'FIFA World Cup, co-hosted by Morocco. With Spain and Portugal. Marrakech is one of the six Moroccan cities in the bid.', 'fr' => 'Coupe du monde, co-organisée par le Maroc. Avec l’Espagne et le Portugal. Marrakech est l’une des six villes marocaines du dossier.', 'ar' => 'كأس العالم، بتنظيم مشترك مع المغرب. مع إسبانيا والبرتغال. مراكش من بين ست مدن مغربية في ملف الترشيح.', 'es' => 'Mundial de fútbol, coorganizado por Marruecos. Con España y Portugal. Marrakech es una de las seis ciudades marroquíes de la candidatura.'], ['icon' => 'globe']),
+        $i(['en' => '15 years', 'fr' => '15 ans', 'ar' => '15 سنة', 'es' => '15 años'],
+            ['en' => 'Planned life of the project. A long-term rental project, well beyond the World Cup.', 'fr' => 'Durée prévue du projet. Un projet locatif de long terme, bien au-delà de la Coupe du monde.', 'ar' => 'المدة المتوقعة للمشروع. مشروع تأجير طويل الأمد، يمتد إلى ما بعد كأس العالم بكثير.', 'es' => 'Duración prevista del proyecto. Un proyecto de alquiler a largo plazo, mucho más allá del Mundial.'], ['icon' => 'calendar-check']),
+        $i(['en' => '4', 'fr' => '4', 'ar' => '4', 'es' => '4'],
+            ['en' => 'Cabin sizes, from 6 × 6 m to 12 × 12 m. You can visit each one in 3D on our website.', 'fr' => 'Tailles de cabane, de 6 × 6 m à 12 × 12 m. Chacune se visite en 3D sur notre site.', 'ar' => 'مقاسات للأكواخ، من 6 × 6 م إلى 12 × 12 م. يمكنك زيارة كل واحد منها بتقنية ثلاثية الأبعاد على موقعنا.', 'es' => 'Tamaños de cabaña, de 6 × 6 m a 12 × 12 m. Puede visitar cada una en 3D en nuestro sitio web.'], ['icon' => 'ruler']),
+    ],
+
+    // Pictures: content/media.php, made with tools/cabin-tour/stages.py
+    'build_stages' => [
+        $i(['en' => 'The land', 'fr' => 'Le terrain', 'ar' => 'الأرض', 'es' => 'El terreno'],
+            ['en' => 'We check the land and its permits, then mark out the cabin.', 'fr' => 'Nous vérifions le terrain et ses autorisations, puis nous traçons l’implantation.', 'ar' => 'نتحقّق من الأرض وتراخيصها، ثم نحدّد موقع الكوخ.', 'es' => 'Comprobamos el terreno y sus permisos y marcamos la cabaña.']),
+        $i(['en' => 'The foundation', 'fr' => 'Les fondations', 'ar' => 'الأساس', 'es' => 'Los cimientos'],
+            ['en' => 'A raised base on small footings protects the wood and disturbs little soil.', 'fr' => 'Une base surélevée sur de petits plots protège le bois et touche peu le sol.', 'ar' => 'قاعدة مرتفعة على دعامات صغيرة تحمي الخشب ولا تمسّ التربة إلا قليلًا.', 'es' => 'Una base elevada sobre pequeñas zapatas protege la madera y altera poco el suelo.']),
+        $i(['en' => 'The wooden frame', 'fr' => 'La charpente', 'ar' => 'الهيكل الخشبي', 'es' => 'La estructura de madera'],
+            ['en' => 'The beams are cut in the workshop, then assembled on site into the “A”.', 'fr' => 'Les poutres sont taillées en atelier, puis assemblées sur place pour former le « A ».', 'ar' => 'تُقطع العوارض في الورشة ثم تُركَّب في الموقع لتشكّل حرف «A».', 'es' => 'Las vigas se cortan en el taller y se ensamblan en obra formando la «A».']),
+        $i(['en' => 'Roof and glass', 'fr' => 'Toiture et vitrages', 'ar' => 'السقف والزجاج', 'es' => 'Cubierta y cristales'],
+            ['en' => 'Insulation, metal roof and large windows close the cabin.', 'fr' => 'Isolation, toiture métallique et grandes baies ferment la cabane.', 'ar' => 'العزل والسقف المعدني والنوافذ الكبيرة تُغلق الكوخ.', 'es' => 'Aislamiento, cubierta metálica y grandes ventanales cierran la cabaña.']),
+        $i(['en' => 'Interior, terrace and pool', 'fr' => 'Intérieur, terrasse et piscine', 'ar' => 'الداخل والشرفة والمسبح', 'es' => 'Interior, terraza y piscina'],
+            ['en' => 'Kitchen, bathroom, furniture, solar panels and the outdoor areas.', 'fr' => 'Cuisine, salle d’eau, mobilier, panneaux solaires et espaces extérieurs.', 'ar' => 'المطبخ والحمّام والأثاث والألواح الشمسية والفضاءات الخارجية.', 'es' => 'Cocina, baño, muebles, paneles solares y espacios exteriores.']),
+        $i(['en' => 'Ready for guests', 'fr' => 'Prête à accueillir', 'ar' => 'جاهز لاستقبال الضيوف', 'es' => 'Lista para los huéspedes'],
+            ['en' => 'The garden is planted, the cabin is listed and the first travellers arrive.', 'fr' => 'Le jardin est planté, la cabane est mise en ligne et les premiers voyageurs arrivent.', 'ar' => 'تُغرس الحديقة ويُعرض الكوخ للحجز ويصل أول المسافرين.', 'es' => 'Se planta el jardín, se publica la cabaña y llegan los primeros viajeros.']),
+    ],
+
+    // Office des Changes, investments in foreign currency: https://www.oc.gov.ma/en/non-resident-foreigners/foreign-investment-morocco
+    'investor_abroad' => [
+        $i(['en' => 'Your transfers', 'fr' => 'Vos transferts', 'ar' => 'تحويلاتك المالية', 'es' => 'Sus transferencias'],
+            ['en' => 'For an investment paid in foreign currency, Moroccan rules guarantee that you can transfer the income and the sale proceeds abroad. Keep every bank document.', 'fr' => 'Pour un investissement financé en devises, la réglementation marocaine garantit le transfert à l’étranger des revenus et du produit de la cession. Conservez chaque document bancaire.', 'ar' => 'عندما يُموَّل الاستثمار بالعملة الأجنبية، تضمن القوانين المغربية تحويل المداخيل وحصيلة البيع إلى الخارج. احتفظ بكل وثيقة بنكية.', 'es' => 'Si la inversión se paga en divisas, la normativa marroquí garantiza la transferencia al extranjero de los ingresos y del producto de la venta. Guarde todos los documentos bancarios.'], ['icon' => 'coins']),
+        $i(['en' => 'The land', 'fr' => 'Le terrain', 'ar' => 'الأرض', 'es' => 'El terreno'],
+            ['en' => 'Foreigners cannot buy farmland as it is: a certificate of non-agricultural use is needed first. Ask for the status of the land in writing.', 'fr' => 'Un étranger ne peut pas acheter une terre agricole en l’état : il faut d’abord une attestation de vocation non agricole. Demandez le statut du terrain par écrit.', 'ar' => 'لا يمكن للأجانب شراء أرض فلاحية على حالها، بل يلزم أولًا الحصول على شهادة عدم الصبغة الفلاحية. اطلب وضعية الأرض كتابةً.', 'es' => 'Un extranjero no puede comprar suelo agrícola tal cual: antes se necesita un certificado de uso no agrícola. Pida por escrito la situación del terreno.'], ['icon' => 'map-pin']),
+        $i(['en' => 'The contract', 'fr' => 'Le contrat', 'ar' => 'العقد', 'es' => 'El contrato'],
+            ['en' => 'Amount, duration, your share and how you leave the project: everything is written. Have it read by your own lawyer or notary.', 'fr' => 'Montant, durée, votre part et conditions de sortie : tout est écrit. Faites-le relire par votre propre avocat ou notaire.', 'ar' => 'المبلغ والمدة وحصتك وشروط الخروج من المشروع: كل شيء مكتوب. اعرضه على محاميك أو موثّقك الخاص.', 'es' => 'Importe, duración, su parte y cómo salir del proyecto: todo queda escrito. Haga que lo revise su propio abogado o notario.'], ['icon' => 'file-check']),
+        $i(['en' => 'The meeting', 'fr' => 'La rencontre', 'ar' => 'اللقاء', 'es' => 'La reunión'],
+            ['en' => 'Talk to us by video call or WhatsApp from where you are, then visit us in Marrakech.', 'fr' => 'Échangeons en visioconférence ou sur WhatsApp, où que vous soyez, puis rencontrons-nous à Marrakech.', 'ar' => 'تحدّث معنا عبر مكالمة مرئية أو واتساب من مكانك، ثم زرنا في مراكش.', 'es' => 'Hable con nosotros por videollamada o WhatsApp desde donde esté y visítenos después en Marrakech.'], ['icon' => 'calendar-check']),
     ],
 
     'market_indicators' => [

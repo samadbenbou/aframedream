@@ -10,8 +10,8 @@ return [
         'content' => [
             'en' => [
                 'eyebrow' => 'Invest with A-FRAME DREAM',
-                'title' => 'Your Smart Investment Starts Here.',
-                'subtitle' => 'Discover a new way to invest in nature-inspired tourism accommodation in Morocco through modern A-Frame wooden houses.',
+                'title' => 'Invest in nature cabins in Morocco, step by step.',
+                'subtitle' => 'We build wooden A-frame cabins between Marrakech and Essaouira and rent them to travellers. See how it works, then download the short guide.',
                 'cta_primary' => 'Download Investment Guide',
                 'cta_secondary' => 'Discuss Your Investment',
                 'cta_tertiary' => 'Book a Meeting',
@@ -20,8 +20,8 @@ return [
             ],
             'fr' => [
                 'eyebrow' => 'Investir avec A-FRAME DREAM',
-                'title' => 'Votre investissement réfléchi commence ici.',
-                'subtitle' => 'Découvrez une nouvelle façon d’investir dans l’hébergement touristique nature au Maroc, à travers des maisons en bois A-Frame modernes.',
+                'title' => 'Investissez dans des cabanes nature au Maroc, étape par étape.',
+                'subtitle' => 'Nous construisons des cabanes A-Frame en bois entre Marrakech et Essaouira, puis nous les louons à des voyageurs. Voyez comment cela fonctionne, puis téléchargez le guide court.',
                 'cta_primary' => 'Télécharger le guide investisseur',
                 'cta_secondary' => 'Parler de votre investissement',
                 'cta_tertiary' => 'Prendre rendez-vous',
@@ -30,8 +30,8 @@ return [
             ],
             'ar' => [
                 'eyebrow' => 'استثمر مع A-FRAME DREAM',
-                'title' => 'استثمارك الذكي يبدأ من هنا.',
-                'subtitle' => 'اكتشف طريقة جديدة للاستثمار في الإيواء السياحي المستوحى من الطبيعة في المغرب، من خلال منازل خشبية حديثة بتصميم A-Frame.',
+                'title' => 'استثمر في أكواخ الطبيعة بالمغرب، خطوة بخطوة.',
+                'subtitle' => 'نبني أكواخ A-Frame خشبية بين مراكش والصويرة ونؤجّرها للمسافرين. تعرّف على طريقة العمل، ثم حمّل الدليل المختصر.',
                 'cta_primary' => 'حمّل دليل الاستثمار',
                 'cta_secondary' => 'ناقش استثمارك معنا',
                 'cta_tertiary' => 'احجز موعدًا',
@@ -40,13 +40,34 @@ return [
             ],
             'es' => [
                 'eyebrow' => 'Invierta con A-FRAME DREAM',
-                'title' => 'Su inversión inteligente empieza aquí.',
-                'subtitle' => 'Descubra una nueva forma de invertir en alojamiento turístico inspirado en la naturaleza en Marruecos, a través de casas de madera A-Frame modernas.',
+                'title' => 'Invierta en cabañas en la naturaleza en Marruecos, paso a paso.',
+                'subtitle' => 'Construimos cabañas A-Frame de madera entre Marrakech y Esauira y las alquilamos a viajeros. Vea cómo funciona y descargue la guía breve.',
                 'cta_primary' => 'Descargar la guía de inversión',
                 'cta_secondary' => 'Hablar de su inversión',
                 'cta_tertiary' => 'Reservar una reunión',
                 'seo_title' => 'Invertir en refugios A-Frame en Marruecos',
                 'seo_description' => 'Casas de madera A-Frame modernas para alojamiento turístico en la naturaleza entre Marrakech y Esauira (RN8). Descubra el concepto, el contexto del mercado y solicite la guía de inversión.',
+            ],
+        ],
+    ],
+
+    'brief' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'In brief',
+                'title' => 'The project in four figures.',
+            ],
+            'fr' => [
+                'eyebrow' => 'En bref',
+                'title' => 'Le projet en quatre chiffres.',
+            ],
+            'ar' => [
+                'eyebrow' => 'باختصار',
+                'title' => 'المشروع في أربعة أرقام.',
+            ],
+            'es' => [
+                'eyebrow' => 'En breve',
+                'title' => 'El proyecto en cuatro cifras.',
             ],
         ],
     ],
@@ -78,6 +99,7 @@ return [
     ],
 
     'overview' => [
+        'is_active' => false, // kept in the admin, not shown: the figures, stages and steps replace these sections
         'data' => ['image' => null],
         'content' => [
             'en' => [
@@ -116,43 +138,97 @@ return [
         'content' => [
             'en' => [
                 'eyebrow' => 'The model',
-                'title' => 'How the rental investment works.',
+                'title' => 'How your money works.',
                 'items' => [
-                    ['title' => 'You take part', 'text' => 'You buy one or more units, co-invest in the project or contribute land.'],
+                    ['title' => 'You take part', 'text' => 'You co-invest in the project, take one or more cabins, or contribute land.'],
                     ['title' => 'We build', 'text' => 'Our team designs and builds the wooden cabins, from 6 × 6 m to 12 × 12 m.'],
-                    ['title' => 'The cabin is rented', 'text' => 'It welcomes travellers as nature tourism accommodation.'],
-                    ['title' => 'Everything is in writing', 'text' => 'Amounts, duration and income sharing are set out in the investment study, then in a signed agreement. No return is promised.'],
+                    ['title' => 'Travellers rent', 'text' => 'The cabins welcome tourists who want nature near Marrakech and the ocean.'],
+                    ['title' => 'You receive your share', 'text' => 'Your share of the income is set in a signed agreement. It depends on real rentals and is not guaranteed.'],
                 ],
             ],
             'fr' => [
                 'eyebrow' => 'Le modèle',
-                'title' => 'Comment fonctionne l’investissement locatif.',
+                'title' => 'Comment travaille votre argent.',
                 'items' => [
-                    ['title' => 'Vous participez', 'text' => 'Vous achetez une ou plusieurs unités, vous co-investissez dans le projet ou vous apportez un terrain.'],
+                    ['title' => 'Vous participez', 'text' => 'Vous co-investissez dans le projet, vous prenez une ou plusieurs cabanes, ou vous apportez un terrain.'],
                     ['title' => 'Nous construisons', 'text' => 'Notre équipe conçoit et construit les cabanes en bois, de 6 × 6 m à 12 × 12 m.'],
-                    ['title' => 'La cabane est louée', 'text' => 'Elle accueille des voyageurs, en hébergement touristique nature.'],
-                    ['title' => 'Tout est écrit', 'text' => 'Montants, durée et partage des revenus figurent dans l’étude d’investissement, puis dans un accord signé. Aucun rendement n’est promis.'],
+                    ['title' => 'Les voyageurs louent', 'text' => 'Les cabanes accueillent des touristes en quête de nature, près de Marrakech et de l’océan.'],
+                    ['title' => 'Vous recevez votre part', 'text' => 'Votre part des revenus est fixée dans un accord signé. Elle dépend des locations réelles et n’est pas garantie.'],
                 ],
             ],
             'ar' => [
                 'eyebrow' => 'النموذج',
-                'title' => 'كيف يعمل الاستثمار في الكراء.',
+                'title' => 'كيف يعمل استثمارك.',
                 'items' => [
-                    ['title' => 'تشارك معنا', 'text' => 'تشتري وحدة أو أكثر، أو تشارك في تمويل المشروع، أو تساهم بقطعة أرض.'],
-                    ['title' => 'نتولّى البناء', 'text' => 'يصمّم فريقنا المنازل الخشبية ويبنيها، من 6 × 6 م إلى 12 × 12 م.'],
-                    ['title' => 'يُكرى المنزل', 'text' => 'يستقبل المسافرين كإيواء سياحي في الطبيعة.'],
-                    ['title' => 'كل شيء مكتوب', 'text' => 'تُحدَّد المبالغ والمدة وتقاسم المداخيل في دراسة الاستثمار، ثم في اتفاق موقَّع. لا نعِد بأي عائد.'],
+                    ['title' => 'تشارك معنا', 'text' => 'تشارك في تمويل المشروع، أو تأخذ كوخًا أو أكثر، أو تساهم بقطعة أرض.'],
+                    ['title' => 'نتولّى البناء', 'text' => 'يصمّم فريقنا الأكواخ الخشبية ويبنيها، من 6 × 6 م إلى 12 × 12 م.'],
+                    ['title' => 'يستأجر المسافرون', 'text' => 'تستقبل الأكواخ سيّاحًا يبحثون عن الطبيعة قرب مراكش والمحيط.'],
+                    ['title' => 'تحصل على حصتك', 'text' => 'تُحدَّد حصتك من المداخيل في اتفاق موقَّع. وهي مرتبطة بالإيجارات الفعلية وغير مضمونة.'],
                 ],
             ],
             'es' => [
                 'eyebrow' => 'El modelo',
-                'title' => 'Cómo funciona la inversión en alquiler.',
+                'title' => 'Cómo trabaja su dinero.',
                 'items' => [
-                    ['title' => 'Usted participa', 'text' => 'Compra una o varias unidades, coinvierte en el proyecto o aporta un terreno.'],
+                    ['title' => 'Usted participa', 'text' => 'Coinvierte en el proyecto, toma una o varias cabañas o aporta un terreno.'],
                     ['title' => 'Nosotros construimos', 'text' => 'Nuestro equipo diseña y construye las cabañas de madera, de 6 × 6 m a 12 × 12 m.'],
-                    ['title' => 'La cabaña se alquila', 'text' => 'Recibe a viajeros como alojamiento turístico en la naturaleza.'],
-                    ['title' => 'Todo queda por escrito', 'text' => 'Importes, duración y reparto de ingresos figuran en el estudio de inversión y después en un acuerdo firmado. No se promete ninguna rentabilidad.'],
+                    ['title' => 'Los viajeros alquilan', 'text' => 'Las cabañas reciben a turistas que buscan naturaleza cerca de Marrakech y del océano.'],
+                    ['title' => 'Recibe su parte', 'text' => 'Su parte de los ingresos se fija en un acuerdo firmado. Depende de los alquileres reales y no está garantizada.'],
                 ],
+            ],
+        ],
+    ],
+
+    'build' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Construction',
+                'title' => 'From bare land to the first guests.',
+                'subtitle' => 'The same cabin, 8 × 8 m, seen from the same spot at each stage. These are 3D images of our concept, not photos of a finished site.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Construction',
+                'title' => 'Du terrain nu aux premiers voyageurs.',
+                'subtitle' => 'La même cabane, 8 × 8 m, vue du même endroit à chaque étape. Ce sont des images 3D de notre concept, pas des photos d’un chantier terminé.',
+            ],
+            'ar' => [
+                'eyebrow' => 'البناء',
+                'title' => 'من أرض خالية إلى أول الضيوف.',
+                'subtitle' => 'الكوخ نفسه، 8 × 8 م، من الزاوية نفسها في كل مرحلة. هذه صور ثلاثية الأبعاد لتصميمنا وليست صورًا لموقع منجز.',
+            ],
+            'es' => [
+                'eyebrow' => 'Construcción',
+                'title' => 'Del terreno vacío a los primeros huéspedes.',
+                'subtitle' => 'La misma cabaña, 8 × 8 m, vista desde el mismo punto en cada etapa. Son imágenes 3D de nuestro concepto, no fotos de una obra terminada.',
+            ],
+        ],
+    ],
+
+    'abroad' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'Investing from abroad',
+                'title' => 'In the Gulf or in Europe? What to know first.',
+                'subtitle' => 'Four points to settle with us and with your own adviser before you sign.',
+                'note' => 'Source for transfers: Office des Changes, Morocco’s foreign exchange authority.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Investir depuis l’étranger',
+                'title' => 'Dans le Golfe ou en Europe ? Ce qu’il faut savoir.',
+                'subtitle' => 'Quatre points à régler avec nous et avec votre propre conseiller avant de signer.',
+                'note' => 'Source pour les transferts : Office des Changes.',
+            ],
+            'ar' => [
+                'eyebrow' => 'الاستثمار من الخارج',
+                'title' => 'في الخليج أو في أوروبا؟ إليك ما يجب معرفته أولًا.',
+                'subtitle' => 'أربع نقاط نحسمها معًا ومع مستشارك الخاص قبل التوقيع.',
+                'note' => 'مصدر المعلومات حول التحويلات: مكتب الصرف بالمغرب.',
+            ],
+            'es' => [
+                'eyebrow' => 'Invertir desde el extranjero',
+                'title' => '¿En el Golfo o en Europa? Lo que debe saber.',
+                'subtitle' => 'Cuatro puntos que aclarar con nosotros y con su propio asesor antes de firmar.',
+                'note' => 'Fuente sobre las transferencias: Office des Changes de Marruecos.',
             ],
         ],
     ],
@@ -217,6 +293,7 @@ return [
     ],
 
     'features' => [
+        'is_active' => false,
         'content' => [
             'en' => ['eyebrow' => 'Why this project', 'title' => 'Six reasons to look closer.', 'subtitle' => 'Each topic is detailed — with figures — in the investment study shared on request.'],
             'fr' => ['eyebrow' => 'Pourquoi ce projet', 'title' => 'Six raisons de s’y intéresser.', 'subtitle' => 'Chaque thème est détaillé, chiffres à l’appui, dans l’étude d’investissement transmise sur demande.'],
@@ -226,6 +303,7 @@ return [
     ],
 
     'gallery' => [
+        'is_active' => false,
         'content' => [
             'en' => ['eyebrow' => 'Project gallery', 'title' => 'Renders, materials and settings.', 'subtitle' => 'Concept visuals of the A-frame units, inside and out. Site photographs and the construction process will be added as the project progresses.'],
             'fr' => ['eyebrow' => 'Galerie du projet', 'title' => 'Rendus, matériaux et paysages.', 'subtitle' => 'Visuels d’ambiance des unités A-Frame, en extérieur et en intérieur. Les photos du site et des étapes de construction seront ajoutées au fil du projet.'],
@@ -236,10 +314,26 @@ return [
 
     'process' => [
         'content' => [
-            'en' => ['eyebrow' => 'Investment process', 'title' => 'Six clear steps.', 'subtitle' => 'A transparent path from first discovery to formal agreements.'],
-            'fr' => ['eyebrow' => 'Processus d’investissement', 'title' => 'Six étapes claires.', 'subtitle' => 'Un parcours transparent, de la découverte du projet jusqu’aux accords formels.'],
-            'ar' => ['eyebrow' => 'مسار الاستثمار', 'title' => 'ست مراحل واضحة.', 'subtitle' => 'مسار شفاف من اكتشاف المشروع إلى الاتفاقيات الرسمية.'],
-            'es' => ['eyebrow' => 'Proceso de inversión', 'title' => 'Seis pasos claros.', 'subtitle' => 'Un recorrido transparente, desde el descubrimiento del proyecto hasta los acuerdos formales.'],
+            'en' => [
+                'eyebrow' => 'Your path',
+                'title' => 'Six steps, and you can stop at any of them before signing.',
+                'subtitle' => 'No payment is taken on this website.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Votre parcours',
+                'title' => 'Six étapes, et vous pouvez vous arrêter à tout moment avant de signer.',
+                'subtitle' => 'Aucun paiement n’est demandé sur ce site.',
+            ],
+            'ar' => [
+                'eyebrow' => 'مسارك كمستثمر',
+                'title' => 'ست خطوات، ويمكنك التوقف في أي منها قبل التوقيع.',
+                'subtitle' => 'لا يُطلب أي دفع عبر هذا الموقع.',
+            ],
+            'es' => [
+                'eyebrow' => 'Su recorrido',
+                'title' => 'Seis pasos, y puede detenerse en cualquiera antes de firmar.',
+                'subtitle' => 'En este sitio no se cobra ningún pago.',
+            ],
         ],
     ],
 

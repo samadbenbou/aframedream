@@ -200,10 +200,11 @@
     "intro": "Complete el formulario para descargar la guía de inmediato. Es informativa y no constituye una oferta.",
     "asideTitle": "En la guía",
     "contents": {
-      "concept": "El concepto A-Frame y nuestro enfoque constructivo",
-      "location": "El emplazamiento: el corredor RN8 entre Marrakech y Esauira",
-      "market": "El contexto turístico en Marruecos, cifras oficiales",
-      "process": "Etapas y modalidades de participación"
+      "figures": "El proyecto en cuatro cifras",
+      "model": "Cómo funciona la inversión",
+      "build": "La construcción, etapa por etapa, en imágenes",
+      "abroad": "Qué saber al invertir desde el extranjero",
+      "steps": "Sus seis pasos"
     },
     "submit": "Recibir la guía",
     "emailMeLink": "Enviarme también el enlace por correo",
@@ -312,8 +313,8 @@
       "meeting": "Reservar una reunión",
       "location": "Marrakech — RN8 — Esauira · Marruecos",
       "eyebrow": "Invierta con A-FRAME DREAM",
-      "title": "Su inversión inteligente empieza aquí.",
-      "subtitle": "Descubra una nueva forma de invertir en alojamiento turístico inspirado en la naturaleza en Marruecos, a través de casas de madera A-Frame modernas."
+      "title": "Invierta en cabañas en la naturaleza en Marruecos, paso a paso.",
+      "subtitle": "Construimos cabañas A-Frame de madera entre Marrakech y Esauira y las alquilamos a viajeros. Vea cómo funciona y descargue la guía breve."
     },
     "map": {
       "title": "Marrakech — RN8 — Esauira",
@@ -369,9 +370,9 @@
     "disclaimerTitle": "Aviso",
     "process": {
       "step": "Paso {{n}}",
-      "eyebrow": "Proceso de inversión",
-      "title": "Seis pasos claros.",
-      "subtitle": "Un recorrido transparente, desde el descubrimiento del proyecto hasta los acuerdos formales."
+      "eyebrow": "Su recorrido",
+      "title": "Seis pasos, y puede detenerse en cualquiera antes de firmar.",
+      "subtitle": "En este sitio no se cobra ningún pago."
     },
     "cta": {
       "primary": "Hablar con nuestro equipo de inversión",
@@ -509,33 +510,33 @@
       ],
       "steps": [
         {
-          "title": "Descubrir el proyecto",
-          "text": "Conozca el concepto, la ubicación y el contexto de mercado.",
+          "title": "Lea la guía breve",
+          "text": "Unas pocas páginas ilustradas: el proyecto, las etapas y las preguntas que hacer.",
           "icon": ""
         },
         {
-          "title": "Solicitar la guía de inversión",
-          "text": "Reciba al instante la guía de presentación.",
+          "title": "Hable con nosotros",
+          "text": "Por videollamada, WhatsApp o en Marrakech. Cuéntenos su presupuesto y su objetivo.",
           "icon": ""
         },
         {
-          "title": "Programar una conversación",
-          "text": "Reúnase con nuestro equipo en Marrakech o por videollamada.",
+          "title": "Reciba el estudio de inversión",
+          "text": "Costes, hipótesis, calendario y riesgos, por escrito.",
           "icon": ""
         },
         {
-          "title": "Revisar el estudio de inversión",
-          "text": "Analice las hipótesis, los costes y el calendario.",
+          "title": "Haga que lo revisen todo",
+          "text": "Tómese el tiempo de consultar a su abogado, notario o asesor y venga a ver el terreno.",
           "icon": ""
         },
         {
-          "title": "Hablar de las modalidades",
-          "text": "Definan juntos la fórmula de participación adecuada.",
+          "title": "Firme el acuerdo",
+          "text": "Su importe, su parte y la duración se fijan antes de cualquier pago.",
           "icon": ""
         },
         {
-          "title": "Acuerdos formales",
-          "text": "En su caso, formalización mediante acuerdos escritos.",
+          "title": "Siga la obra y después los alquileres",
+          "text": "Sigue la construcción etapa por etapa, hasta la llegada de los primeros viajeros.",
           "icon": ""
         }
       ]
@@ -573,29 +574,32 @@
     },
     "model": {
       "eyebrow": "El modelo",
-      "title": "Cómo funciona la inversión en alquiler.",
+      "title": "Cómo trabaja su dinero.",
       "items": [
         {
           "title": "Usted participa",
-          "text": "Compra una o varias unidades, coinvierte en el proyecto o aporta un terreno."
+          "text": "Coinvierte en el proyecto, toma una o varias cabañas o aporta un terreno."
         },
         {
           "title": "Nosotros construimos",
           "text": "Nuestro equipo diseña y construye las cabañas de madera, de 6 × 6 m a 12 × 12 m."
         },
         {
-          "title": "La cabaña se alquila",
-          "text": "Recibe a viajeros como alojamiento turístico en la naturaleza."
+          "title": "Los viajeros alquilan",
+          "text": "Las cabañas reciben a turistas que buscan naturaleza cerca de Marrakech y del océano."
         },
         {
-          "title": "Todo queda por escrito",
-          "text": "Importes, duración y reparto de ingresos figuran en el estudio de inversión y después en un acuerdo firmado. No se promete ninguna rentabilidad."
+          "title": "Recibe su parte",
+          "text": "Su parte de los ingresos se fija en un acuerdo firmado. Depende de los alquileres reales y no está garantizada."
         }
       ]
     },
     "ownCabin": {
       "text": "¿Prefiere una cabaña para usted, en su terreno?",
       "link": "Elegir mi cabaña"
+    },
+    "articles": {
+      "title": "Lea antes de invertir"
     }
   },
   "home": {

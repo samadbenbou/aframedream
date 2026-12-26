@@ -2,14 +2,16 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CalendarDays, Download, ExternalLink, Info, MapPin, MessageSquareText } from 'lucide-react';
+import type { Locale } from '@/lib/locales';
 import type { CollectionItem, MarketIndicatorData, MarketSeriesData, PageData, Section } from '@/lib/types';
-import { usePage, useFaqs, useGallery } from '../api';
+import { useBlog, usePage, useFaqs, useGallery } from '../api';
 import { useCabinPath, usePath, useSite } from '../context';
 import { text, imageUrl } from '../utils';
 import { Seo } from '../components/Seo';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { Prose } from '../components/Prose';
+import { PostCard } from '../components/Cards';
 import { CmsLink } from '../components/CmsLink';
 import { Img } from '../components/Img';
 import { PhotoPanel } from '../components/PhotoPanel';
@@ -30,7 +32,8 @@ import { SeriesChart } from '../investment/Charts';
 import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
-const DEFAULT_ORDER = ['hero', 'who', 'overview', 'tour', 'model', 'location', 'market', 'disclaimer', 'features', 'gallery', 'process', 'booking', 'faq', 'cta'];
+/** Also the sections this page can show; the last three are hidden until they are switched on in the admin. */
+const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'abroad', 'process', 'booking', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -42,6 +45,8 @@ function useCollectionOr(page: PageData | undefined, group: string, fallbackKey:
     return (raw as FallbackItem[]).map((it, i) => ({ id: -(i + 1), group, title: it.title, body: it.text, data: { icon: it.icon } }));
   }, [fromCms, t, group, fallbackKey]);
 }
+
+const BLOG_CATEGORY: Record<Locale, string> = { fr: 'investissement', ar: 'investment', en: 'investment', es: 'inversion' };
 
 type Modals = 'discuss' | 'meeting' | null;
 type P = { s?: Section; page?: PageData; open: (m: Modals) => void };
@@ -62,11 +67,11 @@ export default function InvestmentPage() {
 
   const order = useMemo(() => {
     // Order and visibility come from the CMS; the default structure is only used until it answers.
-    return page ? page.order.filter((k) => DEFAULT_ORDER.includes(k)) : DEFAULT_ORDER;
+    return page ? page.order.filter((k) => DEFAULT_ORDER.includes(k)) : DEFAULT_ORDER.slice(0, -3);
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
-    hero: InvestHero, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
+    hero: InvestHero, brief: BriefSection, build: BuildSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
     disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
   };
 
@@ -120,6 +125,91 @@ function InvestHero({ s, open }: P) {
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('investment.hero.location')}
           </p>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** The project in a few figures: the title of each item is the figure. */
+function BriefSection({ s, page }: P) {
+  const items = page?.collections?.investment_facts ?? [];
+  if (!items.length) return null;
+  return (
+    <section className="py-16 sm:py-24" id="brief">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(s?.content, 'eyebrow')} title={text(s?.content, 'title')} />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((it, i) => (
+            <Reveal as="li" key={it.id} delay={(i % 4) * 0.05} className="glass p-7">
+              <ServiceIcon name={it.data?.icon} className="h-6 w-6 text-mist-dim" />
+              <p className="mt-6 text-[2.5rem] font-semibold leading-none text-glow">{it.title}</p>
+              {it.body && <p className="mt-4 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** The same cabin at each construction stage. */
+function BuildSection({ s, page, open }: P) {
+  const { t } = useTranslation('site');
+  const items = page?.collections?.build_stages ?? [];
+  if (!items.length) return null;
+  return (
+    <section className="scroll-mt-20 py-16 sm:py-24" id="build">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(s?.content, 'eyebrow')} title={text(s?.content, 'title')} subtitle={text(s?.content, 'subtitle')} />
+        <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((it, i) => (
+            <Reveal as="li" key={it.id} delay={(i % 3) * 0.05}>
+              <Img src={it.data?.image} alt={it.title} width={1440} height={900} className="aspect-[8/5] w-full rounded-3xl" />
+              <div className="mt-5 flex gap-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-glow font-medium text-ink" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="h4">{it.title}</h3>
+                  {it.body && <p className="mt-2 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+        <GuideButtons open={open} label={t('investment.hero.discuss')} />
+      </div>
+    </section>
+  );
+}
+
+function GuideButtons({ open, label }: { open: P['open']; label: string }) {
+  const { t } = useTranslation('site');
+  const { openGuide } = useSite();
+  return (
+    <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+      <button type="button" onClick={openGuide} className="btn-primary"><Download className="h-4 w-4" aria-hidden="true" />{t('cta.downloadGuide')}</button>
+      <button type="button" onClick={() => open('discuss')} className="btn-outline"><MessageSquareText className="h-4 w-4" aria-hidden="true" />{label}</button>
+    </div>
+  );
+}
+
+function AbroadSection({ s, page }: P) {
+  const c = s?.content;
+  const items = page?.collections?.investor_abroad ?? [];
+  if (!items.length) return null;
+  return (
+    <section className="py-16 sm:py-24" id="abroad">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(c, 'eyebrow')} title={text(c, 'title')} subtitle={text(c, 'subtitle')} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {items.map((it, i) => (
+            <Reveal key={it.id} delay={(i % 2) * 0.05} className="glass p-7 sm:p-8">
+              <ServiceIcon name={it.data?.icon} className="h-6 w-6 text-glow" />
+              <h3 className="h4 mt-6">{it.title}</h3>
+              {it.body && <p className="mt-3 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+            </Reveal>
+          ))}
+        </div>
+        {text(c, 'note') && <p className="mt-6 text-[13px] text-mist-dim">{text(c, 'note')}</p>}
       </div>
     </section>
   );
@@ -367,7 +457,7 @@ function InvestGallery({ s }: P) {
   );
 }
 
-function ProcessSection({ s, page }: P) {
+function ProcessSection({ s, page, open }: P) {
   const { t } = useTranslation('site');
   const c = s?.content;
   const items = useCollectionOr(page, 'investment_steps', 'investment.fallback.steps');
@@ -384,6 +474,7 @@ function ProcessSection({ s, page }: P) {
             </Reveal>
           ))}
         </ol>
+        <GuideButtons open={open} label={t('investment.hero.discuss')} />
       </div>
     </section>
   );
@@ -419,7 +510,24 @@ function InvestFaq({ s }: P) {
         </div>
         <Reveal className="lg:col-span-8">{q.isLoading ? <Skeleton className="h-80" /> : <FaqAccordion items={faqs} />}</Reveal>
       </div>
+      <InvestorArticles />
     </section>
+  );
+}
+
+/** The latest articles of the blog's investment category. */
+function InvestorArticles() {
+  const { t } = useTranslation('site');
+  const { locale } = useSite();
+  const posts = useBlog({ category: BLOG_CATEGORY[locale], per_page: 3 }).data?.data ?? [];
+  if (!posts.length) return null;
+  return (
+    <div className="container-arch mt-20 sm:mt-28">
+      <SectionHeading title={t('investment.articles.title')} />
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <PostCard key={post.id} post={post} />)}
+      </div>
+    </div>
   );
 }
 

@@ -54,7 +54,7 @@ class ContentSeeder extends Seeder
                     'content' => $section['content'] ?? [],
                     'data' => $section['data'] ?? [],
                     'sort_order' => $order,
-                    'is_active' => $section !== null,
+                    'is_active' => $section !== null && ($section['is_active'] ?? true),
                     'published_locales' => $section !== null ? $this->localesOf($section['content'] ?? []) : [],
                 ]);
             }

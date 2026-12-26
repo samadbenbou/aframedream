@@ -26,7 +26,7 @@ class PageController extends PublicController
     private const PAGE_COLLECTIONS = [
         'home' => ['why_choose', 'approach_steps', 'stats', 'testimonials'],
         'about' => ['team_members', 'why_choose', 'stats', 'approach_steps'],
-        'investment' => ['project_highlights', 'location_highlights', 'market_indicators', 'market_series', 'investment_features', 'investment_steps', 'team_members'],
+        'investment' => ['investment_facts', 'build_stages', 'investor_abroad', 'project_highlights', 'location_highlights', 'market_indicators', 'market_series', 'investment_features', 'investment_steps', 'team_members'],
         'services' => ['approach_steps'],
         'contact' => [],
     ];
