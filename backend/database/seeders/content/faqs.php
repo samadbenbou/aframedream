@@ -27,7 +27,7 @@ return [
         ),
         $q(
             ['fr' => 'Comment vous contacter rapidement ?', 'ar' => 'كيف يمكن التواصل معكم بسرعة؟', 'en' => 'How can I reach you quickly?', 'es' => '¿Cómo puedo contactarles rápidamente?'],
-            ['fr' => 'Par WhatsApp ou téléphone au +212 604-537295, par e-mail à contact@aframedream.ma, ou via le formulaire de contact du site.', 'ar' => 'عبر واتساب أو الهاتف على الرقم ‎+212 604-537295، أو عبر البريد الإلكتروني contact@aframedream.ma، أو من خلال استمارة الاتصال في الموقع.', 'en' => 'By WhatsApp or phone on +212 604-537295, by email at contact@aframedream.ma, or through the contact form on this website.', 'es' => 'Por WhatsApp o teléfono al +212 604-537295, por correo a contact@aframedream.ma o mediante el formulario de contacto del sitio.']
+            ['fr' => 'Par WhatsApp ou téléphone au +212 627-204690, par e-mail à contact@aframedream.ma, ou via le formulaire de contact du site.', 'ar' => 'عبر واتساب أو الهاتف على الرقم ‎+212 627-204690، أو عبر البريد الإلكتروني contact@aframedream.ma، أو من خلال استمارة الاتصال في الموقع.', 'en' => 'By WhatsApp or phone on +212 627-204690, by email at contact@aframedream.ma, or through the contact form on this website.', 'es' => 'Por WhatsApp o teléfono al +212 627-204690, por correo a contact@aframedream.ma o mediante el formulario de contacto del sitio.']
         ),
     ],
 

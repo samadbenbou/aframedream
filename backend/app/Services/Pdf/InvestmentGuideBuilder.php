@@ -47,8 +47,8 @@ class InvestmentGuideBuilder
             'faqs' => $faqs,
             'contact' => [
                 'email' => Setting::get('contact.email', 'contact@aframedream.ma'),
-                'phone' => Setting::get('contact.phone_display', '+212 604-537295'),
-                'whatsapp' => Setting::get('contact.whatsapp', '212604537295'),
+                'phone' => Setting::get('contact.phone_display', '+212 627-204690'),
+                'whatsapp' => Setting::get('contact.whatsapp', '212627204690'),
                 'address' => Setting::get('contact.address', 'Gueliz, Marrakech 40000, Morocco', $l),
                 'handle' => Setting::get('social.handle', '@aframedreamma'),
                 'website' => preg_replace('#^https?://#', '', (string) config('site.frontend_url', config('app.url'))),

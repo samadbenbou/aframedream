@@ -45,7 +45,7 @@ class ChatController extends Controller
                 'last_message_at' => now(),
                 'unread_for_staff' => 1,
             ]);
-            $conversation->messages()->create(['sender_type' => 'system', 'body' => __('afd.messages.chat_welcome', ['phone' => (string) Setting::get('contact.phone_display', '+212 604-537295')], $locale)]);
+            $conversation->messages()->create(['sender_type' => 'system', 'body' => __('afd.messages.chat_welcome', ['phone' => (string) Setting::get('contact.phone_display', '+212 627-204690')], $locale)]);
             $conversation->messages()->create(['sender_type' => 'visitor', 'body' => $body]);
 
             return $conversation;
