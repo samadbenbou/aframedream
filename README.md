@@ -33,7 +33,7 @@ php artisan key:generate
 php artisan migrate --seed      # settings, 4-language content, first admin
 php artisan guides:generate     # investment-guide PDFs (fr, ar, en, es) from CMS content
 php artisan storage:link
-php artisan content:snapshot    # after changing seeded content: refreshes the static copy shown when the API is down
+php artisan content:snapshot    # after changing seeded content: refreshes the static copy shown when the API is down, and the pages search engines read (frontend/static-pages.json)
 php artisan serve               # http://localhost:8000
 php artisan reverb:start        # WebSockets on :8080 (live chat, notifications) — separate terminal
 
@@ -73,9 +73,8 @@ Defined in `backend/config/permissions.php`.
 
 ## Owner actions before launch
 
-1. **Contact details** — the brief's details are used (contact@aframedream.ma, +212 604-537295, Gueliz). The reference
-   site also shows +212 (0) 661-488052, Invest@aframedream.ma and an address on the N8 (Tafetacht, Kechoula 44102):
-   confirm which are current in Admin → Settings → Contact.
+1. **Contact details** — contact@aframedream.ma and +212 627-204690, confirmed by the owner on 2026-12-26. Mail to this
+   address arrives only once the domain aframedream.ma is bought and has a mail service.
 2. **Company figures** — the reference site's figures (189K MAD invested, +4 investors, +2 years, +1 A-frame built) are
    seeded **inactive**. Check each against company records, then switch it on in Admin → Content → Collections.
 3. **Booking link** — the reference site's Calendly page is linked next to the meeting forms; clear it in

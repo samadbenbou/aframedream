@@ -176,7 +176,7 @@ final class SeoResolver
             'name' => Setting::get('company.name', config('site.name')),
             'url' => $base.'/'.$locale,
             'email' => Setting::get('contact.email', 'contact@aframedream.ma'),
-            'telephone' => Setting::get('contact.phone', '+212604537295'),
+            'telephone' => Setting::get('contact.phone', '+212627204690'),
             'logo' => $base.'/brand/logo-stacked.png',
             'address' => [
                 '@type' => 'PostalAddress', 'streetAddress' => 'Gueliz', 'addressLocality' => 'Marrakech',

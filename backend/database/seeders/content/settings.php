@@ -7,9 +7,9 @@
 return [
     // Contact
     'contact.email' => 'contact@aframedream.ma',
-    'contact.phone' => '+212604537295',
-    'contact.phone_display' => '+212 604-537295',
-    'contact.whatsapp' => '212604537295',
+    'contact.phone' => '+212627204690',
+    'contact.phone_display' => '+212 627-204690',
+    'contact.whatsapp' => '212627204690',
     'contact.address' => [
         'fr' => 'Gueliz, Marrakech 40000, Maroc',
         'ar' => 'جيليز، مراكش 40000، المغرب',
@@ -74,10 +74,10 @@ return [
         'es' => 'Pago a 30 días desde la fecha de factura, por transferencia bancaria. Los retrasos en el pago pueden conllevar penalizaciones conforme a la ley marroquí 32-10.',
     ],
     'documents.footer_note' => [
-        'fr' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Maroc — contact@aframedream.ma — +212 604-537295',
-        'ar' => 'A-FRAME DREAM — جيليز، مراكش 40000، المغرب — contact@aframedream.ma — +212 604-537295',
-        'en' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Morocco — contact@aframedream.ma — +212 604-537295',
-        'es' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Marruecos — contact@aframedream.ma — +212 604-537295',
+        'fr' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Maroc — contact@aframedream.ma — +212 627-204690',
+        'ar' => 'A-FRAME DREAM — جيليز، مراكش 40000، المغرب — contact@aframedream.ma — +212 627-204690',
+        'en' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Morocco — contact@aframedream.ma — +212 627-204690',
+        'es' => 'A-FRAME DREAM — Gueliz, Marrakech 40000, Marruecos — contact@aframedream.ma — +212 627-204690',
     ],
 
     // Privacy & SEO
