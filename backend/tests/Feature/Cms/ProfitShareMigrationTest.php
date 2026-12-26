@@ -41,4 +41,19 @@ class ProfitShareMigrationTest extends TestCase
         $this->assertSame($questions + 1, Faq::query()->where('context', 'investment')->count());
         $this->getJson('/api/v1/faqs?context=investment&locale=en')->assertJsonPath('data.4.question', 'What do I receive as an investor?');
     }
+
+    public function test_the_profit_share_is_said_to_be_for_each_investor(): void
+    {
+        Storage::fake('public');
+        $this->seed(ContentSeeder::class);
+        $fact = CollectionItem::query()->where('group', 'investment_facts')->orderByDesc('sort_order')->first();
+        $expected = $fact->body;
+        $fact->update(['body' => ['en' => 'The investor’s share of the project’s profits. It depends on real results and is not guaranteed.', 'fr' => 'Mon texte'] + $expected]);
+
+        $migration = require database_path('migrations/2026_12_26_000500_profit_share_per_investor.php');
+        $migration->up();
+        $migration->up(); // running it again changes nothing
+
+        $this->assertEquals(['fr' => 'Mon texte'] + $expected, $fact->fresh()->body);
+    }
 }
