@@ -1,22 +1,21 @@
 import { useId, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { Download, FileText, LoaderCircle, Lock } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
+import { countryOptions } from '@/lib/countries';
+import { isPhone } from '@/lib/phone';
 import { formatDate, LOCALE_META } from '@/lib/locales';
 import type { GuideRequestPayload, GuideRequestResult, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
 import { usePage } from '../api';
 import { getCode, getUtm, text } from '../utils';
-import { Honeypot, SelectField, TextField } from './Field';
+import { Honeypot, PhoneField, SelectField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
-import { countryOptions } from './countries';
 import { ContactActions } from '../components/ContactActions';
-
-const PHONE = /^[+()0-9\s.\-]{6,24}$/;
 
 function formatSize(bytes: number) {
   if (!bytes) return '';
@@ -41,7 +40,7 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
     return z.object({
       full_name: z.string().trim().min(2, req).max(120),
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
-      phone: z.string().trim().min(1, req).regex(PHONE, t('forms.errors.phone')),
+      phone: z.string().trim().min(1, req).refine(isPhone, t('forms.errors.phone')),
       country: z.string().min(1, req),
       consent: z.boolean().refine((v) => v === true, t('forms.errors.consent')),
       website: z.string().optional(),
@@ -49,10 +48,12 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
   }, [t]);
   type Values = z.infer<typeof schema>;
 
-  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
+  const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { full_name: '', email: '', phone: '', country: '', consent: false, website: '' },
   });
+
+  const country = useWatch({ control, name: 'country' });
 
   const onSubmit = handleSubmit(async (v) => {
     setFormError(null);
@@ -122,12 +123,14 @@ export function GuideForm({ compact = false }: { compact?: boolean }) {
       <div className={grid}>
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" dir="ltr" label={t('forms.email')} autoComplete="email" error={errors.email?.message} {...register('email')} />
-        <TextField id={id('phone')} type="tel" dir="ltr" label={t('forms.phone')} autoComplete="tel" placeholder="+971 …" error={errors.phone?.message} {...register('phone')} />
         <SelectField id={id('country')} label={t('forms.country')} autoComplete="country" error={errors.country?.message} {...register('country')}>
           <option value="">{t('forms.selectCountry')}</option>
           <optgroup label="—">{countries.priority.map((c) => <option key={`p-${c.code}`} value={c.code}>{c.name}</option>)}</optgroup>
           <optgroup label="A–Z">{countries.all.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</optgroup>
         </SelectField>
+        <Controller name="phone" control={control} render={({ field }) => (
+          <PhoneField id={id('phone')} label={t('forms.phone')} country={country} error={errors.phone?.message} {...field} />
+        )} />
       </div>
       <div className="mt-7 space-y-4">
         {site.forms.guide_by_email && <p className="text-[15px] text-mist/90">{t('guide.emailMeLink')}</p>}

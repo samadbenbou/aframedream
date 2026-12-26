@@ -15,7 +15,7 @@ import { dateTime, relativeTime } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
 import { RoleAbilities } from '../../components/RoleAbilities';
 import { Avatar } from '../../components/Avatar';
-import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PasswordInput, PageHeader, Pagination, SearchInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
+import { Badge, Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PasswordInput, PageHeader, Pagination, SearchInput, PhoneInput, Select, SkeletonRows, Table, Td, Th, Tr, useConfirm, useToast } from '../../components/ui';
 
 type UserRow = AuthUser & { is_active: boolean; created_at: string };
 /** A personal link that lets someone choose their own password. */
@@ -157,7 +157,7 @@ function UserDrawer({ initial, onClose }: { initial: Partial<UserRow>; onClose: 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('users.name')} required error={errors.name?.message} htmlFor="u-name"><Input id="u-name" autoComplete="off" {...register('name')} invalid={!!errors.name} /></Field>
           <Field label={t('users.email')} required error={errors.email?.message} htmlFor="u-email"><Input id="u-email" type="email" dir="ltr" autoComplete="off" {...register('email')} invalid={!!errors.email} /></Field>
-          <Field label={t('users.phone')} error={errors.phone?.message} htmlFor="u-phone"><Input id="u-phone" dir="ltr" {...register('phone')} /></Field>
+          <Field label={t('users.phone')} error={errors.phone?.message} htmlFor="u-phone"><PhoneInput id="u-phone" value={watch('phone') ?? ''} onChange={(v) => setValue('phone', v, { shouldDirty: true })} /></Field>
           <Field label={t('users.job_title')} htmlFor="u-job"><Input id="u-job" {...register('job_title')} /></Field>
           <Field label={t('users.role')} required error={errors.role?.message} hint={isSelf ? t('users.self_role_hint') : undefined} htmlFor="u-role">
             <Select id="u-role" {...register('role')} disabled={isSelf}>{ROLES.map((r) => <option key={r} value={r}>{enumLabel('role', r)}</option>)}</Select>

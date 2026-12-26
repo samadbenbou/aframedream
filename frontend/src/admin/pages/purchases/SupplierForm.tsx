@@ -7,7 +7,7 @@ import { api, ApiError } from '@/lib/api';
 import type { Supplier, Wrapped } from '@/lib/types';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
-import { Button, Checkbox, Drawer, Field, Input, Select, Textarea, useToast } from '../../components/ui';
+import { Button, CityInput, Checkbox, Drawer, Field, Input, PhoneInput, Select, Textarea, useToast } from '../../components/ui';
 
 const schema = z.object({
   name: z.string().trim().min(1),
@@ -71,10 +71,10 @@ export function SupplierForm({ open, onClose, supplier, onSaved }: { open: boole
         <Field label={t('suppliers.fields.name')} required error={err('name')}><Input {...register('name')} invalid={!!err('name')} /></Field>
         <Field label={t('suppliers.fields.category')}><Select {...register('category')}>{(meta?.supplier_categories ?? ['materials']).map((c) => <option key={c} value={c}>{label('supplier_category', c)}</option>)}</Select></Field>
         <Field label={t('suppliers.fields.contact_name')}><Input {...register('contact_name')} /></Field>
-        <Field label={t('suppliers.fields.phone')}><Input type="tel" dir="ltr" {...register('phone')} /></Field>
-        <Field label={t('suppliers.fields.email')} error={err('email')}><Input type="email" dir="ltr" {...register('email')} /></Field>
-        <Field label={t('suppliers.fields.city')}><Input {...register('city')} /></Field>
         <Field label={t('suppliers.fields.country')}><Select {...register('country')}><option value="">—</option>{meta?.countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select></Field>
+        <Field label={t('suppliers.fields.phone')}><PhoneInput value={watch('phone') ?? ''} onChange={(v) => setValue('phone', v, { shouldDirty: true })} country={watch('country')} /></Field>
+        <Field label={t('suppliers.fields.email')} error={err('email')}><Input type="email" dir="ltr" {...register('email')} /></Field>
+        <Field label={t('suppliers.fields.city')}><CityInput country={watch('country')} {...register('city')} /></Field>
         <Field label={t('suppliers.fields.payment_terms_days')} hint={t('suppliers.terms_hint')} error={err('payment_terms_days')}><Input type="number" min={0} max={365} {...register('payment_terms_days')} /></Field>
         <Field label={t('suppliers.fields.address')} className="sm:col-span-2"><Textarea rows={2} {...register('address')} /></Field>
         <Field label={t('suppliers.fields.ice')} hint={t('clients.ice_hint')} error={err('ice')}><Input dir="ltr" {...register('ice')} /></Field>

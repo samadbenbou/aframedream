@@ -1,20 +1,20 @@
 import { useId, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
+import { isPhone } from '@/lib/phone';
 import type { Wrapped } from '@/lib/types';
 import { usePath, useSite } from '../context';
 import { whatsappLink } from '../utils';
-import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
+import { Honeypot, PhoneField, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
 import { CopyLinkButton } from '../components/CopyLinkButton';
 import { Link } from 'react-router';
 
-const PHONE = /^[+()0-9\s.\-]{6,24}$/;
 const CATEGORIES = ['question', 'defect', 'maintenance', 'billing', 'other'] as const;
 
 /** Opens a support ticket. The client then follows it on a page of their own, whose address is shown once it is sent. */
@@ -31,7 +31,7 @@ export function SupportForm() {
     return z.object({
       full_name: z.string().trim().min(2, req).max(120),
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
-      phone: z.string().trim().refine((v) => v === '' || PHONE.test(v), t('forms.errors.phone')),
+      phone: z.string().trim().refine((v) => v === '' || isPhone(v), t('forms.errors.phone')),
       category: z.enum(CATEGORIES),
       subject: z.string().trim().min(3, req).max(190),
       message: z.string().trim().min(10, t('forms.errors.messageShort')).max(5000),
@@ -40,7 +40,7 @@ export function SupportForm() {
     });
   }, [t]);
   type Values = z.infer<typeof schema>;
-  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
+  const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { full_name: '', email: '', phone: '', category: 'question', subject: '', message: '', consent: false, website: '' },
   });
@@ -75,7 +75,9 @@ export function SupportForm() {
       <div className="grid gap-7 sm:grid-cols-2 sm:gap-x-8">
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" label={t('forms.email')} autoComplete="email" dir="ltr" error={errors.email?.message} {...register('email')} />
-        <TextField id={id('phone')} type="tel" label={t('forms.phone')} autoComplete="tel" dir="ltr" optional={t('forms.optional')} placeholder="+212 6…" error={errors.phone?.message} {...register('phone')} />
+        <Controller name="phone" control={control} render={({ field }) => (
+          <PhoneField id={id('phone')} label={t('forms.phone')} optional={t('forms.optional')} error={errors.phone?.message} {...field} />
+        )} />
         <SelectField id={id('category')} label={t('support.category')} error={errors.category?.message} {...register('category')}>
           {CATEGORIES.map((c) => <option key={c} value={c}>{t(`support.categories.${c}`)}</option>)}
         </SelectField>

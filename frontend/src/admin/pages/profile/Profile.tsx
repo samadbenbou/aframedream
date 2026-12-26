@@ -14,7 +14,7 @@ import { useTheme, type ThemePref } from '../../core/theme';
 import { dateTime } from '../../core/format';
 import { MyPhoto } from './MyPhoto';
 import { ThisDevice } from './ThisDevice';
-import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PasswordInput, PageHeader, Select, useToast } from '../../components/ui';
+import { Button, Card, CardHeader, Checkbox, Dl, Field, Input, PasswordInput, PageHeader, PhoneInput, Select, useToast } from '../../components/ui';
 
 export default function Profile() {
   const { t } = useT();
@@ -81,7 +81,7 @@ export default function Profile() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t('users.name')} required error={err.name?.message} htmlFor="p-name"><Input id="p-name" autoComplete="name" {...form.register('name')} invalid={!!err.name} /></Field>
               <Field label={t('users.email')} hint={t('profile.email_hint')} htmlFor="p-email"><Input id="p-email" dir="ltr" value={user.email} disabled readOnly /></Field>
-              <Field label={t('users.phone')} error={err.phone?.message} htmlFor="p-phone"><Input id="p-phone" dir="ltr" autoComplete="tel" {...form.register('phone')} /></Field>
+              <Field label={t('users.phone')} error={err.phone?.message} htmlFor="p-phone"><PhoneInput id="p-phone" autoComplete="tel" value={form.watch('phone') ?? ''} onChange={(v) => form.setValue('phone', v, { shouldDirty: true })} /></Field>
               <Field label={t('users.job_title')} htmlFor="p-job"><Input id="p-job" {...form.register('job_title')} /></Field>
               <Field label={t('users.language')} htmlFor="p-locale"><Select id="p-locale" {...form.register('locale')}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}</Select></Field>
               <Field label={t('header.theme')} htmlFor="p-theme">

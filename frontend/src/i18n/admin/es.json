@@ -56,6 +56,7 @@
     "referrals": "Recomendaciones"
   },
   "common": {
+    "phone_code": "Prefijo del país",
     "add": "Añadir",
     "add_item": "Añadir elemento",
     "all": "Todos",

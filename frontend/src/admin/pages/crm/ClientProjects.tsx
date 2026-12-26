@@ -10,7 +10,7 @@ import { useAdminLocale } from '../../core/locale';
 import { useMeta } from '../../core/meta';
 import { date, money } from '../../core/format';
 import { useUrlFilters } from '../../core/utils';
-import { Button, Card, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, ProgressBar, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
+import { Button, Card, Drawer, EmptyState, ErrorState, Field, CityInput, Input, PageHeader, Pagination, ProgressBar, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 
 type Form = { client_id: string; service_id: string; manager_id: string; name: string; location: string; status: string; start_date: string; end_date: string; budget: string; currency: string; progress: number; description: string };
@@ -132,7 +132,7 @@ export default function ClientProjects() {
             <Field label={t('leads.fields.service')}><Select value={form.service_id} onChange={(e) => up({ service_id: e.target.value })}><option value="">—</option>{meta?.services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</Select></Field>
             <Field label={t('projects_erp.manager')}><Select value={form.manager_id} onChange={(e) => up({ manager_id: e.target.value })}><option value="">—</option>{meta?.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>
             <Field label={t('common.status')}><Select value={form.status} onChange={(e) => up({ status: e.target.value })}>{(meta?.client_project_statuses ?? ['planning']).map((s) => <option key={s} value={s}>{label('client_project_status', s)}</option>)}</Select></Field>
-            <Field label={t('projects_erp.location')} className="sm:col-span-2"><Input value={form.location} onChange={(e) => up({ location: e.target.value })} /></Field>
+            <Field label={t('projects_erp.location')} className="sm:col-span-2"><CityInput value={form.location} onChange={(e) => up({ location: e.target.value })} /></Field>
             <Field label={t('projects_erp.start_date')}><Input type="date" value={form.start_date} onChange={(e) => up({ start_date: e.target.value })} /></Field>
             <Field label={t('projects_erp.end_date')} error={errors.end_date?.[0]}><Input type="date" value={form.end_date} onChange={(e) => up({ end_date: e.target.value })} /></Field>
             <Field label={t('projects_erp.budget')}><Input type="number" min={0} step="0.01" value={form.budget} onChange={(e) => up({ budget: e.target.value })} /></Field>

@@ -1,17 +1,18 @@
 import { useId, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
+import { countryOptions } from '@/lib/countries';
+import { isPhone } from '@/lib/phone';
 import type { LeadPayload, LeadSource, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
 import { getCode, getUtm, whatsappLink } from '../utils';
-import { Honeypot, SelectField, TextAreaField, TextField } from './Field';
+import { CityField, Honeypot, PhoneField, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
-import { countryOptions } from './countries';
 import { ContactActions } from '../components/ContactActions';
 
 export type LeadVariant = 'contact' | 'quote' | 'meeting' | 'investment';
@@ -19,7 +20,6 @@ export type LeadVariant = 'contact' | 'quote' | 'meeting' | 'investment';
 const SOURCE: Record<LeadVariant, LeadSource> = {
   contact: 'contact_form', quote: 'quote_request', meeting: 'meeting_request', investment: 'investment_contact',
 };
-const PHONE = /^[+()0-9\s.\-]{6,24}$/;
 
 /**
  * Lead capture form used for contact, quote request, meeting booking and investment discussion.
@@ -46,8 +46,8 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
       full_name: z.string().trim().min(2, req).max(120),
       email: z.string().trim().min(1, req).email(t('forms.errors.email')).max(190),
       phone: needsPhone
-        ? z.string().trim().min(1, req).regex(PHONE, t('forms.errors.phone'))
-        : z.string().trim().refine((v) => v === '' || PHONE.test(v), t('forms.errors.phone')),
+        ? z.string().trim().min(1, req).refine(isPhone, t('forms.errors.phone'))
+        : z.string().trim().refine((v) => v === '' || isPhone(v), t('forms.errors.phone')),
       country: isInvestor ? z.string().min(1, req) : z.string().optional(),
       service_id: variant === 'quote' ? z.string().min(1, req) : z.string().optional(),
       project_location: z.string().max(190).optional(),
@@ -63,7 +63,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
   }, [t, needsPhone, isInvestor, isMeeting, variant]);
   type Values = z.infer<typeof schema>;
 
-  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
+  const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
       full_name: '', email: '', phone: '', country: isInvestor ? '' : undefined, service_id: defaultServiceId ? String(defaultServiceId) : '',
@@ -71,6 +71,7 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
     },
   });
 
+  const country = useWatch({ control, name: 'country' });
   const [failedMessage, setFailedMessage] = useState<string | null>(null);
   const onSubmit = handleSubmit(async (v) => {
     setFormError(null);
@@ -144,15 +145,17 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
       <div className={grid}>
         <TextField id={id('name')} label={t('forms.fullName')} autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextField id={id('email')} type="email" label={t('forms.email')} autoComplete="email" dir="ltr" error={errors.email?.message} {...register('email')} />
-        <TextField id={id('phone')} type="tel" label={t('forms.phone')} autoComplete="tel" dir="ltr" optional={needsPhone ? undefined : opt}
-          placeholder="+212 6…" error={errors.phone?.message} {...register('phone')} />
-        {isInvestor ? (
+        {isInvestor && (
           <SelectField id={id('country')} label={t('forms.country')} autoComplete="country" error={errors.country?.message} {...register('country')}>
             <option value="">{t('forms.selectCountry')}</option>
             <optgroup label="—">{countries.priority.map((c) => <option key={`p-${c.code}`} value={c.code}>{c.name}</option>)}</optgroup>
             <optgroup label="A–Z">{countries.all.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</optgroup>
           </SelectField>
-        ) : (
+        )}
+        <Controller name="phone" control={control} render={({ field }) => (
+          <PhoneField id={id('phone')} label={t('forms.phone')} optional={needsPhone ? undefined : opt} country={country} error={errors.phone?.message} {...field} />
+        )} />
+        {!isInvestor && (
           <SelectField id={id('service')} label={t('forms.service')} optional={variant === 'quote' ? undefined : opt} error={errors.service_id?.message} {...register('service_id')}>
             <option value="">{t('forms.selectService')}</option>
             {site.navigation.services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
@@ -160,8 +163,9 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
           </SelectField>
         )}
         {!isInvestor && !isMeeting && (
-          <TextField id={id('location')} label={t('forms.projectLocation')} optional={opt} placeholder={t('forms.projectLocationPlaceholder')}
-            error={errors.project_location?.message} {...register('project_location')} />
+          <Controller name="project_location" control={control} render={({ field }) => (
+            <CityField id={id('location')} label={t('forms.projectLocation')} optional={opt} error={errors.project_location?.message} value={field.value ?? ''} onChange={field.onChange} />
+          )} />
         )}
         {isMeeting && (
           <>
