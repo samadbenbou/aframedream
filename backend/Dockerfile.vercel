@@ -4,7 +4,7 @@
 FROM ubuntu:24.04
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        ca-certificates nginx unzip \
+        ca-certificates nginx unzip python3-fonttools python3-brotli \
         php8.3-cli php8.3-fpm php8.3-bcmath php8.3-curl php8.3-gd php8.3-intl php8.3-mbstring php8.3-mysql php8.3-xml php8.3-zip \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -17,7 +17,9 @@ COPY . .
 ENV APP_NAME="A-FRAME DREAM" APP_ENV=production APP_DEBUG=false APP_LOCALE=fr APP_FALLBACK_LOCALE=fr \
     LOG_CHANNEL=stderr LOG_LEVEL=warning DB_CONNECTION=mysql SESSION_LIFETIME=480 SESSION_ENCRYPT=true \
     SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync FILES_STORE=database CDN_CACHE_SECONDS=10 PREPARE_ON_REQUEST=true \
+    PDF_ARABIC_FONT_DIR=/app/fonts/madani-arabic \
     MAIL_FROM_NAME="A-FRAME DREAM"
+RUN python3 docker/vercel/pdf-fonts.py resources/fonts/madani-arabic /app/fonts/madani-arabic
 RUN mkdir -p storage/app storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && composer dump-autoload --no-dev --optimize --no-interaction \
     && php artisan route:cache && php artisan view:cache && php artisan event:cache \
