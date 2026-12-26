@@ -142,5 +142,13 @@ return [
         require __DIR__.'/posts/a-frame-houses-around-the-world.php',
         require __DIR__.'/posts/day-trips-from-marrakech.php',
         require __DIR__.'/posts/best-time-to-visit-morocco.php',
+
+        // Articles for investors, mostly from the Gulf (a live site gets them from the add_investor_articles migration).
+        require __DIR__.'/posts/riad-apartment-or-cabins.php',
+        require __DIR__.'/posts/morocco-investment-incentives-tourism.php',
+        require __DIR__.'/posts/world-cup-2030-investing-in-moroccan-tourism.php',
+        require __DIR__.'/posts/morocco-taxes-and-profit-transfers.php',
+        require __DIR__.'/posts/buying-land-in-morocco-as-a-foreigner.php',
+        require __DIR__.'/posts/how-to-invest-in-morocco-from-the-gulf.php',
     ],
 ];

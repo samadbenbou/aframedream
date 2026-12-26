@@ -33,7 +33,7 @@ php artisan key:generate
 php artisan migrate --seed      # settings, 4-language content, first admin
 php artisan guides:generate     # investment-guide PDFs (fr, ar, en, es) from CMS content
 php artisan storage:link
-php artisan content:snapshot    # after changing seeded content: refreshes the static copy shown when the API is down
+php artisan content:snapshot    # after changing seeded content: refreshes the static copy shown when the API is down, and the pages search engines read (frontend/static-pages.json)
 php artisan serve               # http://localhost:8000
 php artisan reverb:start        # WebSockets on :8080 (live chat, notifications) — separate terminal
 

@@ -146,6 +146,15 @@ class MediaSeeder extends Seeder
         }
     }
 
+    /** Cover of one article of content/blog.php, installed on its own (used by migrations that add articles). */
+    public function coverPath(string $slug): ?string
+    {
+        $manifest = require __DIR__.'/content/media.php';
+        $key = $manifest['posts'][$slug] ?? null;
+
+        return $key ? $this->install(Storage::disk('public'), $manifest['files'][$key]) : null;
+    }
+
     private function posts(array $map, array $paths): void
     {
         foreach ($map as $slug => $fileKey) {

@@ -134,7 +134,7 @@ class PublicContentApiTest extends TestCase
     {
         $this->getJson('/api/v1/blog?locale=en')->assertOk()
             ->assertJsonCount(9, 'data')
-            ->assertJsonPath('meta.total', 12)
+            ->assertJsonPath('meta.total', 18)
             ->assertJsonStructure(['data' => [['slug', 'title', 'excerpt', 'published_at', 'reading_minutes', 'category' => ['slug', 'name'], 'alternates']], 'meta' => ['current_page', 'total']]);
         $this->getJson('/api/v1/blog?locale=es&category=arquitectura')->assertOk()->assertJsonCount(2, 'data');
         $this->getJson('/api/v1/blog/categories?locale=fr')->assertOk()->assertJsonCount(5, 'data');
