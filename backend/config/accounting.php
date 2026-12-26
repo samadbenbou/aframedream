@@ -17,6 +17,7 @@ return [
     ],
     'supplier_categories' => [
         'wood' => '6121', 'materials' => '6121', 'pool' => '6121', 'solar' => '6121', 'plants' => '6121', 'equipment' => '6125', 'subcontractor' => '6126',
+        'carpentry' => '6126', 'metalwork' => '6126', 'masonry' => '6126', 'plumbing_electricity' => '6126',
         'transport' => '6142', 'services' => '6136', 'other' => '3497',
     ],
 ];
