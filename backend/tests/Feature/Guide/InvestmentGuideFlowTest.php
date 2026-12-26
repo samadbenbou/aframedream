@@ -3,6 +3,7 @@
 namespace Tests\Feature\Guide;
 
 use App\Mail\GuideLinkMail;
+use App\Models\EmailPreference;
 use App\Models\GuideDownload;
 use App\Models\InvestmentGuide;
 use App\Models\Lead;
@@ -130,6 +131,11 @@ class InvestmentGuideFlowTest extends TestCase
 
         config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.example.com']);
         $this->postJson('/api/v1/investment-guide/request', $this->guidePayload())->assertCreated()->assertJsonPath('data.emailed', true);
+        Mail::assertQueued(GuideLinkMail::class, 1);
+
+        // Not to someone who unsubscribed: the page still gives the guide
+        $this->post(EmailPreference::linkFor('karim@example.com', 'fr'));
+        $this->postJson('/api/v1/investment-guide/request', $this->guidePayload())->assertCreated()->assertJsonPath('data.emailed', false);
         Mail::assertQueued(GuideLinkMail::class, 1);
     }
 

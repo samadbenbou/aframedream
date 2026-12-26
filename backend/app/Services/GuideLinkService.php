@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\GuideLinkMail;
+use App\Models\EmailPreference;
 use App\Models\GuideDownload;
 use App\Models\InvestmentGuide;
 use App\Models\Lead;
@@ -38,7 +39,7 @@ class GuideLinkService
         $url = route('guide.download', ['token' => $token]);
 
         $emailed = false;
-        if ($sendEmail && MailStatus::canSend()) {
+        if ($sendEmail && MailStatus::canSend() && ! EmailPreference::refuses($lead->email)) {
             try {
                 Mail::to($lead->email, $lead->full_name)->send((new GuideLinkMail($lead, $download, $url))->locale($locale));
                 $download->forceFill(['emailed' => true])->save();

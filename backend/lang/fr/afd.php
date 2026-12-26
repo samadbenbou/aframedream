@@ -38,6 +38,7 @@ return [
         'supplier_invoice_below_paid' => 'Le total ne peut pas être inférieur au montant déjà payé (:amount).',
         'supplier_invoice_cancelled' => 'Cette facture fournisseur est annulée et ne peut plus être modifiée.',
         'document_sent' => 'Le document a été envoyé par e-mail.',
+        'email_refused' => 'Cette personne s’est désabonnée de nos e-mails. Envoyez-lui le document autrement, par WhatsApp par exemple.',
         'no_email' => 'Aucune adresse e-mail n’est renseignée pour ce client.',
     ],
 
@@ -69,6 +70,16 @@ return [
         'validity_note' => 'Devis valable :days jours à compter de sa date d’émission.', 'phone' => 'Tél.', 'email' => 'E-mail', 'paid' => 'Payée',
         'cancelled' => 'Annulée', 'payments' => 'Règlements', 'amount_in_words' => 'Arrêté le présent document à la somme de', 'tax_id' => 'IF / TVA',
         'print' => 'Imprimer', 'currency_note' => 'Montants exprimés en :currency.',
+    ],
+
+    'unsubscribe' => [
+        'link' => 'Se désabonner',
+        'title' => 'Se désabonner de nos e-mails',
+        'ask' => 'Vous ne recevrez plus aucun e-mail de notre part à cette adresse :',
+        'button' => 'Me désabonner',
+        'done_title' => 'Vous êtes désabonné(e)',
+        'done' => 'Nous n’enverrons plus d’e-mails à cette adresse :',
+        'again' => 'Recevoir à nouveau les e-mails',
     ],
 
     'mail' => [

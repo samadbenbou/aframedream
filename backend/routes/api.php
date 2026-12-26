@@ -43,6 +43,12 @@ Route::prefix('v1')->middleware('locale')->group(function () {
     Route::get('investment-guide/download/{token}', [Public\InvestmentGuideController::class, 'download'])
         ->where('token', '[A-Za-z0-9]{40,80}')->name('guide.download')->middleware('throttle:30,1');
 
+    // Unsubscribe link of our e-mails
+    Route::middleware('throttle:30,1')->where(['token' => '[A-Za-z0-9]{48}'])->group(function () {
+        Route::get('email/{token}', [Public\EmailPreferenceController::class, 'show'])->name('email.preferences');
+        Route::post('email/{token}', [Public\EmailPreferenceController::class, 'update']);
+    });
+
     // Support tickets of clients (the token is the key to one ticket)
     Route::get('booking', [Public\BookingController::class, 'show'])->middleware('throttle:chat');
     Route::post('booking', [Public\BookingController::class, 'store'])->middleware('throttle:public-forms');

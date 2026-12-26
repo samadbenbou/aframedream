@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(PrepareDatabase::class);
         $middleware->append(SendPushNotifications::class);
         $middleware->api(prepend: [StatefulDashboardRequests::class]);
+        $middleware->validateCsrfTokens(except: ['api/v1/email/*']); // sent by mail programs too; the token in the address is the key
         $middleware->trustProxies(at: '*');
         $middleware->alias([
             'locale' => SetLocale::class,

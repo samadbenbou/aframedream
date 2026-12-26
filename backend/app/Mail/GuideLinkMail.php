@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Concerns\CanBeUnsubscribed;
 use App\Models\GuideDownload;
 use App\Models\Lead;
 use App\Support\Cms\ContactDetails;
@@ -14,7 +15,7 @@ use Illuminate\Queue\SerializesModels;
 
 class GuideLinkMail extends Mailable implements ShouldQueue
 {
-    use Queueable, SerializesModels;
+    use CanBeUnsubscribed, Queueable, SerializesModels;
 
     public function __construct(public Lead $lead, public GuideDownload $download, public string $url)
     {
@@ -30,6 +31,7 @@ class GuideLinkMail extends Mailable implements ShouldQueue
     {
         return new Content(view: 'mail.guide-link', with: [
             'l' => $this->locale,
+            'unsubscribe' => $this->unsubscribeUrl(),
             'rtl' => $this->locale === 'ar',
             'name' => $this->lead->full_name,
             'url' => $this->url,

@@ -7,6 +7,7 @@ use App\Http\Requests\Erp\DocumentRequest;
 use App\Http\Resources\Erp\InvoiceResource;
 use App\Http\Resources\Erp\QuotationResource;
 use App\Mail\DocumentMail;
+use App\Models\EmailPreference;
 use App\Models\Quotation;
 use App\Services\DocumentService;
 use App\Services\Pdf\DocumentPdfService;
@@ -123,6 +124,9 @@ class QuotationController extends Controller
         $to = $data['email'] ?? $quotation->client?->email;
         if (! $to) {
             return response()->json(['message' => __('afd.messages.no_email', [], $request->user()->locale)], 422);
+        }
+        if (EmailPreference::refuses($to)) {
+            return response()->json(['message' => __('afd.messages.email_refused', [], $request->user()->locale)], 422);
         }
         Mail::to($to)->send(new DocumentMail($quotation, $data['message'] ?? null));
         $quotation->forceFill([
