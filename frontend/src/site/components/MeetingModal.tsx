@@ -10,7 +10,7 @@ import { BookingCalendar, calendlyEmbed } from '../investment/BookingCalendar';
 import { useBookingDays } from '../pages/BookingPage';
 import { Modal } from './Modal';
 
-/** "Book a meeting", the same on every page: our own agenda when it is open, otherwise the owner's Calendly, otherwise a request form. */
+/** "Book a meeting", the same on every page: our own agenda when it is open (a request form when it is full), otherwise the owner's Calendly, otherwise the request form. */
 export default function MeetingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation('site');
   return (
@@ -35,7 +35,7 @@ function MeetingChoices() {
   if (ours && days.isLoading) return <Skeleton className="h-96" />;
   if (days.data?.open && Object.keys(days.data.days).length > 0) return <BookingForm data={days.data} />;
 
-  const embeds = !!url && !!calendlyEmbed(url, locale);
+  const embeds = !ours && !!url && !!calendlyEmbed(url, locale);
   if (!embeds || byForm) {
     return (
       <>

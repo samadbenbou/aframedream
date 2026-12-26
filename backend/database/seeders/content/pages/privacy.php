@@ -59,7 +59,7 @@ Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectifi
 Pour exercer vos droits, écrivez à **contact@aframedream.ma** en précisant votre demande. Vous pouvez également saisir la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP — www.cndp.ma).
 
 ## 10. Cookies et stockage local
-Le site utilise des cookies strictement nécessaires (session et sécurité des formulaires) et mémorise vos choix dans votre navigateur : langue, cookies, annonce fermée, conversation en cours. Avec votre accord, il affiche aussi l’agenda de rendez-vous de Calendly, qui dépose ses propres cookies. Vous pouvez changer d’avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Nous n’utilisons aucun cookie publicitaire.
+Le site utilise des cookies strictement nécessaires (session et sécurité des formulaires) et mémorise vos choix dans votre navigateur : langue, cookies, annonce fermée, conversation en cours. Nos rendez-vous se prennent dans notre propre agenda. S’il est fermé, et avec votre accord, le site affiche celui de Calendly, qui dépose ses propres cookies. Les appels vidéo se tiennent sur Jitsi Meet (société 8x8), dans une page à part, selon ses propres règles de confidentialité. Vous pouvez changer d’avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Nous n’utilisons aucun cookie publicitaire.
 
 ## 11. Modifications
 Cette politique peut évoluer. La version en vigueur et sa date figurent en haut de cette page ; la version acceptée lors de chaque envoi de formulaire est enregistrée.
@@ -112,7 +112,7 @@ Under Law 09-08 you have the right to access, rectify and object to the processi
 To exercise your rights, write to **contact@aframedream.ma**. You may also contact Morocco's data protection authority, the CNDP (www.cndp.ma).
 
 ## 10. Cookies and local storage
-The website uses strictly necessary cookies (session and form security) and remembers your choices in your browser: language, cookies, closed announcement, current conversation. With your agreement, it also shows the Calendly booking calendar, which sets its own cookies. You can change your mind at any time with the “Cookie settings” link at the bottom of every page. We do not use advertising cookies.
+The website uses strictly necessary cookies (session and form security) and remembers your choices in your browser: language, cookies, closed announcement, current conversation. Appointments are booked in our own calendar. When it is closed, and with your agreement, the website shows the one of Calendly, which sets its own cookies. Video calls take place on Jitsi Meet (a service of 8x8), on a separate page, under its own privacy policy. You can change your mind at any time with the “Cookie settings” link at the bottom of every page. We do not use advertising cookies.
 
 ## 11. Changes
 This policy may change. The current version and its date are shown at the top of this page; the version you accepted is recorded with each form submission.
@@ -165,7 +165,7 @@ Conforme a la ley 09-08, tiene derecho de acceso, rectificación y oposición al
 Para ejercer sus derechos, escriba a **contact@aframedream.ma**. También puede dirigirse a la autoridad marroquí de protección de datos, la CNDP (www.cndp.ma).
 
 ## 10. Cookies y almacenamiento local
-El sitio utiliza cookies estrictamente necesarias (sesión y seguridad de formularios) y recuerda sus elecciones en su navegador: idioma, cookies, aviso cerrado, conversación en curso. Con su acuerdo, muestra también la agenda de citas de Calendly, que instala sus propias cookies. Puede cambiar de opinión en cualquier momento con el enlace «Configurar cookies» al pie de cada página. No utilizamos cookies publicitarias.
+El sitio utiliza cookies estrictamente necesarias (sesión y seguridad de formularios) y recuerda sus elecciones en su navegador: idioma, cookies, aviso cerrado, conversación en curso. Las citas se reservan en nuestra propia agenda. Si está cerrada, y con su acuerdo, el sitio muestra la de Calendly, que instala sus propias cookies. Las videollamadas se realizan en Jitsi Meet (empresa 8x8), en una página aparte, según su propia política de privacidad. Puede cambiar de opinión en cualquier momento con el enlace «Configurar cookies» al pie de cada página. No utilizamos cookies publicitarias.
 
 ## 11. Cambios
 Esta política puede cambiar. La versión vigente y su fecha figuran al principio de esta página; con cada envío de formulario se registra la versión aceptada.
@@ -218,7 +218,7 @@ MD,
 لممارسة حقوقكم، راسلونا على **contact@aframedream.ma**. ويمكنكم أيضًا اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP — www.cndp.ma).
 
 ## 10. ملفات تعريف الارتباط والتخزين المحلي
-يستعمل الموقع ملفات تعريف الارتباط الضرورية تقنيًا (الجلسة وأمان الاستمارات)، ويحفظ اختياراتكم في متصفحكم: اللغة، وملفات تعريف الارتباط، والإعلان المغلق، والمحادثة الجارية. وبموافقتكم، يعرض أيضًا جدول المواعيد من Calendly الذي يضع ملفاته الخاصة. ويمكنكم تغيير رأيكم في أي وقت عبر رابط «إعدادات ملفات الارتباط» أسفل كل صفحة. لا نستعمل أي ملفات تعريف ارتباط إشهارية.
+يستعمل الموقع ملفات تعريف الارتباط الضرورية تقنيًا (الجلسة وأمان الاستمارات)، ويحفظ اختياراتكم في متصفحكم: اللغة، وملفات تعريف الارتباط، والإعلان المغلق، والمحادثة الجارية. وتُحجز المواعيد في جدولنا الخاص. وإذا كان مغلقًا، يعرض الموقع بموافقتكم جدول Calendly الذي يضع ملفاته الخاصة. وتُجرى مكالمات الفيديو على Jitsi Meet (شركة 8x8) في صفحة مستقلة ووفق سياسة الخصوصية الخاصة بها. ويمكنكم تغيير رأيكم في أي وقت عبر رابط «إعدادات ملفات الارتباط» أسفل كل صفحة. لا نستعمل أي ملفات تعريف ارتباط إشهارية.
 
 ## 11. التعديلات
 قد تتطوّر هذه السياسة. تظهر النسخة السارية وتاريخها في أعلى هذه الصفحة، وتُسجَّل النسخة المقبولة مع كل إرسال للاستمارة.

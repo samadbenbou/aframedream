@@ -801,7 +801,7 @@
     "submit": "Confirmer le rendez-vous",
     "chooseTime": "Choisissez une heure.",
     "done": "Votre rendez-vous est pris",
-    "keepLink": "Gardez le lien ci-dessous : il permet de déplacer ou d’annuler le rendez-vous. Aucun e-mail n’est envoyé.",
+    "keepLink": "Gardez le lien ci-dessous : il permet de déplacer ou d’annuler le rendez-vous.",
     "open": "Voir mon rendez-vous",
     "duration": "{{n}} minutes, gratuit",
     "aside": "Aucun horaire ne convient ? Écrivez-nous ou appelez-nous.",
@@ -821,11 +821,23 @@
     "confirmMove": "Confirmer le changement",
     "back": "Retour",
     "cancelTitle": "Annuler ce rendez-vous ?",
-    "confirmCancel": "Oui, annuler"
+    "confirmCancel": "Oui, annuler",
+    "emailed": "Nous venons de vous envoyer un e-mail avec les détails et le lien pour déplacer ou annuler.",
+    "about": "À propos de quoi ?",
+    "topics": {
+      "project": "Construire une cabane",
+      "investment": "Investir"
+    },
+    "changeTime": "Changer l’heure",
+    "yourTime": "{{time}} chez vous",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "videoReady": "Le lien de l’appel vidéo vous attend sur la page de votre rendez-vous.",
+    "joinHelp": "Le lien s’ouvre dans votre navigateur, sans compte. Si vous arrivez en avance, l’appel commence dès que nous entrons."
   },
   "cookies": {
     "title": "Cookies",
-    "body": "Nous utilisons les cookies nécessaires au site et, si vous l’acceptez, ceux de Calendly pour l’agenda de rendez-vous.",
+    "body": "Nous utilisons les cookies nécessaires au site et, si vous l’acceptez, ceux d’outils externes comme un agenda en ligne.",
     "all": "Tout accepter",
     "necessary": "Nécessaires",
     "manage": "Gérer les cookies"

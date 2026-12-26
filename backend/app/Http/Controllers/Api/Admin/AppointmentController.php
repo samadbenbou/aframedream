@@ -29,7 +29,7 @@ class AppointmentController extends Controller
         }
 
         return Paged::json($q->paginate(25), fn (Appointment $a) => [
-            'id' => $a->id, 'reference' => $a->reference, 'status' => $a->status, 'cancelled_by' => $a->cancelled_by, 'place' => $a->place,
+            'id' => $a->id, 'reference' => $a->reference, 'status' => $a->status, 'cancelled_by' => $a->cancelled_by, 'place' => $a->place, 'topic' => $a->topic, 'video_link' => $a->status === 'booked' ? $a->video_link : null, 'own_room' => $a->hasOwnRoom(),
             'starts_at' => $a->starts_at->toIso8601String(), 'ends_at' => $a->ends_at->toIso8601String(), 'full_name' => $a->full_name, 'email' => $a->email, 'phone' => $a->phone,
             'message' => $a->message, 'locale' => $a->locale, 'host' => $a->host ? ['id' => $a->host->id, 'name' => $a->host->name] : null, 'lead_id' => $a->lead_id,
             'calendar_event_id' => $a->status === 'booked' ? $a->calendar_event_id : null, 'url' => $a->url(),
@@ -51,7 +51,7 @@ class AppointmentController extends Controller
             'horizon_days' => ['required', 'integer', 'min:1', 'max:90'],
             'places' => ['present', 'array', 'required_if:enabled,true'],
             'places.*' => [Rule::in(Appointment::PLACES)],
-            'video_link' => ['nullable', 'url:https', 'max:500'],
+            'video_link' => ['nullable', 'url:https', 'max:190'],
             'host_ids' => ['present', 'array', 'max:20', 'required_if:enabled,true'],
             'host_ids.*' => ['integer', Rule::exists('users', 'id')->where('is_active', true)],
             'hours' => ['required', 'array:1,2,3,4,5,6,7'],

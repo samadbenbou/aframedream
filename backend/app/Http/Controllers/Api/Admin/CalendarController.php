@@ -7,6 +7,7 @@ use App\Http\Requests\Planning\CalendarEventRequest;
 use App\Http\Resources\Planning\CalendarEventResource;
 use App\Http\Resources\Planning\CrmLinks;
 use App\Http\Resources\Planning\TaskResource;
+use App\Models\Appointment;
 use App\Models\CalendarEvent;
 use App\Models\Invoice;
 use App\Models\Lead;
@@ -14,6 +15,7 @@ use App\Models\LeaveRequest;
 use App\Models\SupplierInvoice;
 use App\Models\Task;
 use App\Models\User;
+use App\Services\AppointmentMailer;
 use App\Services\PlanningNotifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -27,7 +29,7 @@ class CalendarController extends Controller
 
     private const MAX_DAYS = 100;
 
-    public function __construct(private PlanningNotifier $notifier) {}
+    public function __construct(private PlanningNotifier $notifier, private AppointmentMailer $mailer) {}
 
     /** Everything to show between two dates: events, tasks to finish, and dates that come from other parts of the dashboard. */
     public function index(Request $request): JsonResponse
@@ -87,9 +89,10 @@ class CalendarController extends Controller
         abort_unless($calendarEvent->canBeEditedBy($user), 403);
 
         $before = $calendarEvent->participants()->pluck('users.id')->all();
-        $moved = DB::transaction(function () use ($request, $calendarEvent) {
+        [$moved, $retimed] = DB::transaction(function () use ($request, $calendarEvent) {
             $calendarEvent->fill($request->attributesToSave())->save();
             $moved = $calendarEvent->wasChanged(['starts_at', 'ends_at', 'all_day', 'location']);
+            $retimed = $calendarEvent->wasChanged(['starts_at', 'ends_at']);
             if (($ids = $request->participantIds()) !== null) {
                 $calendarEvent->participants()->sync($ids);
             }
@@ -97,12 +100,16 @@ class CalendarController extends Controller
                 DB::table('calendar_event_user')->where('calendar_event_id', $calendarEvent->id)->update(['reminded_at' => null]);
             }
 
-            return $moved;
+            return [$moved, $retimed];
         });
         $after = $calendarEvent->participants()->pluck('users.id')->all();
         $this->notifier->event($calendarEvent, 'event_invited', array_diff($after, $before), $user);
         if ($moved) {
             $this->notifier->event($calendarEvent, 'event_moved', array_intersect($after, $before), $user);
+        }
+
+        if ($retimed) {
+            $this->tellVisitor($calendarEvent, 'moved');
         }
 
         return new CalendarEventResource($calendarEvent->fresh(self::WITH));
@@ -116,9 +123,20 @@ class CalendarController extends Controller
         $calendarEvent->delete();
         if ($calendarEvent->ends_at->isFuture()) {
             $this->notifier->event($calendarEvent, 'event_cancelled', $calendarEvent->participants()->pluck('users.id')->all(), $user);
+            $this->tellVisitor($calendarEvent, 'cancelled');
         }
 
         return response()->noContent();
+    }
+
+    /** A visitor who booked on the website gets an e-mail when the team moves or cancels the meeting. */
+    private function tellVisitor(CalendarEvent $event, string $key): void
+    {
+        $appointment = Appointment::query()->with('host')->where('calendar_event_id', $event->id)->where('starts_at', '>', now())
+            ->where(fn ($q) => $key === 'cancelled' ? $q->where('cancelled_by', 'staff') : $q->where('status', 'booked'))->first();
+        if ($appointment) {
+            $this->mailer->visitor($appointment, $key);
+        }
     }
 
     /** Read-only entries: meetings asked for by leads, client invoices to collect and supplier invoices to pay. */

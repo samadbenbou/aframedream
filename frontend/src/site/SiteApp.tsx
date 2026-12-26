@@ -96,6 +96,8 @@ export default function SiteApp() {
   const openChat = useCallback(() => setChatOpen(true), []);
   const openMeeting = useCallback(() => setMeeting('open'), []);
   const closeMeeting = useCallback(() => setMeeting('closed'), []);
+  // The dialog leads to the page of the new appointment.
+  useEffect(() => closeMeeting(), [pathname, closeMeeting]);
   // Links made when booking was a section of the investment page.
   useEffect(() => { if (hash === '#booking') openMeeting(); }, [hash, openMeeting]);
   const ctx: SiteContextValue = useMemo(

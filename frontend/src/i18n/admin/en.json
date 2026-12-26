@@ -1987,7 +1987,7 @@
     "places": "How to meet",
     "places_required": "Choose at least one way.",
     "video_link": "Video call link",
-    "video_help": "The same for every appointment, for example a Google Meet room. Without one, you send it yourself.",
+    "video_help": "Leave empty: each appointment gets its own room. A link you enter, for example Google Meet, is used for all of them.",
     "duration": "Length",
     "minutes": "{{n}} min",
     "notice": "Minimum notice (hours)",
@@ -1999,7 +1999,13 @@
     "to": "to",
     "add_hours": "Add",
     "closed": "Closed days",
-    "closed_help": "Public holidays and exceptional closures."
+    "closed_help": "Public holidays and exceptional closures.",
+    "join": "Join the call",
+    "join_help": "Go into the call before the visitor: they wait until you open the room. The first time, the page asks you to sign in, for example with Google.",
+    "topics": {
+      "project": "Building a cabin",
+      "investment": "Investing"
+    }
   },
   "coupons": {
     "subtitle": "Discounts your clients claim with a code.",

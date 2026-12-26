@@ -138,6 +138,22 @@ return [
         'too_many' => 'Vous avez déjà trois rendez-vous à venir.',
         'closed' => 'Ce rendez-vous ne peut plus changer.',
         'places' => ['phone' => 'Téléphone', 'video' => 'Appel vidéo', 'office' => 'À nos bureaux', 'site' => 'Sur votre terrain'],
+        'topics' => ['project' => 'Construire une cabane', 'investment' => 'Investir'],
+        'mail' => [
+            'booked_subject' => 'Rendez-vous confirmé : :date',
+            'booked' => 'Votre rendez-vous avec A-FRAME DREAM est confirmé.',
+            'moved_subject' => 'Rendez-vous déplacé : :date',
+            'moved' => 'Votre rendez-vous avec A-FRAME DREAM a une nouvelle date.',
+            'cancelled_subject' => 'Rendez-vous annulé : :date',
+            'cancelled' => 'Votre rendez-vous avec A-FRAME DREAM est annulé. Vous pouvez en choisir un autre.',
+            'timezone' => 'Heure du Maroc',
+            'again' => 'Choisir un autre moment',
+            'join' => 'Rejoindre l’appel vidéo',
+            'join_help' => 'Le lien s’ouvre dans le navigateur, sans compte. Si vous arrivez en avance, l’appel commence dès que nous entrons.',
+            'change' => 'Déplacer ou annuler le rendez-vous',
+            'host_help' => 'Entrez avant le visiteur. La première fois, la page vous demande de vous connecter, par exemple avec Google.',
+            'with' => 'avec :name',
+        ],
     ],
 
     'coupons' => [

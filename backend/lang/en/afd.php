@@ -138,6 +138,22 @@ return [
         'too_many' => 'You already have three upcoming appointments.',
         'closed' => 'This appointment can no longer be changed.',
         'places' => ['phone' => 'Phone', 'video' => 'Video call', 'office' => 'At our office', 'site' => 'On your land'],
+        'topics' => ['project' => 'Building a cabin', 'investment' => 'Investing'],
+        'mail' => [
+            'booked_subject' => 'Appointment confirmed: :date',
+            'booked' => 'Your appointment with A-FRAME DREAM is confirmed.',
+            'moved_subject' => 'Appointment moved: :date',
+            'moved' => 'Your appointment with A-FRAME DREAM has a new time.',
+            'cancelled_subject' => 'Appointment cancelled: :date',
+            'cancelled' => 'Your appointment with A-FRAME DREAM is cancelled. You can choose another one.',
+            'timezone' => 'Morocco time',
+            'again' => 'Choose another time',
+            'join' => 'Join the video call',
+            'join_help' => 'The link opens in your browser, without an account. If you are early, the call starts as soon as we come in.',
+            'change' => 'Move or cancel the appointment',
+            'host_help' => 'Go in before the visitor. The first time, the page asks you to sign in, for example with Google.',
+            'with' => 'with :name',
+        ],
     ],
 
     'coupons' => [

@@ -215,12 +215,13 @@ export interface Referral {
 }
 export type BookingPlace = 'phone' | 'video' | 'office' | 'site';
 export interface Appointment {
-  id: number; reference: string; status: 'booked' | 'cancelled'; cancelled_by: 'client' | 'staff' | null; place: BookingPlace; starts_at: string; ends_at: string; full_name: string; email: string; phone: string;
+  id: number; reference: string; status: 'booked' | 'cancelled'; cancelled_by: 'client' | 'staff' | null; place: BookingPlace; topic: BookingTopic; video_link: string | null; own_room: boolean; starts_at: string; ends_at: string; full_name: string; email: string; phone: string;
   message: string | null; locale: Locale; host: { id: number; name: string } | null; lead_id: number | null; calendar_event_id: number | null; url: string;
 }
 export interface BookingConfig {
   enabled: boolean; duration: number; notice_hours: number; horizon_days: number; places: string[]; video_link: string | null; hours: Record<string, Array<[string, string]>>; closed: string[]; host_ids: number[];
 }
+export type BookingTopic = 'project' | 'investment';
 export interface BookingDays { open: boolean; duration: number; places: BookingPlace[]; timezone: string; days: Record<string, string[]> }
 export interface PublicAppointment {
   reference: string; status: 'booked' | 'cancelled'; place: BookingPlace; starts_at: string; ends_at: string; where: string; video_link: string | null; with: string | null; can_change: boolean;
