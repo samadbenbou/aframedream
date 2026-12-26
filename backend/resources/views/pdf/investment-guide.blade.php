@@ -21,15 +21,17 @@
     .sub { font-size: 10pt; color: #716B63; margin-bottom: 3mm; }
     .rule { border-bottom: 0.4mm solid #B0AE8F; margin: 2mm 0 4mm; width: 22mm; }
     table.grid { border-collapse: separate; border-spacing: 2.5mm; }
-    td.fact { background-color: #F7F5F0; border-{{ $start }}: 0.8mm solid #716B63; padding: 4mm 5mm; vertical-align: top; width: 50%; }
+    td.fact { background-color: #F7F5F0; border-{{ $start }}: 0.8mm solid #716B63; padding: 3mm 5mm; vertical-align: top; width: 50%; }
     .fact-value { font-size: 23pt; font-weight: bold; color: #716B63; line-height: 1.2; }
     .text { font-size: 10pt; color: #4a4741; line-height: 1.5; }
     .text p { margin: 0; }
     .name { font-size: 11pt; font-weight: bold; color: #302E2A; }
-    td.row { vertical-align: top; padding: 2.4mm 0; border-bottom: 0.2mm solid #D8CDBA; }
+    td.row { vertical-align: top; padding: 1.9mm 0; border-bottom: 0.2mm solid #D8CDBA; }
     .number { font-size: 17pt; font-weight: bold; color: #B0AE8F; width: 12mm; }
     td.stage { width: 50%; vertical-align: top; padding-bottom: 2mm; }
     td.card { background-color: #F7F5F0; border-top: 0.6mm solid #B0AE8F; padding: 3.5mm 4.5mm; vertical-align: top; width: 50%; }
+    td.small { padding: 2.2mm 4mm; }
+    td.small .text { font-size: 9pt; line-height: 1.4; }
     .note { font-size: 7.5pt; color: #716B63; }
     .disclaimer { background-color: #EFE9DE; padding: 4.5mm 5mm; font-size: 8pt; color: #302E2A; line-height: 1.5; }
     .contact td { padding: 2.2mm 0; font-size: 11pt; border-bottom: 0.2mm solid #D8CDBA; }
@@ -81,7 +83,7 @@
 @if(count($facts))
     <div class="title">{{ $brief['title'] ?? $t('title') }}</div>
     <div class="rule"></div>
-    <table class="grid" width="100%" style="margin-bottom: 9mm;">
+    <table class="grid" width="100%" style="margin-bottom: 4mm;">
         @foreach(array_chunk($facts, 2) as $row)
             <tr>
                 @foreach($row as $fact)
@@ -100,6 +102,22 @@
             <tr>
                 <td class="row number">{{ $loop->iteration }}</td>
                 <td class="row"><div class="name">{{ $item['title'] ?? '' }}</div><div class="text">{{ $item['text'] ?? '' }}</div></td>
+            </tr>
+        @endforeach
+    </table>
+@endif
+
+@if(count($land))
+    @php $where = $s('land'); @endphp
+    <div class="title" style="margin-top: 6mm;">{{ $where['title'] ?? '' }}</div>
+    <div class="rule"></div>
+    <table class="grid" width="100%">
+        @foreach(array_chunk($land, 2) as $row)
+            <tr>
+                @foreach($row as $point)
+                    <td class="card small"><div class="name">{{ $point['title'] }}</div><div class="text">{!! $md($point['body']) !!}</div></td>
+                @endforeach
+                @if(count($row) === 1)<td style="width: 50%;"></td>@endif
             </tr>
         @endforeach
     </table>

@@ -726,6 +726,7 @@
       "stats": "Cifras de la empresa",
       "investment_facts": "Inversión: cifras clave",
       "build_stages": "Etapas de construcción",
+      "project_land": "Inversión: dónde construir",
       "investor_abroad": "Invertir desde el extranjero"
     },
     "help": {
@@ -745,6 +746,7 @@
       "stats": "Solo cifras verificadas de la empresa.",
       "investment_facts": "Cifras al principio de la página de inversión y en la guía. El título es la cifra.",
       "build_stages": "Imágenes y textos de la construcción, en la página de inversión y en la guía.",
+      "project_land": "Zonas y normas del terreno, en la página de inversión y en la guía.",
       "investor_abroad": "Lo que deben saber los inversores extranjeros."
     }
   },
@@ -798,6 +800,7 @@
       "model": "Modelo de inversión en alquiler",
       "brief": "Cifras clave",
       "build": "Etapas de construcción",
+      "land": "Dónde queremos construir",
       "abroad": "Invertir desde el extranjero"
     }
   },

@@ -263,6 +263,35 @@ return [
         ],
     ],
 
+    'land' => [
+        'content' => [
+            'en' => [
+                'eyebrow' => 'The land',
+                'title' => 'Where we want to build.',
+                'subtitle' => 'The areas we are studying on the road to Essaouira, and the rules for the land.',
+                'note' => 'Source for the certificate: decree 2-04-683.',
+            ],
+            'fr' => [
+                'eyebrow' => 'Le terrain',
+                'title' => 'Où nous voulons construire.',
+                'subtitle' => 'Les zones que nous étudions sur la route d’Essaouira, et les règles pour le terrain.',
+                'note' => 'Source pour l’attestation : décret 2-04-683.',
+            ],
+            'ar' => [
+                'eyebrow' => 'الأرض',
+                'title' => 'أين نريد أن نبني.',
+                'subtitle' => 'المناطق التي ندرسها على طريق الصويرة، والقواعد الخاصة بالأرض.',
+                'note' => 'مصدر المعلومات حول الشهادة: المرسوم 2-04-683.',
+            ],
+            'es' => [
+                'eyebrow' => 'El terreno',
+                'title' => 'Dónde queremos construir.',
+                'subtitle' => 'Las zonas que estudiamos en la carretera de Esauira y las normas sobre el terreno.',
+                'note' => 'Fuente sobre el certificado: decreto 2-04-683.',
+            ],
+        ],
+    ],
+
     'market' => [
         'content' => [
             'en' => [

@@ -39,6 +39,7 @@ class InvestmentGuideBuilder
             'sections' => $sections,
             'facts' => $collection('investment_facts'),
             'stages' => $collection('build_stages'),
+            'land' => $collection('project_land'),
             'abroad' => $collection('investor_abroad'),
             'steps' => $collection('investment_steps'),
             'faqs' => $faqs,
