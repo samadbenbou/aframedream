@@ -22,12 +22,13 @@ return [
     // Online booking page linked from the owner's reference site (aframedream.framer.website). Clear it in Settings if unused.
     'contact.booking_url' => 'https://calendly.com/myaframedream/a-frame-investing',
 
-    // Social — YouTube and Facebook stay empty until the official pages exist
+    // Social: the same name on each network, given by the owner on 2026-12-26
     'social.handle' => '@aframedreamma',
     'social.instagram' => 'https://www.instagram.com/aframedreamma/',
     'social.tiktok' => 'https://www.tiktok.com/@aframedreamma',
-    'social.youtube' => null,
-    'social.facebook' => null,
+    'social.youtube' => 'https://www.youtube.com/@aframedreamma',
+    'social.facebook' => 'https://www.facebook.com/aframedreamma',
+    'social.linkedin' => 'https://www.linkedin.com/company/aframedreamma',
 
     // Company
     'company.name' => 'A-FRAME DREAM',

@@ -166,9 +166,7 @@ final class SeoResolver
 
     public static function organization(string $base, string $locale): array
     {
-        $same = array_values(array_filter([
-            Setting::get('social.instagram'), Setting::get('social.youtube'), Setting::get('social.facebook'), Setting::get('social.tiktok'),
-        ]));
+        $same = array_values(ContactDetails::socialLinks());
 
         return [
             '@context' => 'https://schema.org',

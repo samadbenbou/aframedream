@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Mail\StaffAccessMail;
 use App\Models\User;
+use App\Support\MailStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -101,8 +102,7 @@ class StaffAccessService
 
     private function mail(User $user, string $url, string $broker): bool
     {
-        $mailer = config('mail.default');
-        if ($mailer === 'log' || ($mailer === 'smtp' && ! config('mail.mailers.smtp.host'))) {
+        if (! MailStatus::canSend()) {
             return false;
         }
         try {

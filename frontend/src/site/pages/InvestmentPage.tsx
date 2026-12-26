@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CalendarDays, Download, ExternalLink, Info, MapPin, MessageSquareText } from 'lucide-react';
-import type { Locale } from '@/lib/locales';
+import { formatNumber, type Locale } from '@/lib/locales';
 import type { CollectionItem, MarketIndicatorData, MarketSeriesData, PageData, Section } from '@/lib/types';
 import { useBlog, usePage, useFaqs, useGallery } from '../api';
 import { useCabinPath, usePath, useSite } from '../context';
@@ -155,29 +155,64 @@ function BriefSection({ s, page }: P) {
 /** The same cabin at each construction stage. */
 function BuildSection({ s, page, open }: P) {
   const { t } = useTranslation('site');
+  const { locale } = useSite();
   const items = page?.collections?.build_stages ?? [];
   if (!items.length) return null;
+  const range = (kind: 'cost' | 'weeks', d: Record<string, any> | null) => {
+    const values = [...new Set([Number(d?.[`${kind}_min`]), Number(d?.[`${kind}_max`])].filter((n) => n > 0))];
+    return values.length ? t(`investment.stages.${kind}Range`, { range: values.map((n) => formatNumber(n, locale)).join(' – '), count: Math.max(...values) }) : null;
+  };
+  const keys = ['cost_min', 'cost_max', 'weeks_min', 'weeks_max'];
+  const complete = items.every((it) => keys.every((k) => Number(it.data?.[k]) > 0));
+  const total = complete ? Object.fromEntries(keys.map((k) => [k, items.reduce((sum, it) => sum + Number(it.data[k]), 0)])) : null;
   return (
     <section className="scroll-mt-20 py-16 sm:py-24" id="build">
       <div className="container-arch">
         <SectionHeading eyebrow={text(s?.content, 'eyebrow')} title={text(s?.content, 'title')} subtitle={text(s?.content, 'subtitle')} />
-        <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => (
-            <Reveal as="li" key={it.id} delay={(i % 3) * 0.05}>
-              <Img src={it.data?.image} alt={it.title} width={1440} height={900} className="aspect-[8/5] w-full rounded-3xl" />
-              <div className="mt-5 flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-glow font-medium text-ink" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3 className="h4">{it.title}</h3>
-                  {it.body && <p className="mt-2 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+            <Reveal as="li" key={it.id} delay={(i % 3) * 0.05} className="glass flex flex-col overflow-hidden">
+              <Img src={it.data?.image} alt={it.title} width={1440} height={900} className="aspect-[8/5] w-full" />
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-glow text-ink"><ServiceIcon name={it.data?.icon} className="h-5 w-5" /></span>
+                  <h3 className="h4">{i + 1}. {it.title}</h3>
                 </div>
+                {it.body && <p className="mt-4 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+                <StageFacts cost={range('cost', it.data)} time={range('weeks', it.data)} />
               </div>
             </Reveal>
           ))}
         </ol>
+        {total && (
+          <div className="glass mt-6 p-6 sm:p-8">
+            <h3 className="h4">{t('investment.stages.total')}</h3>
+            <StageFacts cost={range('cost', total)} time={range('weeks', total)} />
+          </div>
+        )}
+        {text(s?.content, 'note') && <p className="mt-5 max-w-3xl text-[13px] leading-relaxed text-mist/90">{text(s?.content, 'note')}</p>}
         <GuideButtons open={open} label={t('investment.hero.discuss')} />
       </div>
     </section>
+  );
+}
+
+function StageFacts({ cost, time }: { cost: string | null; time: string | null }) {
+  const { t } = useTranslation('site');
+  const facts = [{ key: 'cost', icon: 'coins', value: cost }, { key: 'time', icon: 'clock', value: time }].filter((f) => f.value);
+  if (!facts.length) return null;
+  return (
+    <dl className="mt-auto space-y-3 pt-5">
+      {facts.map((f) => (
+        <div key={f.key} className="flex items-start gap-3">
+          <ServiceIcon name={f.icon} className="mt-1 h-4 w-4 shrink-0 text-glow" />
+          <div>
+            <dt className="text-[13px] text-mist-dim">{t(`investment.stages.${f.key}`)}</dt>
+            <dd className="font-medium">{f.value}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
   );
 }
 

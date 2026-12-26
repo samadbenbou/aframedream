@@ -31,7 +31,7 @@ class PublicContentApiTest extends TestCase
             ->assertJsonPath('data.company.name', 'A-FRAME DREAM')
             ->assertJsonPath('data.contact.email', 'contact@aframedream.ma')
             ->assertJsonPath('data.contact.whatsapp_url', 'https://wa.me/212627204690')
-            ->assertJsonPath('data.social.youtube', null)
+            ->assertJsonPath('data.social.youtube', 'https://www.youtube.com/@aframedreamma')
             ->assertJsonCount(6, 'data.navigation.services')
             ->assertJsonPath('data.navigation.services.0.alternates.fr', 'construction-bois')
             ->assertJsonStructure(['data' => [

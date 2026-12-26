@@ -200,6 +200,8 @@ function ItemDrawer({ group, fields, initial, onClose }: { group: string; fields
         );
       case 'year':
         return <Field key={k} label={lbl(k)} error={err(k)}><Input type="number" min={1990} max={2100} value={val ?? ''} onChange={(e) => setData(k, e.target.value ? Number(e.target.value) : null)} /></Field>;
+      case 'cost_min': case 'cost_max': case 'weeks_min': case 'weeks_max':
+        return <Field key={k} label={lbl(k)} error={err(k)}><Input type="number" min={0} value={val ?? ''} onChange={(e) => setData(k, e.target.value ? Number(e.target.value) : null)} /></Field>;
       case 'value':
         return (
           <Field key={k} label={lbl(k)} error={err(k)} hint={group === 'market_indicators' ? t('collections.value_hint') : group.endsWith('options') ? t('collections.option_value_hint') : undefined}>

@@ -31,5 +31,8 @@ export const BRAND = {
     handle: '@aframedreamma',
     instagram: 'https://www.instagram.com/aframedreamma/',
     tiktok: 'https://www.tiktok.com/@aframedreamma',
+    youtube: 'https://www.youtube.com/@aframedreamma',
+    facebook: 'https://www.facebook.com/aframedreamma',
+    linkedin: 'https://www.linkedin.com/company/aframedreamma',
   },
 } as const;

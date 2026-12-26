@@ -208,7 +208,7 @@
       "steps": "Vos six étapes"
     },
     "submit": "Recevoir le guide",
-    "emailMeLink": "M’envoyer aussi le lien par e-mail",
+    "emailMeLink": "Nous vous envoyons aussi le lien par e-mail.",
     "note": "Le guide est un document d’information. Il ne constitue ni une offre ni un conseil financier ; aucun rendement n’est garanti.",
     "successTitle": "Merci — votre guide est prêt.",
     "successBody": "Votre lien de téléchargement est personnel et temporaire.",
@@ -307,6 +307,13 @@
     "unavailable": "La politique de confidentialité est momentanément indisponible. Contactez-nous pour l’obtenir."
   },
   "investment": {
+    "stages": {
+      "cost": "Coût estimé",
+      "time": "Durée estimée",
+      "total": "Total estimé pour une cabane",
+      "costRange": "{{range}} MAD",
+      "weeksRange": "{{range}} semaines"
+    },
     "seoTitle": "Investir dans des retraites A-Frame au Maroc",
     "seoDescription": "Maisons A-Frame en bois pour un hébergement touristique nature entre Marrakech et Essaouira (RN8).",
     "hero": {

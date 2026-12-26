@@ -72,6 +72,10 @@ class CollectionItemController extends Controller
                 'data.points.*.label' => ['required_with:data.points', 'string', 'max:40'],
                 'data.points.*.value' => ['required_with:data.points', 'numeric'],
                 'data.source_url' => ['nullable', 'url:http,https', 'max:500'],
+                'data.cost_min' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+                'data.cost_max' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+                'data.weeks_min' => ['nullable', 'integer', 'min:0', 'max:520'],
+                'data.weeks_max' => ['nullable', 'integer', 'min:0', 'max:520'],
                 'sort_order' => ['nullable', 'integer', 'min:0'],
                 'is_active' => ['nullable', 'boolean'],
             ]

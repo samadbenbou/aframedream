@@ -13,7 +13,7 @@ return [
         'investment_features' => ['label' => 'Investment feature cards', 'data' => ['icon', 'image']],
         'investment_steps' => ['label' => 'Investment process steps', 'data' => []],
         'investment_facts' => ['label' => 'Investment in a few figures (the title is the figure)', 'data' => ['icon']],
-        'build_stages' => ['label' => 'Construction stages', 'data' => ['image']],
+        'build_stages' => ['label' => 'Construction stages', 'data' => ['icon', 'image', 'cost_min', 'cost_max', 'weeks_min', 'weeks_max']],
         'investor_abroad' => ['label' => 'Investing from abroad', 'data' => ['icon']],
         'project_land' => ['label' => 'Where we want to build', 'data' => ['icon']],
         'project_highlights' => ['label' => 'Project overview highlights', 'data' => ['icon']],

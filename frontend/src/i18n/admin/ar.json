@@ -695,6 +695,10 @@
       "point_label": "الفترة",
       "point_value": "القيمة",
       "chart": "نوع الرسم",
+      "weeks_min": "الأسابيع (من)",
+      "weeks_max": "الأسابيع (إلى)",
+      "cost_min": "التكلفة بالدرهم (من)",
+      "cost_max": "التكلفة بالدرهم (إلى)",
       "linkedin": "رابط LinkedIn",
       "author": "الكاتب",
       "role": "الصفة"
@@ -972,6 +976,7 @@
       "social_tiktok": "تيك توك",
       "social_youtube": "يوتيوب",
       "social_facebook": "فيسبوك",
+      "social_linkedin": "لينكد إن",
       "company_name": "اسم الشركة",
       "company_tagline": "الشعار",
       "company_description": "الوصف",

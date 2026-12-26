@@ -25,7 +25,7 @@ Authenticated staff with `cms.manage` may pass `?preview=1` to bypass the publis
   "contact": { "email": "contact@aframedream.ma", "phone": "+212627204690", "phone_display": "+212 627-204690",
                "whatsapp": "212627204690", "whatsapp_url": "https://wa.me/212627204690", "address": "Gueliz, Marrakech 40000, Morocco",
                "map_url": "https://maps.google.com/?q=…", "opening_hours": "…" },
-  "social": { "handle": "@aframedreamma", "instagram": "https://…", "youtube": null, "facebook": null, "tiktok": "https://…" },
+  "social": { "handle": "@aframedreamma", "instagram": "https://…", "youtube": "https://…", "facebook": "https://…", "tiktok": "https://…", "linkedin": "https://…" },
   "navigation": { "services": [ServiceSummary] },
   "forms": { "budget_options": [Option], "contact_budget_options": [Option], "investment_interests": [Option],
              "privacy_version": "2026-12-01" },
@@ -92,7 +92,7 @@ Investor sources (`investment_contact`, `investment_guide`) create leads with `t
 A repeat identical submission (same email + source within 10 min) updates the existing lead instead of duplicating it.
 
 ### `POST /investment-guide/request`
-Request: `{ full_name, email, phone, country, locale, budget_range?, investment_interest?, message?, consent: true, privacy_version, send_email?: bool, page_url?, utm?, website: "" }`
+Request: `{ full_name, email, phone, country, locale, budget_range?, investment_interest?, message?, consent: true, privacy_version, send_email?: bool (default true), page_url?, utm?, website: "" }`
 Response `201`:
 ```jsonc
 { "data": { "reference": "LD-2026-00013",
@@ -282,7 +282,7 @@ and `translation_status: {fr: bool, ar: bool, en: bool, es: bool}` (title presen
 
 ### Settings
 * `GET /admin/settings` → `{data: {key: {value, group, is_translatable}}}`; `PUT /admin/settings` `{settings: {key: value}}`
-Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, referrals.reward, seo.default_title (tr), seo.default_description (tr), seo.og_image`
+Keys: `contact.email, contact.phone, contact.phone_display, contact.whatsapp, contact.address (tr), contact.map_url, contact.opening_hours (tr), social.instagram, social.youtube, social.facebook, social.tiktok, social.linkedin, social.handle, company.name, company.tagline (tr), company.description (tr), company.legal_name, company.legal_form, company.capital, company.ice, company.rc, company.if, company.patente, company.cnss, company.address, company.bank_name, company.bank_rib, company.bank_swift, documents.currency, documents.tax_rate, documents.quote_validity_days, documents.payment_terms_days, documents.quote_terms (tr), documents.invoice_terms (tr), documents.footer_note (tr), privacy.version, referrals.reward, seo.default_title (tr), seo.default_description (tr), seo.og_image`
 
 ### Photo of a person
 * `POST /auth/me/photo` multipart `{photo}` and `DELETE /auth/me/photo` → the signed-in user. The photo is that of the linked staff record when there is one, so both always show the same.

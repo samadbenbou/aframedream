@@ -1,3 +1,4 @@
+@php $contact = \App\Support\Cms\ContactDetails::for($l); @endphp
 <!DOCTYPE html>
 <html lang="{{ $l }}" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
 <head>
@@ -10,14 +11,20 @@
     <tr><td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 580px; background:#FFFFFF; border:1px solid #E4DED3;" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
             <tr><td style="padding: 28px 36px 18px; border-bottom: 1px solid #D8CDBA; text-align: {{ $rtl ? 'right' : 'left' }};">
-                <span dir="ltr" style="font-size: 15px; font-weight: 600; letter-spacing: 4px; color:#716B63;">A-FRAME</span>
-                <span dir="ltr" style="font-size: 11px; letter-spacing: 6px; color:#B0AE8F;">&nbsp;DREAM</span>
+                <a href="{{ $contact['website_url'] }}"><img src="{{ $message->embed(\App\Services\Pdf\Brand::path()) }}" alt="A-FRAME DREAM" width="160" style="display: block; width: 160px; height: auto; border: 0;"></a>
             </td></tr>
             <tr><td style="padding: 28px 36px 32px; font-size: 15px; line-height: 1.65; text-align: {{ $rtl ? 'right' : 'left' }};">
                 @yield('content')
             </td></tr>
             <tr><td style="padding: 18px 36px; background:#302E2A; color:#D8CDBA; font-size: 12px; line-height: 1.6; text-align: center;">
-                {{ __('afd.mail.footer', [], $l) }}
+                {{ $contact['address'] }}<br>
+                <a href="https://wa.me/{{ $contact['whatsapp'] }}" style="color:#F7F5F0;"><span dir="ltr">{{ $contact['phone'] }}</span></a> ·
+                <a href="mailto:{{ $contact['email'] }}" style="color:#F7F5F0;">{{ $contact['email'] }}</a> ·
+                <a href="{{ $contact['website_url'] }}" style="color:#F7F5F0;">{{ $contact['website'] }}</a>
+                @if($contact['social'])
+                    <br><span dir="ltr">{{ $contact['handle'] }}</span><br>
+                    @foreach($contact['social'] as $network => $link)<a href="{{ $link }}" style="color:#F7F5F0;">{{ $network }}</a>@if(! $loop->last) · @endif @endforeach
+                @endif
             </td></tr>
         </table>
     </td></tr>

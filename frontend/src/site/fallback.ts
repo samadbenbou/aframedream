@@ -21,7 +21,7 @@ export function fallbackSite(locale: Locale): SiteData {
       booking_url: 'https://calendly.com/myaframedream/a-frame-investing',
       booking_open: false,
     },
-    social: { handle: BRAND.social.handle, instagram: BRAND.social.instagram, youtube: null, facebook: null, tiktok: BRAND.social.tiktok },
+    social: { ...BRAND.social },
     navigation: { services: [] },
     forms: { budget_options: [], contact_budget_options: [], investment_interests: [], privacy_version: '2026-12-01' },
     seo: { default_title: 'A-FRAME DREAM', default_description: '', og_image: null },

@@ -208,7 +208,7 @@
       "steps": "Your six steps"
     },
     "submit": "Get the guide",
-    "emailMeLink": "Also email me the download link",
+    "emailMeLink": "We also send the link to your email.",
     "note": "The guide is an information document. It is neither an offer nor financial advice; no return is guaranteed.",
     "successTitle": "Thank you — your guide is ready.",
     "successBody": "Your download link is personal and temporary.",
@@ -307,6 +307,13 @@
     "unavailable": "The privacy policy is temporarily unavailable. Contact us to receive it."
   },
   "investment": {
+    "stages": {
+      "cost": "Estimated cost",
+      "time": "Estimated time",
+      "total": "Estimated total for one cabin",
+      "costRange": "{{range}} MAD",
+      "weeksRange": "{{range}} weeks"
+    },
     "seoTitle": "Invest in A-Frame nature retreats in Morocco",
     "seoDescription": "Wooden A-frame houses for nature-inspired tourist accommodation between Marrakech and Essaouira (RN8).",
     "hero": {

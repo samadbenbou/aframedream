@@ -25,9 +25,9 @@ export interface SiteData {
     email: string; phone: string; phone_display: string; whatsapp: string; whatsapp_url: string;
     address: string; map_url: string | null; opening_hours: string | null; booking_url: string | null; booking_open?: boolean;
   };
-  social: { handle: string; instagram: string | null; youtube: string | null; facebook: string | null; tiktok: string | null };
+  social: { handle: string; instagram: string | null; youtube: string | null; facebook: string | null; tiktok: string | null; linkedin: string | null };
   navigation: { services: ServiceSummary[] };
-  forms: { budget_options: Option[]; contact_budget_options: Option[]; investment_interests: Option[]; privacy_version: string };
+  forms: { budget_options: Option[]; contact_budget_options: Option[]; investment_interests: Option[]; guide_by_email?: boolean; privacy_version: string };
   seo: { default_title: string; default_description: string; og_image: string | null };
   realtime: { enabled: boolean; key: string | null; host: string | null; port: number | null; scheme: string | null };
   routes: Record<string, Record<Locale, string>>;

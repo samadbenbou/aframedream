@@ -6,7 +6,7 @@ use App\Models\CollectionItem;
 use App\Models\Faq;
 use App\Models\InvestmentGuide;
 use App\Models\PageSection;
-use App\Models\Setting;
+use App\Support\Cms\ContactDetails;
 use App\Support\Locales;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Storage;
 class InvestmentGuideBuilder
 {
     public const GENERATED_SUFFIX = '.generated.pdf';
+
+    private ?array $icons = null;
 
     public function content(string $l): array
     {
@@ -43,14 +45,7 @@ class InvestmentGuideBuilder
             'abroad' => $collection('investor_abroad'),
             'steps' => $collection('investment_steps'),
             'faqs' => $faqs,
-            'contact' => [
-                'email' => Setting::get('contact.email', 'contact@aframedream.ma'),
-                'phone' => Setting::get('contact.phone_display', '+212 627-204690'),
-                'whatsapp' => Setting::get('contact.whatsapp', '212627204690'),
-                'address' => Setting::get('contact.address', 'Gueliz, Marrakech 40000, Morocco', $l),
-                'handle' => Setting::get('social.handle', '@aframedreamma'),
-                'website' => preg_replace('#^https?://#', '', (string) config('site.frontend_url', config('app.url'))),
-            ],
+            'contact' => ContactDetails::for($l),
         ];
     }
 
@@ -58,9 +53,14 @@ class InvestmentGuideBuilder
     public function render(string $l, string $version): string
     {
         $data = $this->content($l);
-        $data['stages'] = array_map(fn ($stage) => $stage + ['image' => $this->picture($stage['data']['image'] ?? null, 900)], $data['stages']);
         $last = end($data['stages']);
-        $data['cover'] = $last['image'] ?? null;
+        $data['cover'] = $this->picture($last['data']['image'] ?? null, 900);
+        $data['stages'] = array_map(fn ($stage) => $stage + [
+            'image' => $this->picture($stage['data']['image'] ?? null, 900, 2.05),
+            'cost' => $this->range($stage['data'], 'cost', $l),
+            'time' => $this->range($stage['data'], 'weeks', $l),
+        ], $data['stages']);
+        $data['total'] = $this->total(array_column($data['stages'], 'data'), $l);
         $rtl = $l === 'ar';
 
         $mpdf = MpdfFactory::make($l, [
@@ -76,6 +76,7 @@ class InvestmentGuideBuilder
             'end' => $rtl ? 'left' : 'right',
             'version' => $version,
             't' => fn (string $k, array $r = []) => __('afd.guide.'.$k, $r, $l),
+            'icon' => fn (?string $name) => $this->icon($name),
             'md' => fn (?string $s) => PdfMarkdown::toHtml($s),
             'logoWhite' => Brand::logoForPdf(true),
             'logo' => Brand::logoForPdf(false),
@@ -125,8 +126,46 @@ class InvestmentGuideBuilder
         });
     }
 
-    /** A picture of the media library as a JPEG file at most $width pixels wide: the guide has to stay light to download. */
-    private function picture(?string $path, int $width): ?string
+    /** "35 000 – 55 000 MAD" or "2 – 3 weeks", from the numbers of a construction stage; null when they are not filled in. */
+    private function range(array $data, string $kind, string $l): ?string
+    {
+        $min = (int) ($data[$kind.'_min'] ?? 0);
+        $max = (int) ($data[$kind.'_max'] ?? 0);
+        if (! $min && ! $max) {
+            return null;
+        }
+        $number = fn (int $n) => number_format($n, 0, '', $l === 'en' ? ',' : ($l === 'fr' ? "\u{00A0}" : '.'));
+        $values = array_unique(array_filter([$min, $max]));
+
+        return trans_choice('afd.guide.'.$kind.'_range', max($min, $max), ['range' => implode(' – ', array_map($number, $values))], $l);
+    }
+
+    /** The whole construction, only when every stage has its cost and time. */
+    private function total(array $stages, string $l): ?array
+    {
+        $sum = [];
+        foreach (['cost_min', 'cost_max', 'weeks_min', 'weeks_max'] as $key) {
+            $values = array_filter(array_column($stages, $key));
+            if (! $stages || count($values) !== count($stages)) {
+                return null;
+            }
+            $sum[$key] = array_sum($values);
+        }
+
+        return ['cost' => $this->range($sum, 'cost', $l), 'time' => $this->range($sum, 'weeks', $l)];
+    }
+
+    /** The icons of the website (Lucide, ISC licence), drawn in the brand colour. */
+    private function icon(?string $name): string
+    {
+        $this->icons ??= json_decode((string) file_get_contents(resource_path('icons/lucide.json')), true) ?: [];
+        $shape = $this->icons[$name ?? ''] ?? null;
+
+        return $shape ? '<img src="data:image/svg+xml;base64,'.base64_encode('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="'.Brand::TAUPE.'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'.$shape.'</g></svg>').'" style="width: 5.5mm; height: 5.5mm; vertical-align: middle;" />' : '';
+    }
+
+    /** A picture of the media library as a JPEG file at most $width pixels wide: the guide has to stay light to download. With $ratio, the bottom is cut off: the tip of the roof stays. */
+    private function picture(?string $path, int $width, ?float $ratio = null): ?string
     {
         $bytes = $path ? Storage::disk('public')->get($path) : null;
         $image = $bytes ? @imagecreatefromstring($bytes) : false;
@@ -136,11 +175,14 @@ class InvestmentGuideBuilder
         if (imagesx($image) > $width) {
             $image = imagescale($image, $width);
         }
+        if ($ratio && ($height = (int) round(imagesx($image) / $ratio)) < imagesy($image)) {
+            $image = imagecrop($image, ['x' => 0, 'y' => 0, 'width' => imagesx($image), 'height' => $height]);
+        }
         $dir = storage_path('app/mpdf/pictures');
         if (! is_dir($dir)) {
             @mkdir($dir, 0775, true);
         }
-        $file = $dir.'/'.md5($bytes).'-'.$width.'.jpg';
+        $file = $dir.'/'.md5($bytes).'-'.$width.($ratio ? '-'.$ratio : '').'.jpg';
         imagejpeg($image, $file, 84);
 
         return $file;
