@@ -30,6 +30,22 @@ return [
     'social.facebook' => 'https://www.facebook.com/aframedreamma',
     'social.linkedin' => 'https://www.linkedin.com/company/aframedreamma',
 
+    // Announcement above the website header
+    'notice.title' => [
+        'fr' => 'Guide investisseur gratuit',
+        'ar' => 'دليل المستثمر مجانًا',
+        'en' => 'Free investment guide',
+        'es' => 'Guía de inversión gratuita',
+    ],
+    'notice.text' => [
+        'fr' => 'Le projet, les étapes et les coûts estimés, en PDF.',
+        'ar' => 'المشروع ومراحله والتكاليف التقديرية، بصيغة PDF.',
+        'en' => 'The project, its stages and estimated costs, in PDF.',
+        'es' => 'El proyecto, sus etapas y los costes estimados, en PDF.',
+    ],
+    'notice.button' => ['fr' => 'Recevoir', 'ar' => 'احصل عليه', 'en' => 'Get it', 'es' => 'Recibir'],
+    'notice.target' => 'guide',
+
     // Company
     'company.name' => 'A-FRAME DREAM',
     'company.tagline' => [
@@ -82,7 +98,7 @@ return [
     ],
 
     // Privacy & SEO
-    'privacy.version' => '2026-12-01',
+    'privacy.version' => '2026-12-26',
     'seo.default_title' => [
         'fr' => 'A-FRAME DREAM — Construction bois, maisons A-Frame et aménagement extérieur à Marrakech',
         'ar' => 'A-FRAME DREAM — البناء بالخشب ومنازل A-Frame وتهيئة المساحات الخارجية في مراكش',

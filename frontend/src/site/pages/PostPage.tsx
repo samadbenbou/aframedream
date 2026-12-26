@@ -41,7 +41,7 @@ export default function PostPage() {
   return (
     <>
       <Seo title={p.seo?.title || p.title} description={p.seo?.description || p.excerpt} image={p.seo?.image || p.cover_image} type="article" jsonLd={jsonLd} />
-      <article className="pb-24 pt-32 sm:pt-40">
+      <article className="pb-24 pt-38 sm:pt-44">
         <header className="container-arch max-w-4xl">
           <Breadcrumbs items={[{ label: t('nav.blog'), to: path('blog') }, { label: p.title }]} />
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-mist-dim">

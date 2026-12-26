@@ -288,7 +288,6 @@
     "meetingSubtitle": "Choose a date and time; we will confirm the appointment by email or phone.",
     "title": "Let’s talk about your next project.",
     "subtitle": "Tell us what you would like to build or develop. We will reply to arrange a first conversation.",
-    "bookingPrefer": "Prefer to pick a time slot yourself?",
     "bookingOpen": "Open the online calendar"
   },
   "quote": {
@@ -376,9 +375,7 @@
     },
     "modals": {
       "discussTitle": "Discuss your investment",
-      "discussIntro": "Share your questions: our investment team will reply and can send you the investment study.",
-      "meetingTitle": "Book a meeting",
-      "meetingIntro": "Suggest a date and time. We meet in Marrakech or by video call; we confirm by email."
+      "discussIntro": "Share your questions: our investment team will reply and can send you the investment study."
     },
     "disclaimerTitle": "Disclaimer",
     "process": {
@@ -554,13 +551,6 @@
         }
       ]
     },
-    "booking": {
-      "eyebrow": "Book a meeting",
-      "title": "Schedule a call with our team.",
-      "subtitle": "Pick the time that suits you directly in our calendar. We will answer your questions about the project and how to take part.",
-      "frameTitle": "Booking calendar",
-      "notShowing": "Calendar not showing?"
-    },
     "tour": {
       "eyebrow": "Virtual visit",
       "title": "Step inside your future A-frame.",
@@ -613,6 +603,10 @@
     },
     "articles": {
       "title": "Read before you invest"
+    },
+    "booking": {
+      "frameTitle": "Booking calendar",
+      "notShowing": "Calendar not showing?"
     }
   },
   "home": {
@@ -810,7 +804,6 @@
     "open": "See my appointment",
     "duration": "{{n}} minutes, free",
     "aside": "No time suits you? Write to us or call us.",
-    "closed": "Online booking is not open",
     "full": "No free times at the moment",
     "closedBody": "Contact us and we will find a time together.",
     "yours": "Your appointment",
@@ -828,5 +821,21 @@
     "back": "Back",
     "cancelTitle": "Cancel this appointment?",
     "confirmCancel": "Yes, cancel"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use the cookies this site needs and, if you accept, those of Calendly for the booking calendar.",
+    "all": "Accept all",
+    "necessary": "Necessary only",
+    "manage": "Cookie settings"
+  },
+  "meeting": {
+    "calendly": "Pick your time in our online calendar. It is provided by Calendly, which sets its own cookies.",
+    "showCalendar": "Show the calendar",
+    "byForm": "Suggest a date by form"
+  },
+  "notice": {
+    "label": "Announcement",
+    "see": "See"
   }
 }

@@ -20,8 +20,6 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { Gallery } from '../components/Gallery';
 import { Modal } from '../components/Modal';
 import { LeadForm } from '../forms/LeadForm';
-import { BookingLink } from '../components/BookingLink';
-import { BookingCalendar } from '../investment/BookingCalendar';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { CabinTour } from '../investment/tour/CabinTour';
@@ -33,7 +31,7 @@ import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
 /** Also the sections this page can show; the last three are hidden until they are switched on in the admin. */
-const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'land', 'abroad', 'process', 'booking', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
+const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'land', 'abroad', 'process', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -57,13 +55,8 @@ export default function InvestmentPage() {
   const page = q.data;
   const [modal, setModal] = useState<Modals>(null);
   const hero = page?.sections?.hero?.content;
-  const { site } = useSite();
-  // "Book a meeting" goes to the online calendar when there is one, otherwise to the request form.
-  const open = (m: Modals) => {
-    const booking = m === 'meeting' && site.contact.booking_url ? document.getElementById('booking') : null;
-    if (booking) booking.scrollIntoView({ behavior: 'smooth' });
-    else setModal(m);
-  };
+  const { openMeeting } = useSite();
+  const open = (m: Modals) => (m === 'meeting' ? openMeeting() : setModal(m));
 
   const order = useMemo(() => {
     // Order and visibility come from the CMS; the default structure is only used until it answers.
@@ -72,7 +65,7 @@ export default function InvestmentPage() {
 
   const render: Record<string, (p: P) => ReactNode> = {
     hero: InvestHero, brief: BriefSection, build: BuildSection, land: LandSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
-    disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
+    disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, faq: InvestFaq, cta: FinalCta,
   };
 
   return (
@@ -81,20 +74,16 @@ export default function InvestmentPage() {
         description={page?.seo?.description || text(hero, 'seo_description', t('investment.seoDescription'))} image={page?.seo?.image} />
       {order.map((key) => {
         const C = render[key];
-        if (key === 'booking' && !site.contact.booking_url) return null;
         return <C key={key} s={page?.sections?.[key]} page={page} open={open} />;
       })}
-      {(['discuss', 'meeting'] as const).map((m) => (
-        <Modal key={m} open={modal === m} onClose={() => setModal(null)} title={t(`investment.modals.${m}Title`)} size="lg">
-          <div className="p-6 pt-14 sm:p-10">
-            <p className="eyebrow">{t('nav.investment')}</p>
-            <h2 className="h3 mt-3">{t(`investment.modals.${m}Title`)}</h2>
-            <p className="mb-8 mt-3 max-w-xl text-base leading-relaxed text-mist-dim">{t(`investment.modals.${m}Intro`)}</p>
-            {m === 'meeting' && <BookingLink className="-mt-4 mb-8" />}
-            <LeadForm variant={m === 'discuss' ? 'investment' : 'meeting'} compact />
-          </div>
-        </Modal>
-      ))}
+      <Modal open={modal === 'discuss'} onClose={() => setModal(null)} title={t('investment.modals.discussTitle')} size="lg">
+        <div className="p-6 pt-14 sm:p-10">
+          <p className="eyebrow">{t('nav.investment')}</p>
+          <h2 className="h3 mt-3">{t('investment.modals.discussTitle')}</h2>
+          <p className="mb-8 mt-3 max-w-xl text-base leading-relaxed text-mist-dim">{t('investment.modals.discussIntro')}</p>
+          <LeadForm variant="investment" compact />
+        </div>
+      </Modal>
     </>
   );
 }
@@ -106,7 +95,7 @@ function InvestHero({ s, open }: P) {
   const actions = { guide: openGuide, contact: () => open('discuss'), meeting: () => open('meeting') };
   const image = imageUrl(s?.data?.image) ?? '/media/site/aframe-cabins-waterside-dusk.webp';
   return (
-    <section className="relative isolate flex min-h-svh items-end pt-36 pb-14 sm:pb-20">
+    <section className="relative isolate flex min-h-svh items-end pt-44 pb-24">
       <div className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem]">
         <img src={image} alt="" className="h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-ink/25" aria-hidden="true" />
@@ -519,22 +508,6 @@ function ProcessSection({ s, page, open }: P) {
           ))}
         </ol>
         <GuideButtons open={open} label={t('investment.hero.discuss')} />
-      </div>
-    </section>
-  );
-}
-
-function BookingSection({ s }: P) {
-  const { t } = useTranslation('site');
-  const { site } = useSite();
-  const c = s?.content;
-  return (
-    <section className="scroll-mt-20 py-16 sm:py-24" id="booking">
-      <div className="container-arch grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionHeading eyebrow={text(c, 'eyebrow', t('investment.booking.eyebrow'))} title={text(c, 'title', t('investment.booking.title'))} subtitle={text(c, 'subtitle', t('investment.booking.subtitle'))} />
-        </div>
-        <div className="lg:col-span-8"><BookingCalendar url={site.contact.booking_url!} /></div>
       </div>
     </section>
   );

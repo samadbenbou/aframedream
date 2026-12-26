@@ -5,12 +5,13 @@ import { Logo } from '@/components/brand/Logo';
 import { WhatsAppIcon } from '@/components/icons/Social';
 import { usePage } from '../api';
 import { usePath, useSite } from '../context';
+import { askCookies } from '../cookies';
 import { SocialLinks } from './SocialLinks';
 import { telLink, text, whatsappLink } from '../utils';
 
 export function Footer() {
   const { t } = useTranslation('site');
-  const { site } = useSite();
+  const { site, openMeeting } = useSite();
   const path = usePath();
   const brand = usePage('footer').data?.sections?.brand?.content;
   const year = new Date().getFullYear();
@@ -46,7 +47,9 @@ export function Footer() {
             <h2 className="h6 text-glow">{t('footer.company')}</h2>
             <ul className="mt-6 space-y-3 text-base">
               {(['about', 'projects', 'investment', 'blog', 'contact', 'booking', 'support', 'quote', 'guide'] as const).map((k) => (
-                <li key={k}><Link to={path(k)} className="text-mist-dim transition-colors hover:text-mist">{t(`footer.links.${k}`)}</Link></li>
+                <li key={k}>{k === 'booking'
+                  ? <button type="button" onClick={openMeeting} className="text-start text-mist-dim transition-colors hover:text-mist">{t('footer.links.booking')}</button>
+                  : <Link to={path(k)} className="text-mist-dim transition-colors hover:text-mist">{t(`footer.links.${k}`)}</Link>}</li>
               ))}
             </ul>
           </nav>
@@ -64,10 +67,13 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-4 py-8 text-[15px] text-mist-dim md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 pt-8 pb-40 text-[15px] text-mist-dim md:flex-row md:items-center md:justify-between">
           <p>© {year} {site.company.name || 'A-FRAME DREAM'}. {t('footer.rights')}</p>
           <p className="max-w-xl text-mist-dim md:text-end">{text(brand, 'legal', t('footer.legalNote'))}</p>
-          <Link to={path('privacy')} className="hover:text-mist">{t('footer.privacy')}</Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link to={path('privacy')} className="hover:text-mist">{t('footer.privacy')}</Link>
+            <button type="button" onClick={askCookies} className="hover:text-mist">{t('cookies.manage')}</button>
+          </div>
         </div>
       </div>
     </footer>

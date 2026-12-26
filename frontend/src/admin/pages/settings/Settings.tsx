@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Building2, FileText, Globe2, Phone, Save, Search, Share2, ShieldCheck } from 'lucide-react';
+import { Bell, Building2, FileText, Globe2, Phone, Save, Search, Share2, ShieldCheck } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { LOCALE_META, type Locale } from '@/lib/locales';
 import { useT } from '../../core/i18n';
@@ -11,7 +11,7 @@ import { ImageField } from '../../components/MediaLibrary';
 
 type SettingValue = string | number | null | Partial<Record<Locale, string | null>>;
 interface SettingRow { value: SettingValue; group: string; is_translatable: boolean; is_public?: boolean }
-type Kind = 'text' | 'email' | 'url' | 'tel' | 'number' | 'textarea' | 'image' | 'currency';
+type Kind = 'text' | 'email' | 'url' | 'tel' | 'number' | 'textarea' | 'image' | 'currency' | 'notice_target';
 
 const GROUPS: Array<{ key: string; icon: typeof Phone; sections: Array<{ key: string; fields: Array<[string, Kind]> }> }> = [
   { key: 'contact', icon: Phone, sections: [{ key: 'contact', fields: [['contact.email', 'email'], ['contact.phone', 'tel'], ['contact.phone_display', 'tel'], ['contact.whatsapp', 'tel'], ['contact.address', 'text'], ['contact.opening_hours', 'text'], ['contact.map_url', 'url'], ['contact.booking_url', 'url']] }] },
@@ -25,9 +25,11 @@ const GROUPS: Array<{ key: string; icon: typeof Phone; sections: Array<{ key: st
     { key: 'documents', fields: [['documents.currency', 'currency'], ['documents.tax_rate', 'number'], ['documents.quote_validity_days', 'number'], ['documents.payment_terms_days', 'number'], ['referrals.reward', 'number']] },
     { key: 'documents_texts', fields: [['documents.quote_terms', 'textarea'], ['documents.invoice_terms', 'textarea'], ['documents.footer_note', 'textarea']] },
   ] },
+  { key: 'notice', icon: Bell, sections: [{ key: 'notice', fields: [['notice.title', 'text'], ['notice.button', 'text'], ['notice.text', 'text'], ['notice.target', 'notice_target']] }] },
   { key: 'seo', icon: Search, sections: [{ key: 'seo', fields: [['seo.default_title', 'text'], ['seo.default_description', 'textarea'], ['seo.og_image', 'image']] }] },
   { key: 'privacy', icon: ShieldCheck, sections: [{ key: 'privacy', fields: [['privacy.version', 'text']] }] },
 ];
+const NOTICE_TARGETS = ['guide', 'meeting', 'investment', 'quote', 'services', 'projects', 'blog', 'contact'];
 const WIDE: Kind[] = ['textarea', 'image'];
 
 export default function Settings() {
@@ -114,6 +116,7 @@ export default function Settings() {
     const err = errors[key];
     if (kind === 'image') return <div key={key} className="sm:col-span-2"><ImageField label={label} folder="general" value={(v as string) ?? null} onChange={(x) => set(key, x)} /></div>;
     if (kind === 'currency') return <Field key={key} label={label} error={err}><Select value={(v as string) ?? 'MAD'} onChange={(e) => set(key, e.target.value)}>{['MAD', 'EUR', 'USD'].map((c) => <option key={c}>{c}</option>)}</Select></Field>;
+    if (kind === 'notice_target') return <Field key={key} label={label} error={err}><Select value={(v as string) ?? 'guide'} onChange={(e) => set(key, e.target.value)}>{NOTICE_TARGETS.map((k) => <option key={k} value={k}>{t(`settings.notice_targets.${k}`)}</option>)}</Select></Field>;
     if (kind === 'textarea') return <Field key={key} label={label} hint={hint} error={err} className="sm:col-span-2"><Textarea rows={4} dir="auto" value={(v as string) ?? ''} onChange={(e) => set(key, e.target.value)} /></Field>;
     return (
       <Field key={key} label={label} hint={hint} error={err}>
