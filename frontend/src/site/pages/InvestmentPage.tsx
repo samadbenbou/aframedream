@@ -33,7 +33,7 @@ import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
 /** Also the sections this page can show; the last three are hidden until they are switched on in the admin. */
-const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'abroad', 'process', 'booking', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
+const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'land', 'abroad', 'process', 'booking', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -71,7 +71,7 @@ export default function InvestmentPage() {
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
-    hero: InvestHero, brief: BriefSection, build: BuildSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
+    hero: InvestHero, brief: BriefSection, build: BuildSection, land: LandSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
     disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, booking: BookingSection, faq: InvestFaq, cta: FinalCta,
   };
 
@@ -192,12 +192,21 @@ function GuideButtons({ open, label }: { open: P['open']; label: string }) {
   );
 }
 
-function AbroadSection({ s, page }: P) {
+function AbroadSection(p: P) {
+  return <PointsSection {...p} id="abroad" group="investor_abroad" />;
+}
+
+/** Areas and land rules. */
+function LandSection(p: P) {
+  return <PointsSection {...p} id="land" group="project_land" />;
+}
+
+function PointsSection({ s, page, id, group }: P & { id: string; group: string }) {
   const c = s?.content;
-  const items = page?.collections?.investor_abroad ?? [];
+  const items = page?.collections?.[group] ?? [];
   if (!items.length) return null;
   return (
-    <section className="py-16 sm:py-24" id="abroad">
+    <section className="py-16 sm:py-24" id={id}>
       <div className="container-arch">
         <SectionHeading eyebrow={text(c, 'eyebrow')} title={text(c, 'title')} subtitle={text(c, 'subtitle')} />
         <div className="grid gap-4 sm:grid-cols-2">

@@ -31,7 +31,7 @@ class InvestmentGuideBuilder
             ->filter(fn ($i) => $i['title'] || $i['body'] || ($i['data']['value'] ?? null) !== null)->values()->all();
 
         // The first questions only: the page has them all
-        $faqs = Faq::query()->where('context', 'investment')->publishedIn($l)->orderBy('sort_order')->orderBy('id')->limit(4)->get()
+        $faqs = Faq::query()->where('context', 'investment')->publishedIn($l)->orderBy('sort_order')->orderBy('id')->limit(6)->get()
             ->map(fn (Faq $f) => ['q' => $f->tr('question', $l), 'a' => $f->tr('answer', $l)])
             ->filter(fn ($f) => $f['q'] && $f['a'])->values()->all();
 
@@ -39,6 +39,7 @@ class InvestmentGuideBuilder
             'sections' => $sections,
             'facts' => $collection('investment_facts'),
             'stages' => $collection('build_stages'),
+            'land' => $collection('project_land'),
             'abroad' => $collection('investor_abroad'),
             'steps' => $collection('investment_steps'),
             'faqs' => $faqs,

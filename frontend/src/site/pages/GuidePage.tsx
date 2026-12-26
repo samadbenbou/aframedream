@@ -15,7 +15,7 @@ export default function GuidePage() {
   const path = usePath();
   const cms = usePage('guide').data;
   const hero = cms?.sections?.hero?.content;
-  const contents = ['figures', 'model', 'build', 'abroad', 'steps'];
+  const contents = ['figures', 'model', 'build', 'land', 'abroad', 'steps'];
   // CMS body is Markdown ("Inside the guide:" + "- item" lines); reuse its list items in the aside.
   const cmsList = text(hero, 'body').split('\n').filter((l) => /^\s*[-*]\s+/.test(l)).map((l) => l.replace(/^\s*[-*]\s+/, '').replace(/\*\*/g, ''));
   return (
