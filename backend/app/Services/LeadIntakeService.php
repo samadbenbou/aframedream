@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Client;
 use App\Models\Coupon;
 use App\Models\Lead;
+use App\Models\User;
 use App\Notifications\NewLeadNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -28,7 +29,7 @@ class LeadIntakeService
     /**
      * @return array{0: Lead, 1: bool} [lead, wasCreated]
      */
-    public function capture(array $input, Request $request, ?int $duplicateWindowMinutes = null): array
+    public function capture(array $input, Request $request, ?int $duplicateWindowMinutes = null, bool $notify = true): array
     {
         $source = $input['source'];
         $data = $this->normalize($input, $request);
@@ -74,7 +75,7 @@ class LeadIntakeService
             return [$lead, true];
         });
 
-        if ($created) {
+        if ($created && $notify) {
             $this->notifyStaff($lead);
         }
 
@@ -88,7 +89,7 @@ class LeadIntakeService
 
         return [
             'source' => $source,
-            'type' => in_array($source, self::INVESTOR_SOURCES, true) ? 'investor' : 'client',
+            'type' => in_array($source, self::INVESTOR_SOURCES, true) || ($input['topic'] ?? null) === 'investment' ? 'investor' : 'client',
             'status' => 'new',
             'full_name' => Sanitizer::text($input['full_name'] ?? null, 255) ?? '—',
             'email' => Sanitizer::email($input['email'] ?? null),
@@ -111,13 +112,12 @@ class LeadIntakeService
         ];
     }
 
-    public function notifyStaff(Lead $lead): void
+    /** @param ?int $except someone who already heard about this person another way */
+    public function notifyStaff(Lead $lead, ?int $except = null): void
     {
         try {
             $staff = StaffDirectory::withAbility('crm.view', leadOptIn: true);
-            if ($staff->isNotEmpty()) {
-                Notification::send($staff, new NewLeadNotification($lead));
-            }
+            Notification::send($staff->reject(fn (User $u) => $u->id === $except), new NewLeadNotification($lead));
             $staffEmails = $staff->pluck('email')->map(fn ($e) => mb_strtolower($e))->all();
             $extra = array_values(array_diff(array_map('mb_strtolower', config('site.leads.notify_emails', [])), $staffEmails));
             foreach ($extra as $address) {

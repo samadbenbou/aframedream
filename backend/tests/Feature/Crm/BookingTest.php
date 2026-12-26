@@ -2,16 +2,21 @@
 
 namespace Tests\Feature\Crm;
 
+use App\Mail\AppointmentMail;
+use App\Mail\HostAppointmentMail;
 use App\Models\Appointment;
 use App\Models\CalendarEvent;
+use App\Models\EmailPreference;
 use App\Models\Lead;
 use App\Models\LeaveRequest;
 use App\Models\Setting;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Services\BookingService;
+use App\Support\Cms\CmsCache;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
 use Tests\Concerns\InteractsWithBackOffice;
 use Tests\TestCase;
 
@@ -88,6 +93,54 @@ class BookingTest extends TestCase
         $this->assertSame('client', $a->fresh()->cancelled_by);
         $this->assertSoftDeleted('calendar_events', ['id' => $a->calendar_event_id]);
         $this->postJson("$url/cancel")->assertConflict();
+    }
+
+    public function test_each_video_call_has_its_own_room_and_everyone_gets_an_email(): void
+    {
+        config(['mail.default' => 'array']);
+        Mail::fake();
+        $host = $this->staff('admin', ['locale' => 'en', 'name' => 'Salma', 'email' => 'host@example.com']);
+        $this->open([$host], ['video_link' => null]);
+        $video = fn (string $at, array $over = []) => $this->postJson('/api/v1/booking', $this->visitor(['place' => 'video', 'starts_at' => $at] + $over))->assertCreated();
+        $first = $video('2026-12-29T09:00:00Z', ['topic' => 'investment'])->assertJsonPath('data.emailed', true)->json('data');
+        $a = Appointment::firstOrFail();
+        $this->assertStringStartsWith('https://meet.jit.si/AFrameDream-', $first['video_link']);
+        $this->assertStringNotContainsString($a->token, $first['video_link']);
+        $this->assertSame([$first['video_link'], 'investment', 'investor'], [$a->event->location, $a->topic, $a->lead->type]);
+        $this->getJson('/api/v1/booking/'.$first['token'])->assertJsonPath('data.video_link', $first['video_link']);
+        $this->assertCount(1, $host->notifications); // the appointment, not also the new lead
+
+        Mail::assertQueued(AppointmentMail::class, fn ($m) => $m->hasTo('y@example.com') && $m->key === 'booked' && str_contains($m->render(), $first['video_link']) && str_contains($m->render(), $first['token']));
+        Mail::assertQueued(HostAppointmentMail::class, fn ($m) => $m->hasTo('host@example.com') && $m->hasReplyTo('y@example.com') && str_contains($m->render(), $first['video_link']) && ! str_contains($m->render(), $first['token']));
+
+        $second = $video('2026-12-29T10:00:00Z')->json('data');
+        $this->assertNotSame($first['video_link'], $second['video_link']);
+        $this->actingAs($host)->getJson('/api/v1/admin/appointments')->assertJsonPath('data.0.video_link', $first['video_link'])->assertJsonPath('data.0.topic', 'investment');
+
+        // The team cancels one: its visitor is told, unless they refused our e-mails.
+        $this->deleteJson("/api/v1/admin/calendar-events/{$a->calendar_event_id}")->assertNoContent();
+        Mail::assertQueued(AppointmentMail::class, fn ($m) => $m->key === 'cancelled' && $m->hasTo('y@example.com') && ! str_contains($m->render(), $first['video_link']));
+        $this->post(EmailPreference::linkFor('y@example.com', 'en'));
+        $this->postJson('/api/v1/booking/'.$second['token'].'/cancel')->assertOk();
+        Mail::assertQueued(AppointmentMail::class, 3);
+    }
+
+    public function test_the_migration_opens_booking_once_for_the_first_administrator(): void
+    {
+        $migration = require database_path('migrations/2026_12_26_001300_give_appointments_their_own_video_room.php');
+        $open = new \ReflectionMethod($migration, 'openBooking');
+        $open->invoke($migration);
+        CmsCache::bump();
+        $this->assertFalse(BookingService::isOpen()); // nobody to receive visitors yet
+        $this->staff('sales');
+        $admin = $this->staff('admin');
+        $open->invoke($migration);
+        CmsCache::bump();
+        $this->assertSame([true, [$admin->id], ['phone', 'video']], [BookingService::isOpen(), BookingService::config()['host_ids'], BookingService::config()['places']]);
+        Setting::put(BookingService::SETTING, ['enabled' => false] + BookingService::config(), 'booking', false, false);
+        $open->invoke($migration);
+        CmsCache::bump();
+        $this->assertFalse(BookingService::isOpen());
     }
 
     public function test_staff_delete_the_event_and_one_person_cannot_fill_the_calendar(): void

@@ -138,6 +138,22 @@ return [
         'too_many' => 'Ya tiene tres citas pendientes.',
         'closed' => 'Esta cita ya no se puede cambiar.',
         'places' => ['phone' => 'Teléfono', 'video' => 'Videollamada', 'office' => 'En nuestra oficina', 'site' => 'En su terreno'],
+        'topics' => ['project' => 'Construir una cabaña', 'investment' => 'Invertir'],
+        'mail' => [
+            'booked_subject' => 'Cita confirmada: :date',
+            'booked' => 'Su cita con A-FRAME DREAM está confirmada.',
+            'moved_subject' => 'Cita cambiada: :date',
+            'moved' => 'Su cita con A-FRAME DREAM tiene una nueva hora.',
+            'cancelled_subject' => 'Cita cancelada: :date',
+            'cancelled' => 'Su cita con A-FRAME DREAM está cancelada. Puede elegir otra.',
+            'timezone' => 'Hora de Marruecos',
+            'again' => 'Elegir otro momento',
+            'join' => 'Unirse a la videollamada',
+            'join_help' => 'El enlace se abre en el navegador, sin cuenta. Si llega antes, la llamada empieza en cuanto entremos.',
+            'change' => 'Cambiar o cancelar la cita',
+            'host_help' => 'Entre antes que el visitante. La primera vez, la página le pide iniciar sesión, por ejemplo con Google.',
+            'with' => 'con :name',
+        ],
     ],
 
     'coupons' => [

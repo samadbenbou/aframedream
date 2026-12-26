@@ -23,18 +23,20 @@ class BookingService
 {
     public const SETTING = 'booking.config';
 
+    private const WEEKDAY = [['09:00', '12:00'], ['14:00', '18:00']];
+
+    public const DEFAULTS = [
+        'enabled' => false, 'duration' => 30, 'notice_hours' => 24, 'horizon_days' => 30, 'places' => ['phone', 'video'], 'video_link' => null,
+        'hours' => ['1' => self::WEEKDAY, '2' => self::WEEKDAY, '3' => self::WEEKDAY, '4' => self::WEEKDAY, '5' => self::WEEKDAY, '6' => [], '7' => []], 'closed' => [], 'host_ids' => [],
+    ];
+
     private const MAX_UPCOMING = 3;
 
-    public function __construct(private LeadIntakeService $leads) {}
+    public function __construct(private LeadIntakeService $leads, private AppointmentMailer $mailer) {}
 
     public static function config(): array
     {
-        $week = [['09:00', '12:00'], ['14:00', '18:00']];
-
-        return array_replace([
-            'enabled' => false, 'duration' => 30, 'notice_hours' => 24, 'horizon_days' => 30, 'places' => ['phone', 'office'], 'video_link' => null,
-            'hours' => ['1' => $week, '2' => $week, '3' => $week, '4' => $week, '5' => $week, '6' => [], '7' => []], 'closed' => [], 'host_ids' => [],
-        ], (array) Setting::get(self::SETTING, []));
+        return array_replace(self::DEFAULTS, (array) Setting::get(self::SETTING, []));
     }
 
     public static function isOpen(): bool
@@ -55,31 +57,37 @@ class BookingService
         return $days;
     }
 
-    public function book(array $data, Request $request): Appointment
+    /** @return array{0: Appointment, 1: bool} the appointment, and whether the visitor got an e-mail */
+    public function book(array $data, Request $request): array
     {
-        $appointment = DB::transaction(function () use ($data, $request) {
+        [$appointment, $newLead] = DB::transaction(function () use ($data, $request) {
             $slot = $this->claim($data['starts_at']);
             $upcoming = Appointment::query()->where('email', Sanitizer::email($data['email']))->where('status', 'booked')->where('starts_at', '>', now())->count();
             if ($upcoming >= self::MAX_UPCOMING) {
                 throw ValidationException::withMessages(['email' => __('afd.booking.too_many')]);
             }
-            [$lead] = $this->leads->capture($data + ['source' => 'meeting_request'], $request);
+            [$lead, $newLead] = $this->leads->capture($data + ['source' => 'meeting_request'], $request, notify: false);
+            // Each video call has its own room, so that one visitor never walks in on another.
+            $video = $data['place'] === 'video' ? (self::config()['video_link'] ?: Appointment::newRoom()) : null;
             $event = CalendarEvent::create([
                 'title' => __('afd.booking.event', ['name' => $lead->full_name], $slot['host']->locale ?: 'fr'),
                 'type' => ['phone' => 'call', 'site' => 'site_visit'][$data['place']] ?? 'meeting',
                 'starts_at' => $slot['start'], 'ends_at' => $slot['end'], 'lead_id' => $lead->id, 'client_id' => $lead->client_id,
-                'location' => $this->location($data['place'], $slot['host']->locale ?: 'fr', $lead->phone), 'description' => $lead->message, 'reminder_minutes' => 60, 'created_by' => $slot['host']->id,
+                'location' => $video ?? $this->location($data['place'], $slot['host']->locale ?: 'fr', $lead->phone), 'description' => $lead->message, 'reminder_minutes' => 60, 'created_by' => $slot['host']->id,
             ]);
             $event->participants()->sync([$slot['host']->id]);
 
-            return Appointment::create([
-                'place' => $data['place'], 'starts_at' => $slot['start'], 'ends_at' => $slot['end'], 'full_name' => $lead->full_name, 'email' => $lead->email, 'phone' => (string) $lead->phone,
+            return [Appointment::create([
+                'place' => $data['place'], 'topic' => $data['topic'] ?? 'project', 'video_link' => $video, 'starts_at' => $slot['start'], 'ends_at' => $slot['end'], 'full_name' => $lead->full_name, 'email' => $lead->email, 'phone' => (string) $lead->phone,
                 'message' => $lead->message, 'locale' => $lead->locale, 'host_id' => $slot['host']->id, 'lead_id' => $lead->id, 'calendar_event_id' => $event->id, 'status' => 'booked',
-            ]);
+            ]), $newLead];
         });
         $this->tell($appointment, 'booked');
+        if ($newLead) {
+            $this->leads->notifyStaff($appointment->lead, $appointment->host_id); // the host already knows
+        }
 
-        return $appointment;
+        return [$appointment, $this->mailer->visitor($appointment, 'booked')];
     }
 
     /** The visitor picks another time. It may go to someone else if the first person is busy. */
@@ -96,6 +104,7 @@ class BookingService
             return $a->fresh();
         });
         $this->tell($appointment, 'moved');
+        $this->mailer->visitor($appointment, 'moved');
         if ($before && $before !== $appointment->host_id) {
             $this->tell($appointment, 'reassigned', User::find($before));
         }
@@ -113,6 +122,7 @@ class BookingService
             return $a;
         });
         $this->tell($appointment, 'cancelled');
+        $this->mailer->visitor($appointment, 'cancelled');
 
         return $appointment;
     }
@@ -228,7 +238,6 @@ class BookingService
     {
         return match ($place) {
             'phone' => $phone,
-            'video' => self::config()['video_link'] ?: __('afd.booking.places.video', [], $locale),
             'office' => Setting::get('contact.address', null, $locale),
             default => null,
         };
@@ -239,6 +248,7 @@ class BookingService
         $to ??= $a->host;
         if ($to?->is_active) {
             $to->notify(new PlanningNotification('visitor_'.$key, $a->event()->withTrashed()->first()));
+            $this->mailer->host($a, $key, $to);
         }
     }
 }

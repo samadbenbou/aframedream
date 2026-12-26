@@ -8,11 +8,11 @@ export const referralText: Record<Locale, (link: string, code: string) => string
   es: (link, code) => `Hola, este es su código de recomendación de A-FRAME DREAM: ${code}. Comparta este enlace con sus conocidos: ${link}`,
 };
 
-export const appointmentText: Record<Locale, (when: string, link: string) => string> = {
-  fr: (when, link) => `Bonjour, votre rendez-vous avec A-FRAME DREAM est prévu ${when} (heure du Maroc). Pour le déplacer ou l’annuler : ${link}`,
-  en: (when, link) => `Hello, your appointment with A-FRAME DREAM is on ${when} (Morocco time). To move or cancel it: ${link}`,
-  ar: (when, link) => `مرحبًا، موعدكم مع A-FRAME DREAM: ${when} (بتوقيت المغرب). لتغييره أو إلغائه: ${link}`,
-  es: (when, link) => `Hola, su cita con A-FRAME DREAM es ${when} (hora de Marruecos). Para cambiarla o cancelarla: ${link}`,
+export const appointmentText: Record<Locale, (when: string, link: string, video?: string | null) => string> = {
+  fr: (when, link, video) => `Bonjour, votre rendez-vous avec A-FRAME DREAM est prévu ${when} (heure du Maroc).${video ? ` Appel vidéo : ${video}` : ''}\nPour le déplacer ou l’annuler : ${link}`,
+  en: (when, link, video) => `Hello, your appointment with A-FRAME DREAM is on ${when} (Morocco time).${video ? ` Video call: ${video}` : ''}\nTo move or cancel it: ${link}`,
+  ar: (when, link, video) => `مرحبًا، موعدكم مع A-FRAME DREAM: ${when} (بتوقيت المغرب).${video ? ` مكالمة الفيديو: ${video}` : ''}\nلتغييره أو إلغائه: ${link}`,
+  es: (when, link, video) => `Hola, su cita con A-FRAME DREAM es ${when} (hora de Marruecos).${video ? ` Videollamada: ${video}` : ''}\nPara cambiarla o cancelarla: ${link}`,
 };
 export const appointmentCancelledText: Record<Locale, (link: string) => string> = {
   fr: (link) => `Bonjour, nous devons annuler votre rendez-vous avec A-FRAME DREAM. Vous pouvez en choisir un autre ici : ${link}`,

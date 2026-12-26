@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Video } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import type { AssistantEvent, CalendarEvent, Wrapped } from '@/lib/types';
 import { useAuth } from '../../core/auth';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
-import { Button, Checkbox, Drawer, Field, Input, Select, Textarea, Toggle, useConfirm, useToast } from '../../components/ui';
+import { Button, Checkbox, Drawer, Field, Input, Select, Textarea, Toggle, buttonClass, useConfirm, useToast } from '../../components/ui';
 import { CrmLinkFields, linkBody, toLinkForm, type LinkForm } from './CrmLinkFields';
 import { dayOf, timeOf, toDate } from './dates';
 
@@ -112,6 +112,7 @@ export function EventDrawer({ event, start, draft, onClose }: { event: CalendarE
       ) : <Button onClick={onClose}>{t('common.close')}</Button>}>
       {form && (
         <form onSubmit={(e) => { e.preventDefault(); if (editable && complete && ordered) save.mutate(); }}>
+          {current?.location?.startsWith('https://') && <a href={current.location} target="_blank" rel="noopener noreferrer" className={`${buttonClass('primary')} mb-5`}><Video className="h-4 w-4" />{t('booking.join')}</a>}
           <fieldset disabled={!editable} className="grid gap-4 sm:grid-cols-2">
             <Field label={t('planning.fields.title')} required className="sm:col-span-2" error={errors.title?.[0]}>
               <Input data-autofocus value={form.title} maxLength={190} dir="auto" onChange={(e) => up({ title: e.target.value })} placeholder={t('planning.event_placeholder')} />

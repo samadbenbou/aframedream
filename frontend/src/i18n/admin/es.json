@@ -1987,7 +1987,7 @@
     "places": "Cómo reunirse",
     "places_required": "Elija al menos una forma.",
     "video_link": "Enlace de videollamada",
-    "video_help": "El mismo para todas las citas, por ejemplo una sala de Google Meet. Sin enlace, lo envía usted.",
+    "video_help": "Déjelo vacío: cada cita recibe su propia sala. Si pone un enlace, por ejemplo de Google Meet, será el mismo para todas.",
     "duration": "Duración",
     "minutes": "{{n}} min",
     "notice": "Antelación mínima (horas)",
@@ -1999,7 +1999,13 @@
     "to": "hasta",
     "add_hours": "Añadir",
     "closed": "Días de cierre",
-    "closed_help": "Festivos y cierres excepcionales."
+    "closed_help": "Festivos y cierres excepcionales.",
+    "join": "Entrar en la llamada",
+    "join_help": "Entre en la llamada antes que el visitante: espera a que usted abra la sala. La primera vez, la página le pide iniciar sesión, por ejemplo con Google.",
+    "topics": {
+      "project": "Construir una cabaña",
+      "investment": "Invertir"
+    }
   },
   "coupons": {
     "subtitle": "Descuentos que sus clientes piden con un código.",

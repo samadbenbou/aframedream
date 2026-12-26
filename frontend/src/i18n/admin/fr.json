@@ -1987,7 +1987,7 @@
     "places": "Comment se rencontrer",
     "places_required": "Choisissez au moins une façon.",
     "video_link": "Lien de visio",
-    "video_help": "Le même pour tous les rendez-vous, par exemple une salle Google Meet. Sans lien, vous l’envoyez vous-même.",
+    "video_help": "Laissez vide : chaque rendez-vous reçoit sa propre salle. Si vous mettez un lien, par exemple Google Meet, il sera le même pour tous.",
     "duration": "Durée",
     "minutes": "{{n}} min",
     "notice": "Délai minimum (heures)",
@@ -1999,7 +1999,13 @@
     "to": "à",
     "add_hours": "Ajouter",
     "closed": "Jours de fermeture",
-    "closed_help": "Jours fériés et fermetures exceptionnelles."
+    "closed_help": "Jours fériés et fermetures exceptionnelles.",
+    "join": "Rejoindre l’appel",
+    "join_help": "Entrez dans l’appel avant le visiteur : il attend que vous ouvriez la salle. La première fois, la page vous demande de vous connecter, par exemple avec Google.",
+    "topics": {
+      "project": "Construire une cabane",
+      "investment": "Investir"
+    }
   },
   "coupons": {
     "subtitle": "Remises que vos clients demandent avec un code.",

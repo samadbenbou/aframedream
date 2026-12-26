@@ -114,7 +114,7 @@ Response `201`:
 
 ### Booking an appointment
 * `GET /booking?moving={token}` → `{data: {open, duration, places: [phone|video|office|site], timezone, days: {"2027-01-11": ["…Z", …]}}}`: free start times. Closed until it is turned on in the dashboard.
-* `POST /booking` `{starts_at, place, full_name, email, phone, message?, code?, locale, consent: true, privacy_version, page_url?, utm?, website: ""}` → `201 {data: {reference, token}}`; `422` on `starts_at` when the time has just been taken. It creates a lead, and an event in the calendar of the person who is free.
+* `POST /booking` `{starts_at, place, topic?: project|investment, full_name, email, phone, message?, code?, locale, consent: true, privacy_version, page_url?, utm?, website: ""}` → `201 {data: {reference, token, video_link, emailed}}`; `422` on `starts_at` when the time has just been taken. It creates a lead, and an event in the calendar of the person who is free. A video appointment gets its own Jitsi Meet room, unless `video_link` is set in the booking settings. The visitor and the host get an e-mail with the link and a calendar file, again when it is moved or cancelled.
 * `GET /booking/{token}` → `{data: {reference, status: booked|cancelled, place, starts_at, ends_at, where, video_link, with, can_change}}`; `POST …/move` `{starts_at}`; `POST …/cancel`; `GET …/calendar.ics`. The page is `/{locale}/{booking}/{token}`, kept out of search engines.
 * `POST /leads`, the guide request and the booking accept `code`: a promo code or a client's referral code. Links with `?ref=CODE` fill it in.
 

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/** `all` also allows the Calendly calendar, the only part of the site that sets cookies we do not need ourselves. */
+/** `all` also allows the Calendly calendar, shown while our own agenda is closed: the only part of the site that sets cookies we do not need ourselves. */
 export type CookieChoice = 'all' | 'necessary';
 
 const KEY = 'afd.cookies';

@@ -801,7 +801,7 @@
     "submit": "Confirmar la cita",
     "chooseTime": "Elija una hora.",
     "done": "Su cita está reservada",
-    "keepLink": "Guarde el enlace de abajo: permite cambiar o cancelar la cita. No se envía ningún correo.",
+    "keepLink": "Guarde el enlace de abajo: permite cambiar o cancelar la cita.",
     "open": "Ver mi cita",
     "duration": "{{n}} minutos, gratis",
     "aside": "¿Ninguna hora le conviene? Escríbanos o llámenos.",
@@ -821,11 +821,23 @@
     "confirmMove": "Confirmar el cambio",
     "back": "Volver",
     "cancelTitle": "¿Cancelar esta cita?",
-    "confirmCancel": "Sí, cancelar"
+    "confirmCancel": "Sí, cancelar",
+    "emailed": "Acabamos de enviarle un correo con los detalles y el enlace para cambiar o cancelar.",
+    "about": "¿Sobre qué tema?",
+    "topics": {
+      "project": "Construir una cabaña",
+      "investment": "Invertir"
+    },
+    "changeTime": "Cambiar la hora",
+    "yourTime": "{{time}} en su país",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "videoReady": "El enlace de la videollamada le espera en la página de su cita.",
+    "joinHelp": "El enlace se abre en su navegador, sin cuenta. Si llega antes, la llamada empieza en cuanto entremos."
   },
   "cookies": {
     "title": "Cookies",
-    "body": "Usamos las cookies necesarias para el sitio y, si las acepta, las de Calendly para la agenda de citas.",
+    "body": "Usamos las cookies necesarias para el sitio y, si las acepta, las de herramientas externas como una agenda en línea.",
     "all": "Aceptar todas",
     "necessary": "Solo necesarias",
     "manage": "Configurar cookies"

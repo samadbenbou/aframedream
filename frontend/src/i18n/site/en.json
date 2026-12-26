@@ -801,7 +801,7 @@
     "submit": "Confirm appointment",
     "chooseTime": "Choose a time.",
     "done": "Your appointment is booked",
-    "keepLink": "Keep the link below: it lets you move or cancel the appointment. No e-mail is sent.",
+    "keepLink": "Keep the link below: it lets you move or cancel the appointment.",
     "open": "See my appointment",
     "duration": "{{n}} minutes, free",
     "aside": "No time suits you? Write to us or call us.",
@@ -821,11 +821,23 @@
     "confirmMove": "Confirm change",
     "back": "Back",
     "cancelTitle": "Cancel this appointment?",
-    "confirmCancel": "Yes, cancel"
+    "confirmCancel": "Yes, cancel",
+    "emailed": "We have just sent you an e-mail with the details and the link to move or cancel.",
+    "about": "What is it about?",
+    "topics": {
+      "project": "Building a cabin",
+      "investment": "Investing"
+    },
+    "changeTime": "Change time",
+    "yourTime": "{{time}} your time",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "videoReady": "The video call link is waiting on your appointment page.",
+    "joinHelp": "The link opens in your browser, without an account. If you are early, the call starts as soon as we come in."
   },
   "cookies": {
     "title": "Cookies",
-    "body": "We use the cookies this site needs and, if you accept, those of Calendly for the booking calendar.",
+    "body": "We use the cookies this site needs and, if you accept, those of outside tools such as an online calendar.",
     "all": "Accept all",
     "necessary": "Necessary only",
     "manage": "Cookie settings"
