@@ -84,7 +84,11 @@ Faites ensuite **trois calculs** : un prudent, un moyen et un bon. Si seul le bo
 
 ## Voir notre projet
 
-Nos cabanes vont de 6 × 6 m à 12 × 12 m. Vous pouvez [en visiter une en 3D](/fr/investissement), puis [nous poser vos questions](/fr/rendez-vous). Pour les démarches, commencez par [les 7 étapes pour investir au Maroc](/fr/blog/investir-au-maroc-depuis-les-pays-du-golfe).
+Nos cabanes vont de 6 × 6 m à 12 × 12 m.
+
+Dans ce projet, la part de l’investisseur est de **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.
+
+Vous pouvez [en visiter une en 3D](/fr/investissement), puis [nous poser vos questions](/fr/rendez-vous). Pour les démarches, commencez par [les 7 étapes pour investir au Maroc](/fr/blog/investir-au-maroc-depuis-les-pays-du-golfe).
 
 *Cet article informe et ne constitue pas un conseil financier. Aucun revenu n’est promis. Source des nuitées : [ministère du Tourisme](https://mtaess.gov.ma/fr/chiffres-cles/).*
 MD,
@@ -145,7 +149,11 @@ MD,
 
 ## اكتشفوا مشروعنا
 
-تتراوح مساحات أكواخنا بين 6 × 6 أمتار و12 × 12 مترًا. يمكنكم [زيارة أحدها بتقنية ثلاثية الأبعاد](/ar/investment) ثم [طرح أسئلتكم علينا](/ar/booking). وللإجراءات، ابدؤوا بمقال [الخطوات السبع للاستثمار في المغرب](/ar/blog/how-to-invest-in-morocco-from-the-gulf).
+تتراوح مساحات أكواخنا بين 6 × 6 أمتار و12 × 12 مترًا.
+
+في هذا المشروع، حصة المستثمر هي **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.
+
+يمكنكم [زيارة أحدها بتقنية ثلاثية الأبعاد](/ar/investment) ثم [طرح أسئلتكم علينا](/ar/booking). وللإجراءات، ابدؤوا بمقال [الخطوات السبع للاستثمار في المغرب](/ar/blog/how-to-invest-in-morocco-from-the-gulf).
 
 *هذا المقال للإخبار فقط وليس نصيحة مالية، ولا يعد بأي دخل. مصدر ليالي المبيت: [وزارة السياحة](https://mtaess.gov.ma/fr/chiffres-cles/).*
 MD,
@@ -206,7 +214,11 @@ Then run **three calculations**: cautious, average and good. If only the good on
 
 ## See our project
 
-Our cabins range from 6 × 6 m to 12 × 12 m. You can [visit one in 3D](/en/investment), then [ask us your questions](/en/booking). For the paperwork, start with [the 7 steps to invest in Morocco](/en/blog/how-to-invest-in-morocco-from-the-gulf).
+Our cabins range from 6 × 6 m to 12 × 12 m.
+
+In this project, the investor’s share is **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.
+
+You can [visit one in 3D](/en/investment), then [ask us your questions](/en/booking). For the paperwork, start with [the 7 steps to invest in Morocco](/en/blog/how-to-invest-in-morocco-from-the-gulf).
 
 *This article is for information and is not financial advice. No income is promised. Overnight stays: [Ministry of Tourism](https://mtaess.gov.ma/fr/chiffres-cles/) (in French).*
 MD,
@@ -267,7 +279,11 @@ Haga después **tres cálculos**: prudente, medio y bueno. Si solo funciona el b
 
 ## Vea nuestro proyecto
 
-Nuestras cabañas van de 6 × 6 m a 12 × 12 m. Puede [visitar una en 3D](/es/inversion) y después [hacernos sus preguntas](/es/reservar-cita). Para los trámites, empiece por [los 7 pasos para invertir en Marruecos](/es/blog/invertir-en-marruecos-desde-el-golfo).
+Nuestras cabañas van de 6 × 6 m a 12 × 12 m.
+
+En este proyecto, la parte del inversor es el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.
+
+Puede [visitar una en 3D](/es/inversion) y después [hacernos sus preguntas](/es/reservar-cita). Para los trámites, empiece por [los 7 pasos para invertir en Marruecos](/es/blog/invertir-en-marruecos-desde-el-golfo).
 
 *Este artículo es informativo y no constituye asesoramiento financiero. No se promete ningún ingreso. Pernoctaciones: [Ministerio de Turismo](https://mtaess.gov.ma/fr/chiffres-cles/) (en francés).*
 MD,
