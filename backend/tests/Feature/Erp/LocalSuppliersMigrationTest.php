@@ -35,4 +35,20 @@ class LocalSuppliersMigrationTest extends TestCase
                 ->assertJsonPath('data.phone', $data['phone'])->assertJsonPath('data.email', $data['email'])->assertJsonPath('data.notes', $data['notes']);
         }
     }
+
+    public function test_transporters_and_craftsmen_are_added_once_with_known_categories(): void
+    {
+        $migration = require database_path('migrations/2026_12_26_001100_add_transport_and_craftsmen.php');
+        $rows = require database_path('data/transport_and_craftsmen.php');
+        $this->signIn('manager');
+        $migration->up();
+        $migration->up();
+
+        $this->assertSame(count($rows), Supplier::query()->count());
+        foreach (Supplier::query()->get() as $supplier) {
+            $data = $this->getJson("/api/v1/admin/suppliers/{$supplier->id}")->assertOk()->json('data');
+            $this->putJson("/api/v1/admin/suppliers/{$supplier->id}", $data)->assertOk()
+                ->assertJsonPath('data.phone', $data['phone'])->assertJsonPath('data.email', $data['email'])->assertJsonPath('data.notes', $data['notes']);
+        }
+    }
 }
