@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import type { Section } from '@/lib/types';
 import { CmsLink } from '../components/CmsLink';
-import { SelectField, TextField } from '../forms/Field';
+import { CityField, SelectField } from '../forms/Field';
 import { usePath, useSite } from '../context';
 import { imageUrl, text } from '../utils';
 
@@ -52,8 +52,7 @@ export function HomeHero({ section }: { section?: Section }) {
             <option value="">{t('forms.selectService')}</option>
             {site.navigation.services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
           </SelectField>
-          <TextField id={`${uid}-location`} label={t('forms.projectLocation')} placeholder={t('forms.projectLocationPlaceholder')} maxLength={150}
-            value={location} onChange={(e) => setLocation(e.target.value)} />
+          <CityField id={`${uid}-location`} label={t('forms.projectLocation')} value={location} onChange={setLocation} />
           <button type="submit" className="btn-primary min-h-13 px-8">{t('cta.requestQuote')}<ArrowRight className="flip-rtl h-4 w-4" aria-hidden="true" /></button>
         </form>
       </div>

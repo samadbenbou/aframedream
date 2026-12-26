@@ -10,7 +10,7 @@ import { isPhone } from '@/lib/phone';
 import type { LeadPayload, LeadSource, Wrapped } from '@/lib/types';
 import { useSite } from '../context';
 import { getCode, getUtm, whatsappLink } from '../utils';
-import { Honeypot, PhoneField, SelectField, TextAreaField, TextField } from './Field';
+import { CityField, Honeypot, PhoneField, SelectField, TextAreaField, TextField } from './Field';
 import { ConsentField } from './Consent';
 import { SuccessPanel } from './Success';
 import { ContactActions } from '../components/ContactActions';
@@ -163,8 +163,9 @@ export function LeadForm({ variant = 'contact', defaultServiceId, defaultLocatio
           </SelectField>
         )}
         {!isInvestor && !isMeeting && (
-          <TextField id={id('location')} label={t('forms.projectLocation')} optional={opt} placeholder={t('forms.projectLocationPlaceholder')}
-            error={errors.project_location?.message} {...register('project_location')} />
+          <Controller name="project_location" control={control} render={({ field }) => (
+            <CityField id={id('location')} label={t('forms.projectLocation')} optional={opt} error={errors.project_location?.message} value={field.value ?? ''} onChange={field.onChange} />
+          )} />
         )}
         {isMeeting && (
           <>

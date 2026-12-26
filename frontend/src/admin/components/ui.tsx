@@ -1,12 +1,13 @@
 /* Admin UI primitives — brand-consistent, light/dark aware. */
 import {
-  cloneElement, createContext, forwardRef, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState,
+  cloneElement, createContext, forwardRef, isValidElement, useCallback, useContext, useEffect, useId, useMemo, useRef, useState,
   type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Eye, EyeOff, Info, Loader2, X, XCircle } from 'lucide-react';
 import { PhoneInput as BasePhoneInput } from '@/components/PhoneInput';
+import { cityOptions } from '@/lib/cities';
 import { useT } from '../core/i18n';
 import { useAdminLocale } from '../core/locale';
 
@@ -107,6 +108,19 @@ export function PhoneInput({ className, ...rest }: Omit<ComponentProps<typeof Ba
   );
 }
 
+/** City as free text, with the cities of Morocco suggested unless the form says it is another country. */
+export const CityInput = forwardRef<HTMLInputElement, ComponentProps<typeof Input> & { country?: string | null }>(function CityInput({ country, ...rest }, ref) {
+  const { locale } = useAdminLocale();
+  const list = useId();
+  const cities = useMemo(() => cityOptions(locale), [locale]);
+  return (
+    <>
+      <Input ref={ref} list={!country || country === 'MA' ? list : undefined} autoComplete="off" {...rest} />
+      <datalist id={list}>{cities.map((c) => <option key={c.value} value={c.value}>{c.name}</option>)}</datalist>
+    </>
+  );
+});
+
 const LABELABLE = new Set<unknown>(['input', 'select', 'textarea']);
 
 export function Field({ label, error, hint, children, className, required, htmlFor }: {
@@ -116,7 +130,7 @@ export function Field({ label, error, hint, children, className, required, htmlF
   // Tie the label to a single form control child when the caller didn't pass htmlFor.
   let control = children;
   let forId = htmlFor;
-  if (!forId && label && isValidElement<{ id?: string }>(children) && (LABELABLE.has(children.type) || children.type === Input || children.type === PhoneInput || children.type === Select || children.type === Textarea)) {
+  if (!forId && label && isValidElement<{ id?: string }>(children) && (LABELABLE.has(children.type) || children.type === Input || children.type === PhoneInput || children.type === CityInput || children.type === Select || children.type === Textarea)) {
     forId = children.props.id ?? autoId;
     if (!children.props.id) control = cloneElement(children, { id: forId });
   }

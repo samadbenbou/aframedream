@@ -8,7 +8,7 @@ import { LOCALES, LOCALE_META } from '@/lib/locales';
 import type { Lead, Wrapped } from '@/lib/types';
 import { useT, useEnumLabel } from '../../core/i18n';
 import { useMeta } from '../../core/meta';
-import { Button, Drawer, Field, Input, PhoneInput, Select, Textarea, useToast } from '../../components/ui';
+import { Button, CityInput, Drawer, Field, Input, PhoneInput, Select, Textarea, useToast } from '../../components/ui';
 
 const schema = z.object({
   type: z.enum(['client', 'investor']),
@@ -87,7 +87,7 @@ export function LeadForm({ open, onClose, lead, onSaved }: { open: boolean; onCl
         <Field label={t('leads.fields.email')} required error={err('email')}><Input type="email" dir="ltr" {...register('email')} invalid={!!err('email')} /></Field>
         <Field label={t('leads.fields.country')}><Select {...register('country')}><option value="">—</option>{meta?.countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select></Field>
         <Field label={t('leads.fields.phone')} error={err('phone')}><PhoneInput value={watch('phone') ?? ''} onChange={(v) => setValue('phone', v, { shouldDirty: true })} country={watch('country')} /></Field>
-        <Field label={t('leads.fields.city')}><Input {...register('city')} /></Field>
+        <Field label={t('leads.fields.city')}><CityInput country={watch('country')} {...register('city')} /></Field>
         <Field label={t('leads.fields.locale')}><Select {...register('locale')}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_META[l].label}</option>)}</Select></Field>
         <Field label={t('leads.fields.status')}><Select {...register('status')}>{(meta?.lead.statuses ?? []).map((s) => <option key={s} value={s}>{label('lead_status', s)}</option>)}</Select></Field>
         <Field label={t('leads.fields.service')}><Select {...register('service_id')}><option value="">—</option>{meta?.services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</Select></Field>
@@ -95,7 +95,7 @@ export function LeadForm({ open, onClose, lead, onSaved }: { open: boolean; onCl
         {type === 'investor' && (
           <Field label={t('leads.fields.investment_interest')}><Select {...register('investment_interest')}><option value="">—</option>{meta?.investment_interests.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</Select></Field>
         )}
-        <Field label={t('leads.fields.project_location')}><Input {...register('project_location')} /></Field>
+        <Field label={t('leads.fields.project_location')}><CityInput {...register('project_location')} /></Field>
         <Field label={t('leads.fields.assigned_to')}><Select {...register('assigned_to')}><option value="">{t('leads.unassigned')}</option>{meta?.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>
         <Field label={t('leads.fields.preferred_meeting_at')}><Input type="datetime-local" {...register('preferred_meeting_at')} /></Field>
         <Field label={t('leads.fields.message')} className="sm:col-span-2"><Textarea rows={5} {...register('message')} /></Field>

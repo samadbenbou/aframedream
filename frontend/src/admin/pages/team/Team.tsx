@@ -9,7 +9,7 @@ import { useAdminLocale } from '../../core/locale';
 import { useMeta } from '../../core/meta';
 import { date, money } from '../../core/format';
 import { useDebounced, useUrlFilters } from '../../core/utils';
-import { Button, Card, Checkbox, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, PhoneInput, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
+import { Button, Card, Checkbox, CityInput, Drawer, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, SearchInput, PhoneInput, Select, SkeletonRows, Table, Td, Textarea, Th, Tr, useConfirm, useToast } from '../../components/ui';
 import { StatusBadge } from '../../components/StatusBadge';
 import { MemberFiles, MemberPhoto } from './MemberFiles';
 
@@ -135,7 +135,7 @@ export default function Team() {
             {select('status', 'team_status', meta?.team.statuses ?? [form.status])}
             <Field label={t('team.fields.phone')} error={errors.phone?.[0]}><PhoneInput value={form.phone} onChange={(phone) => up({ phone })} /></Field>
             {text('email', { type: 'email', dir: 'ltr' })}
-            {text('city')}
+            <Field label={t('team.fields.city')} error={errors.city?.[0]}><CityInput value={form.city} onChange={(e) => up({ city: e.target.value })} /></Field>
             {text('emergency_contact')}
             <Field label={t('team.fields.address')} className="sm:col-span-2"><Textarea rows={2} value={form.address} onChange={(e) => up({ address: e.target.value })} /></Field>
             {select('contract_type', 'contract_type', meta?.team.contract_types ?? [form.contract_type])}

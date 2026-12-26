@@ -1,7 +1,8 @@
-import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { forwardRef, useMemo, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { PhoneInput } from '@/components/PhoneInput';
+import { cityOptions } from '@/lib/cities';
 import { useSite } from '../context';
 
 interface Base { label: string; error?: string; optional?: string; hint?: ReactNode; className?: string }
@@ -56,6 +57,32 @@ export const SelectField = forwardRef<HTMLSelectElement, Base & SelectHTMLAttrib
   ),
 );
 SelectField.displayName = 'SelectField';
+
+const OTHER_PLACE = '*';
+
+/** City chosen in a list, or typed when it is not there: farms are often outside the towns. */
+export function CityField({ id, label, optional, error, maxLength = 150, value, onChange }: Pick<Base, 'label' | 'optional' | 'error'> & { id: string; maxLength?: number; value: string; onChange: (value: string) => void }) {
+  const { t } = useTranslation('site');
+  const { locale } = useSite();
+  const cities = useMemo(() => cityOptions(locale), [locale]);
+  const [other, setOther] = useState(() => value !== '' && !cities.some((c) => c.value === value));
+  return (
+    <div className="flex flex-col gap-3">
+      <SelectField id={id} label={label} optional={optional} error={other ? undefined : error} value={other ? OTHER_PLACE : value}
+        onChange={(e) => { const typed = e.target.value === OTHER_PLACE; setOther(typed); onChange(typed ? '' : e.target.value); }}>
+        <option value="">{t('forms.selectCity')}</option>
+        {cities.map((c) => <option key={c.value} value={c.value}>{c.name}</option>)}
+        <option value={OTHER_PLACE}>{t('forms.otherPlace')}</option>
+      </SelectField>
+      {other && (
+        <div>
+          <input className="field" aria-label={t('forms.otherPlace')} placeholder={t('forms.otherPlaceHint')} maxLength={maxLength} value={value} aria-invalid={!!error} onChange={(e) => onChange(e.target.value)} />
+          {error && <p className="mt-1.5 text-[13px] font-medium text-[#ffb4a2]" role="alert">{error}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export const TextAreaField = forwardRef<HTMLTextAreaElement, Base & TextareaHTMLAttributes<HTMLTextAreaElement> & { id: string }>(
   ({ label, error, optional, hint, className, id, ...rest }, ref) => (
