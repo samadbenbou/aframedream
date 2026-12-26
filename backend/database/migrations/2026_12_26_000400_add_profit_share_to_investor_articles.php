@@ -5,16 +5,16 @@ use App\Support\Cms\CmsCache;
 use Illuminate\Database\Migrations\Migration;
 
 /**
- * States the investor's share (10% of the profits) in the two articles that present the project, on a site that already
+ * States the share of each investor (10% of the profits) in the two articles that present the project, on a site that already
  * has them. An article whose text was rewritten in the admin, without the sentence it follows, is left as it is.
  */
 return new class extends Migration
 {
     private const SHARE = [
-        'fr' => 'Dans ce projet, la part de l’investisseur est de **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.',
-        'ar' => 'في هذا المشروع، حصة المستثمر هي **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.',
-        'en' => 'In this project, the investor’s share is **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.',
-        'es' => 'En este proyecto, la parte del inversor es el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.',
+        'fr' => 'Dans ce projet, chaque investisseur reçoit **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.',
+        'ar' => 'في هذا المشروع، يحصل كل مستثمر على **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.',
+        'en' => 'In this project, each investor receives **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.',
+        'es' => 'En este proyecto, cada inversor recibe el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.',
     ];
 
     /** English address => the sentence that the paragraph follows. */

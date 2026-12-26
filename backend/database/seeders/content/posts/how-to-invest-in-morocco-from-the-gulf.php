@@ -75,7 +75,7 @@ Un partenaire sérieux répond à ces questions sans se presser.
 
 A-FRAME DREAM conçoit des cabanes en bois destinées à la location touristique, entre Marrakech et Essaouira.
 
-Dans ce projet, la part de l’investisseur est de **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.
+Dans ce projet, chaque investisseur reçoit **10 % des bénéfices**, sur une durée prévue de 15 ans. C’est une part de ce que le projet gagne réellement, pas un intérêt sur la somme investie : une année sans bénéfice ne verse rien, et aucun montant n’est garanti. L’accord signé fixe les conditions.
 
 Découvrez [notre page investissement](/fr/investissement), demandez [le guide](/fr/guide-investissement) ou [prenez rendez-vous](/fr/rendez-vous) par visioconférence.
 
@@ -127,7 +127,7 @@ MD,
 
 تصمم A-FRAME DREAM أكواخًا خشبية مخصصة للإيجار السياحي بين مراكش والصويرة.
 
-في هذا المشروع، حصة المستثمر هي **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.
+في هذا المشروع، يحصل كل مستثمر على **10% من الأرباح**، على مدة متوقعة من 15 سنة. وهي حصة مما يربحه المشروع فعلًا، وليست فائدة على المبلغ المستثمر: السنة التي لا تحقق ربحًا لا يُوزَّع فيها شيء، ولا يوجد أي مبلغ مضمون. والاتفاق الموقّع هو الذي يحدد الشروط.
 
 اكتشفوا [صفحة الاستثمار](/ar/investment)، أو اطلبوا [دليل الاستثمار](/ar/investment-guide)، أو [احجزوا موعدًا](/ar/booking) عبر الفيديو.
 
@@ -179,7 +179,7 @@ A serious partner answers these questions and gives you time to think.
 
 A-FRAME DREAM designs wooden cabins for holiday rental between Marrakech and Essaouira.
 
-In this project, the investor’s share is **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.
+In this project, each investor receives **10% of the profits**, over a planned 15 years. It is a share of what the project really earns, not interest on the amount invested: a year without profit pays nothing, and no amount is guaranteed. The signed agreement sets the terms.
 
 See [our investment page](/en/investment), request [the guide](/en/investment-guide) or [book a video call](/en/booking).
 
@@ -231,7 +231,7 @@ Un socio serio responde a estas preguntas y le da tiempo para pensarlo.
 
 A-FRAME DREAM diseña cabañas de madera para el alquiler turístico entre Marrakech y Esauira.
 
-En este proyecto, la parte del inversor es el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.
+En este proyecto, cada inversor recibe el **10 % de los beneficios**, durante un plazo previsto de 15 años. Es una parte de lo que el proyecto gana de verdad, no un interés sobre la suma invertida: un año sin beneficios no reparte nada y ningún importe está garantizado. El acuerdo firmado fija las condiciones.
 
 Consulte [nuestra página de inversión](/es/inversion), solicite [la guía](/es/guia-de-inversion) o [reserve una videollamada](/es/reservar-cita).
 
