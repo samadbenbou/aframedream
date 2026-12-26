@@ -19,7 +19,7 @@ class InvestorPathMigrationTest extends TestCase
         Storage::fake('public');
         $this->seed(ContentSeeder::class);
         // Back to the site as it was, with a hero and a step rewritten by the owner
-        PageSection::query()->where('page', 'investment')->whereIn('key', ['brief', 'build', 'land', 'abroad'])->delete();
+        PageSection::query()->where('page', 'investment')->whereIn('key', ['brief', 'build', 'estate', 'land', 'abroad'])->delete();
         CollectionItem::query()->whereIn('group', ['investment_facts', 'build_stages', 'investor_abroad'])->delete();
         Faq::query()->where('context', 'investment')->orderBy('sort_order')->limit(4)->get()->each->delete();
         PageSection::query()->create(['page' => 'investment', 'key' => 'booking', 'content' => [], 'data' => [], 'published_locales' => []]); // a section at the time
@@ -40,7 +40,7 @@ class InvestorPathMigrationTest extends TestCase
             ->assertJsonCount(4, 'data.collections.investment_facts')
             ->assertJsonCount(6, 'data.collections.build_stages')
             ->assertJsonCount(4, 'data.collections.investor_abroad');
-        $this->assertSame(array_values(array_diff(array_slice(config('cms.pages.investment'), 0, -3), ['land'])), array_values(array_diff($page->json('data.order'), ['booking'])));
+        $this->assertSame(array_values(array_diff(array_slice(config('cms.pages.investment'), 0, -3), ['estate', 'land'])), array_values(array_diff($page->json('data.order'), ['booking'])));
         $this->assertStringContainsString('build-stage-6-ready.webp', $page->json('data.collections.build_stages.5.data.image'));
         $this->assertSame($questions + 4, Faq::query()->where('context', 'investment')->count());
     }
@@ -49,7 +49,7 @@ class InvestorPathMigrationTest extends TestCase
     {
         Storage::fake('public');
         $this->seed(ContentSeeder::class);
-        PageSection::query()->where('page', 'investment')->whereIn('key', ['brief', 'build', 'land', 'abroad'])->delete();
+        PageSection::query()->where('page', 'investment')->whereIn('key', ['brief', 'build', 'estate', 'land', 'abroad'])->delete();
         PageSection::query()->where('page', 'investment')->where('key', 'gallery')->update(['sort_order' => 1, 'is_active' => true]);
 
         (require database_path('migrations/2026_12_26_000200_add_investor_path.php'))->up();

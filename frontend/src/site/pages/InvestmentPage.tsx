@@ -31,7 +31,7 @@ import { fallbackIndicators, fallbackSeries } from '../investment/marketData';
 
 type FallbackItem = { title: string; text: string; icon?: string };
 /** Also the sections this page can show; the last three are hidden until they are switched on in the admin. */
-const DEFAULT_ORDER = ['hero', 'brief', 'model', 'build', 'tour', 'market', 'location', 'land', 'abroad', 'process', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
+const DEFAULT_ORDER = ['hero', 'brief', 'estate', 'model', 'build', 'tour', 'market', 'location', 'land', 'abroad', 'process', 'who', 'faq', 'cta', 'disclaimer', 'overview', 'features', 'gallery'];
 
 function useCollectionOr(page: PageData | undefined, group: string, fallbackKey: string): CollectionItem[] {
   const { t } = useTranslation('site');
@@ -64,7 +64,7 @@ export default function InvestmentPage() {
   }, [page]);
 
   const render: Record<string, (p: P) => ReactNode> = {
-    hero: InvestHero, brief: BriefSection, build: BuildSection, land: LandSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
+    hero: InvestHero, brief: BriefSection, estate: EstateSection, build: BuildSection, land: LandSection, abroad: AbroadSection, who: WhoSection, overview: OverviewSection, tour: TourSection, model: ModelSection, location: LocationSection, market: MarketSection,
     disclaimer: Disclaimer, features: FeaturesSection, gallery: InvestGallery, process: ProcessSection, faq: InvestFaq, cta: FinalCta,
   };
 
@@ -136,6 +136,32 @@ function BriefSection({ s, page }: P) {
             </Reveal>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/** The whole site from a drone, one picture per item. */
+function EstateSection({ s, page }: P) {
+  const c = s?.content;
+  const items = page?.collections?.estate_views ?? [];
+  if (!items.length) return null;
+  return (
+    <section className="scroll-mt-20 py-16 sm:py-24" id="estate">
+      <div className="container-arch">
+        <SectionHeading eyebrow={text(c, 'eyebrow')} title={text(c, 'title')} subtitle={text(c, 'subtitle')} />
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {items.map((it, i) => (
+            <Reveal as="li" key={it.id} delay={(i % 2) * 0.05} className="glass overflow-hidden">
+              <Img src={it.data?.image} alt={it.title} width={1920} height={1200} className="aspect-[8/5] w-full" />
+              <div className="p-6 sm:p-7">
+                <h3 className="h4">{it.title}</h3>
+                {it.body && <p className="mt-3 text-base leading-relaxed text-mist-dim">{it.body}</p>}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+        {text(c, 'note') && <p className="mt-5 max-w-3xl text-[13px] leading-relaxed text-mist/90">{text(c, 'note')}</p>}
       </div>
     </section>
   );

@@ -150,6 +150,18 @@ return [
     ],
 
     // Areas named by Samad, 2026-12-26: no plot is confirmed. Rules: decree 2-04-683, see the article on buying land.
+    // The whole site from a drone, in the order of the pictures in media.php
+    'estate_views' => [
+        $i(['en' => 'The whole site', 'fr' => 'Le domaine entier', 'ar' => 'الموقع كاملًا', 'es' => 'Todo el terreno'],
+            ['en' => 'Four A-frame cabins on fenced land beside the RN8, with a restaurant and a small café near the entrance.', 'fr' => 'Quatre cabanes A-Frame sur un terrain clôturé au bord de la RN8, avec un restaurant et un petit café près de l’entrée.', 'ar' => 'أربعة أكواخ A-Frame على أرض مسيّجة بجانب الطريق الوطنية رقم 8، مع مطعم ومقهى صغير قرب المدخل.', 'es' => 'Cuatro cabañas A-Frame en un terreno vallado junto a la RN8, con un restaurante y una pequeña cafetería cerca de la entrada.']),
+        $i(['en' => 'A pool for each cabin', 'fr' => 'Une piscine par cabane', 'ar' => 'مسبح لكل كوخ', 'es' => 'Una piscina por cabaña'],
+            ['en' => 'Each cabin has its own pool and terrace. Guests walk between them on footpaths lined with lavender, away from the cars.', 'fr' => 'Chaque cabane a sa piscine et sa terrasse. Les voyageurs circulent à pied, sur des allées bordées de lavande, loin des voitures.', 'ar' => 'لكل كوخ مسبحه وشرفته. ويتنقل النزلاء مشيًا في ممرات تحفّها الخزامى، بعيدًا عن السيارات.', 'es' => 'Cada cabaña tiene su piscina y su terraza. Los huéspedes caminan por senderos bordeados de lavanda, lejos de los coches.']),
+        $i(['en' => 'The entrance on the RN8', 'fr' => 'L’entrée sur la RN8', 'ar' => 'المدخل على الطريق الوطنية رقم 8', 'es' => 'La entrada en la RN8'],
+            ['en' => 'A timber gate leads straight to the car park. The restaurant and café can also welcome travellers passing on the road.', 'fr' => 'Un portail en bois mène directement au parking. Le restaurant et le café peuvent aussi accueillir les voyageurs de passage.', 'ar' => 'بوابة خشبية تقود مباشرة إلى موقف السيارات. ويمكن للمطعم والمقهى استقبال المسافرين العابرين أيضًا.', 'es' => 'Un portón de madera lleva directamente al aparcamiento. El restaurante y la cafetería también pueden recibir a los viajeros de paso.']),
+        $i(['en' => 'Sun and water on site', 'fr' => 'Le soleil et l’eau sur place', 'ar' => 'الشمس والماء في الموقع', 'es' => 'Sol y agua en el terreno'],
+            ['en' => 'Ground-mounted solar panels at the back of the land and a wooden water tower help supply the site.', 'fr' => 'Des panneaux solaires posés au sol, au fond du terrain, et un château d’eau en bois aident à alimenter le domaine.', 'ar' => 'ألواح شمسية مثبتة على الأرض في آخر الموقع وخزان ماء خشبي مرتفع يساعدان على تزويده.', 'es' => 'Unos paneles solares en el suelo, al fondo del terreno, y una torre de agua de madera ayudan a abastecerlo.']),
+    ],
+
     'project_land' => [
         $i(['en' => 'Chichaoua, Tafetachte, Ounagha', 'fr' => 'Chichaoua, Tafetachte, Ounagha', 'ar' => 'شيشاوة، تفتاشت، أوناغة', 'es' => 'Chichaoua, Tafetachte, Ounagha'],
             ['en' => 'Three areas between Marrakech and Essaouira where we are looking for land. No plot is confirmed yet.', 'fr' => 'Trois zones entre Marrakech et Essaouira où nous cherchons un terrain. Aucun terrain n’est encore confirmé.', 'ar' => 'ثلاث مناطق بين مراكش والصويرة نبحث فيها عن أرض. لم تُؤكَّد أي قطعة بعد.', 'es' => 'Tres zonas entre Marrakech y Esauira donde buscamos terreno. Todavía no hay ninguno confirmado.'], ['icon' => 'map-pin']),
