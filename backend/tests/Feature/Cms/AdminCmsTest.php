@@ -110,7 +110,7 @@ class AdminCmsTest extends TestCase
             'status' => 'published', 'published_locales' => ['fr'],
         ])->assertCreated()->assertJsonPath('data.slug.fr', 'entretenir-une-terrasse-en-bois')
             ->assertJsonPath('data.reading_minutes', 3);
-        $this->getJson('/api/v1/blog?locale=fr')->assertOk()->assertJsonPath('meta.total', 13);
+        $this->getJson('/api/v1/blog?locale=fr')->assertOk()->assertJsonPath('meta.total', 19);
 
         $this->getJson('/api/v1/admin/collections')->assertOk();
         $this->getJson('/api/v1/admin/blog-categories')->assertOk()->assertJsonPath('data.0.posts_count', 2);

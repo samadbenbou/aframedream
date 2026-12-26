@@ -224,6 +224,26 @@ return [
             'file' => 'unsplash-mountain-lake-wooden-boathouse.webp', 'folder' => 'blog',
             'alt' => ['fr' => 'Maison en bois sur pilotis au bord d’un lac de montagne', 'ar' => 'منزل خشبي على أعمدة فوق بحيرة جبلية', 'en' => 'Wooden house on stilts on a mountain lake', 'es' => 'Casa de madera sobre pilotes en un lago de montaña'],
         ],
+        'u_zellige' => [ // images.unsplash.com/photo-1539020140153-e479b8c22e70
+            'file' => 'unsplash-moroccan-zellige-fountains.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Fontaines marocaines en zellige et plâtre sculpté', 'ar' => 'نافورات مغربية من الزليج والجبص المنقوش', 'en' => 'Moroccan fountains in zellige tiles and carved plaster', 'es' => 'Fuentes marroquíes de zellige y yeso tallado'],
+        ],
+        'u_field' => [ // images.unsplash.com/photo-1500382017468-9049fed747ef
+            'file' => 'unsplash-field-at-sunset.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Champ cultivé au coucher du soleil', 'ar' => 'حقل مزروع عند غروب الشمس', 'en' => 'Cultivated field at sunset', 'es' => 'Campo cultivado al atardecer'],
+        ],
+        'u_signing' => [ // images.unsplash.com/photo-1450101499163-c8848c66ca85
+            'file' => 'unsplash-signing-documents.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Signature de documents sur un bureau', 'ar' => 'توقيع وثائق على مكتب', 'en' => 'Signing documents at a desk', 'es' => 'Firma de documentos en un escritorio'],
+        ],
+        'u_site_workers' => [ // images.unsplash.com/photo-1504307651254-35680f356dfd
+            'file' => 'unsplash-construction-site-workers.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Ouvriers sur un grand chantier', 'ar' => 'عمال في ورش بناء كبير', 'en' => 'Workers on a large construction site', 'es' => 'Obreros en una gran obra'],
+        ],
+        'u_planning' => [ // images.unsplash.com/photo-1454165804606-c3d57bc86b40
+            'file' => 'unsplash-planning-meeting-laptops.webp', 'folder' => 'blog',
+            'alt' => ['fr' => 'Réunion de travail autour d’un plan de financement', 'ar' => 'اجتماع عمل حول خطة تمويل', 'en' => 'Working meeting over a financing plan', 'es' => 'Reunión de trabajo sobre un plan de financiación'],
+        ],
     ],
 
     // page => section => file key (only filled while the section's image is empty)
@@ -266,6 +286,12 @@ return [
         'a-frame-houses-around-the-world' => 'u_forest_cabin',
         'best-places-for-stargazing' => 'u_milky_way',
         'how-to-choose-a-sustainable-nature-stay' => 'u_boathouse',
+        'how-to-invest-in-morocco-from-the-gulf' => 'u_zellige',
+        'buying-land-in-morocco-as-a-foreigner' => 'u_field',
+        'morocco-taxes-and-profit-transfers-for-foreign-investors' => 'u_signing',
+        'world-cup-2030-investing-in-moroccan-tourism' => 'u_site_workers',
+        'morocco-investment-incentives-for-tourism-projects' => 'u_planning',
+        'riad-apartment-or-cabins-tourism-investment-morocco' => 'forest_path',
     ],
 
     // gallery collection => file keys (created only while that collection has no items)
