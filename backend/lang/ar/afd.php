@@ -87,7 +87,7 @@ return [
         'invoice_subject' => 'الفاتورة :number — A-FRAME DREAM',
         'invoice_body' => 'تجدون رفقته الفاتورة رقم :number. شكرًا لثقتكم.',
         'greeting_generic' => 'مرحبًا،',
-        'footer' => 'A-FRAME DREAM · جليز، مراكش 40000، المغرب · contact@aframedream.ma · ‎+212 604-537295‎',
+        'footer' => 'A-FRAME DREAM · جليز، مراكش 40000، المغرب · contact@aframedream.ma · ‎+212 627-204690‎',
         'invitation_subject' => 'دخولك إلى لوحة تحكم A-FRAME DREAM',
         'invitation_body' => 'تم إنشاء حساب لك في لوحة تحكم A-FRAME DREAM. اختر كلمة المرور للدخول.',
         'invitation_button' => 'اختيار كلمة المرور',

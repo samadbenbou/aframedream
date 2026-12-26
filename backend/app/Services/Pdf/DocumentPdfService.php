@@ -80,7 +80,7 @@ class DocumentPdfService
             'capital' => $g('company.capital'),
             'address' => $g('company.address') ?: $g('contact.address', 'Gueliz, Marrakech 40000, Morocco'),
             'email' => $g('contact.email', 'contact@aframedream.ma'),
-            'phone' => $g('contact.phone_display', '+212 604-537295'),
+            'phone' => $g('contact.phone_display', '+212 627-204690'),
             'website' => preg_replace('#^https?://#', '', (string) config('site.frontend_url', config('app.url'))),
             'ice' => $g('company.ice'), 'rc' => $g('company.rc'), 'if' => $g('company.if'),
             'patente' => $g('company.patente'), 'cnss' => $g('company.cnss'),

@@ -37,7 +37,7 @@ class SiteController extends PublicController
             ->when(! $preview, fn ($q) => $q->publishedIn($locale))
             ->orderBy('sort_order')->orderBy('id')->get();
 
-        $whatsapp = preg_replace('/\D+/', '', (string) $s('contact.whatsapp', '212604537295'));
+        $whatsapp = preg_replace('/\D+/', '', (string) $s('contact.whatsapp', '212627204690'));
         $address = $tr('contact.address', 'Gueliz, Marrakech 40000, Morocco');
 
         return [
@@ -51,8 +51,8 @@ class SiteController extends PublicController
             ],
             'contact' => [
                 'email' => $s('contact.email', 'contact@aframedream.ma'),
-                'phone' => $s('contact.phone', '+212604537295'),
-                'phone_display' => $s('contact.phone_display', '+212 604-537295'),
+                'phone' => $s('contact.phone', '+212627204690'),
+                'phone_display' => $s('contact.phone_display', '+212 627-204690'),
                 'whatsapp' => $whatsapp,
                 'whatsapp_url' => 'https://wa.me/'.$whatsapp,
                 'address' => $address,

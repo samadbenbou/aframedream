@@ -22,9 +22,9 @@ export const BRAND = {
   /** Fallbacks only — the live values come from CMS settings (/api/v1/site). */
   contact: {
     email: 'contact@aframedream.ma',
-    phone: '+212604537295',
-    phoneDisplay: '+212 604-537295',
-    whatsapp: '212604537295',
+    phone: '+212627204690',
+    phoneDisplay: '+212 627-204690',
+    whatsapp: '212627204690',
     address: 'Gueliz, Marrakech 40000, Morocco',
   },
   social: {

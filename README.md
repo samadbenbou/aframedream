@@ -73,9 +73,8 @@ Defined in `backend/config/permissions.php`.
 
 ## Owner actions before launch
 
-1. **Contact details** — the brief's details are used (contact@aframedream.ma, +212 604-537295, Gueliz). The reference
-   site also shows +212 (0) 661-488052, Invest@aframedream.ma and an address on the N8 (Tafetacht, Kechoula 44102):
-   confirm which are current in Admin → Settings → Contact.
+1. **Contact details** — contact@aframedream.ma and +212 627-204690, confirmed by the owner on 2026-12-26. Mail to this
+   address arrives only once the domain aframedream.ma is bought and has a mail service.
 2. **Company figures** — the reference site's figures (189K MAD invested, +4 investors, +2 years, +1 A-frame built) are
    seeded **inactive**. Check each against company records, then switch it on in Admin → Content → Collections.
 3. **Booking link** — the reference site's Calendly page is linked next to the meeting forms; clear it in

@@ -18,7 +18,7 @@ return [
                 'seo_title' => 'Politique de confidentialité',
                 'body' => <<<'MD'
 ## 1. Responsable du traitement
-Les données personnelles collectées sur ce site sont traitées par **A-FRAME DREAM**, Gueliz, Marrakech 40000, Maroc — contact@aframedream.ma — +212 604-537295.
+Les données personnelles collectées sur ce site sont traitées par **A-FRAME DREAM**, Gueliz, Marrakech 40000, Maroc — contact@aframedream.ma — +212 627-204690.
 
 Les traitements sont réalisés conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et, pour les visiteurs résidant dans l’Union européenne, aux principes du Règlement général sur la protection des données (RGPD).
 
@@ -71,7 +71,7 @@ MD,
                 'seo_title' => 'Privacy policy',
                 'body' => <<<'MD'
 ## 1. Data controller
-Personal data collected on this website is processed by **A-FRAME DREAM**, Gueliz, Marrakech 40000, Morocco — contact@aframedream.ma — +212 604-537295.
+Personal data collected on this website is processed by **A-FRAME DREAM**, Gueliz, Marrakech 40000, Morocco — contact@aframedream.ma — +212 627-204690.
 
 Processing complies with Moroccan Law No. 09-08 on the protection of individuals with regard to the processing of personal data and, for visitors residing in the European Union, with the principles of the General Data Protection Regulation (GDPR).
 
@@ -124,7 +124,7 @@ MD,
                 'seo_title' => 'Política de privacidad',
                 'body' => <<<'MD'
 ## 1. Responsable del tratamiento
-Los datos personales recogidos en este sitio son tratados por **A-FRAME DREAM**, Gueliz, Marrakech 40000, Marruecos — contact@aframedream.ma — +212 604-537295.
+Los datos personales recogidos en este sitio son tratados por **A-FRAME DREAM**, Gueliz, Marrakech 40000, Marruecos — contact@aframedream.ma — +212 627-204690.
 
 El tratamiento se realiza conforme a la ley marroquí n.º 09-08 relativa a la protección de las personas físicas respecto al tratamiento de datos personales y, para los visitantes residentes en la Unión Europea, a los principios del Reglamento General de Protección de Datos (RGPD).
 
@@ -177,7 +177,7 @@ MD,
                 'seo_title' => 'سياسة الخصوصية',
                 'body' => <<<'MD'
 ## 1. المسؤول عن المعالجة
-تُعالَج المعطيات الشخصية المجمّعة على هذا الموقع من طرف **A-FRAME DREAM**، جيليز، مراكش 40000، المغرب — contact@aframedream.ma — ‎+212 604-537295.
+تُعالَج المعطيات الشخصية المجمّعة على هذا الموقع من طرف **A-FRAME DREAM**، جيليز، مراكش 40000، المغرب — contact@aframedream.ma — ‎+212 627-204690.
 
 تتمّ المعالجة وفقًا للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، ووفقًا لمبادئ اللائحة العامة لحماية البيانات (RGPD) بالنسبة للزوار المقيمين في الاتحاد الأوروبي.
 

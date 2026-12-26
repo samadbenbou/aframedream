@@ -22,8 +22,8 @@ Authenticated staff with `cms.manage` may pass `?preview=1` to bypass the publis
 { "data": {
   "locale": "fr", "locales": ["fr","ar","en","es"], "dir": "ltr",
   "company": { "name": "A-FRAME DREAM", "tagline": "…", "description": "…" },
-  "contact": { "email": "contact@aframedream.ma", "phone": "+212604537295", "phone_display": "+212 604-537295",
-               "whatsapp": "212604537295", "whatsapp_url": "https://wa.me/212604537295", "address": "Gueliz, Marrakech 40000, Morocco",
+  "contact": { "email": "contact@aframedream.ma", "phone": "+212627204690", "phone_display": "+212 627-204690",
+               "whatsapp": "212627204690", "whatsapp_url": "https://wa.me/212627204690", "address": "Gueliz, Marrakech 40000, Morocco",
                "map_url": "https://maps.google.com/?q=…", "opening_hours": "…" },
   "social": { "handle": "@aframedreamma", "instagram": "https://…", "youtube": null, "facebook": null, "tiktok": "https://…" },
   "navigation": { "services": [ServiceSummary] },
