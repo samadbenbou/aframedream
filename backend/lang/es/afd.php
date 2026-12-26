@@ -38,6 +38,7 @@ return [
         'supplier_invoice_below_paid' => 'El total no puede ser inferior al importe ya pagado (:amount).',
         'supplier_invoice_cancelled' => 'Esta factura de proveedor está anulada y ya no se puede modificar.',
         'document_sent' => 'El documento se ha enviado por correo electrónico.',
+        'email_refused' => 'Esta persona se ha dado de baja de nuestros correos. Envíele el documento de otra forma, por WhatsApp por ejemplo.',
         'no_email' => 'Este cliente no tiene dirección de correo electrónico.',
     ],
 
@@ -69,6 +70,16 @@ return [
         'validity_note' => 'Presupuesto válido durante :days días desde su fecha de emisión.', 'phone' => 'Tel.', 'email' => 'Correo', 'paid' => 'Pagada',
         'cancelled' => 'Anulada', 'payments' => 'Pagos', 'amount_in_words' => 'Importe en letras', 'tax_id' => 'NIF / IVA',
         'print' => 'Imprimir', 'currency_note' => 'Importes en :currency.',
+    ],
+
+    'unsubscribe' => [
+        'link' => 'Darse de baja',
+        'title' => 'Darse de baja de nuestros correos',
+        'ask' => 'No volverá a recibir ningún correo nuestro en esta dirección:',
+        'button' => 'Darme de baja',
+        'done_title' => 'Se ha dado de baja',
+        'done' => 'No enviaremos más correos a esta dirección:',
+        'again' => 'Volver a recibir correos',
     ],
 
     'mail' => [

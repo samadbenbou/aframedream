@@ -91,6 +91,10 @@ Response `201 { data: { reference: "LD-2026-00012", message: "localized thank-yo
 Investor sources (`investment_contact`, `investment_guide`) create leads with `type = investor`.
 A repeat identical submission (same email + source within 10 min) updates the existing lead instead of duplicating it.
 
+### GET / POST /email/{token}
+Page behind the unsubscribe link of e-mails to clients and visitors (HTML). GET shows a button and changes nothing; POST unsubscribes (also the
+one-click button of mail programs), POST with `action=subscribe` undoes it. Guide links, quotations and invoices are then not e-mailed (422 for documents).
+
 ### `POST /investment-guide/request`
 Request: `{ full_name, email, phone, country, locale, budget_range?, investment_interest?, message?, consent: true, privacy_version, send_email?: bool (default true), page_url?, utm?, website: "" }`
 Response `201`:

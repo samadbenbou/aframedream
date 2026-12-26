@@ -25,6 +25,9 @@
                     <br><span dir="ltr">{{ $contact['handle'] }}</span><br>
                     @foreach($contact['social'] as $network => $link)<a href="{{ $link }}" style="color:#F7F5F0;">{{ $network }}</a>@if(! $loop->last) · @endif @endforeach
                 @endif
+                @if($unsubscribe ?? null)
+                    <br><br><a href="{{ $unsubscribe }}" style="color:#D8CDBA;">{{ __('afd.unsubscribe.link', [], $l) }}</a>
+                @endif
             </td></tr>
         </table>
     </td></tr>

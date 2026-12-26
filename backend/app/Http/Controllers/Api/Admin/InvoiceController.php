@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Erp\DocumentRequest;
 use App\Http\Resources\Erp\InvoiceResource;
 use App\Mail\DocumentMail;
+use App\Models\EmailPreference;
 use App\Models\Invoice;
 use App\Services\DocumentService;
 use App\Services\Pdf\DocumentPdfService;
@@ -115,6 +116,9 @@ class InvoiceController extends Controller
         $to = $data['email'] ?? $invoice->client?->email;
         if (! $to) {
             return $this->error($request, 'no_email');
+        }
+        if (EmailPreference::refuses($to)) {
+            return $this->error($request, 'email_refused');
         }
         Mail::to($to)->send(new DocumentMail($invoice, $data['message'] ?? null));
 

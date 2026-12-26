@@ -38,6 +38,7 @@ return [
         'supplier_invoice_below_paid' => 'The total cannot be lower than the amount already paid (:amount).',
         'supplier_invoice_cancelled' => 'This supplier invoice is cancelled and can no longer be changed.',
         'document_sent' => 'The document has been sent by e-mail.',
+        'email_refused' => 'This person has unsubscribed from our e-mails. Send the document another way, for example on WhatsApp.',
         'no_email' => 'No e-mail address is set for this client.',
     ],
 
@@ -69,6 +70,16 @@ return [
         'validity_note' => 'This quotation is valid for :days days from its issue date.', 'phone' => 'Tel.', 'email' => 'E-mail', 'paid' => 'Paid',
         'cancelled' => 'Cancelled', 'payments' => 'Payments', 'amount_in_words' => 'Amount in words', 'tax_id' => 'Tax / VAT ID',
         'print' => 'Print', 'currency_note' => 'Amounts in :currency.',
+    ],
+
+    'unsubscribe' => [
+        'link' => 'Unsubscribe',
+        'title' => 'Unsubscribe from our emails',
+        'ask' => 'You will no longer receive any email from us at this address:',
+        'button' => 'Unsubscribe',
+        'done_title' => 'You are unsubscribed',
+        'done' => 'We will not send any more emails to this address:',
+        'again' => 'Receive emails again',
     ],
 
     'mail' => [
