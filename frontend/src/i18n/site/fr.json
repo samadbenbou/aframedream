@@ -16,6 +16,8 @@
     "toggleServices": "Afficher les services"
   },
   "cta": {
+    "quoteShort": "Devis",
+    "investShort": "Investir",
     "requestQuote": "Demander un devis",
     "investWithUs": "Investir avec nous",
     "callUs": "Appelez-nous",

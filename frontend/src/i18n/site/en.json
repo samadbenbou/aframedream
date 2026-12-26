@@ -16,6 +16,8 @@
     "toggleServices": "Show services"
   },
   "cta": {
+    "quoteShort": "Quote",
+    "investShort": "Invest",
     "requestQuote": "Request a Quote",
     "investWithUs": "Invest With Us",
     "callUs": "Call us",

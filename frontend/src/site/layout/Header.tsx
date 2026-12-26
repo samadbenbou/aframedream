@@ -22,6 +22,16 @@ const NAV: Array<{ key: PageKey; label: string }> = [
   { key: 'contact', label: 'nav.contact' },
 ];
 
+/** Both offers stay visible at every width: the short label is used on phones and where the full menu needs the room. */
+function HeaderButton({ to, className, label, short }: { to: string; className: string; label: string; short: string }) {
+  return (
+    <Link to={to} aria-label={label} className={clsx(className, 'min-h-10 whitespace-nowrap px-3 py-1.5 text-[13px] sm:px-4 md:px-5 md:py-2 md:text-[15px] xl:px-4 min-[90rem]:px-5')}>
+      <span className="md:hidden xl:inline min-[90rem]:hidden">{short}</span>
+      <span className="hidden md:inline xl:hidden min-[90rem]:inline">{label}</span>
+    </Link>
+  );
+}
+
 export function Header() {
   const { t } = useTranslation('site');
   const { site } = useSite();
@@ -66,11 +76,11 @@ export function Header() {
           hidden && !reduce ? '-translate-y-[110%]' : 'translate-y-0',
         )}
       >
-        <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 ps-6 pe-3">
+        <div className="relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-3 ps-4 pe-2 sm:gap-6 sm:ps-6 sm:pe-3">
           {/* The frosted layer is a sibling of the menu, not its parent: a blur nested in a blur would not see the page. */}
           <span className={clsx('absolute inset-0 -z-10 rounded-full', menuOpen ? 'border border-white/18' : 'glass-blur')} aria-hidden="true" />
           <Link to={path('home')} className="shrink-0" aria-label="A-FRAME DREAM — Home">
-            <Logo variant="white" className="h-9 lg:h-10" />
+            <Logo variant="white" className="h-7 min-[25rem]:h-8 sm:h-9 lg:h-10" />
           </Link>
 
           <nav aria-label={t('nav.main')} className="hidden items-center gap-1 whitespace-nowrap xl:flex">
@@ -125,10 +135,10 @@ export function Header() {
             )}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <div className="hidden sm:block"><LanguageSwitcher /></div>
-            <Link to={path('quote')} className="btn-outline hidden whitespace-nowrap px-5 py-2 lg:inline-flex xl:hidden min-[1440px]:inline-flex">{t('cta.requestQuote')}</Link>
-            <Link to={path('investment')} className="btn-primary hidden whitespace-nowrap px-5 py-2 md:inline-flex">{t('cta.investWithUs')}</Link>
+            <HeaderButton to={path('quote')} className="btn-outline" label={t('cta.requestQuote')} short={t('cta.quoteShort')} />
+            <HeaderButton to={path('investment')} className="btn-primary" label={t('cta.investWithUs')} short={t('cta.investShort')} />
             <button type="button" className="inline-flex h-11 w-11 items-center justify-center text-mist xl:hidden" onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t('nav.close') : t('nav.menu')}>
               {menuOpen ? <X className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" /> : <Menu className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />}

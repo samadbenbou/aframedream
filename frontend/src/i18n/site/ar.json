@@ -16,6 +16,8 @@
     "toggleServices": "عرض الخدمات"
   },
   "cta": {
+    "quoteShort": "عرض سعر",
+    "investShort": "استثمر",
     "requestQuote": "اطلب عرض سعر",
     "investWithUs": "استثمر معنا",
     "callUs": "اتصل بنا",
