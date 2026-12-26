@@ -24,7 +24,7 @@ dashboard and the PDFs; the public website (`frontend/src/site`) uses its own to
 |---|---|---|
 | `ink` / `ink-2` | `#0B1614` / `#13231F` | Page background, raised surfaces, text on the accent |
 | `mist` / `mist-dim` | `#F0F5F2` / `#B9C7C1` | Text, secondary text |
-| `glow` | `#FFB95E` | The only accent (a lit cabin window): main buttons, selected state, icons |
+| `glow` | `#AFA584` | The only accent (the light colour of the logo, chosen by the owner): main buttons, selected state, icons |
 
 * Headings: `h1` to `h6` are styled in `index.css`. A page has one `h1` and levels never skip (SEO, screen readers).
   To give a heading another level's size, keep the right tag and add a class: `<h3 className="h4">`.
