@@ -68,6 +68,17 @@ Elle ne remplace ni le titre de propriété, ni le permis de construire, ni [l�
 - **Le paiement direct au vendeur.** Passez par le notaire.
 - **Les papiers « à régler plus tard ».** Ils se règlent rarement une fois l’argent versé.
 
+## Sur la route d’Essaouira : Ounagha, Tafetachte, Chichaoua
+
+Toutes les terres entre Marrakech et Essaouira ne sont pas agricoles. Certains centres ont un plan qui fixe des zones à bâtir. Tout dépend donc de la parcelle.
+
+- **Ounagha et Tafetachte** relèvent de l’agence urbaine d’Essaouira. Leurs centres ont déjà eu un plan d’aménagement, et [de nouveaux plans sont en préparation](https://auessaouira.ma/planification-urbaine/etat-davancement-plans-damenagement/).
+- **Chichaoua** est une ville. L’[agence urbaine de Marrakech](https://mapnews.ma/fr/actualites/r%C3%A9gional/marrakech-lagence-urbaine-approuve-7-documents-durbanisme-en-milieu-rural) suit l’urbanisme dans la province.
+- **Zones irriguées :** évitez-les. La province de Chichaoua en compte une grande, [Assif El Mal](https://ecoactu.ma/adoption-dun-projet-de-decret-relatif-ormva/), et l’AVNA n’y est pas délivrée.
+- **Arganiers :** près d’Essaouira, vérifiez que la parcelle n’est pas dans le domaine forestier. Couper un arganier demande une autorisation.
+
+**Hors des zones couvertes par un plan**, le [décret 2-92-832](https://adala.justice.gov.ma/api/uploads/2024/03/05/urbanisme-1709645110854.pdf) demande en principe un terrain d’**au moins 1 hectare**. La surface bâtie au sol ne dépasse pas **2 % du terrain**, avec un maximum de 800 m², et la hauteur 8,50 m. Des exceptions existent : posez la question à l’agence urbaine.
+
 ## Les vérifications avant de signer
 
 1. Le terrain est-il **titré** ? Demandez un certificat récent à la conservation foncière.
@@ -119,6 +130,17 @@ MD,
 - **الشراء باسم شخص آخر.** لن يكون لكم حق واضح في الأرض.
 - **الدفع مباشرة للبائع.** ادفعوا عن طريق الموثق (كاتب العدل).
 - **الوثائق التي «ستُسوّى لاحقًا».** نادرًا ما تُسوّى بعد دفع المال.
+
+## على طريق الصويرة: أوناغة وتفتاشت وشيشاوة
+
+ليست كل الأراضي بين مراكش والصويرة فلاحية. فلبعض المراكز تصميم يحدد مناطق مخصصة للبناء. والأمر يتوقف إذن على كل قطعة أرض.
+
+- **أوناغة وتفتاشت** تابعتان للوكالة الحضرية للصويرة. سبق أن كان لمركزيهما تصميم تهيئة، و[هناك تصاميم جديدة قيد الإعداد](https://auessaouira.ma/planification-urbaine/etat-davancement-plans-damenagement/).
+- **شيشاوة** مدينة، وتتابع [الوكالة الحضرية لمراكش](https://mapnews.ma/fr/actualites/r%C3%A9gional/marrakech-lagence-urbaine-approuve-7-documents-durbanisme-en-milieu-rural) شؤون التعمير في الإقليم.
+- **مناطق السقي:** تجنبوها. في إقليم شيشاوة منطقة كبيرة منها هي [أسيف المال](https://ecoactu.ma/adoption-dun-projet-de-decret-relatif-ormva/)، ولا تُمنح فيها شهادة الغرض غير الفلاحي.
+- **أشجار الأركان:** قرب الصويرة، تحققوا من أن الأرض ليست ضمن الملك الغابوي. وقطع شجرة أركان يحتاج إلى ترخيص.
+
+**خارج المناطق التي يغطيها تصميم**، يشترط [المرسوم 2-92-832](https://adala.justice.gov.ma/api/uploads/2024/03/05/urbanisme-1709645110854.pdf) من حيث المبدأ أرضًا لا تقل عن **هكتار واحد**. ولا تتجاوز المساحة المبنية على الأرض **2% من مساحة القطعة**، بحد أقصى 800 متر مربع، ولا يتجاوز الارتفاع 8.50 أمتار. وتوجد استثناءات، فاسألوا الوكالة الحضرية.
 
 ## ما يجب التحقق منه قبل التوقيع
 
@@ -172,6 +194,17 @@ It does not replace the title deed, the building permit or the [tourism permit](
 - **Paying the seller directly.** Pay through the notary.
 - **Paperwork “to be fixed later”.** It rarely is, once the money has been paid.
 
+## On the Essaouira road: Ounagha, Tafetachte, Chichaoua
+
+Not all land between Marrakech and Essaouira is farmland. Some centres have a plan that sets out building zones, so everything depends on the plot.
+
+- **Ounagha and Tafetachte** come under the Essaouira urban agency. Their centres have already had a development plan, and [new plans are being prepared](https://auessaouira.ma/planification-urbaine/etat-davancement-plans-damenagement/) (in French).
+- **Chichaoua** is a town. The [Marrakech urban agency](https://mapnews.ma/fr/actualites/r%C3%A9gional/marrakech-lagence-urbaine-approuve-7-documents-durbanisme-en-milieu-rural) (in French) handles planning in the province.
+- **Irrigated areas:** avoid them. Chichaoua province has a large one, [Assif El Mal](https://ecoactu.ma/adoption-dun-projet-de-decret-relatif-ormva/) (in French), and the AVNA is not issued there.
+- **Argan trees:** near Essaouira, check that the plot is not part of the state forest. Felling an argan tree needs an authorization.
+
+**Outside the areas covered by a plan**, [decree 2-92-832](https://adala.justice.gov.ma/api/uploads/2024/03/05/urbanisme-1709645110854.pdf) (in French) in principle requires a plot of **at least 1 hectare**. The built footprint may not exceed **2% of the plot**, up to 800 m², and the height 8.50 m. Exceptions exist: ask the urban agency.
+
 ## Checks before you sign
 
 1. Is the land **titled**? Ask the land registry for a recent certificate.
@@ -223,6 +256,17 @@ No sustituye el título de propiedad, la licencia de obras ni la [autorización 
 - **El testaferro.** Comprar a nombre de un amigo o familiar le deja sin un derecho claro sobre el terreno.
 - **Pagar directamente al vendedor.** Pague a través del notario.
 - **Los papeles que «se arreglarán más tarde».** Rara vez se arreglan después de pagar.
+
+## En la carretera de Esauira: Ounagha, Tafetachte y Chichaoua
+
+No todo el suelo entre Marrakech y Esauira es agrícola. Algunos centros tienen un plan que fija zonas edificables, así que todo depende de la parcela.
+
+- **Ounagha y Tafetachte** dependen de la agencia urbana de Esauira. Sus centros ya han tenido un plan de ordenación y [se preparan planes nuevos](https://auessaouira.ma/planification-urbaine/etat-davancement-plans-damenagement/) (en francés).
+- **Chichaoua** es una ciudad. La [agencia urbana de Marrakech](https://mapnews.ma/fr/actualites/r%C3%A9gional/marrakech-lagence-urbaine-approuve-7-documents-durbanisme-en-milieu-rural) (en francés) se ocupa del urbanismo en la provincia.
+- **Zonas de regadío:** evítelas. La provincia de Chichaoua tiene una grande, [Assif El Mal](https://ecoactu.ma/adoption-dun-projet-de-decret-relatif-ormva/) (en francés), y allí no se emite el certificado AVNA.
+- **Arganes:** cerca de Esauira, compruebe que la parcela no forma parte del monte público. Talar un argán exige autorización.
+
+**Fuera de las zonas cubiertas por un plan**, el [decreto 2-92-832](https://adala.justice.gov.ma/api/uploads/2024/03/05/urbanisme-1709645110854.pdf) (en francés) exige en principio un terreno de **al menos 1 hectárea**. La superficie construida en planta no puede superar el **2 % del terreno**, con un máximo de 800 m², ni la altura los 8,50 m. Existen excepciones: consulte a la agencia urbana.
 
 ## Comprobaciones antes de firmar
 

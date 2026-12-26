@@ -35,6 +35,41 @@ class InvestorArticlesMigrationTest extends TestCase
         }
     }
 
+    public function test_the_profit_share_is_added_to_the_two_project_articles_once(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $slugs = ['how-to-invest-in-morocco-from-the-gulf', 'riad-apartment-or-cabins-tourism-investment-morocco'];
+        $bodies = fn () => array_map(fn ($slug) => BlogPost::query()->whereSlug($slug, 'en')->first()->body, $slugs);
+        $seeded = $bodies();
+        $migration = require database_path('migrations/2026_12_26_000400_add_profit_share_to_investor_articles.php');
+
+        $migration->down();
+        foreach ($bodies() as $body) {
+            foreach ($body as $text) {
+                $this->assertDoesNotMatchRegularExpression('/\*\*10 ?%/u', $text);
+            }
+        }
+        $migration->up();
+        $migration->up(); // running it again changes nothing
+        $this->assertSame($seeded, $bodies());
+    }
+
+    public function test_the_essaouira_road_is_added_to_the_land_article_once(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $body = fn () => BlogPost::query()->whereSlug('buying-land-in-morocco-as-a-foreigner', 'en')->first()->body;
+        $seeded = $body();
+        $migration = require database_path('migrations/2026_12_26_000600_add_essaouira_road_to_land_article.php');
+
+        $migration->down();
+        foreach ($body() as $text) {
+            $this->assertStringNotContainsString('2-92-832', $text);
+        }
+        $migration->up();
+        $migration->up(); // running it again changes nothing
+        $this->assertSame($seeded, $body());
+    }
+
     public function test_every_link_between_pages_leads_somewhere(): void
     {
         $this->seed(ContentSeeder::class);
