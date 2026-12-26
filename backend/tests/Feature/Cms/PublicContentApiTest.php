@@ -147,4 +147,12 @@ class PublicContentApiTest extends TestCase
         $this->getJson('/api/v1/collections/does_not_exist')->assertNotFound();
         $this->getJson('/api/v1/gallery')->assertOk()->assertJsonCount(0, 'data');
     }
+
+    public function test_the_guide_email_notice_follows_the_mail_settings_despite_the_cache(): void
+    {
+        config(['mail.default' => 'log']);
+        $this->getJson('/api/v1/site?locale=fr')->assertJsonPath('data.forms.guide_by_email', false);
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.example.com']);
+        $this->getJson('/api/v1/site?locale=fr')->assertJsonPath('data.forms.guide_by_email', true);
+    }
 }

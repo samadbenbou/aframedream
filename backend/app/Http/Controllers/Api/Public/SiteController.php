@@ -25,6 +25,7 @@ class SiteController extends PublicController
 
         $build = fn () => $this->payload($request, $locale, $preview);
         $payload = $preview ? $build() : CmsCache::remember("site:$locale", $build);
+        $payload['forms']['guide_by_email'] = MailStatus::canSend(); // a server setting: it changes without a CMS edit
 
         return PublicResponse::json(['data' => $payload], $preview);
     }
@@ -77,7 +78,6 @@ class SiteController extends PublicController
                 'budget_options' => $this->options('budget_options', $locale),
                 'contact_budget_options' => $this->options('contact_budget_options', $locale),
                 'investment_interests' => $this->options('investment_interests', $locale),
-                'guide_by_email' => MailStatus::canSend(),
                 'privacy_version' => (string) $s('privacy.version', '2026-12-01'),
             ],
             'seo' => [

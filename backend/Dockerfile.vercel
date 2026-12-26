@@ -15,7 +15,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 
 ENV APP_NAME="A-FRAME DREAM" APP_ENV=production APP_DEBUG=false APP_LOCALE=fr APP_FALLBACK_LOCALE=fr \
-    LOG_CHANNEL=stderr LOG_LEVEL=warning DB_CONNECTION=mysql SESSION_LIFETIME=480 SESSION_ENCRYPT=true \
+    LOG_CHANNEL=errorlog LOG_LEVEL=warning DB_CONNECTION=mysql SESSION_LIFETIME=480 SESSION_ENCRYPT=true \
     SESSION_SECURE_COOKIE=true QUEUE_CONNECTION=sync FILES_STORE=database CDN_CACHE_SECONDS=10 PREPARE_ON_REQUEST=true \
     PDF_ARABIC_FONT_DIR=/app/fonts/madani-arabic \
     MAIL_FROM_NAME="A-FRAME DREAM"
