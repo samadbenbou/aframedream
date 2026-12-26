@@ -116,7 +116,7 @@ return [
             ['en' => 'Planned life of the project. A long-term rental project, well beyond the World Cup.', 'fr' => 'Durée prévue du projet. Un projet locatif de long terme, bien au-delà de la Coupe du monde.', 'ar' => 'المدة المتوقعة للمشروع. مشروع تأجير طويل الأمد، يمتد إلى ما بعد كأس العالم بكثير.', 'es' => 'Duración prevista del proyecto. Un proyecto de alquiler a largo plazo, mucho más allá del Mundial.'], ['icon' => 'calendar-check']),
         // Samad, 2026-12-26: a share of the profits. Never present it as guaranteed or as a yearly return.
         $i(['en' => '10%', 'fr' => '10 %', 'ar' => '10%', 'es' => '10 %'],
-            ['en' => 'The investor’s share of the project’s profits. It depends on real results and is not guaranteed.', 'fr' => 'La part de l’investisseur dans les bénéfices du projet. Elle dépend des résultats réels et n’est pas garantie.', 'ar' => 'حصة المستثمر من أرباح المشروع. وهي مرتبطة بالنتائج الفعلية وغير مضمونة.', 'es' => 'La parte del inversor en los beneficios del proyecto. Depende de los resultados reales y no está garantizada.'], ['icon' => 'coins']),
+            ['en' => 'Each investor’s share of the project’s profits. It depends on real results and is not guaranteed.', 'fr' => 'La part de chaque investisseur dans les bénéfices du projet. Elle dépend des résultats réels et n’est pas garantie.', 'ar' => 'حصة كل مستثمر من أرباح المشروع. وهي مرتبطة بالنتائج الفعلية وغير مضمونة.', 'es' => 'La parte de cada inversor en los beneficios del proyecto. Depende de los resultados reales y no está garantizada.'], ['icon' => 'coins']),
     ],
 
     // Pictures: content/media.php, made with tools/cabin-tour/stages.py
