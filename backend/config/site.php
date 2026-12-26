@@ -8,6 +8,8 @@ return [
     'timezone' => 'Africa/Casablanca',
     // How long a CDN may keep public content before it looks for a newer version (0: never keeps it).
     'cdn_cache_seconds' => env('CDN_CACHE_SECONDS', 0),
+    // Identifies the running version of the code. Two versions run side by side during a deployment and share the cache.
+    'release' => env('VERCEL_DEPLOYMENT_ID', env('VERCEL_GIT_COMMIT_SHA', '')),
     // Prepare the database during the first request instead of before the start (see PrepareDatabase).
     'prepare_on_request' => (bool) env('PREPARE_ON_REQUEST', false),
     'frontend_url' => env('FRONTEND_URL', env('APP_URL')),

@@ -27,6 +27,7 @@ final class CmsCache
 
     public static function remember(string $key, Closure $callback, int $ttlSeconds = 3600): mixed
     {
-        return Cache::remember('cms:v'.self::version().':'.$key, $ttlSeconds, $callback);
+        // Per release: an answer built by the previous version of the code must not be served by the new one.
+        return Cache::remember('cms:'.config('site.release').':v'.self::version().':'.$key, $ttlSeconds, $callback);
     }
 }
